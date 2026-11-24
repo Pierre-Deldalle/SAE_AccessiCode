@@ -3,7 +3,11 @@
 from ai_fakes import relevance, text_services
 
 from accessi_code.models.result import TestStatus as Status
-from accessi_code.rgaa.tests.theme_05_tables.criterion_5_3 import Test531
+from accessi_code.rgaa.tests.theme_05_tables.criterion_5_3 import (
+    ORDER_RECOMMENDATION,
+    ROLE_RECOMMENDATION,
+    Test531,
+)
 
 LAYOUT = """
 <table role="presentation" id="mise-en-page">
@@ -80,3 +84,36 @@ def test_mixed_fail_and_needs_review(context_factory, run_rgaa):
     assert result.status == Status.FAIL
     assert result.metadata["statuses"]["needs_review"] == 1
     assert result.metadata["statuses"]["fail"] == 1
+
+
+def test_findings_locate_the_table_in_the_source(context_factory, run_rgaa):
+    ai = text_services(relevance_answer=relevance(False))
+    result = run_rgaa(Test531(), context_factory("<p>Intro</p>" + WITHOUT_ROLE + LAYOUT), ai)
+    missing_role, incomprehensible = result.findings
+    assert missing_role.line == 2
+    assert missing_role.snippet.startswith('<table id="mise-en-page">')
+    assert incomprehensible.line == 6
+    assert incomprehensible.snippet.startswith('<table role="presentation" id="mise-en-page">')
+
+
+def test_missing_role_recommendation_shows_the_fixed_tag(context_factory, run_rgaa):
+    html = '<table id="menu" class="grille"><tr><td>Accueil</td><td>Contact</td></tr></table>'
+    result = run_rgaa(Test531(), context_factory(html), text_services())
+    assert result.findings[0].recommendation == (
+        f"{ROLE_RECOMMENDATION} Exemple : "
+        '<table id="menu" class="grille"> → <table id="menu" class="grille" role="presentation">'
+    )
+
+
+def test_wrong_role_is_replaced_in_the_example(context_factory, run_rgaa):
+    html = '<table role="table"><tr><td>Accueil</td><td>Contact</td></tr></table>'
+    result = run_rgaa(Test531(), context_factory(html), text_services())
+    assert result.findings[0].recommendation.endswith('<table role="table"> → <table role="presentation">')
+
+
+def test_linearized_content_never_gets_an_ai_proposal(context_factory, run_rgaa):
+    # Corriger l'ordre de lecture demande de réorganiser les cellules, pas de réécrire un texte.
+    ai = text_services(relevance_answer=relevance(False, suggestion="Texte réordonné"))
+    result = run_rgaa(Test531(), context_factory(LAYOUT), ai)
+    assert result.status == Status.FAIL
+    assert result.findings[0].recommendation == ORDER_RECOMMENDATION

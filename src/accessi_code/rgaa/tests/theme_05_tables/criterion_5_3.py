@@ -10,6 +10,11 @@ Test 5.3.1, deux conditions :
 
 Un tableau sans aucune cellule d'en-tête ni titre est considéré comme un
 tableau de mise en forme.
+
+Recommandations : l'absence de role="presentation" est accompagnée d'un exemple
+« avant → après » construit sur la vraie balise. Le contenu linéarisé ne reçoit
+pas de proposition de l'IA : la correction consiste à réorganiser les cellules,
+pas à réécrire un texte.
 """
 
 from __future__ import annotations
@@ -19,6 +24,7 @@ from typing import Any
 from bs4 import BeautifulSoup, Tag
 
 from accessi_code.ai.schemas import RelevanceItem
+from accessi_code.analysis.fix_examples import attribute_fix_example, with_example
 from accessi_code.analysis.tables import (
     find_tables,
     has_header_cells,
@@ -73,7 +79,11 @@ class Test531(RGAATest):
                     TestStatus.FAIL,
                     identifier,
                     "Le tableau de mise en forme n'a pas d'attribut role=\"presentation\".",
-                    ROLE_RECOMMENDATION,
+                    with_example(
+                        ROLE_RECOMMENDATION,
+                        attribute_fix_example(table, set_attributes={"role": "presentation"}),
+                    ),
+                    node=table,
                 )
                 continue
             text = linearized_table_text(table)
@@ -96,6 +106,7 @@ class Test531(RGAATest):
                     "La compréhension du contenu linéarisé du tableau de mise en forme reste à vérifier.",
                 ),
                 ORDER_RECOMMENDATION,
+                node=table,
                 linearized=text[:500],
                 **verdict.evidence,
             )

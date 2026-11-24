@@ -3,7 +3,7 @@
 from ai_fakes import relevance, text_services
 
 from accessi_code.models.result import TestStatus as Status
-from accessi_code.rgaa.tests.theme_05_tables.criterion_5_2 import Test521
+from accessi_code.rgaa.tests.theme_05_tables.criterion_5_2 import RECOMMENDATION, Test521
 
 HEADERS = """
     <thead>
@@ -91,3 +91,32 @@ def test_mixed_results(context_factory, run_rgaa):
     assert result.status == Status.FAIL
     assert result.metadata["statuses"]["pass"] == 1
     assert result.metadata["statuses"]["fail"] == 1
+
+
+def test_finding_locates_the_table_in_the_source(context_factory, run_rgaa):
+    ai = text_services(relevance_answer=relevance(False))
+    result = run_rgaa(Test521(), context_factory("<h2>Ventes</h2>\n" + COMPLEX), ai)
+    assert result.findings[0].line == 2
+    assert result.findings[0].snippet == '<table id="ventes">'
+
+
+def test_ai_suggestion_is_proposed_on_fail(context_factory, run_rgaa):
+    proposal = "Chaque ligne présente un produit ; les colonnes donnent les ventes du semestre 1 puis du semestre 2."
+    ai = text_services(relevance_answer=relevance(False, suggestion=proposal))
+    result = run_rgaa(Test521(), context_factory(COMPLEX), ai)
+    assert result.status == Status.FAIL
+    assert result.findings[0].recommendation == f"{RECOMMENDATION} Proposition : {proposal}"
+
+
+def test_ai_suggestion_is_ignored_on_low_confidence(context_factory, run_rgaa):
+    ai = text_services(relevance_answer=relevance(False, confidence="low", suggestion="Résumé proposé."))
+    result = run_rgaa(Test521(), context_factory(COMPLEX), ai)
+    assert result.status == Status.NEEDS_REVIEW
+    assert result.findings[0].recommendation == RECOMMENDATION
+
+
+def test_fail_without_suggestion_keeps_recommendation(context_factory, run_rgaa):
+    ai = text_services(relevance_answer=relevance(False))
+    result = run_rgaa(Test521(), context_factory(COMPLEX), ai)
+    assert result.status == Status.FAIL
+    assert result.findings[0].recommendation == RECOMMENDATION

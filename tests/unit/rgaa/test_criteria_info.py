@@ -6,7 +6,7 @@ from accessi_code.rgaa.themes import theme_number
 
 # Thématiques dont la table est renseignée. Ajouter ici chaque thématique complétée :
 # le test vérifie alors que tous ses critères présents dans le registre ont une entrée.
-COVERED_THEMES = {4}
+COVERED_THEMES = {4, 5}
 
 
 def _registry_criteria() -> list[str]:

@@ -10,7 +10,7 @@ Règles de rédaction :
   https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/ (ponctuation et apostrophes comprises) ;
 - ``impact`` : une à deux phrases simples, sans jargon, qui disent qui est gêné et comment.
 
-Thématiques renseignées pour l'instant : 4 (Multimédia).
+Thématiques renseignées pour l'instant : 4 (Multimédia) et 5 (Tableaux).
 """
 
 from __future__ import annotations
@@ -136,6 +136,65 @@ _CRITERIA: tuple[CriterionInfo, ...] = (
         "Les personnes aveugles utilisent un lecteur d'écran qui lit la page à voix haute. Si le lecteur vidéo "
         "ou le média ne lui donne pas le nom de ses boutons et de son contenu, elles ne peuvent ni le comprendre "
         "ni le commander.",
+    ),
+    # ------------------------------------------------------------------
+    # Thématique 5 : Tableaux
+    # ------------------------------------------------------------------
+    CriterionInfo(
+        "5.1",
+        "Chaque tableau de données complexe a-t-il un résumé ?",
+        "Un tableau à plusieurs niveaux de titres est difficile à se représenter quand on ne le voit pas. "
+        "Sans un court texte qui explique son organisation, une personne aveugle qui se le fait lire a du mal "
+        "à s'y retrouver.",
+    ),
+    CriterionInfo(
+        "5.2",
+        "Pour chaque tableau de données complexe ayant un résumé, celui-ci est-il pertinent ?",
+        "Si le texte qui explique l'organisation du tableau est vague ou faux, une personne aveugle se fait "
+        "une idée erronée du tableau et risque de mal comprendre les valeurs qu'il contient.",
+    ),
+    CriterionInfo(
+        "5.3",
+        "Pour chaque tableau de mise en forme, le contenu linéarisé reste-t-il compréhensible ?",
+        "Un lecteur d'écran lit un tableau case par case, de gauche à droite et ligne après ligne. "
+        "Si un tableau sert seulement à placer des éléments sur la page, une personne aveugle peut alors entendre "
+        "des morceaux de texte mélangés qui n'ont plus de sens.",
+    ),
+    CriterionInfo(
+        "5.4",
+        "Pour chaque tableau de données ayant un titre, le titre est-il correctement associé au tableau de données ?",
+        "Le lecteur d'écran annonce le titre du tableau quand une personne aveugle y arrive. Si le titre n'est pas "
+        "rattaché au tableau, elle ne sait pas de quoi il parle avant d'en avoir lu les cases.",
+    ),
+    CriterionInfo(
+        "5.5",
+        "Pour chaque tableau de données ayant un titre, celui-ci est-il pertinent ?",
+        "Le titre permet de savoir tout de suite ce que contient un tableau et s'il vaut la peine d'être lu. "
+        "Un titre vague comme « Tableau » oblige une personne aveugle à parcourir toutes les cases pour le deviner.",
+    ),
+    CriterionInfo(
+        "5.6",
+        "Pour chaque tableau de données, chaque en-tête de colonne et chaque en-tête de ligne "
+        "sont-ils correctement déclarés ?",
+        "Une personne qui voit le tableau repère d'un coup d'œil les cases qui donnent le titre des lignes "
+        "et des colonnes. Si elles ne sont pas signalées comme telles, le lecteur d'écran les lit comme des cases "
+        "ordinaires et une personne aveugle ne sait plus à quoi correspond chaque valeur.",
+    ),
+    CriterionInfo(
+        "5.7",
+        "Pour chaque tableau de données, la technique appropriée permettant d’associer chaque cellule "
+        "avec ses en-têtes est-elle utilisée (hors cas particuliers) ?",
+        "En passant d'une case à l'autre, une personne aveugle entend le titre de la ligne et de la colonne, "
+        "par exemple « Lille, Habitants : 236 000 ». Si une case n'est pas reliée à ses titres, elle n'entend "
+        "qu'une valeur isolée sans savoir à quoi elle se rapporte.",
+    ),
+    CriterionInfo(
+        "5.8",
+        "Chaque tableau de mise en forme ne doit pas utiliser d’éléments propres aux tableaux de données. "
+        "Cette règle est-elle respectée ?",
+        "Si un tableau qui sert seulement à la mise en page contient un titre ou des cases de titre, le lecteur "
+        "d'écran l'annonce comme un vrai tableau. Une personne aveugle y cherche alors des lignes et des colonnes "
+        "qui n'ont aucun sens.",
     ),
 )
 
