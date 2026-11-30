@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="fr" >
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -45,6 +45,8 @@
               </ul>
               <p class="caption"><span class="caption-text">Utiliser AccessiCode</span></p>
               <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation et configuration</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../prise-en-main/">Prise en main</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../comprendre-resultats/">Comprendre les résultats</a>
@@ -75,9 +77,17 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#critere">Critère</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#test-rgaa">Test RGAA</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#focus-clavier">Focus clavier</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#html">HTML</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#ia">IA</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ollama">Ollama</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rendu-local">Rendu local</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#lecteur-decran">Lecteur d'écran</a>
     </li>
@@ -98,6 +108,8 @@
     <li class="toctree-l2"><a class="reference internal" href="#error">error</a>
     </li>
     </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide_utilisateur/">Guide complet</a>
                   </li>
               </ul>
       </div>
@@ -137,12 +149,20 @@
 <h2 id="critere">Critère<a class="headerlink" href="#critere" title="Permanent link">&para;</a></h2>
 <p>Règle du RGAA utilisée pour déterminer si un aspect donné de l'accessibilité est respecté.</p>
 <p>Un critère peut être associé à plusieurs tests.</p>
+<h2 id="test-rgaa">Test RGAA<a class="headerlink" href="#test-rgaa" title="Permanent link">&para;</a></h2>
+<p>Vérification numérotée rattachée à un critère. Par exemple, le test <code>8.6.1</code> porte sur la pertinence du titre de la page et appartient au critère <code>8.6</code>.</p>
+<h2 id="focus-clavier">Focus clavier<a class="headerlink" href="#focus-clavier" title="Permanent link">&para;</a></h2>
+<p>Position courante du clavier dans la page. Un indicateur visible aide à identifier l’élément qui recevra la prochaine action.</p>
 <h2 id="html">HTML<a class="headerlink" href="#html" title="Permanent link">&para;</a></h2>
 <p><strong>HyperText Markup Language</strong>.</p>
 <p>Langage utilisé pour structurer le contenu d'une page Web.</p>
 <h2 id="ia">IA<a class="headerlink" href="#ia" title="Permanent link">&para;</a></h2>
 <p><strong>Intelligence artificielle</strong>.</p>
 <p>Dans AccessiCode, certaines analyses utilisent un modèle d'intelligence artificielle lorsqu'une simple règle automatique ne suffit pas à interpréter le contenu.</p>
+<h2 id="ollama">Ollama<a class="headerlink" href="#ollama" title="Permanent link">&para;</a></h2>
+<p>Service qui exécute les modèles d’intelligence artificielle configurés pour AccessiCode. Un modèle textuel (LLM) interprète du texte. Un modèle de vision (VLM) aide à interpréter les images.</p>
+<h2 id="rendu-local">Rendu local<a class="headerlink" href="#rendu-local" title="Permanent link">&para;</a></h2>
+<p>Affichage d’une page importée dans un navigateur piloté par Playwright. AccessiCode peut y relever des styles calculés ou observer certaines interactions.</p>
 <h2 id="lecteur-decran">Lecteur d'écran<a class="headerlink" href="#lecteur-decran" title="Permanent link">&para;</a></h2>
 <p>Logiciel permettant notamment de restituer vocalement ou sous une autre forme accessible les informations affichées à l'écran.</p>
 <p>Il est utilisé par certaines personnes aveugles ou malvoyantes.</p>
@@ -169,6 +189,7 @@
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../depannage/" class="btn btn-neutral float-left" title="Dépannage"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../guide_utilisateur/" class="btn btn-neutral float-right" title="Guide complet">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -197,6 +218,8 @@
     
       <span><a href="../depannage/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
+    
+      <span><a href="../guide_utilisateur/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

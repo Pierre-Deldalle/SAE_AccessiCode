@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="fr" >
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Équipe AccessiCode" /><link rel="canonical" href="https://Pierre-Deldalle.github.io/SAE_AccessiCode/guide_utilisateur/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Guide utilisateur - AccessiCode - AccessiCode</title>
+    <title>Guide complet - AccessiCode</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Guide utilisateur - AccessiCode";
+        var mkdocs_page_name = "Guide complet";
         var mkdocs_page_input_path = "guide_utilisateur.md";
         var mkdocs_page_url = "/SAE_AccessiCode/guide_utilisateur/";
       </script>
@@ -45,6 +45,8 @@
               </ul>
               <p class="caption"><span class="caption-text">Utiliser AccessiCode</span></p>
               <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation et configuration</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../prise-en-main/">Prise en main</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../comprendre-resultats/">Comprendre les résultats</a>
@@ -60,10 +62,28 @@
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Aide</span></p>
-              <ul>
+              <ul class="current">
                   <li class="toctree-l1"><a class="reference internal" href="../depannage/">Dépannage</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../glossaire/">Glossaire</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Guide complet</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-a-quoi-sert-accessicode">1. À quoi sert AccessiCode ?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-installer-et-lancer-lapplication">2. Installer et lancer l’application</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-realiser-un-audit">3. Réaliser un audit</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-lire-la-synthese">4. Lire la synthèse</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-connaitre-la-couverture">5. Connaître la couverture</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-verifier-et-corriger">6. Vérifier et corriger</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-resoudre-les-problemes-courants">7. Résoudre les problèmes courants</a>
+    </li>
+    </ul>
                   </li>
               </ul>
       </div>
@@ -80,7 +100,8 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">Guide utilisateur - AccessiCode</li>
+          <li class="breadcrumb-item">Aide</li>
+      <li class="breadcrumb-item active">Guide complet</li>
     <li class="wy-breadcrumbs-aside">
           <a href="https://github.com/Pierre-Deldalle/SAE_AccessiCode/edit/master/docs/guide_utilisateur.md">Edit on SAE_AccessiCode</a>
     </li>
@@ -92,207 +113,88 @@
               
                 <h1 id="guide-utilisateur">Guide utilisateur<a class="headerlink" href="#guide-utilisateur" title="Permanent link">&para;</a></h1>
 <h2 id="1-a-quoi-sert-accessicode">1. À quoi sert AccessiCode ?<a class="headerlink" href="#1-a-quoi-sert-accessicode" title="Permanent link">&para;</a></h2>
-<p>AccessiCode aide à repérer des problèmes d’accessibilité dans une page Web.
-L’accessibilité désigne la possibilité, pour toutes les personnes, y compris
-celles qui utilisent un lecteur d’écran ou une autre aide technique, de
-consulter et d’utiliser un site.</p>
-<p>L’application analyse le code HTML et des captures du site fourni et présente les résultats de
-contrôles du RGAA (Référentiel général d’amélioration de
-l’accessibilité). Elle utilise des règles automatiques et, pour certaines
-observations, une analyse par intelligence artificielle.</p>
-<p>AccessiCode est un outil d’aide au diagnostic. Il ne délivre pas de
-certification et ne remplace pas un audit humain complet.</p>
-<h2 id="2-avant-de-commencer">2. Avant de commencer<a class="headerlink" href="#2-avant-de-commencer" title="Permanent link">&para;</a></h2>
-<p>L’application est destinée en priorité aux développeurs, mais aussi aux personnes qui souhaitent obtenir
-un premier état des lieux d’une page HTML. Il est utile de disposer de :</p>
-<ul>
-<li>la page HTML à analyser, ou de son contenu à copier-coller ;</li>
-<li>ses images et les fichiers associés si l’analyse est faite à partir d’un
-  fichier HTML ;</li>
-</ul>
-<p>Le service d’intelligence artificielle doit également être disponible pour les analyses qui en dépendent. Si ce service n’est pas accessible, l’analyse peut échouer ou demander une vérification manuelle.</p>
-<h2 id="3-demarrer-une-analyse-html">3. Démarrer une analyse HTML<a class="headerlink" href="#3-demarrer-une-analyse-html" title="Permanent link">&para;</a></h2>
+<p>AccessiCode est une application de bureau de pré-audit. Elle aide à repérer des problèmes d’accessibilité dans une page web en combinant des règles automatiques, l’analyse du rendu et, pour certains contrôles, l’interprétation de textes et d’images par intelligence artificielle. Le diagnostic s’appuie sur le <strong>RGAA 4.1.2</strong>. Une évaluation complète de conformité demande un audit humain des pages et des parcours.</p>
+<h2 id="2-installer-et-lancer-lapplication">2. Installer et lancer l’application<a class="headerlink" href="#2-installer-et-lancer-lapplication" title="Permanent link">&para;</a></h2>
+<p>Dans PowerShell sous Windows, avec Git et Python 3.14 installés, récupérez la version de l’application sur <code>main</code>.</p>
+<pre><code class="language-powershell">git clone --branch main https://github.com/Pierre-Deldalle/SAE_AccessiCode.git
+cd SAE_AccessiCode
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe src/accessi_code/ui/desktop.py
+</code></pre>
+<p>Chromium sert aux contrôles qui ont besoin du rendu. Pour les contrôles assistés par IA, utilisez un serveur Ollama joignable, avec les modèles installés sur ce serveur. À la racine du dépôt, créez un fichier <code>.env</code> en adaptant l’exemple ci-dessous à votre installation.</p>
+<pre><code class="language-dotenv">OLLAMA_HOST=http://localhost:11434
+LLM_MODEL=gemma4:26b
+VLM_MODEL=qwen3-vl:8b-instruct
+</code></pre>
+<p>Les contrôles fondés sur les règles déterministes peuvent continuer sans Ollama. Les extraits de contenu nécessaires aux analyses IA sont transmis au serveur renseigné dans <code>OLLAMA_HOST</code>.</p>
+<h2 id="3-realiser-un-audit">3. Réaliser un audit<a class="headerlink" href="#3-realiser-un-audit" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Ouvrez AccessiCode.</li>
-<li>Dans l’onglet <strong>LLM - Audit HTML</strong>, collez le code HTML dans le champ
-   <strong>Code HTML à analyser</strong>, ou chargez un fichier <code>.html</code>.</li>
-<li>Si vous utilisez un fichier, joignez aussi les fichiers nécessaires à son
-   affichage lorsque l’interface le permet, notamment les images.</li>
-<li>Cliquez sur <strong>Lancer l’audit LLM</strong>.</li>
-<li>Attendez l’affichage du tableau des résultats et du rapport détaillé.</li>
+<li>Cliquez sur <strong>Accéder à l’application</strong>, puis déposez un fichier <code>.html</code> ou <code>.htm</code> dans <strong>Insérer vos documents</strong>. Ajoutez ses ressources locales lorsque le contrôle en dépend. Le champ <strong>Lien du site web</strong> ne récupère pas les pages distantes.</li>
+<li>Si vous importez plusieurs pages, <code>index.html</code> ou <code>index.htm</code> est prioritaire. Sinon, le premier fichier HTML devient la page principale. Les autres pages servent à certains contrôles de cohérence entre pages.</li>
+<li>Choisissez les <strong>Thématiques RGAA à auditer</strong>. Les 13 sont cochées au départ. Cliquez sur <strong>Lancer l’audit</strong>.</li>
+<li>Suivez la progression et l’estimation du temps restant. <strong>Annuler l’audit</strong> permet de revenir à la préparation.</li>
+<li>Sur <strong>Votre audit d’accessibilité</strong>, lisez les avertissements, puis ouvrez la carte d’une thématique. Relevez les observations utiles avant de confirmer <strong>Nouvel audit</strong>.</li>
 </ol>
-<p>Un seul des deux modes d’entrée est nécessaire : le fichier HTML est utilisé en priorité lorsqu’il est fourni ; sinon, le contenu collé est analysé.</p>
-<h3 id="conseils-pour-obtenir-un-resultat-exploitable">Conseils pour obtenir un résultat exploitable<a class="headerlink" href="#conseils-pour-obtenir-un-resultat-exploitable" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Utilisez le HTML réellement livré au navigateur, plutôt qu’un extrait très court qui ne contient pas les éléments à contrôler.</li>
-<li>Vérifiez que le fichier possède bien l’extension <code>.html</code>.</li>
-<li>Analysez une page à la fois lorsque vous cherchez à comprendre une
-  anomalie précise.</li>
-</ul>
-<h2 id="4-analyser-une-image-seule">4. Analyser une image seule<a class="headerlink" href="#4-analyser-une-image-seule" title="Permanent link">&para;</a></h2>
-<p>L’onglet <strong>VLM - Audit d’image</strong> permet d’obtenir une première analyse d’une
-image sans fournir toute une page HTML.</p>
-<ol>
-<li>Ouvrez l’onglet <strong>VLM - Audit d’image</strong>.</li>
-<li>Chargez une image dans le champ <strong>Image à analyser</strong>.</li>
-<li>Cliquez sur <strong>Lancer l’audit VLM</strong>.</li>
-<li>Consultez le tableau et la réponse détaillée.</li>
-</ol>
-<h2 id="5-comprendre-les-resultats">5. Comprendre les résultats<a class="headerlink" href="#5-comprendre-les-resultats" title="Permanent link">&para;</a></h2>
-<p>Le tableau présente une ligne par contrôle exécuté :</p>
+<p>Pour un premier essai, utilisez les fichiers du dossier <code>test_files/site_demo_rgaa</code>.</p>
+<h2 id="4-lire-la-synthese">4. Lire la synthèse<a class="headerlink" href="#4-lire-la-synthese" title="Permanent link">&para;</a></h2>
+<p>Chaque carte présente un état ou un pourcentage. Le pourcentage est la part de critères <strong>conformes</strong> parmi les critères tranchés <strong>conformes ou non conformes</strong>. Par exemple, quatre conformes et un non conforme donnent 80 %, même si d’autres critères sont encore à vérifier. Une bordure rouge en pointillés indique que des critères n’ont pas pu être évalués. Le détail montre combien de critères ont été tranchés et liste les tests, les éléments concernés et les recommandations disponibles.</p>
 <table>
 <thead>
 <tr>
-<th>Colonne</th>
+<th>Statut</th>
 <th>Signification</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Critère</td>
-<td>Identifiant du contrôle RGAA concerné.</td>
+<td>Conforme</td>
+<td>Le contrôle a été satisfait pour les éléments examinés.</td>
 </tr>
 <tr>
-<td>Statut</td>
-<td>Conclusion automatique du contrôle.</td>
+<td>Non conforme</td>
+<td>Le contrôle signale une anomalie à vérifier dans la page réelle.</td>
 </tr>
 <tr>
-<td>Éléments testés</td>
-<td>Nombre d’éléments examinés.</td>
+<td>À vérifier manuellement</td>
+<td>Une personne doit compléter la vérification.</td>
 </tr>
 <tr>
-<td>Résumé</td>
-<td>Explication courte du résultat.</td>
+<td>Non applicable</td>
+<td>Le contrôle ne concerne pas la page ou les éléments présents.</td>
 </tr>
 <tr>
-<td>Anomalies</td>
-<td>Nombre d’observations à examiner.</td>
+<td>Non testé</td>
+<td>Il manque une donnée ou une capacité nécessaire à l’exécution.</td>
+</tr>
+<tr>
+<td>Erreur d’exécution</td>
+<td>Un problème technique a empêché le contrôle d’aboutir.</td>
 </tr>
 </tbody>
 </table>
-<p>Le rapport détaillé complète le tableau avec les éléments concernés, les
-preuves disponibles et, lorsque c’est possible, une recommandation.</p>
-<h3 id="les-statuts">Les statuts<a class="headerlink" href="#les-statuts" title="Permanent link">&para;</a></h3>
+<p>Les cartes rouges couvrent les scores de 0 à 35 %, les jaunes de 36 à 65 % et les vertes de 66 à 100 %. Un thème sans score peut signaler une revue manuelle, une erreur, des données manquantes ou l’absence d’éléments concernés. Consultez son libellé et son détail.</p>
+<h2 id="5-connaitre-la-couverture">5. Connaître la couverture<a class="headerlink" href="#5-connaitre-la-couverture" title="Permanent link">&para;</a></h2>
+<p>Le registre contient <strong>258 tests répartis sur 106 critères dans les 13 thèmes</strong>. Les thèmes couvrent les images, cadres, couleurs, médias, tableaux, liens et scripts, ainsi que les éléments obligatoires, la structuration, la présentation, les formulaires, la navigation et la consultation. L’applicabilité et le niveau d’automatisation dépendent de la page et des preuves disponibles. Utilisez le numéro affiché pour retrouver la méthode du contrôle. <a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/">Critères et tests officiels du RGAA 4.1.2</a>.</p>
+<h2 id="6-verifier-et-corriger">6. Vérifier et corriger<a class="headerlink" href="#6-verifier-et-corriger" title="Permanent link">&para;</a></h2>
+<p>Pour une anomalie, relevez la référence du test et retrouvez l’élément dans le code ou la page affichée. Reproduisez le parcours dans le navigateur, au clavier ou au lecteur d’écran selon le contrôle. Confirmez l’observation, corrigez la page, puis relancez l’audit et répétez la vérification humaine.</p>
+<p>Une page locale peut se comporter différemment du site avec ses données dynamiques ou une session authentifiée. Vérifiez notamment l’ordre du focus, les messages d’erreur, les états interactifs et les équivalents des contenus multimédias. L’analyse du rendu peut exécuter le JavaScript des fichiers fournis. Utilisez des pages de confiance.</p>
+<h2 id="7-resoudre-les-problemes-courants">7. Résoudre les problèmes courants<a class="headerlink" href="#7-resoudre-les-problemes-courants" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>pass</code></strong> : aucune anomalie n’a été détectée par ce contrôle.</li>
-<li><strong><code>fail</code></strong> : une ou plusieurs anomalies ont été détectées ; elles doivent
-  être corrigées ou confirmées.</li>
-<li><strong><code>needs_review</code></strong> : l’outil ne peut pas conclure de façon fiable ; une
-  personne doit vérifier le résultat.</li>
-<li><strong><code>not_applicable</code></strong> : aucun élément correspondant au contrôle n’a été
-  trouvé dans la page analysée.</li>
-<li><strong><code>not_tested</code></strong> : le contrôle n’a pas été exécuté.</li>
-<li><strong><code>error</code></strong> : une erreur a empêché le contrôle d’aboutir.</li>
+<li><strong>L’audit ne démarre pas.</strong> Vérifiez qu’un fichier HTML et au moins un thème sont sélectionnés.</li>
+<li><strong>Le rendu est incomplet.</strong> Vérifiez Chromium et l’accès aux ressources locales. L’import de fichiers individuels peut rompre les chemins vers les sous-dossiers.</li>
+<li><strong>L’IA est indisponible.</strong> Vérifiez l’adresse du serveur et les modèles dans <code>.env</code>, puis vérifiez les contrôles concernés manuellement si besoin.</li>
+<li><strong>L’audit est lent.</strong> Limitez la sélection aux thèmes utiles. La durée dépend notamment du nombre de contrôles et de la disponibilité du serveur Ollama.</li>
+<li><strong>Un test est en erreur ou non testé.</strong> Consultez son détail pour identifier une erreur technique ou les données manquantes avant de relancer.</li>
 </ul>
-<p>Un résultat <code>pass</code> signifie seulement que le contrôle automatique n’a pas
-trouvé de problème dans les éléments examinés. Il ne signifie pas que la page est entièrement accessible.</p>
-<h2 id="6-perimetre-des-controles-actuels">6. Périmètre des contrôles actuels<a class="headerlink" href="#6-perimetre-des-controles-actuels" title="Permanent link">&para;</a></h2>
-<p>L’audit HTML utilise actuellement les contrôles suivants :</p>
-<table>
-<thead>
-<tr>
-<th>Critère</th>
-<th>Sujet contrôlé</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1.1</td>
-<td>Alternatives textuelles des images.</td>
-</tr>
-<tr>
-<td>1.7</td>
-<td>Présence et pertinence des descriptions détaillées lorsque nécessaire.</td>
-</tr>
-<tr>
-<td>5.1</td>
-<td>Informations associées aux tableaux.</td>
-</tr>
-<tr>
-<td>8.1</td>
-<td>Conformité générale du type de document HTML.</td>
-</tr>
-<tr>
-<td>8.4</td>
-<td>Cohérence de la langue déclarée dans le document.</td>
-</tr>
-<tr>
-<td>8.5</td>
-<td>Présence d’une langue par défaut.</td>
-</tr>
-<tr>
-<td>8.6</td>
-<td>Pertinence du titre de la page.</td>
-</tr>
-<tr>
-<td>11.1</td>
-<td>Présence d’une étiquette pour les champs de formulaire.</td>
-</tr>
-</tbody>
-</table>
-<p>Ces critères regroupent actuellement 12 contrôles internes. La couverture
-est partielle : les autres critères RGAA ne sont pas nécessairement analysés.
-La liste peut évoluer avec les versions de l’application.</p>
-<h2 id="7-verification-humaine-indispensable">7. Vérification humaine indispensable<a class="headerlink" href="#7-verification-humaine-indispensable" title="Permanent link">&para;</a></h2>
-<p>L’intelligence artificielle peut se tromper, manquer un élément ou interpréter incorrectement son contexte. Toute anomalie importante doit être vérifiée dans la page réelle, avec ses interactions et ses contenus.</p>
-<p>Pour chaque résultat <code>fail</code> ou <code>needs_review</code> :</p>
-<ol>
-<li>repérez l’élément signalé dans le code ou dans la page affichée ;</li>
-<li>vérifiez que l’observation correspond bien au contenu visible et au contexte de l’utilisateur ;</li>
-<li>contrôlez le résultat au clavier et si possible, avec un lecteur d’écran ;</li>
-<li>appliquez la correction adaptée ;</li>
-<li>relancez l’analyse, puis validez manuellement la correction.</li>
-</ol>
-<p>Une revue humaine doit notamment vérifier :</p>
-<ul>
-<li>la pertinence réelle des textes alternatifs, et pas seulement leur
-  présence ;</li>
-<li>la compréhension des intitulés, des consignes et des messages d’erreur ;</li>
-<li>l’ordre de navigation au clavier et la visibilité du focus ;</li>
-<li>les changements de contenu, les menus, les fenêtres et les formulaires ;</li>
-<li>les contrastes, les tailles de texte et les informations transmises par la couleur ;</li>
-<li>le comportement sur différents navigateurs, tailles d’écran et appareils d’assistance.</li>
-</ul>
-<h2 id="8-limites-de-loutil">8. Limites de l’outil<a class="headerlink" href="#8-limites-de-loutil" title="Permanent link">&para;</a></h2>
-<p>AccessiCode présente plusieurs limites à garder à l’esprit :</p>
-<ul>
-<li>il analyse principalement le HTML fourni et ne reproduit pas toutes les interactions d’un site complet ;</li>
-<li>les conclusions produites par l’IA sont probabilistes et peuvent être incomplètes ou incorrectes ;</li>
-<li>une image seule ne fournit pas le contexte éditorial de la page ;</li>
-<li>une ressource absente, un fichier invalide ou un service IA indisponible peut produire une erreur ou un résultat incomplet.</li>
-</ul>
-<p>Les résultats doivent donc être utilisés comme une aide pour prioriser les vérifications et les corrections, jamais comme une preuve suffisante de conformité.</p>
-<h2 id="9-resoudre-les-problemes-courants">9. Résoudre les problèmes courants<a class="headerlink" href="#9-resoudre-les-problemes-courants" title="Permanent link">&para;</a></h2>
-<h3 id="veuillez-coller-du-html-ou-charger-un-fichier-html">« Veuillez coller du HTML ou charger un fichier .html. »<a class="headerlink" href="#veuillez-coller-du-html-ou-charger-un-fichier-html" title="Permanent link">&para;</a></h3>
-<p>Ajoutez du contenu dans le champ HTML ou chargez un fichier dont le nom se termine par <code>.html</code>.</p>
-<h3 id="lanalyse-renvoie-error">L’analyse renvoie <code>error</code><a class="headerlink" href="#lanalyse-renvoie-error" title="Permanent link">&para;</a></h3>
-<p>Vérifiez que le fichier est lisible, que ses ressources sont disponibles et que le service d’intelligence artificielle est démarré. Relancez ensuite l’analyse avec une page plus simple pour isoler le problème.</p>
-<h3 id="le-tableau-est-vide">Le tableau est vide<a class="headerlink" href="#le-tableau-est-vide" title="Permanent link">&para;</a></h3>
-<p>Consultez le rapport détaillé et vérifiez le message affiché. Aucun résultat ne peut être produit si l’entrée est vide, si le fichier n’est pas reconnu ou si l’analyse a échoué avant l’exécution des contrôles.</p>
-<h3 id="le-resultat-parait-incorrect">Le résultat paraît incorrect<a class="headerlink" href="#le-resultat-parait-incorrect" title="Permanent link">&para;</a></h3>
-<p>Comparez l’observation avec la page réellement affichée. Notez le contexte, effectuez la vérification humaine décrite au chapitre 7 et ne corrigez pas le code uniquement sur la base d’une suggestion de l’IA.</p>
-<h2 id="10-glossaire">10. Glossaire<a class="headerlink" href="#10-glossaire" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Accessibilité</strong> : capacité d’un service à être utilisé par des personnes
-  ayant des besoins et des moyens d’accès différents.</li>
-<li><strong>HTML</strong> : langage utilisé pour structurer le contenu d’une page Web.</li>
-<li><strong>RGAA</strong> : référentiel français proposant des critères et des tests pour évaluer l’accessibilité d’un site.</li>
-<li><strong>Critère</strong> : règle générale du RGAA, pouvant regrouper plusieurs tests.</li>
-<li><strong>Audit</strong> : examen structuré destiné à repérer des écarts et à guider les corrections.</li>
-<li><strong>IA</strong> : intelligence artificielle utilisée ici pour compléter certains contrôles et formuler des observations.</li>
-</ul>
-<h2 id="11-resume-du-parcours-recommande">11. Résumé du parcours recommandé<a class="headerlink" href="#11-resume-du-parcours-recommande" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Préparez le HTML et ses ressources.</li>
-<li>Lancez l’audit HTML.</li>
-<li>Traitez d’abord les résultats <code>fail</code> et <code>error</code>.</li>
-<li>Vérifiez manuellement les résultats <code>needs_review</code>.</li>
-<li>Corrigez la page et relancez l’analyse.</li>
-<li>Complétez avec une revue humaine de l’ensemble des parcours et des critères non couverts.</li>
-</ol>
+<p>Le rapport est consultable dans l’interface. Relevez les constats à conserver avant de fermer l’application ou de lancer un nouvel audit.</p>
               
             </div>
           </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../glossaire/" class="btn btn-neutral float-left" title="Glossaire"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
 
   <hr/>
 
@@ -317,6 +219,8 @@ La liste peut évoluer avec les versions de l’application.</p>
           <a href="https://github.com/Pierre-Deldalle/SAE_AccessiCode" class="fa fa-code-fork" style="color: #fcfcfc"> SAE_AccessiCode</a>
         </span>
     
+    
+      <span><a href="../glossaire/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
   </span>

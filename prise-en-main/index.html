@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="fr" >
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -45,35 +45,23 @@
               </ul>
               <p class="caption"><span class="caption-text">Utiliser AccessiCode</span></p>
               <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation et configuration</a>
+                  </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Prise en main</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#audit-dune-page-html">Audit d'une page HTML</a>
+    <li class="toctree-l2"><a class="reference internal" href="#1-preparer-la-page-et-ses-ressources">1. Préparer la page et ses ressources</a>
         <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#1-ouvrir-laudit-html">1. Ouvrir l'audit HTML</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#2-fournir-le-html-a-analyser">2. Fournir le HTML à analyser</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#3-lancer-lanalyse">3. Lancer l'analyse</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#4-consulter-les-resultats">4. Consulter les résultats</a>
+    <li class="toctree-l3"><a class="reference internal" href="#si-vous-importez-plusieurs-pages">Si vous importez plusieurs pages</a>
     </li>
         </ul>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#audit-dune-image">Audit d'une image</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#1-ouvrir-laudit-dimage">1. Ouvrir l'audit d'image</a>
+    <li class="toctree-l2"><a class="reference internal" href="#2-preparer-laudit">2. Préparer l’audit</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#2-ajouter-une-image">2. Ajouter une image</a>
+    <li class="toctree-l2"><a class="reference internal" href="#3-lancer-et-suivre-laudit">3. Lancer et suivre l’audit</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#3-lancer-lanalyse_1">3. Lancer l'analyse</a>
+    <li class="toctree-l2"><a class="reference internal" href="#4-lire-les-resultats-et-refaire-un-audit">4. Lire les résultats et refaire un audit</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#4-examiner-le-resultat">4. Examiner le résultat</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#conseils-pour-obtenir-une-analyse-exploitable">Conseils pour obtenir une analyse exploitable</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#service-dintelligence-artificielle">Service d'intelligence artificielle</a>
+    <li class="toctree-l2"><a class="reference internal" href="#essayer-avec-les-exemples-du-depot">Essayer avec les exemples du dépôt</a>
     </li>
     </ul>
                   </li>
@@ -94,6 +82,8 @@
                   <li class="toctree-l1"><a class="reference internal" href="../depannage/">Dépannage</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../glossaire/">Glossaire</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../guide_utilisateur/">Guide complet</a>
                   </li>
               </ul>
       </div>
@@ -122,70 +112,32 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="prise-en-main">Prise en main<a class="headerlink" href="#prise-en-main" title="Permanent link">&para;</a></h1>
-<p>Cette page explique comment lancer une première analyse avec AccessiCode.</p>
-<h2 id="audit-dune-page-html">Audit d'une page HTML<a class="headerlink" href="#audit-dune-page-html" title="Permanent link">&para;</a></h2>
-<p>AccessiCode permet d'analyser le contenu HTML d'une page Web.</p>
-<h3 id="1-ouvrir-laudit-html">1. Ouvrir l'audit HTML<a class="headerlink" href="#1-ouvrir-laudit-html" title="Permanent link">&para;</a></h3>
-<p>Dans l'application, ouvrez l'onglet <strong>LLM - Audit HTML</strong>.</p>
-<h3 id="2-fournir-le-html-a-analyser">2. Fournir le HTML à analyser<a class="headerlink" href="#2-fournir-le-html-a-analyser" title="Permanent link">&para;</a></h3>
-<p>Deux méthodes sont disponibles :</p>
-<ul>
-<li>coller directement le code HTML dans le champ <strong>Code HTML à analyser</strong> ;</li>
-<li>charger un fichier possédant l'extension <code>.html</code>.</li>
-</ul>
-<p>Un seul mode d'entrée est nécessaire.</p>
-<p>Lorsqu'un fichier HTML est fourni, celui-ci est utilisé en priorité.</p>
-<p>Si l'analyse nécessite des ressources associées à la page, notamment des images, ajoutez-les également lorsque l'interface le permet.</p>
-<h3 id="3-lancer-lanalyse">3. Lancer l'analyse<a class="headerlink" href="#3-lancer-lanalyse" title="Permanent link">&para;</a></h3>
-<p>Cliquez sur <strong>Lancer l'audit LLM</strong>.</p>
-<p>AccessiCode analyse alors la page et exécute les contrôles actuellement disponibles.</p>
-<p>Le temps nécessaire dépend du contenu de la page et des contrôles faisant appel aux services d'intelligence artificielle.</p>
-<h3 id="4-consulter-les-resultats">4. Consulter les résultats<a class="headerlink" href="#4-consulter-les-resultats" title="Permanent link">&para;</a></h3>
-<p>À la fin de l'analyse, AccessiCode affiche :</p>
-<ul>
-<li>un tableau récapitulatif ;</li>
-<li>le statut de chaque contrôle ;</li>
-<li>le nombre d'éléments examinés ;</li>
-<li>les anomalies éventuellement détectées ;</li>
-<li>un rapport plus détaillé lorsque des informations supplémentaires sont disponibles.</li>
-</ul>
-<p>Consultez la page <strong>Comprendre les résultats</strong> pour connaître la signification des différents statuts.</p>
-<hr />
-<h2 id="audit-dune-image">Audit d'une image<a class="headerlink" href="#audit-dune-image" title="Permanent link">&para;</a></h2>
-<p>AccessiCode peut également effectuer une première analyse d'une image indépendamment d'une page HTML complète.</p>
-<h3 id="1-ouvrir-laudit-dimage">1. Ouvrir l'audit d'image<a class="headerlink" href="#1-ouvrir-laudit-dimage" title="Permanent link">&para;</a></h3>
-<p>Ouvrez l'onglet <strong>VLM - Audit d'image</strong>.</p>
-<h3 id="2-ajouter-une-image">2. Ajouter une image<a class="headerlink" href="#2-ajouter-une-image" title="Permanent link">&para;</a></h3>
-<p>Chargez l'image dans le champ <strong>Image à analyser</strong>.</p>
-<h3 id="3-lancer-lanalyse_1">3. Lancer l'analyse<a class="headerlink" href="#3-lancer-lanalyse_1" title="Permanent link">&para;</a></h3>
-<p>Cliquez sur <strong>Lancer l'audit VLM</strong>.</p>
-<h3 id="4-examiner-le-resultat">4. Examiner le résultat<a class="headerlink" href="#4-examiner-le-resultat" title="Permanent link">&para;</a></h3>
-<p>Consultez le tableau et les informations détaillées retournées par AccessiCode.</p>
-<p>Une image analysée seule ne fournit cependant pas tout le contexte éditorial de la page dans laquelle elle est normalement utilisée.</p>
-<hr />
-<h2 id="conseils-pour-obtenir-une-analyse-exploitable">Conseils pour obtenir une analyse exploitable<a class="headerlink" href="#conseils-pour-obtenir-une-analyse-exploitable" title="Permanent link">&para;</a></h2>
-<p>Pour améliorer la qualité des résultats :</p>
-<ul>
-<li>utilisez de préférence le HTML réellement fourni au navigateur ;</li>
-<li>évitez les extraits extrêmement courts qui ne contiennent pas les éléments nécessaires au contrôle ;</li>
-<li>vérifiez que les fichiers HTML possèdent bien l'extension <code>.html</code> ;</li>
-<li>fournissez les ressources associées lorsqu'elles sont nécessaires à l'analyse ;</li>
-<li>analysez une page à la fois lorsque vous cherchez à identifier une anomalie précise.</li>
-</ul>
-<h2 id="service-dintelligence-artificielle">Service d'intelligence artificielle<a class="headerlink" href="#service-dintelligence-artificielle" title="Permanent link">&para;</a></h2>
-<p>Certains contrôles dépendent d'un service d'intelligence artificielle.</p>
-<p>Si celui-ci n'est pas disponible, certains contrôles peuvent :</p>
-<ul>
-<li>échouer ;</li>
-<li>ne pas être exécutés ;</li>
-<li>ou demander une vérification humaine.</li>
-</ul>
-<p>Un problème concernant le service d'intelligence artificielle ne signifie donc pas nécessairement que la page analysée contient une erreur d'accessibilité.</p>
+<p>Cette page explique comment passer des fichiers d’une page web à un premier rapport d’accessibilité. Si AccessiCode n’est pas installé, commencez par <a href="../installation/">l’installation</a>.</p>
+<h2 id="1-preparer-la-page-et-ses-ressources">1. Préparer la page et ses ressources<a class="headerlink" href="#1-preparer-la-page-et-ses-ressources" title="Permanent link">&para;</a></h2>
+<p>Prévoyez un fichier <code>.html</code> ou <code>.htm</code> lisible, puis ajoutez les ressources locales nécessaires au contrôle. Une feuille CSS référencée, une image ou un fichier de sous-titres peut modifier les conclusions. Utilisez autant que possible le HTML et les ressources correspondant à la page affichée aux utilisateurs.</p>
+<p>La zone d’import accepte plusieurs fichiers individuels. Ceux-ci sont copiés dans un dossier de travail. Si la page référence une ressource via un sous-dossier, cet import peut rompre le lien relatif. Pour un essai, préparez une copie avec des ressources dans le même dossier et adaptez les références dans cette copie.</p>
+<h3 id="si-vous-importez-plusieurs-pages">Si vous importez plusieurs pages<a class="headerlink" href="#si-vous-importez-plusieurs-pages" title="Permanent link">&para;</a></h3>
+<p>AccessiCode privilégie <code>index.html</code> ou <code>index.htm</code>. En leur absence, le premier fichier HTML devient la page principale. Les autres pages servent à certaines comparaisons entre pages, par exemple la cohérence des formulaires et de la navigation. Pour obtenir une analyse détaillée d’une autre page, lancez un audit en la fournissant comme page principale.</p>
+<h2 id="2-preparer-laudit">2. Préparer l’audit<a class="headerlink" href="#2-preparer-laudit" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Cliquez sur <strong>Accéder à l’application</strong>.</li>
+<li>Dans <strong>Insérer vos documents</strong>, déposez vos fichiers ou sélectionnez-les. Laissez le champ <strong>Lien du site web</strong> vide. L’audit utilise les fichiers importés, même si une URL est renseignée.</li>
+<li>Sélectionnez au moins une <strong>thématique RGAA à auditer</strong>. Les 13 thèmes sont cochés par défaut. Les boutons <strong>Tout sélectionner</strong> et <strong>Tout désélectionner</strong> permettent de repartir d’une sélection complète ou vide.</li>
+</ol>
+<p>Le bouton <strong>?</strong> ouvre l’aide intégrée à la page de préparation.</p>
+<h2 id="3-lancer-et-suivre-laudit">3. Lancer et suivre l’audit<a class="headerlink" href="#3-lancer-et-suivre-laudit" title="Permanent link">&para;</a></h2>
+<p>Cliquez sur <strong>Lancer l’audit</strong>. Selon les thèmes choisis, AccessiCode prépare les fichiers, analyse le rendu, exécute les contrôles puis prépare la synthèse. L’écran de chargement affiche le nombre de tests terminés ainsi qu’une estimation du temps restant. Les estimations se précisent à partir des audits précédents et varient notamment selon le serveur IA.</p>
+<p><strong>Annuler l’audit</strong> interrompt l’exécution et revient à la préparation.</p>
+<h2 id="4-lire-les-resultats-et-refaire-un-audit">4. Lire les résultats et refaire un audit<a class="headerlink" href="#4-lire-les-resultats-et-refaire-un-audit" title="Permanent link">&para;</a></h2>
+<p>Sur <strong>Votre audit d’accessibilité</strong>, commencez par lire les avertissements, puis ouvrez une carte pour voir les critères, les tests et les observations du thème. Consultez <a href="../comprendre-resultats/">Comprendre les résultats</a> pour interpréter le pourcentage et savoir quoi vérifier en priorité.</p>
+<p>Le bouton <strong>Nouvel audit</strong> vous ramène à l’accueil après confirmation. Relevez les observations que vous souhaitez conserver avant de confirmer.</p>
+<h2 id="essayer-avec-les-exemples-du-depot">Essayer avec les exemples du dépôt<a class="headerlink" href="#essayer-avec-les-exemples-du-depot" title="Permanent link">&para;</a></h2>
+<p>Importez les fichiers de <code>test_files/site_demo_rgaa</code> pour voir des situations conformes, des anomalies et des contrôles à vérifier manuellement. Le dossier <code>test_files</code> propose aussi <code>site_conforme</code> et <code>site_non_conforme</code> pour comparer deux ensembles d’exemples. Les résultats dépendent des thèmes sélectionnés, du navigateur et de la disponibilité d’Ollama.</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href=".." class="btn btn-neutral float-left" title="Accueil"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../installation/" class="btn btn-neutral float-left" title="Installation et configuration"><span class="icon icon-circle-arrow-left"></span> Previous</a>
         <a href="../comprendre-resultats/" class="btn btn-neutral float-right" title="Comprendre les résultats">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
@@ -213,7 +165,7 @@
         </span>
     
     
-      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../installation/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
       <span><a href="../comprendre-resultats/" style="color: #fcfcfc">Next &raquo;</a></span>
