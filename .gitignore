@@ -31,6 +31,7 @@ dist/
 Thumbs.db
 
 # Workspace d'audits
+workspace/audit_timings.json
 workspace/audits/*
 
 #Dossier build de la documentation utilisateur

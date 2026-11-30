@@ -1,84 +1,40 @@
 # Comprendre les résultats
 
-Après une analyse, AccessiCode affiche un tableau récapitulatif contenant les contrôles exécutés et leurs résultats.
+La page **Votre audit d’accessibilité** présente une carte par thématique RGAA. Une carte indique un pourcentage quand au moins un critère a pu être tranché, ou un état qui explique l’absence de score. Ouvrez une carte pour consulter les critères, les tests et leurs observations.
 
-## Tableau des résultats
+## Comment le pourcentage est calculé
 
-| Colonne | Signification |
+AccessiCode divise le nombre de critères **conformes** par le nombre total de critères **conformes ou non conformes**. Le calcul se fait au niveau des critères. Si un critère regroupe quatre tests, il compte une seule fois.
+
+Par exemple, quatre critères conformes et un non conforme donnent **80 %**. Si deux autres critères sont à vérifier manuellement, le score reste à 80 %. Le détail de la carte indique le nombre de critères tranchés et ceux qui concernent la page. Un score de 100 % peut donc coexister avec des contrôles à reprendre. Le pourcentage sert à orienter la lecture du rapport AccessiCode. Le calcul officiel d’une conformité RGAA relève d’un audit complet.
+
+| Repère sur la carte | Signification |
 | --- | --- |
-| **Critère** | Identifiant du contrôle RGAA concerné. |
-| **Statut** | Conclusion obtenue pour le contrôle. |
-| **Éléments testés** | Nombre d'éléments examinés. |
-| **Résumé** | Explication courte du résultat. |
-| **Anomalies** | Nombre d'observations nécessitant une attention particulière. |
+| Rouge, de 0 à 35 % | Le détail indique **Priorité élevée**. |
+| Jaune, de 36 à 65 % | Le détail indique **À surveiller**. |
+| Vert, de 66 à 100 % | Le détail indique **Satisfaisant**. |
+| Cyan | Au moins un critère demande une revue humaine et aucun n’a pu être tranché. |
+| Gris | Consultez le libellé pour connaître l’état de la thématique sans score. |
+| Bordure rouge en pointillés | Résultat incomplet. Certains critères sont non testés ou en erreur. |
 
-Un rapport détaillé peut compléter ce tableau avec les éléments concernés, les preuves disponibles et, lorsque cela est possible, une recommandation.
+## Que signifient les statuts ?
 
-## Signification des statuts
+| Libellé | Code dans les sorties techniques | Comment l’interpréter |
+| --- | --- | --- |
+| Conforme | `pass` | Le contrôle a été satisfait pour les éléments examinés. |
+| Non conforme | `fail` | Le contrôle signale une anomalie à confirmer et à corriger dans son contexte. |
+| À vérifier manuellement | `needs_review` | Les preuves sont insuffisantes ou une vérification en situation réelle est nécessaire. |
+| Non applicable | `not_applicable` | Le contrôle ne concerne pas la page ou les éléments présents. |
+| Non testé | `not_tested` | Le moteur n’avait pas les données ou les capacités requises pour exécuter le contrôle. |
+| Erreur d’exécution | `error` | Le contrôle a rencontré un problème technique. Consultez son détail avant de relancer. |
 
-### `pass`
+La carte **Non sélectionnée** correspond à un thème laissé hors du périmètre de cet audit. Pour un critère composé de plusieurs tests, une non-conformité l’emporte sur les autres statuts.
 
-Le contrôle exécuté n'a détecté aucune anomalie dans les éléments examinés.
+## Exploiter le détail d’un thème
 
-Cela ne signifie pas que la page entière est conforme au RGAA.
+1. Repérez le numéro de critère et le numéro de test. Le test `8.6.1`, par exemple, porte sur la pertinence du titre.
+2. Lisez le résumé, le nombre d’éléments analysés, puis l’identifiant de l’élément, le constat et la recommandation, si elle est disponible. Pour les longues listes, l’interface affiche jusqu’à 15 observations par test et indique combien d’autres existent.
+3. Consultez **Contrôles à vérifier manuellement** pour préparer la suite de l’audit. Les résultats non testés ou en erreur peuvent indiquer une donnée manquante ou la cause du problème.
+4. Confirmez les constats dans la page réellement utilisée, corrigez puis relancez l’audit. [Vérification humaine](verification-humaine.md).
 
-### `fail`
-
-Une ou plusieurs anomalies ont été détectées.
-
-Les éléments concernés doivent être examinés afin de confirmer le problème et d'appliquer, si nécessaire, une correction.
-
-### `needs_review`
-
-AccessiCode ne dispose pas de suffisamment d'informations ou de certitude pour conclure automatiquement.
-
-Une vérification humaine est nécessaire.
-
-### `not_applicable`
-
-Aucun élément correspondant au contrôle n'a été trouvé dans la page.
-
-Le contrôle ne s'applique donc pas au contenu analysé.
-
-### `not_tested`
-
-Le contrôle n'a pas été exécuté.
-
-Cela peut notamment arriver lorsqu'une information ou un service nécessaire à l'analyse n'est pas disponible.
-
-### `error`
-
-Une erreur technique a empêché le contrôle d'aboutir.
-
-Il est alors nécessaire de consulter les informations associées au résultat afin d'identifier la cause du problème.
-
-## Vérifier les résultats
-
-Une attention particulière doit être portée aux résultats `fail`, `needs_review` et `error`.
-
-Pour un résultat `fail` ou `needs_review` :
-
-1. repérez l'élément concerné dans la page ou dans son code ;
-2. vérifiez l'observation dans son contexte réel ;
-3. effectuez si nécessaire une vérification au clavier ou avec une technologie d'assistance ;
-4. appliquez la correction appropriée ;
-5. relancez AccessiCode ;
-6. vérifiez manuellement que le problème est réellement résolu.
-
-## Pourquoi une vérification humaine reste nécessaire
-
-Certaines questions d'accessibilité ne peuvent pas être déterminées uniquement à partir du code source.
-
-Une vérification humaine peut notamment être nécessaire pour évaluer :
-
-- la pertinence réelle d'un texte alternatif ;
-- la compréhension d'un intitulé ou d'une consigne ;
-- la cohérence d'un message d'erreur ;
-- l'ordre de navigation au clavier ;
-- la visibilité du focus ;
-- le comportement des menus ou fenêtres interactives ;
-- les changements dynamiques de contenu ;
-- les informations transmises uniquement par la couleur ;
-- le comportement avec différentes technologies d'assistance.
-
-Les résultats d'AccessiCode doivent donc être considérés comme une aide à l'analyse et non comme une preuve suffisante de conformité.
+Le moteur peut associer à une observation un nom de fichier, une ligne ou un extrait HTML. Ces détails sont accessibles lorsqu’ils sont disponibles via le script de diagnostic par thème. [Dépannage en ligne de commande](depannage.md#essayer-un-controle-en-ligne-de-commande).

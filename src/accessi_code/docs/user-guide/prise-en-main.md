@@ -1,92 +1,37 @@
 # Prise en main
 
-Cette page explique comment lancer une première analyse avec AccessiCode.
+Cette page explique comment passer des fichiers d’une page web à un premier rapport d’accessibilité. Si AccessiCode n’est pas installé, commencez par [l’installation](installation.md).
 
-## Audit d'une page HTML
+## 1. Préparer la page et ses ressources
 
-AccessiCode permet d'analyser le contenu HTML d'une page Web.
+Prévoyez un fichier `.html` ou `.htm` lisible, puis ajoutez les ressources locales nécessaires au contrôle. Une feuille CSS référencée, une image ou un fichier de sous-titres peut modifier les conclusions. Utilisez autant que possible le HTML et les ressources correspondant à la page affichée aux utilisateurs.
 
-### 1. Ouvrir l'audit HTML
+La zone d’import accepte plusieurs fichiers individuels. Ceux-ci sont copiés dans un dossier de travail. Si la page référence une ressource via un sous-dossier, cet import peut rompre le lien relatif. Pour un essai, préparez une copie avec des ressources dans le même dossier et adaptez les références dans cette copie.
 
-Dans l'application, ouvrez l'onglet **LLM - Audit HTML**.
+### Si vous importez plusieurs pages
 
-### 2. Fournir le HTML à analyser
+AccessiCode privilégie `index.html` ou `index.htm`. En leur absence, le premier fichier HTML devient la page principale. Les autres pages servent à certaines comparaisons entre pages, par exemple la cohérence des formulaires et de la navigation. Pour obtenir une analyse détaillée d’une autre page, lancez un audit en la fournissant comme page principale.
 
-Deux méthodes sont disponibles :
+## 2. Préparer l’audit
 
-- coller directement le code HTML dans le champ **Code HTML à analyser** ;
-- charger un fichier possédant l'extension `.html`.
+1. Cliquez sur **Accéder à l’application**.
+2. Dans **Insérer vos documents**, déposez vos fichiers ou sélectionnez-les. Laissez le champ **Lien du site web** vide. L’audit utilise les fichiers importés, même si une URL est renseignée.
+3. Sélectionnez au moins une **thématique RGAA à auditer**. Les 13 thèmes sont cochés par défaut. Les boutons **Tout sélectionner** et **Tout désélectionner** permettent de repartir d’une sélection complète ou vide.
 
-Un seul mode d'entrée est nécessaire.
+Le bouton **?** ouvre l’aide intégrée à la page de préparation.
 
-Lorsqu'un fichier HTML est fourni, celui-ci est utilisé en priorité.
+## 3. Lancer et suivre l’audit
 
-Si l'analyse nécessite des ressources associées à la page, notamment des images, ajoutez-les également lorsque l'interface le permet.
+Cliquez sur **Lancer l’audit**. Selon les thèmes choisis, AccessiCode prépare les fichiers, analyse le rendu, exécute les contrôles puis prépare la synthèse. L’écran de chargement affiche le nombre de tests terminés ainsi qu’une estimation du temps restant. Les estimations se précisent à partir des audits précédents et varient notamment selon le serveur IA.
 
-### 3. Lancer l'analyse
+**Annuler l’audit** interrompt l’exécution et revient à la préparation.
 
-Cliquez sur **Lancer l'audit LLM**.
+## 4. Lire les résultats et refaire un audit
 
-AccessiCode analyse alors la page et exécute les contrôles actuellement disponibles.
+Sur **Votre audit d’accessibilité**, commencez par lire les avertissements, puis ouvrez une carte pour voir les critères, les tests et les observations du thème. Consultez [Comprendre les résultats](comprendre-resultats.md) pour interpréter le pourcentage et savoir quoi vérifier en priorité.
 
-Le temps nécessaire dépend du contenu de la page et des contrôles faisant appel aux services d'intelligence artificielle.
+Le bouton **Nouvel audit** vous ramène à l’accueil après confirmation. Relevez les observations que vous souhaitez conserver avant de confirmer.
 
-### 4. Consulter les résultats
+## Essayer avec les exemples du dépôt
 
-À la fin de l'analyse, AccessiCode affiche :
-
-- un tableau récapitulatif ;
-- le statut de chaque contrôle ;
-- le nombre d'éléments examinés ;
-- les anomalies éventuellement détectées ;
-- un rapport plus détaillé lorsque des informations supplémentaires sont disponibles.
-
-Consultez la page **Comprendre les résultats** pour connaître la signification des différents statuts.
-
----
-
-## Audit d'une image
-
-AccessiCode peut également effectuer une première analyse d'une image indépendamment d'une page HTML complète.
-
-### 1. Ouvrir l'audit d'image
-
-Ouvrez l'onglet **VLM - Audit d'image**.
-
-### 2. Ajouter une image
-
-Chargez l'image dans le champ **Image à analyser**.
-
-### 3. Lancer l'analyse
-
-Cliquez sur **Lancer l'audit VLM**.
-
-### 4. Examiner le résultat
-
-Consultez le tableau et les informations détaillées retournées par AccessiCode.
-
-Une image analysée seule ne fournit cependant pas tout le contexte éditorial de la page dans laquelle elle est normalement utilisée.
-
----
-
-## Conseils pour obtenir une analyse exploitable
-
-Pour améliorer la qualité des résultats :
-
-- utilisez de préférence le HTML réellement fourni au navigateur ;
-- évitez les extraits extrêmement courts qui ne contiennent pas les éléments nécessaires au contrôle ;
-- vérifiez que les fichiers HTML possèdent bien l'extension `.html` ;
-- fournissez les ressources associées lorsqu'elles sont nécessaires à l'analyse ;
-- analysez une page à la fois lorsque vous cherchez à identifier une anomalie précise.
-
-## Service d'intelligence artificielle
-
-Certains contrôles dépendent d'un service d'intelligence artificielle.
-
-Si celui-ci n'est pas disponible, certains contrôles peuvent :
-
-- échouer ;
-- ne pas être exécutés ;
-- ou demander une vérification humaine.
-
-Un problème concernant le service d'intelligence artificielle ne signifie donc pas nécessairement que la page analysée contient une erreur d'accessibilité.
+Importez les fichiers de `test_files/site_demo_rgaa` pour voir des situations conformes, des anomalies et des contrôles à vérifier manuellement. Le dossier `test_files` propose aussi `site_conforme` et `site_non_conforme` pour comparer deux ensembles d’exemples. Les résultats dépendent des thèmes sélectionnés, du navigateur et de la disponibilité d’Ollama.

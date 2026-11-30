@@ -7,15 +7,17 @@ site_url: https://Pierre-Deldalle.github.io/SAE_AccessiCode/
 repo_url: https://github.com/Pierre-Deldalle/SAE_AccessiCode
 repo_name: SAE_AccessiCode
 
-docs_dir: src\accessi_code\docs\user-guide
+docs_dir: src/accessi_code/docs/user-guide
 site_dir: site
 
 theme:
   name: readthedocs
+  locale: fr
 
 nav:
   - Accueil: index.md
   - Utiliser AccessiCode:
+      - Installation et configuration: installation.md
       - Prise en main: prise-en-main.md
       - Comprendre les résultats: comprendre-resultats.md
   - Accessibilité:
@@ -25,6 +27,7 @@ nav:
   - Aide:
       - Dépannage: depannage.md
       - Glossaire: glossaire.md
+      - Guide complet: guide_utilisateur.md
 
 markdown_extensions:
   - tables

@@ -1,37 +1,18 @@
 # AccessiCode
 
-Bienvenue dans la documentation utilisateur d'**AccessiCode**.
+AccessiCode est une application de bureau qui aide à repérer des problèmes d’accessibilité dans une page web. Elle combine des contrôles automatiques, l’analyse du rendu local de la page et, pour certaines vérifications, une analyse du texte ou des images par intelligence artificielle.
 
-AccessiCode est un outil d'aide à l'analyse de l'accessibilité d'une page Web. Il permet d'exécuter différents contrôles inspirés du **RGAA (Référentiel général d'amélioration de l'accessibilité)** à partir du code HTML d'une page et, pour certains contrôles, d'une analyse par intelligence artificielle.
-
-## Que peut faire AccessiCode ?
-
-AccessiCode peut notamment :
-
-- analyser le code HTML d'une page ;
-- examiner certains éléments visuels grâce à une analyse d'image ;
-- exécuter plusieurs contrôles RGAA ;
-- signaler des anomalies potentielles ;
-- identifier les situations nécessitant une vérification humaine ;
-- fournir des explications et des recommandations lorsque cela est possible.
+Les résultats sont regroupés par thématique du **RGAA 4.1.2**, le Référentiel général d’amélioration de l’accessibilité. Ils indiquent ce qui a été contrôlé, les problèmes relevés et les vérifications qui demandent encore une intervention humaine.
 
 ## Commencer
 
-Si vous utilisez AccessiCode pour la première fois, consultez la page **Prise en main**.
+- [Installer et configurer AccessiCode](installation.md) pour lancer l’application depuis le dépôt.
+- [Réaliser un premier audit](prise-en-main.md) pour préparer vos fichiers, choisir les thèmes et ouvrir les résultats.
+- [Comprendre les résultats](comprendre-resultats.md) pour interpréter les scores et retrouver les observations.
 
-Vous y apprendrez comment :
+## Approfondir
 
-1. fournir une page HTML à analyser ;
-2. lancer un audit ;
-3. réaliser une analyse d'image ;
-4. consulter les résultats.
-
-Consultez ensuite **Comprendre les résultats** pour connaître la signification des différents statuts retournés par AccessiCode.
-
-## Important
-
-AccessiCode est un **outil d'aide au diagnostic**.
-
-Il ne délivre pas de certification de conformité et ne remplace pas un audit d'accessibilité réalisé par une personne compétente.
-
-Certaines vérifications nécessitent une interprétation du contexte, des interactions avec la page ou l'utilisation de technologies d'assistance. Les résultats produits automatiquement doivent donc être vérifiés lorsqu'ils concernent des anomalies importantes ou lorsque l'outil indique qu'une revue humaine est nécessaire.
+- [Contrôles RGAA disponibles](controles-rgaa.md) présente les 13 thèmes et donne des exemples de vérifications.
+- [Vérification humaine](verification-humaine.md) explique comment confirmer un constat dans la page réelle.
+- [Limites d’AccessiCode](limites.md) précise le périmètre d’un audit. AccessiCode aide à établir un premier diagnostic. Une évaluation complète de conformité demande un audit humain.
+- [Dépannage](depannage.md) présente les solutions aux problèmes courants.

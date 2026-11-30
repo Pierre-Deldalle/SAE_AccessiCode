@@ -22,6 +22,14 @@ Règle du RGAA utilisée pour déterminer si un aspect donné de l'accessibilit�
 
 Un critère peut être associé à plusieurs tests.
 
+## Test RGAA
+
+Vérification numérotée rattachée à un critère. Par exemple, le test `8.6.1` porte sur la pertinence du titre de la page et appartient au critère `8.6`.
+
+## Focus clavier
+
+Position courante du clavier dans la page. Un indicateur visible aide à identifier l’élément qui recevra la prochaine action.
+
 ## HTML
 
 **HyperText Markup Language**.
@@ -33,6 +41,14 @@ Langage utilisé pour structurer le contenu d'une page Web.
 **Intelligence artificielle**.
 
 Dans AccessiCode, certaines analyses utilisent un modèle d'intelligence artificielle lorsqu'une simple règle automatique ne suffit pas à interpréter le contenu.
+
+## Ollama
+
+Service qui exécute les modèles d’intelligence artificielle configurés pour AccessiCode. Un modèle textuel (LLM) interprète du texte. Un modèle de vision (VLM) aide à interpréter les images.
+
+## Rendu local
+
+Affichage d’une page importée dans un navigateur piloté par Playwright. AccessiCode peut y relever des styles calculés ou observer certaines interactions.
 
 ## Lecteur d'écran
 

@@ -1,68 +1,39 @@
 # Vérification humaine
 
-AccessiCode automatise une partie de l'analyse, mais certaines décisions d'accessibilité nécessitent une interprétation humaine.
+Les résultats **À vérifier manuellement** indiquent les contrôles que l’application ne peut pas trancher. Examinez aussi les non-conformités remontées, les contrôles non testés ou en erreur, et les résultats assistés par IA qui semblent incohérents avec la page réelle.
 
-La vérification humaine constitue donc une étape essentielle du processus.
+## Confirmer un constat
 
-## Quand effectuer une vérification humaine ?
+1. Notez le numéro du test, la page, l’élément concerné et l’état de l’interface. Par exemple, précisez si le menu est ouvert ou si le formulaire affiche une erreur.
+2. Lisez le [test officiel correspondant](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/) et reproduisez le parcours dans le navigateur.
+3. Relevez une preuve vérifiable, par exemple un extrait de code, une capture annotée ou les étapes nécessaires pour reproduire le problème.
+4. Si le défaut est confirmé, appliquez la correction adaptée, puis relancez l’audit et reproduisez la vérification. Vérifiez également les comportements voisins qui ont pu changer.
 
-Une vérification est particulièrement importante lorsqu'AccessiCode retourne :
+## Vérifier selon le type de problème
 
-- `fail` ;
-- `needs_review` ;
-- un résultat produit à partir d'une interprétation par intelligence artificielle ;
-- une observation qui semble incohérente avec la page réellement affichée.
+| Sujet | Que vérifier dans la page réelle ? |
+| --- | --- |
+| **Clavier et focus** | Avec Tab et Maj+Tab, parcourez la page et suivez le focus visible. Activez les commandes au clavier et vérifiez que vous pouvez quitter les menus ou fenêtres. |
+| **Lecteur d’écran** | Écoutez le nom des liens et des champs, l’annonce des messages d’erreur et l’ordre de lecture. Testez les actions dans leur contexte. |
+| **Images et textes** | Vérifiez que l’alternative transmet l’information ou la fonction de l’image. Contrôlez que les titres, intitulés et consignes restent compréhensibles dans la page. |
+| **Couleurs et mise en page** | Vérifiez les contrastes dans les états interactifs, utilisez le zoom et une fenêtre étroite, puis contrôlez que l’information reste disponible sans sa seule couleur. |
+| **Médias et mouvements** | Vérifiez le contenu et la synchronisation des équivalents textuels. Testez aussi les commandes qui permettent de maîtriser la lecture ou un mouvement. |
 
-Même un résultat `pass` ne doit pas être interprété comme une garantie de conformité de l'ensemble de la page.
+## Conserver des décisions dans un rapport JSON existant
 
-## Procédure recommandée
+Ce parcours en ligne de commande s’applique si vous disposez déjà d’un rapport JSON structuré d’AccessiCode, par exemple produit via le moteur dans une intégration. L’interface ne génère pas ce fichier.
 
-Lorsqu'une anomalie est signalée :
+Depuis le dépôt installé, préparez la liste des tests dont le statut est `needs_review`.
 
-1. repérez l'élément concerné dans le code et dans la page affichée ;
-2. vérifiez que l'observation correspond au contexte réel de l'utilisateur ;
-3. reproduisez si nécessaire l'interaction concernée ;
-4. effectuez les vérifications manuelles adaptées ;
-5. appliquez la correction nécessaire ;
-6. relancez AccessiCode ;
-7. vérifiez à nouveau manuellement le résultat.
+```powershell
+$env:PYTHONPATH = "src"
+python -m accessi_code.review.template audit.json -o decisions_a_completer.json
+```
 
-## Éléments difficiles à automatiser
+Pour chaque test que vous avez vérifié, choisissez `pass`, `fail` ou `not_applicable`, renseignez le nom du réviseur, le motif et au moins une preuve. Une décision `fail` exige aussi une observation avec l’élément, le message et une recommandation. Retirez de la liste les entrées que vous n’avez pas encore traitées pour les laisser en `needs_review`.
 
-Une revue humaine peut notamment être nécessaire pour évaluer :
+```powershell
+python -m accessi_code.review.resolve audit.json decisions_a_completer.json -o audit_verifie.json
+```
 
-- la pertinence réelle d'un texte alternatif ;
-- la compréhension d'un intitulé ;
-- la clarté d'une consigne ;
-- la pertinence d'un message d'erreur ;
-- la cohérence d'une information avec son contexte ;
-- l'ordre de navigation au clavier ;
-- la visibilité du focus ;
-- les changements dynamiques de contenu ;
-- le comportement des menus, fenêtres et autres composants interactifs ;
-- les contrastes ;
-- les informations transmises uniquement par la couleur ;
-- le comportement de la page avec différentes technologies d'assistance.
-
-## Tester au clavier
-
-Lorsque cela est pertinent, utilisez uniquement le clavier pour parcourir la page.
-
-Vérifiez notamment que les éléments interactifs peuvent être atteints et utilisés dans un ordre cohérent.
-
-## Technologies d'assistance
-
-Lorsque les moyens disponibles le permettent, complétez l'analyse avec des outils utilisés réellement par les personnes concernées, par exemple un lecteur d'écran.
-
-AccessiCode peut aider à repérer certains problèmes dans le code, mais il ne reproduit pas l'expérience complète d'une personne utilisant une technologie d'assistance.
-
-## Après une correction
-
-Une modification du code peut corriger une anomalie tout en en créant une autre.
-
-Après une correction :
-
-1. relancez l'analyse ;
-2. vérifiez le contrôle initial ;
-3. examinez les autres résultats ;
-4. effectuez une dernière vérification manuelle.
+Le second script crée une copie du rapport avec les décisions, leurs preuves et les statistiques recalculées. Conservez le rapport initial pour garder la trace de l’audit automatique.

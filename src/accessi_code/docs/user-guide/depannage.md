@@ -1,118 +1,44 @@
 # Dépannage
 
-Cette page présente quelques problèmes courants pouvant être rencontrés lors de l'utilisation d'AccessiCode.
+## La fenêtre ne s’ouvre pas ou reste vide
 
-## « Veuillez coller du HTML ou charger un fichier .html. »
+Lancez AccessiCode depuis la racine du dépôt, avec le Python de l’environnement où vous avez installé `requirements.txt`. Si le terminal signale que le port `7860` est déjà utilisé, fermez l’autre instance d’AccessiCode ou le processus qui occupe ce port. Pour isoler un problème de fenêtre de bureau, essayez le [lancement dans le navigateur](installation.md#ouvrir-accessicode).
 
-Aucune entrée valide n'a été fournie.
+## L’audit ne démarre pas
 
-Pour lancer l'analyse :
+- **Aucun document HTML.** Ajoutez un fichier `.html` ou `.htm` lisible dans **Insérer vos documents**. Une URL seule ne suffit pas.
+- **Aucun thème sélectionné.** Cochez au moins une thématique. Le bouton **Lancer l’audit** est désactivé quand la sélection est vide.
+- **Fichier introuvable ou fichier d’une précédente sélection.** Retirez l’entrée, puis ajoutez à nouveau le fichier depuis son emplacement actuel.
+- **Page principale inattendue.** Lors d’un import multiple, `index.html` ou `index.htm` est prioritaire. Vérifiez le nom indiqué dans les avertissements ou relancez avec le seul fichier HTML que vous souhaitez auditer.
 
-- collez du code HTML dans le champ prévu ;
-- ou chargez un fichier dont le nom se termine par `.html`.
+## L’analyse du rendu est incomplète
 
-Un seul des deux modes d'entrée est nécessaire.
+Vérifiez que la page et ses fichiers CSS ou images s’ouvrent bien localement. Les dépendances qui pointent vers un sous-dossier ou un serveur peuvent manquer après l’import. Consultez [comment préparer les ressources](prise-en-main.md#1-preparer-la-page-et-ses-ressources).
 
----
+Si le navigateur Playwright est absent, installez Chromium dans l’environnement de l’application avec `python -m playwright install chromium`, puis relancez. En attendant, vérifiez dans le navigateur habituel les contrastes, l’ordre du focus ou la disposition des étiquettes qui n’ont pu être évalués automatiquement.
 
-## Mon fichier HTML n'est pas accepté
+## L’IA est indisponible ou l’audit dure longtemps
 
-Vérifiez que :
+Vérifiez l’adresse `OLLAMA_HOST` et les noms `LLM_MODEL` et `VLM_MODEL` dans le fichier `.env`. Le serveur doit être joignable et disposer des modèles correspondants. Si Ollama est local, assurez-vous qu’il est démarré. Vérifiez les modèles installés avec `ollama list` sur la machine qui héberge le service. [Configuration d’Ollama](installation.md#configurer-ollama-pour-les-analyses-ia).
 
-- le fichier possède bien l'extension `.html` ;
-- le fichier est lisible ;
-- son contenu correspond bien à une page HTML.
+Quand le service est indisponible, l’application peut poursuivre les contrôles déterministes et indiquer les contrôles à reprendre manuellement. Quand il répond lentement, laissez le test en cours se terminer ou utilisez **Annuler l’audit** et relancez avec les seules thématiques utiles.
 
-Essayez si nécessaire avec une page HTML plus simple afin de déterminer si le problème provient du fichier.
+## Un test affiche une erreur ou un résultat inattendu
 
----
+| Situation | Action |
+| --- | --- |
+| **Erreur d’exécution** | Ouvrez le détail du test, puis vérifiez la ressource, le navigateur ou le service mentionné. Réessayez si nécessaire avec une page d’exemple. |
+| **Non testé** | Cherchez les données manquantes dans le détail. Ajoutez les fichiers requis ou vérifiez le contrôle manuellement. |
+| **À vérifier manuellement** | Examinez la page réelle et reproduisez l’interaction concernée. Ce statut peut être attendu même avec une installation correcte. |
+| **Résultat en désaccord avec la page** | Vérifiez le fichier principal, reproduisez l’état de la page et comparez le constat avec le test RGAA correspondant. |
 
-## L'analyse renvoie `error`
+## Essayer un contrôle en ligne de commande
 
-Le statut `error` signifie qu'un problème technique a empêché le contrôle d'aboutir.
+Depuis la racine du dépôt, avec l’environnement Python de l’application et un fichier `.env` complet, lancez par exemple les contrôles du thème Cadres sur un site d’exemple.
 
-Vérifiez notamment :
+```powershell
+$env:PYTHONPATH = "src"
+python -m scripts.debug_theme --theme 2 --site site_demo_rgaa --no-ai
+```
 
-- que le fichier fourni est valide ;
-- que les ressources nécessaires sont disponibles ;
-- que le service d'intelligence artificielle est accessible lorsque le contrôle en dépend.
-
-Essayez ensuite de relancer l'analyse.
-
-Si l'erreur apparaît uniquement sur une page particulière, testez une page plus simple afin d'isoler l'élément responsable.
-
----
-
-## Certains contrôles ne sont pas exécutés
-
-Un résultat `not_tested` peut apparaître lorsqu'un contrôle ne peut pas être exécuté.
-
-Cela peut notamment être lié à :
-
-- une information manquante ;
-- une ressource indisponible ;
-- un service nécessaire non accessible ;
-- une condition d'exécution non satisfaite.
-
-Consultez les informations associées au contrôle avant de conclure à une anomalie de la page.
-
----
-
-## Le tableau des résultats est vide
-
-Vérifiez d'abord les messages affichés par l'application.
-
-Aucun résultat ne peut être produit si :
-
-- l'entrée est vide ;
-- le fichier n'est pas reconnu ;
-- l'analyse échoue avant l'exécution des contrôles.
-
-Essayez de relancer l'analyse avec une page HTML simple et valide.
-
----
-
-## Le résultat semble incorrect
-
-AccessiCode peut se tromper, notamment lorsqu'une interprétation du contexte est nécessaire.
-
-Dans ce cas :
-
-1. consultez l'élément concerné dans la page réelle ;
-2. comparez le résultat avec le code HTML ;
-3. vérifiez manuellement le critère concerné ;
-4. ne modifiez pas le code uniquement sur la base d'une suggestion automatique.
-
-Consultez également la page **Vérification humaine**.
-
----
-
-## Une analyse retourne `needs_review`
-
-Ce statut est normal lorsque l'application ne dispose pas d'assez d'éléments pour produire une conclusion suffisamment fiable.
-
-Il ne s'agit pas nécessairement d'un problème technique.
-
-Effectuez manuellement le contrôle indiqué.
-
----
-
-## L'analyse d'une image semble manquer de contexte
-
-Une image seule ne permet pas toujours de déterminer son rôle dans une page.
-
-Pour obtenir une analyse plus représentative, utilisez lorsque cela est possible l'image dans le contexte complet de la page HTML.
-
----
-
-## Le service d'intelligence artificielle n'est pas disponible
-
-Certains contrôles peuvent dépendre du service d'intelligence artificielle.
-
-Si ce service est indisponible, certaines analyses peuvent :
-
-- échouer ;
-- ne pas être exécutées ;
-- demander une vérification humaine.
-
-Ce problème concerne le fonctionnement d'AccessiCode et ne signifie pas nécessairement que la page analysée présente une anomalie d'accessibilité.
+Ce script affiche le fichier, la ligne et l’extrait HTML lorsqu’ils ont pu être déterminés. `--no-ai` désactive les requêtes à Ollama. Le script charge tout de même la configuration au démarrage. Pour reproduire les résultats qui dépendent du rendu, utilisez l’interface, qui prépare les données Playwright lorsque les thèmes choisis le demandent.
