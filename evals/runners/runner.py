@@ -2,12 +2,6 @@ from __future__ import annotations
 
 import asyncio
 
-from evals.graders.decision import (
-    DecisionGrader,
-)
-from evals.graders.response_integrity import (
-    ResponseIntegrityGrader,
-)
 from evals.models.case import EvalCase
 from evals.models.result import (
     EvalResult,
@@ -24,16 +18,10 @@ class EvalRunner:
     def __init__(
         self,
         *,
-        decision_grader: DecisionGrader | None = None,
-        integrity_grader: ResponseIntegrityGrader | None = None,
         max_concurrency: int = 1,
     ):
         if max_concurrency < 1:
             raise ValueError("max_concurrency doit être supérieur ou égal à 1.")
-
-        self.decision_grader = decision_grader or DecisionGrader()
-
-        self.integrity_grader = integrity_grader or ResponseIntegrityGrader()
 
         self.max_concurrency = max_concurrency
 
@@ -67,7 +55,7 @@ class EvalRunner:
         *,
         prompt_template: str | None = None,
     ) -> EvalResult:
-        expected_decision: bool | None = None
+        expected_decision = None
 
         try:
             expected_decision = task.get_expected_decision(
@@ -79,25 +67,8 @@ class EvalRunner:
                 prompt_template=prompt_template,
             )
 
-            actual_decision = task.get_actual_decision(
-                actual,
-            )
-
-            confidence = task.get_confidence(
-                actual,
-            )
-
-            decision_grade = self.decision_grader.grade(
-                expected=expected_decision,
-                actual=actual_decision,
-                confidence=confidence,
-            )
-
-            integrity_grade = self.integrity_grader.grade(
-                actual,
-            )
-
-            status = EvalStatus.CORRECT if decision_grade.correct else EvalStatus.INCORRECT
+            grade = task.grade_response(expected_decision, actual)
+            status = EvalStatus.CORRECT if grade.correct else EvalStatus.INCORRECT
 
             return EvalResult(
                 task_name=task.name,
@@ -106,12 +77,14 @@ class EvalRunner:
                 expected=case.expected,
                 actual=actual,
                 expected_decision=expected_decision,
-                actual_decision=actual_decision,
-                confidence=confidence,
-                decision_score=decision_grade.score,
-                decision_issues=decision_grade.issues,
-                integrity_score=integrity_grade.score,
-                integrity_issues=integrity_grade.issues,
+                actual_decision=grade.actual_decision,
+                confidence=grade.confidence,
+                decision_score=grade.score,
+                decision_issues=grade.decision_issues,
+                integrity_score=grade.integrity_score,
+                integrity_issues=grade.integrity_issues,
+                uses_ternary_decision=task.uses_ternary_decision,
+                critical_error=grade.critical_error,
             )
 
         except asyncio.CancelledError:
@@ -133,4 +106,5 @@ class EvalRunner:
                 integrity_issues=(),
                 error_type=type(error).__name__,
                 error_message=str(error),
+                uses_ternary_decision=task.uses_ternary_decision,
             )

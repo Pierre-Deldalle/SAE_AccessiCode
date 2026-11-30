@@ -1,0 +1,652 @@
+[
+  {
+    "id": "language_train_001",
+    "input": {
+      "lang": "fr",
+      "content": "La piscine ferme à dix-neuf heures. Les enfants de moins de huit ans doivent rester avec un adulte dans le bassin."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_train_002",
+    "input": {
+      "lang": "en",
+      "content": "You can collect your parcel from the station kiosk. Bring the confirmation message and a form of identification."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_train_003",
+    "input": {
+      "lang": "es",
+      "content": "La biblioteca del barrio abre los sábados por la mañana. Puedes devolver los libros en el buzón de la entrada."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_train_004",
+    "input": {
+      "lang": "de",
+      "content": "Die Anmeldung zum Schwimmkurs beginnt am Montag. Bitte halten Sie die Mitgliedsnummer Ihres Kindes bereit."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_train_005",
+    "input": {
+      "lang": "it",
+      "content": "La fermata dell'autobus è stata spostata davanti alla farmacia. Controlla gli orari prima di partire."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_train_006",
+    "input": {
+      "lang": "pt",
+      "content": "A consulta pode ser remarcada pelo telefone. Guarde o comprovante com o horário do novo atendimento."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_train_007",
+    "input": {
+      "lang": "nl",
+      "content": "De fietsenstalling bij het station sluit om middernacht. Bewaar het kaartje totdat u uw fiets weer ophaalt."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_train_008",
+    "input": {
+      "lang": "ar",
+      "content": "تفتح الحديقة أبوابها عند شروق الشمس. يُرجى إبقاء الممرات خالية وعدم إطعام الطيور قرب البحيرة."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_train_009",
+    "input": {
+      "lang": "ja",
+      "content": "市役所では出生届を受け付けています。窓口に来る前に、必要な書類を案内ページでご確認ください。"
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_train_010",
+    "input": {
+      "lang": "zh",
+      "content": "图书馆二楼的阅览室正在维修。需要安静学习的读者可以使用一楼靠窗的座位。"
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_train_011",
+    "input": {
+      "lang": "ru",
+      "content": "Справку можно получить в районном отделении. Подайте заявление заранее, чтобы вам назначили время приёма."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_train_012",
+    "input": {
+      "lang": "fr-CA",
+      "content": "Les travaux commenceront lundi dans le rang Saint-Louis. Le chemin sera accessible aux résidents pendant toute la durée du chantier."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "regional_tag"
+    }
+  },
+  {
+    "id": "language_train_013",
+    "input": {
+      "lang": "en-GB",
+      "content": "The lift is out of service until Tuesday. A member of staff can show you the step-free entrance from the courtyard."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "regional_tag"
+    }
+  },
+  {
+    "id": "language_train_014",
+    "input": {
+      "lang": "pt-BR",
+      "content": "A sala de vacinação fica ao lado da recepção. Leve a caderneta da criança e informe se ela estiver tomando algum medicamento."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "regional_tag"
+    }
+  },
+  {
+    "id": "language_train_015",
+    "input": {
+      "lang": "es-MX",
+      "content": "El trámite se realiza en la ventanilla del primer piso. Si falta algún requisito, podrás entregar la documentación en otra cita."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "regional_tag"
+    }
+  },
+  {
+    "id": "language_train_016",
+    "input": {
+      "lang": "fr",
+      "content": "Le dossier de candidature doit être signé avant son envoi. Le service scolarité avertira chaque candidat par courriel. Contact support in English."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "secondary_passage"
+    }
+  },
+  {
+    "id": "language_train_017",
+    "input": {
+      "lang": "de",
+      "content": "Der Wanderweg ist nach dem Sturm teilweise gesperrt. Folgen Sie ab der Brücke den gelben Schildern bis zum Aussichtspunkt. Please stay on the trail."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "secondary_passage"
+    }
+  },
+  {
+    "id": "language_train_018",
+    "input": {
+      "lang": "en",
+      "content": "The museum has large-print maps by the entrance. Ask the attendant for a copy before you visit the upstairs galleries. Entrée gratuite le dimanche."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "secondary_passage"
+    }
+  },
+  {
+    "id": "language_train_019",
+    "input": {
+      "lang": "fr",
+      "content": "Après le briefing, l’équipe déposera le fichier sur le drive commun. Le responsable devra confirmer les changements avant la réunion."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "loans_and_names"
+    }
+  },
+  {
+    "id": "language_train_020",
+    "input": {
+      "lang": "es",
+      "content": "Netflix y Prime Video están disponibles en los televisores del hotel. Consulta en recepción cómo cerrar tu cuenta antes de salir."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "loans_and_names"
+    }
+  },
+  {
+    "id": "language_train_021",
+    "input": {
+      "lang": "en",
+      "content": "La cantine propose un repas végétarien le jeudi. Les familles doivent signaler une allergie avant le premier repas."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_train_022",
+    "input": {
+      "lang": "es",
+      "content": "Your receipt includes the reference needed for a refund. Enter that reference on the returns form before sending the item."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_train_023",
+    "input": {
+      "lang": "fr",
+      "content": "Für den Einlass zum Konzert brauchen Sie Ihre Eintrittskarte. Die Abendkasse befindet sich neben dem Haupteingang."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_train_024",
+    "input": {
+      "lang": "de",
+      "content": "Antes de viajar, comprueba que tu pasaporte siga vigente. Las familias con menores deben presentar también la autorización correspondiente."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_train_025",
+    "input": {
+      "lang": "it",
+      "content": "O mercado abre mais cedo nesta semana. Quem quiser reservar uma banca deve falar com a administração até quarta-feira."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_train_026",
+    "input": {
+      "lang": "pt",
+      "content": "Het afval wordt deze week op donderdag opgehaald. Zet de container vóór zeven uur aan de straat."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_train_027",
+    "input": {
+      "lang": "nl",
+      "content": "Дом культуры откроет запись на занятия в сентябре. Расписание кружков можно посмотреть на первом этаже."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_train_028",
+    "input": {
+      "lang": "ja",
+      "content": "يمكن للزوار استعارة كراسٍ متحركة من مكتب الاستقبال. يُفضّل الحجز قبل يوم الزيارة."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_train_029",
+    "input": {
+      "lang": "zh",
+      "content": "この商品は冷蔵庫で保存してください。開封後は表示された期限にかかわらず、早めにお召し上がりください。"
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_train_030",
+    "input": {
+      "lang": "ru",
+      "content": "参观展览需要提前预约。到达后请在服务台出示预约短信，并领取当天的导览图。"
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_train_031",
+    "input": {
+      "lang": "en-US",
+      "content": "Pour inscrire votre enfant au centre de loisirs, remplissez la fiche de renseignements et joignez une attestation d’assurance."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "regional_mismatch"
+    }
+  },
+  {
+    "id": "language_train_032",
+    "input": {
+      "lang": "fr-BE",
+      "content": "Se você perdeu o cartão do transporte, informe o número do documento no posto de atendimento para pedir a segunda via."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "regional_mismatch"
+    }
+  },
+  {
+    "id": "language_train_033",
+    "input": {
+      "lang": "es",
+      "content": "La ricevuta del bonifico è disponibile nella sezione dei pagamenti. Scaricala prima di chiudere la pratica."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "related_languages"
+    }
+  },
+  {
+    "id": "language_train_034",
+    "input": {
+      "lang": "pt",
+      "content": "El ascensor está reservado para personas con movilidad reducida. Para llegar al mirador, sigue el sendero señalizado."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "related_languages"
+    }
+  },
+  {
+    "id": "language_train_035",
+    "input": {
+      "lang": "fr",
+      "content": "Accueil. The ferry cannot carry vehicles this afternoon because of high winds. Foot passengers may take the next departure from pier three."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "secondary_passage_mismatch"
+    }
+  },
+  {
+    "id": "language_train_036",
+    "input": {
+      "lang": "fr",
+      "content": "404 / 403 / 500 — #A27 — 09:30 — +33 0 00 00 00 00"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "nonlinguistic"
+    }
+  },
+  {
+    "id": "language_train_037",
+    "input": {
+      "lang": "ja",
+      "content": "720 × 480 · 60 Hz · 4K · HDMI · USB-C"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "nonlinguistic"
+    }
+  },
+  {
+    "id": "language_train_038",
+    "input": {
+      "lang": "de",
+      "content": "{ \"ok\": true, \"id\": 42 } → C:\\tmp\\app\\v2"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "nonlinguistic"
+    }
+  },
+  {
+    "id": "language_train_039",
+    "input": {
+      "lang": "es",
+      "content": "Picasso · Miró · Kandinsky · Chicago · Osaka"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "proper_names"
+    }
+  },
+  {
+    "id": "language_train_040",
+    "input": {
+      "lang": "en",
+      "content": "Carrefour, Aldi, Lidl, Tesco"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "proper_names"
+    }
+  },
+  {
+    "id": "language_train_041",
+    "input": {
+      "lang": "ar",
+      "content": "Zara · IKEA · Sony · LG"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "proper_names"
+    }
+  },
+  {
+    "id": "language_train_042",
+    "input": {
+      "lang": "fr",
+      "content": "Menu"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "short_ambiguous"
+    }
+  },
+  {
+    "id": "language_train_043",
+    "input": {
+      "lang": "pt",
+      "content": "OK"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "short_ambiguous"
+    }
+  },
+  {
+    "id": "language_train_044",
+    "input": {
+      "lang": "it",
+      "content": "No"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "short_ambiguous"
+    }
+  },
+  {
+    "id": "language_train_045",
+    "input": {
+      "lang": "ru",
+      "content": "Wi-Fi / SMS / FAQ"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "short_ambiguous"
+    }
+  },
+  {
+    "id": "language_train_046",
+    "input": {
+      "lang": "fr",
+      "content": "L’entrée de la gare est accessible par la rampe à droite, près du point d’information. The station entrance is reached by the ramp to the right, beside the information desk."
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "balanced_bilingual"
+    }
+  },
+  {
+    "id": "language_train_047",
+    "input": {
+      "lang": "en",
+      "content": "You will receive a confirmation by email after submitting the form. Recibirás un correo de confirmación después de enviar el formulario."
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "balanced_bilingual"
+    }
+  },
+  {
+    "id": "language_train_048",
+    "input": {
+      "lang": "de",
+      "content": "Der Eingang zum Saal befindet sich im Erdgeschoss. L’ingresso della sala si trova al piano terra."
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "balanced_bilingual"
+    }
+  },
+  {
+    "id": "language_train_049",
+    "input": {
+      "lang": "zh",
+      "content": "如需取消预约，请在周五之前联系服务中心。 Réservation à annuler ? Contactez le centre de services avant vendredi."
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "balanced_bilingual"
+    }
+  },
+  {
+    "id": "language_train_050",
+    "input": {
+      "lang": "en",
+      "content": "npm install @org/ui && npx vite --host 127.0.0.1"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "technical_only"
+    }
+  }
+]

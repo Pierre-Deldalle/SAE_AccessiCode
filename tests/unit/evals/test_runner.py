@@ -6,7 +6,7 @@ import pytest
 from evals.models.case import EvalCase
 from evals.models.result import EvalStatus
 from evals.runners.runner import EvalRunner
-from evals.tasks.base import EvalTask
+from evals.tasks.base import TernaryEvalTask
 
 
 def create_case(
@@ -28,7 +28,7 @@ def create_case(
     )
 
 
-class RelevantTask(EvalTask):
+class RelevantTask(TernaryEvalTask):
     name = "relevant"
 
     async def execute(
@@ -44,7 +44,7 @@ class RelevantTask(EvalTask):
         }
 
 
-class CrashingTask(EvalTask):
+class CrashingTask(TernaryEvalTask):
     name = "crashing"
 
     async def execute(
@@ -56,7 +56,7 @@ class CrashingTask(EvalTask):
         raise RuntimeError("Erreur volontaire")
 
 
-class MixedTask(EvalTask):
+class MixedTask(TernaryEvalTask):
     name = "mixed"
 
     async def execute(
@@ -75,7 +75,7 @@ class MixedTask(EvalTask):
         }
 
 
-class InvalidConfidenceTask(EvalTask):
+class InvalidConfidenceTask(TernaryEvalTask):
     name = "invalid_confidence"
 
     async def execute(
@@ -91,7 +91,7 @@ class InvalidConfidenceTask(EvalTask):
         }
 
 
-class CancelledTask(EvalTask):
+class CancelledTask(TernaryEvalTask):
     name = "cancelled"
 
     async def execute(
@@ -103,7 +103,7 @@ class CancelledTask(EvalTask):
         raise asyncio.CancelledError
 
 
-class PromptAwareTask(EvalTask):
+class PromptAwareTask(TernaryEvalTask):
     name = "prompt_aware"
 
     def __init__(self):
@@ -124,7 +124,7 @@ class PromptAwareTask(EvalTask):
         }
 
 
-class ConcurrencyTask(EvalTask):
+class ConcurrencyTask(TernaryEvalTask):
     name = "concurrency"
 
     def __init__(self):

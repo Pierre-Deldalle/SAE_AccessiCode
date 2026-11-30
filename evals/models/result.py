@@ -19,6 +19,20 @@ class EvalStatus(str, Enum):
     ERROR = "error"
 
 
+@dataclass(frozen=True, slots=True)
+class EvalGrade:
+    """Note d'une réponse, produite selon le contrat de la tâche."""
+
+    correct: bool
+    score: float
+    actual_decision: Any
+    confidence: AIConfidence | None = None
+    decision_issues: tuple[str, ...] = ()
+    integrity_score: float | None = None
+    integrity_issues: tuple[str, ...] = ()
+    critical_error: bool = False
+
+
 @dataclass(slots=True)
 class EvalResult:
     """
@@ -32,8 +46,8 @@ class EvalResult:
     expected: dict[str, Any]
     actual: dict[str, Any] | None
 
-    expected_decision: bool | None
-    actual_decision: bool | None
+    expected_decision: Any
+    actual_decision: Any
 
     confidence: AIConfidence | None
 
@@ -45,3 +59,12 @@ class EvalResult:
 
     error_type: str | None = None
     error_message: str | None = None
+
+    uses_ternary_decision: bool = True
+    critical_error: bool = False
+
+    @property
+    def is_critical(self) -> bool:
+        return self.critical_error or (
+            self.uses_ternary_decision and "critical_confidence_error" in self.decision_issues
+        )

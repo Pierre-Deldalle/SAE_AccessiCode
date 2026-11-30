@@ -1,0 +1,327 @@
+[
+  {
+    "id": "language_validation_001",
+    "input": {
+      "lang": "fr",
+      "content": "La permanence juridique reçoit sans rendez-vous le mercredi. Prenez avec vous les courriers que vous souhaitez faire examiner."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_validation_002",
+    "input": {
+      "lang": "en",
+      "content": "We will empty the lost property lockers at the end of the month. Visit the reception desk if you left any belongings in the building."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_validation_003",
+    "input": {
+      "lang": "es",
+      "content": "El jardín comunitario dispone de herramientas para los vecinos. Devuélvelas al armario cuando termines de trabajar."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_validation_004",
+    "input": {
+      "lang": "de",
+      "content": "Die Stadt stellt im Winter Streusalz an mehreren Sammelstellen bereit. Größere Mengen müssen vorab bestellt werden."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_validation_005",
+    "input": {
+      "lang": "ko",
+      "content": "도서관 회원증을 잃어버렸다면 안내 데스크에 알려 주세요. 신분증을 보여 주시면 새 카드를 발급해 드립니다."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_validation_006",
+    "input": {
+      "lang": "he",
+      "content": "הכניסה לאולם תיפתח חצי שעה לפני תחילת ההצגה. אפשר להפקיד מעילים ליד דלפק הקבלה."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_validation_007",
+    "input": {
+      "lang": "fr-CH",
+      "content": "Le guichet communal remet les sacs taxés aux personnes inscrites. Présentez le courrier reçu avec votre pièce d’identité."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "regional_tag"
+    }
+  },
+  {
+    "id": "language_validation_008",
+    "input": {
+      "lang": "en-AU",
+      "content": "The footpath beside the creek floods after heavy rain. Take the signed detour through the reserve if the gate is shut."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "regional_tag"
+    }
+  },
+  {
+    "id": "language_validation_009",
+    "input": {
+      "lang": "it",
+      "content": "Il laboratorio inizia alle dieci e dura circa due ore. Portate un quaderno e una matita per prendere appunti. Anmeldung nur online."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "secondary_passage"
+    }
+  },
+  {
+    "id": "language_validation_010",
+    "input": {
+      "lang": "pt",
+      "content": "O briefing do workshop ficará disponível no nosso site. Os participantes poderão consultar o material sem criar uma conta."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "loans_and_names"
+    }
+  },
+  {
+    "id": "language_validation_011",
+    "input": {
+      "lang": "fr",
+      "content": "De brug is tijdens de werkzaamheden afgesloten voor auto's. Voetgangers kunnen het voetpad aan de westkant blijven gebruiken."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_validation_012",
+    "input": {
+      "lang": "en",
+      "content": "Les commerces de la place restent ouverts pendant la fête. Une navette gratuite part toutes les vingt minutes depuis le parking du stade."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_validation_013",
+    "input": {
+      "lang": "nl",
+      "content": "Si vous empruntez une enceinte portable, demandez le câble au comptoir. Le matériel devra être rapporté avant la fermeture."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_validation_014",
+    "input": {
+      "lang": "ja",
+      "content": "التسجيل في المسابقة متاح حتى مساء الخميس. ارفع صورة العمل في النموذج واحتفظ برسالة التأكيد."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_validation_015",
+    "input": {
+      "lang": "ar",
+      "content": "Las plazas para el taller son limitadas. Trae ropa que puedas manchar y espera al monitor junto a la puerta azul."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_validation_016",
+    "input": {
+      "lang": "es",
+      "content": "Por causa da chuva, a feira de artesanato será transferida para o ginásio. Os expositores podem descarregar as caixas na entrada lateral."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "related_languages"
+    }
+  },
+  {
+    "id": "language_validation_017",
+    "input": {
+      "lang": "de-AT",
+      "content": "中心医院将于下周启用新的急诊入口。请按照路边的标识前往，不要在消防通道停车。"
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "regional_mismatch"
+    }
+  },
+  {
+    "id": "language_validation_018",
+    "input": {
+      "lang": "en",
+      "content": "Open today. Die Reparaturannahme befindet sich im Hinterhof. Bringen Sie den Kaufbeleg mit und nennen Sie am Schalter die Seriennummer des Geräts."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "secondary_passage_mismatch"
+    }
+  },
+  {
+    "id": "language_validation_019",
+    "input": {
+      "lang": "ko",
+      "content": "↗ · 12,50 € · 3/24 · 2027-05-01 · ⚠"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "nonlinguistic"
+    }
+  },
+  {
+    "id": "language_validation_020",
+    "input": {
+      "lang": "it",
+      "content": "Maersk · DHL · FedEx · UPS"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "proper_names"
+    }
+  },
+  {
+    "id": "language_validation_021",
+    "input": {
+      "lang": "de",
+      "content": "Radio"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "short_ambiguous"
+    }
+  },
+  {
+    "id": "language_validation_022",
+    "input": {
+      "lang": "es",
+      "content": "Hotel / Spa"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "short_ambiguous"
+    }
+  },
+  {
+    "id": "language_validation_023",
+    "input": {
+      "lang": "es",
+      "content": "La sala de ensayo está al fondo del pasillo, detrás de la puerta roja. The rehearsal room is at the end of the corridor, behind the red door."
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "balanced_bilingual"
+    }
+  },
+  {
+    "id": "language_validation_024",
+    "input": {
+      "lang": "ja",
+      "content": "展示は月曜日から金曜日まで無料で見学できます。 L’exposition se visite gratuitement du lundi au vendredi."
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "balanced_bilingual"
+    }
+  },
+  {
+    "id": "language_validation_025",
+    "input": {
+      "lang": "pt",
+      "content": ".panel { display: grid; gap: 1rem; } @media (width < 640px)"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "technical_only"
+    }
+  }
+]

@@ -168,33 +168,38 @@ def print_summary(
 
     print()
 
-    print(
-        "TRUE accuracy           : "
-        f"{report.true_correct}/{report.true_total} "
-        f"({report.percentage(report.true_correct, report.true_total):.2f} %)"
-    )
+    if report.uses_ternary_decision:
+        print(
+            "TRUE accuracy           : "
+            f"{report.true_correct}/{report.true_total} "
+            f"({report.percentage(report.true_correct, report.true_total):.2f} %)"
+        )
 
-    print(
-        "FALSE accuracy          : "
-        f"{report.false_correct}/{report.false_total} "
-        f"({report.percentage(report.false_correct, report.false_total):.2f} %)"
-    )
+        print(
+            "FALSE accuracy          : "
+            f"{report.false_correct}/{report.false_total} "
+            f"({report.percentage(report.false_correct, report.false_total):.2f} %)"
+        )
 
-    print(
-        "NULL accuracy           : "
-        f"{report.null_correct}/{report.null_total} "
-        f"({report.percentage(report.null_correct, report.null_total):.2f} %)"
-    )
+        print(
+            "NULL accuracy           : "
+            f"{report.null_correct}/{report.null_total} "
+            f"({report.percentage(report.null_correct, report.null_total):.2f} %)"
+        )
 
-    print()
+        print()
 
     print(f"Critical errors         : {report.critical_errors}")
+    if report.uses_ternary_decision:
+        print(f"Forced verdicts         : {report.forced_verdicts}")
 
-    print(f"Forced verdicts         : {report.forced_verdicts}")
+        print(f"Unnecessary abstentions : {report.unnecessary_abstentions}")
 
-    print(f"Unnecessary abstentions : {report.unnecessary_abstentions}")
-
-    print(f"Correct but low conf.   : {report.unnecessary_low_confidence}")
+        print(f"Correct but low conf.   : {report.unnecessary_low_confidence}")
+    elif report.decision_issue_counts:
+        print("Decision issue details :")
+        for issue, count in sorted(report.decision_issue_counts.items()):
+            print(f"  - {issue}: {count}")
 
     print()
 

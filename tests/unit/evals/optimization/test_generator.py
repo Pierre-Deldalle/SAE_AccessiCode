@@ -5,8 +5,10 @@ import pytest
 from evals.optimization.generator import (
     PromptCandidateGenerator,
     PromptGenerationError,
-    normalize_prompt_template,
 )
+from evals.prompts.templates import normalize_prompt_template, validate_prompt_template
+from evals.tasks.spec import PromptOptimizationSpec
+from evals.tasks.title import TITLE_OPTIMIZATION_SPEC
 
 
 class FakeLLM:
@@ -54,6 +56,7 @@ async def test_generator_creates_candidates():
     generator = PromptCandidateGenerator(llm=llm)
 
     candidates = await generator.generate(
+        spec=TITLE_OPTIMIZATION_SPEC,
         optimization_context={
             "task": "title",
             "problematic_cases": [],
@@ -91,6 +94,7 @@ async def test_generator_removes_duplicate_prompts():
     generator = PromptCandidateGenerator(llm=llm)
 
     candidates = await generator.generate(
+        spec=TITLE_OPTIMIZATION_SPEC,
         optimization_context={},
         candidate_count=2,
     )
@@ -123,6 +127,7 @@ async def test_generator_respects_candidate_count():
     generator = PromptCandidateGenerator(llm=llm)
 
     candidates = await generator.generate(
+        spec=TITLE_OPTIMIZATION_SPEC,
         optimization_context={},
         candidate_count=2,
     )
@@ -149,6 +154,7 @@ async def test_generator_rejects_invalid_candidate_count():
         match="supérieur ou égal à 1",
     ):
         await generator.generate(
+            spec=TITLE_OPTIMIZATION_SPEC,
             optimization_context={},
             candidate_count=0,
         )
@@ -170,6 +176,7 @@ async def test_generator_rejects_missing_prompt_field():
         match=("aucun champ 'prompt'"),
     ):
         await generator.generate(
+            spec=TITLE_OPTIMIZATION_SPEC,
             optimization_context={},
             candidate_count=1,
         )
@@ -191,6 +198,7 @@ async def test_generator_rejects_empty_prompt():
         match="prompt est vide",
     ):
         await generator.generate(
+            spec=TITLE_OPTIMIZATION_SPEC,
             optimization_context={},
             candidate_count=1,
         )
@@ -207,7 +215,7 @@ Titre :
 {title}
 """.strip()
 
-    normalized = normalize_prompt_template(prompt)
+    normalized = normalize_prompt_template(prompt, TITLE_OPTIMIZATION_SPEC.required_variables)
 
     assert "{title}" in normalized
     assert '{{\n  "relevant": true\n}}' in normalized
@@ -224,7 +232,7 @@ Titre :
 {title}
 """.strip()
 
-    normalized = normalize_prompt_template(prompt)
+    normalized = normalize_prompt_template(prompt, TITLE_OPTIMIZATION_SPEC.required_variables)
 
     assert normalized == prompt
 
@@ -241,7 +249,7 @@ Contenu :
 {{content}}
 """.strip()
 
-    normalized = normalize_prompt_template(prompt)
+    normalized = normalize_prompt_template(prompt, TITLE_OPTIMIZATION_SPEC.required_variables)
 
     assert "{title}" in normalized
     assert "{heading}" in normalized
@@ -269,7 +277,7 @@ Contenu :
 {content}
 """.strip()
 
-    normalized = normalize_prompt_template(prompt)
+    normalized = normalize_prompt_template(prompt, TITLE_OPTIMIZATION_SPEC.required_variables)
 
     formatted = normalized.format(
         title="Contact",
@@ -300,6 +308,7 @@ async def test_generator_rejects_duplicate_after_retry():
         match=("Échec sur candidate_002"),
     ) as error_info:
         await generator.generate(
+            spec=TITLE_OPTIMIZATION_SPEC,
             optimization_context={},
             candidate_count=2,
         )
@@ -320,6 +329,7 @@ async def test_generator_generates_one_candidate_per_call():
     generator = PromptCandidateGenerator(llm=llm)
 
     candidates = await generator.generate(
+        spec=TITLE_OPTIMIZATION_SPEC,
         optimization_context={},
         candidate_count=3,
     )
@@ -333,3 +343,31 @@ async def test_generator_generates_one_candidate_per_call():
     assert candidates[1].name == "candidate_002"
 
     assert candidates[2].name == "candidate_003"
+
+
+@pytest.mark.asyncio
+async def test_generator_uses_task_contract_and_formats_nested_json():
+    spec = PromptOptimizationSpec(
+        description="Classer une liste.",
+        required_variables=("items", "rule"),
+        output_contract="Retourner results avec les catégories.",
+        rules="Garder chaque catégorie valide.",
+        candidate_strategies=("Traiter les catégories ambiguës.",),
+    )
+    llm = FakeLLM(json.dumps({"prompt": '{{items}} {rule}\n{"results":{"kind":"a"}}'}))
+
+    (candidate,) = await PromptCandidateGenerator(llm).generate(spec=spec, optimization_context={}, candidate_count=1)
+
+    assert "{items}, {rule}" in llm.prompts[0]
+    for instruction in (spec.description, spec.output_contract, spec.rules, *spec.candidate_strategies):
+        assert instruction in llm.prompts[0]
+    assert "titre HTML" not in llm.prompts[0]
+    validate_prompt_template(candidate.template, spec.required_variables, task_name="fake")
+    assert candidate.template.format(items="[]", rule="Classer") == '[] Classer\n{"results":{"kind":"a"}}'
+    assert normalize_prompt_template(candidate.template, spec.required_variables) == candidate.template
+
+
+@pytest.mark.parametrize("field", ["{unknown}", "{items[0]}", "{items!r}", "{items:>20}", "{{items}}"])
+def test_validation_rejects_fields_outside_the_declared_contract(field):
+    with pytest.raises(ValueError):
+        validate_prompt_template(field, ("items",), task_name="fake")

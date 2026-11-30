@@ -34,11 +34,14 @@ class OllamaPageAnalyzer:
         self,
         lang: str,
         content: str,
+        *,
+        prompt_template: str | None = None,
     ) -> LanguageAnalysis:
         """
         Compare une langue déclarée au contenu principal.
         """
-        prompt = LANGUAGE_PROMPT.format(
+        template = LANGUAGE_PROMPT if prompt_template is None else prompt_template
+        prompt = template.format(
             lang=lang,
             content=content,
         )

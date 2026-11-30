@@ -1,0 +1,327 @@
+[
+  {
+    "id": "language_test_001",
+    "input": {
+      "lang": "fr",
+      "content": "Les conteneurs pour le verre seront déplacés près du terrain de sport. Déposez les bouteilles entre huit heures et vingt heures pour limiter le bruit."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_test_002",
+    "input": {
+      "lang": "en",
+      "content": "The community centre lends sewing machines by the hour. Please thread the machine before the session so the instructor can check it."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_test_003",
+    "input": {
+      "lang": "es",
+      "content": "El sendero atraviesa una zona de cría durante la primavera. Mantén al perro atado y cierra las cancelas a tu paso."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_test_004",
+    "input": {
+      "lang": "it",
+      "content": "Per ottenere un duplicato della chiave, consegna il modulo al custode. Ti avviserà quando potrai ritirarla nel suo ufficio."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_test_005",
+    "input": {
+      "lang": "nl",
+      "content": "Het loket voor gevonden voorwerpen zit achter de hoofdingang. Beschrijf wat u bent kwijtgeraakt en geef aan op welke dag u hier was."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_test_006",
+    "input": {
+      "lang": "uk",
+      "content": "У разі відключення води зверніться до диспетчера. Працівник повідомить, коли можна буде зайти до будинку."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_test_007",
+    "input": {
+      "lang": "hi",
+      "content": "बाज़ार में नए विक्रेताओं के लिए पंजीकरण सोमवार से शुरू होगा। आवेदन जमा करते समय पहचान पत्र की एक प्रति साथ लाएँ।"
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "match"
+    }
+  },
+  {
+    "id": "language_test_008",
+    "input": {
+      "lang": "en-CA",
+      "content": "Keep your skates off the ice until the attendant opens the gate. Helmets are available to borrow at the change room."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "regional_tag"
+    }
+  },
+  {
+    "id": "language_test_009",
+    "input": {
+      "lang": "de-CH",
+      "content": "Am Samstag findet auf dem Dorfplatz ein Veloflohmarkt statt. Wer etwas verkaufen möchte, meldet sich vorher bei der Gemeinde."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "regional_tag"
+    }
+  },
+  {
+    "id": "language_test_010",
+    "input": {
+      "lang": "es",
+      "content": "La oficina de turismo ofrece mapas para recorrer el casco antiguo a pie. Pide también la lista de fuentes de agua potable. Enjoy your visit."
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "secondary_passage"
+    }
+  },
+  {
+    "id": "language_test_011",
+    "input": {
+      "lang": "it",
+      "content": "The ticket machine accepts cards and coins. Pay before returning to your vehicle and keep the printed slip until you leave."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_test_012",
+    "input": {
+      "lang": "fr",
+      "content": "雨の日は屋上の遊び場を閉鎖します。お子さま連れの方は、一階の休憩室をご利用ください。"
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_test_013",
+    "input": {
+      "lang": "en",
+      "content": "A passagem para a ilha será vendida a bordo. Quem usa cadeira de rodas deve avisar a tripulação antes do embarque."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_test_014",
+    "input": {
+      "lang": "de",
+      "content": "La empresa recogerá los muebles viejos el primer martes del mes. Deja las piezas en la acera la noche anterior."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_test_015",
+    "input": {
+      "lang": "zh",
+      "content": "פתחו את החלון לפני השימוש בחומר הניקוי. אם החומר נגע בעיניים, שטפו אותן מיד במים."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "mismatch"
+    }
+  },
+  {
+    "id": "language_test_016",
+    "input": {
+      "lang": "es",
+      "content": "A primeira prestação vence no próximo mês. O valor de cada parcela aparece no fim da página de pagamento."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "related_languages"
+    }
+  },
+  {
+    "id": "language_test_017",
+    "input": {
+      "lang": "es-AR",
+      "content": "Nous prêtons des casques antibruit pour la visite guidée. Adressez-vous au vestiaire pour en emprunter un avant le départ."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "regional_mismatch"
+    }
+  },
+  {
+    "id": "language_test_018",
+    "input": {
+      "lang": "pt",
+      "content": "Bem-vindo. Der Eintritt zur Gärtnerei ist über das Seitentor möglich. Im Gewächshaus dürfen Besucher keine Pflanzen berühren oder mitnehmen."
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "secondary_passage_mismatch"
+    }
+  },
+  {
+    "id": "language_test_019",
+    "input": {
+      "lang": "zh",
+      "content": "€ 24,90 → ¥ 3950 · 18 % · ☑ · 2/3"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "nonlinguistic"
+    }
+  },
+  {
+    "id": "language_test_020",
+    "input": {
+      "lang": "fr",
+      "content": "Curie, Turing, Planck, Tesla"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "proper_names"
+    }
+  },
+  {
+    "id": "language_test_021",
+    "input": {
+      "lang": "en",
+      "content": "Stop"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "short_ambiguous"
+    }
+  },
+  {
+    "id": "language_test_022",
+    "input": {
+      "lang": "it",
+      "content": "Taxi / Bar"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "short_ambiguous"
+    }
+  },
+  {
+    "id": "language_test_023",
+    "input": {
+      "lang": "en",
+      "content": "Please leave the pass in the envelope at the end of your visit. Veuillez laisser le laissez-passer dans l’enveloppe à la fin de votre visite."
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "balanced_bilingual"
+    }
+  },
+  {
+    "id": "language_test_024",
+    "input": {
+      "lang": "pt",
+      "content": "Os trabalhos terão início às oito da manhã na sala de reuniões. El trabajo comenzará a las ocho de la mañana en la sala de reuniones."
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "balanced_bilingual"
+    }
+  },
+  {
+    "id": "language_test_025",
+    "input": {
+      "lang": "ar",
+      "content": "SHA-256: 2cf24dba5fb0a30e · JWT · 0x7F · v3.2.1"
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "technical_only"
+    }
+  }
+]

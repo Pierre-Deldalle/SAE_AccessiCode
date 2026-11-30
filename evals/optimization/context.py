@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from evals.models.case import EvalCase
@@ -35,6 +36,7 @@ class OptimizationContextBuilder:
         cases: list[EvalCase],
         results: list[EvalResult],
         report: EvalReport,
+        format_case_input: Callable[[EvalCase], dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         cases_by_id = {case.id: case for case in cases}
 
@@ -45,7 +47,10 @@ class OptimizationContextBuilder:
         problematic_results = [
             result
             for result in usable_results
-            if (result.status is EvalStatus.INCORRECT or bool(result.decision_issues) or bool(result.integrity_issues))
+            if result.status is EvalStatus.INCORRECT
+            or result.is_critical
+            or result.decision_issues
+            or result.integrity_issues
         ]
 
         problematic_results.sort(key=self._problem_priority)
@@ -56,6 +61,7 @@ class OptimizationContextBuilder:
             if (
                 result.status is EvalStatus.CORRECT
                 and result.decision_score == 100.0
+                and not result.is_critical
                 and not result.decision_issues
                 and not result.integrity_issues
             )
@@ -65,6 +71,7 @@ class OptimizationContextBuilder:
             self._serialize_case(
                 cases_by_id[result.case_id],
                 result,
+                format_case_input,
             )
             for result in (problematic_results[: self.max_problem_cases])
         ]
@@ -73,39 +80,32 @@ class OptimizationContextBuilder:
             self._serialize_case(
                 cases_by_id[result.case_id],
                 result,
+                format_case_input,
             )
             for result in (protected_results[: self.max_anchor_cases])
         ]
 
+        metrics: dict[str, Any] = {
+            "accuracy": report.accuracy,
+            "average_decision_score": report.average_decision_score,
+            "critical_errors": report.critical_errors,
+        }
+        if report.uses_ternary_decision:
+            metrics.update(
+                forced_verdicts=report.forced_verdicts,
+                unnecessary_abstentions=report.unnecessary_abstentions,
+                unnecessary_low_confidence=report.unnecessary_low_confidence,
+                true_accuracy=self._ratio(report.true_correct, report.true_total),
+                false_accuracy=self._ratio(report.false_correct, report.false_total),
+                null_accuracy=self._ratio(report.null_correct, report.null_total),
+            )
+        else:
+            metrics["decision_issue_counts"] = report.decision_issue_counts
+
         return {
             "task": task_name,
             "production_prompt": (production_prompt),
-            "baseline_metrics": {
-                "accuracy": (report.accuracy),
-                "average_decision_score": (report.average_decision_score),
-                "critical_errors": (report.critical_errors),
-                "forced_verdicts": (report.forced_verdicts),
-                "unnecessary_abstentions": (report.unnecessary_abstentions),
-                "unnecessary_low_confidence": (report.unnecessary_low_confidence),
-                "true_accuracy": (
-                    self._ratio(
-                        report.true_correct,
-                        report.true_total,
-                    )
-                ),
-                "false_accuracy": (
-                    self._ratio(
-                        report.false_correct,
-                        report.false_total,
-                    )
-                ),
-                "null_accuracy": (
-                    self._ratio(
-                        report.null_correct,
-                        report.null_total,
-                    )
-                ),
-            },
+            "baseline_metrics": metrics,
             "problematic_cases": (problematic_cases),
             "protected_examples": (protected_examples),
         }
@@ -114,7 +114,7 @@ class OptimizationContextBuilder:
     def _problem_priority(
         result: EvalResult,
     ) -> tuple[int, str]:
-        if "critical_confidence_error" in result.decision_issues:
+        if result.is_critical:
             priority = 0
 
         elif result.status is EvalStatus.INCORRECT:
@@ -138,9 +138,11 @@ class OptimizationContextBuilder:
     def _serialize_case(
         case: EvalCase,
         result: EvalResult,
+        format_case_input: Callable[[EvalCase], dict[str, Any]] | None,
     ) -> dict[str, Any]:
+        inputs = case.input_data if format_case_input is None else format_case_input(case)
         serialized: dict[str, Any] = {
-            "input": (OptimizationContextBuilder._sanitize_input(case.input_data)),
+            "input": OptimizationContextBuilder._sanitize_input(inputs),
             "expected": (result.expected_decision),
             "actual": (result.actual_decision),
             "confidence": (result.confidence),
@@ -157,25 +159,14 @@ class OptimizationContextBuilder:
         return serialized
 
     @staticmethod
-    def _sanitize_input(
-        input_data: dict[str, Any],
-    ) -> dict[str, Any]:
-        sanitized: dict[str, Any] = {}
-
-        for key, value in input_data.items():
-            if isinstance(
-                value,
-                str,
-            ):
-                sanitized[key] = OptimizationContextBuilder._truncate(
-                    value,
-                    700,
-                )
-
-            else:
-                sanitized[key] = value
-
-        return sanitized
+    def _sanitize_input(value: Any) -> Any:
+        if isinstance(value, str):
+            return OptimizationContextBuilder._truncate(value, 700)
+        if isinstance(value, dict):
+            return {key: OptimizationContextBuilder._sanitize_input(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [OptimizationContextBuilder._sanitize_input(item) for item in value]
+        return value
 
     @staticmethod
     def _truncate(
