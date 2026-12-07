@@ -69,6 +69,9 @@ class OllamaLLM(BaseModelEndpoint):
             "model": self.model,
             "prompt": prompt,
             "stream": False,
+            # Un modèle à raisonnement (gemma4…) qui « réfléchit » sous la contrainte
+            # format="json" produit un JSON dégénéré : le raisonnement est désactivé.
+            "think": False,
             "options": {
                 "temperature": temperature,
                 "num_predict": cap_max_tokens(max_tokens),
@@ -114,6 +117,7 @@ class OllamaLLM(BaseModelEndpoint):
             "model": self.model,
             "messages": list(messages),
             "stream": False,
+            "think": False,
             "options": {
                 "temperature": temperature,
                 "num_predict": cap_max_tokens(max_tokens),
