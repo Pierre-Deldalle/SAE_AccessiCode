@@ -37,3 +37,8 @@ workspace/audits/*
 workspace/audit_timings.json
 
 evals/prompts/title/generated/*
+
+extension/node_modules/
+extension/.wxt/
+extension/.output/
+workspace/extension.sqlite3*

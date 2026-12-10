@@ -18,6 +18,7 @@ from typing import Any
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
+from accessi_code.analysis.location import location_fields
 from accessi_code.models.audit_context import AuditContext
 from accessi_code.models.capabilities import Capability
 from accessi_code.models.result import Finding, TestResult, TestStatus
@@ -84,6 +85,7 @@ class Test621(RGAATest):
                             "technologie d'assistance."
                         ),
                         evidence=evidence,
+                        **location_fields(link),
                     )
                 )
                 continue
@@ -104,6 +106,7 @@ class Test621(RGAATest):
                         "adapté à la fonction du lien."
                     ),
                     evidence=evidence,
+                    **location_fields(link),
                 )
             )
 

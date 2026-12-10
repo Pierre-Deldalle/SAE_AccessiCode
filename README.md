@@ -10,6 +10,8 @@
 
 Projet réalisé dans le cadre d'une **SAE** (Situation d'Apprentissage et d'Évaluation) du **BUT Informatique, 3ᵉ année**.
 
+L’[extension AccessiCode](extension/README.md) permet d’analyser le DOM de l’onglet actif depuis Chrome, Firefox et les navigateurs Chromium compatibles. Elle utilise le moteur Python du projet via une API locale et présente les 106 critères du RGAA 4.1.2 dans un rapport de pré-audit.
+
 **Groupe BUT3 / TD1 :**
 
 - COUSIN Bastien
