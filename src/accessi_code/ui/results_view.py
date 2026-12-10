@@ -41,13 +41,15 @@ LEGEND_TEXT = (
 
 # Texte affiché dans le cercle pour les thématiques sans pourcentage.
 # « \A » est un retour à la ligne en CSS.
+# « \A » : retour à la ligne en CSS. L'espace qui suit termine le code : sans lui,
+# « \Aapplicable » serait lu « \Aa » (le caractère « ª ») suivi de « pplicable ».
 _STATE_CIRCLE_TEXT = {
-    ThemeState.NEEDS_REVIEW: ("review", "À\\Avérifier"),
+    ThemeState.NEEDS_REVIEW: ("review", "À\\A vérifier"),
     ThemeState.ERROR: ("error", "Erreur"),
-    ThemeState.NOT_TESTED: ("neutral", "Non\\Atestée"),
-    ThemeState.NOT_APPLICABLE: ("neutral", "Non\\Aapplicable"),
-    ThemeState.NOT_IMPLEMENTED: ("neutral", "Pas de\\Atest"),
-    ThemeState.NOT_SELECTED: ("neutral", "Non\\Aretenue"),
+    ThemeState.NOT_TESTED: ("neutral", "Non\\A testée"),
+    ThemeState.NOT_APPLICABLE: ("neutral", "Non\\A applicable"),
+    ThemeState.NOT_IMPLEMENTED: ("neutral", "Pas de\\A test"),
+    ThemeState.NOT_SELECTED: ("neutral", "Non\\A retenue"),
 }
 
 # CSS généré : un pourcentage par classe (0 à 100) et un texte par état.
