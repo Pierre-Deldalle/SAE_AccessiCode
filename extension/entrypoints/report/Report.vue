@@ -103,6 +103,7 @@ const statusClass = (result: Criterion) => result.status === 'non_compliant' ? '
         <dl class="metrics">
           <div><dt>Critères du référentiel</dt><dd>{{ report.totalCriteria }}</dd></div>
           <div v-for="(label, key) in statuses" :key="key"><dt>{{ label }}</dt><dd>{{ report.summary[key] }}</dd></div>
+          <div v-if="report.outOfScopeCriteria"><dt>Hors périmètre</dt><dd>{{ report.outOfScopeCriteria }}</dd></div>
           <div><dt>Anomalies confirmées</dt><dd>{{ report.issues }}</dd></div>
         </dl>
         <div class="coverage">
@@ -129,7 +130,7 @@ const statusClass = (result: Criterion) => result.status === 'non_compliant' ? '
         <form class="panel filters no-print" @submit.prevent>
           <label class="field">Rechercher<input v-model="filters.query" type="search" placeholder="Titre, anomalie ou recommandation"></label>
           <label class="field">Thématique<select v-model="filters.theme"><option value="">Toutes</option><option v-for="theme in themes" :key="theme.id" :value="theme.id">{{ theme.title }}</option></select></label>
-          <label class="field">Statut<select v-model="filters.status"><option value="">Tous</option><option v-for="(label, key) in statuses" :key="key" :value="key">{{ label }}</option></select></label>
+          <label class="field">Statut<select v-model="filters.status"><option value="">Tous</option><option v-for="(label, key) in statuses" :key="key" :value="key">{{ label }}</option><option value="out_of_scope">Hors périmètre</option></select></label>
           <label class="field">Méthode<select v-model="filters.method"><option value="">Toutes</option><option v-for="(label, key) in methods" :key="key" :value="key">{{ label }}</option></select></label>
           <label class="field">Gravité<select v-model="filters.severity"><option value="">Toutes</option><option value="high">Élevée</option><option value="moderate">Modérée</option><option value="review">À qualifier</option></select></label>
           <label class="field">Identifiant RGAA<input v-model="filters.id" placeholder="8.5"></label>
@@ -148,12 +149,13 @@ const statusClass = (result: Criterion) => result.status === 'non_compliant' ? '
             <progress :value="theme.evaluated" :max="theme.all.length" :aria-label="`Couverture automatique · ${theme.title}`" />
             <div class="row">
               <span v-for="(label, key) in statuses" :key="key" class="tag">{{ label }} · {{ theme.all.filter(c => c.status === key).length }}</span>
+              <span v-if="theme.all.some(c => c.status === null)" class="tag">Hors périmètre · {{ theme.all.filter(c => c.status === null).length }}</span>
             </div>
             <details v-for="criterion in theme.visible" :key="criterion.id" class="criterion">
-              <summary>{{ criterion.id }} · {{ criterion.title }} <span class="tag" :class="statusClass(criterion)">{{ statuses[criterion.status] }}</span></summary>
+              <summary>{{ criterion.id }} · {{ criterion.title }} <span class="tag" :class="statusClass(criterion)">{{ criterion.status ? statuses[criterion.status] : 'Hors périmètre' }}</span></summary>
               <div class="stack criterion-body">
                 <p>{{ criterion.impact }}</p>
-                <p class="small">Méthode appliquée · <strong>{{ methods[criterion.evaluationMethod] }}</strong>
+                <p v-if="criterion.status !== null || usedAi(criterion)" class="small">Méthode appliquée · <strong>{{ methods[criterion.evaluationMethod] }}</strong>
                   <span v-if="criterion.method !== criterion.evaluationMethod"> · Méthode disponible {{ methods[criterion.method].toLowerCase() }}</span>
                 </p>
                 <div v-if="criterion.findings.length" class="stack">
@@ -163,7 +165,7 @@ const statusClass = (result: Criterion) => result.status === 'non_compliant' ? '
                   <summary>Tests et conditions d’applicabilité</summary>
                   <ul class="tests">
                     <li v-for="test in criterion.tests" :key="test.id">
-                      <strong>{{ test.id }} · {{ statuses[test.status] }}</strong>
+                      <strong>{{ test.id }} · {{ test.status ? statuses[test.status] : 'Hors périmètre' }}</strong>
                       <p>{{ test.summary }} <span v-if="test.testedElements">({{ test.testedElements }} élément(s))</span></p>
                       <ul><li v-for="(condition, index) in test.conditions" :key="index">{{ condition }}</li></ul>
                     </li>

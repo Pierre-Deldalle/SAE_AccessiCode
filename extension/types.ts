@@ -18,7 +18,7 @@ export const statuses = {
   non_compliant: 'Non conforme',
   not_applicable: 'Non applicable',
   manual_review: 'À vérifier',
-  not_tested: 'Non testé',
+  not_tested: 'Non testé · données manquantes',
   error: 'Erreur',
 } as const;
 export type CriterionStatus = keyof typeof statuses;
@@ -120,14 +120,15 @@ export interface Finding {
 export interface Criterion {
   id: string; title: string; themeId: string; impact: string; method: keyof typeof methods;
   evaluationMethod: keyof typeof methods;
-  officialReference: string; status: CriterionStatus; evaluated: boolean;
+  officialReference: string; status: CriterionStatus | null; evaluated: boolean;
   particularCases: string[]; technicalNotes: string[];
-  tests: { id: string; conditions: string[]; status: CriterionStatus; summary: string; testedElements: number }[];
+  tests: { id: string; conditions: string[]; status: CriterionStatus | null; summary: string; testedElements: number }[];
   findings: Finding[]; recommendations: string[];
 }
 export interface Report {
   id: string; title: string; url: string; mode: Mode; version: string; startedAt: number; finishedAt: number;
   screenshot: string | null; themes: { id: string; title: string }[]; criteria: Criterion[];
   limitations: string[]; summary: Summary; totalCriteria: number; evaluatedCriteria: number; issues: number;
+  outOfScopeCriteria?: number;
   executedTests: number; totalTests: number;
 }

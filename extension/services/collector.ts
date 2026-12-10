@@ -12,7 +12,7 @@ const privateContent = 'input, textarea, select, option, [contenteditable]:not([
   + '[role="textbox"], [role="combobox"], [role="spinbutton"], [autocomplete^="cc-"]';
 const sensitivePixels = `${privateContent}, iframe, frame, object, embed, video, canvas`;
 const interesting = 'a, button, input, select, textarea, label, img, svg, h1, h2, h3, h4, h5, h6, table, '
-  + 'iframe, audio, video, [role], [tabindex], [contenteditable], [aria-label]';
+  + 'th, td, ul, ol, dl, header, nav, main, footer, iframe, audio, video, [role], [tabindex], [contenteditable], [aria-label]';
 
 function box(rect: DOMRect | DOMRectReadOnly): Rect {
   return [rect.x, rect.y, rect.width, rect.height].map(n => Math.max(-1e6, Math.min(1e6, Math.round(n)))) as Rect;
@@ -66,11 +66,13 @@ function contrast(style: CSSStyleDeclaration, element: Element, styleOf: (el: El
   let background: string | undefined;
   for (let node: Element | null = element; node; node = node.parentElement) {
     const parent = styleOf(node);
-    if (parent.opacity !== '1' || parent.backgroundImage !== 'none' || parent.filter !== 'none'
-        || parent.mixBlendMode !== 'normal' || parent.backdropFilter !== 'none'
-        || parent.backgroundClip === 'text' || parent.visibility !== 'visible') return;
-    if (!background && opaqueRGB.test(parent.backgroundColor)) background = parent.backgroundColor;
-    if (!background && parent.backgroundColor !== 'rgba(0, 0, 0, 0)') return;
+    if (parent.opacity !== '1' || parent.filter !== 'none' || parent.mixBlendMode !== 'normal'
+        || parent.backdropFilter !== 'none' || parent.visibility !== 'visible') return;
+    if (background) continue;
+    // Une image située derrière une surface opaque ne participe pas à son contraste.
+    if (parent.backgroundImage !== 'none' || parent.backgroundClip === 'text') return;
+    if (opaqueRGB.test(parent.backgroundColor)) background = parent.backgroundColor;
+    else if (parent.backgroundColor !== 'rgba(0, 0, 0, 0)') return;
   }
   const size = parseFloat(style.fontSize);
   const weight = Number(style.fontWeight);

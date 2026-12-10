@@ -77,7 +77,11 @@ class Jobs:
 
     def report(self, owner: str, job_id: str) -> dict | None:
         row = self._row(owner, job_id)
-        return json.loads(row[1]) if row and row[1] else None
+        if not row or not row[1]:
+            return None
+        report = json.loads(row[1])
+        report["summary"], report["outOfScopeCriteria"] = engine.summarize_criteria(report["criteria"])
+        return report
 
     def events_since(self, owner: str, job_id: str, revision: int) -> list[tuple[int, str]]:
         return self.db.execute(

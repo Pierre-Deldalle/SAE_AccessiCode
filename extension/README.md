@@ -91,12 +91,15 @@ Le catalogue versionné reprend le RGAA 4.1.2 de la DINUM sous Licence Ouverte 2
 | Contrôles | Tests ou critères couverts sur le document principal |
 |---|---|
 | Moteur Python | Alternatives des images `1.1.1–1.1.3` et `1.1.5–1.1.8` selon le rôle prouvable. Présence d’un titre de cadre `2.1.1`. Échantillons de contraste du texte `3.2.1–3.2.5`, avec vérification humaine des cas partiels. Nom des liens `6.2.1`. Langue déclarée et syntaxe du code `8.3.1`, `8.4.1`. Présence du titre de page `8.5.1`. Structure des titres `9.1.1`, `9.1.3`. Étiquetage et correspondance des labels `11.1.1–11.1.2`. |
+| Moteur Python, contrôles DOM supplémentaires | Pistes de sous-titres candidates `4.3.1`, déclaration des cellules et en-têtes de tableaux `5.6.1–5.6.4`, sens de lecture `8.10.1–8.10.2`, structure des listes `9.3.1–9.3.3` et repères des zones de navigation `12.6.1`. |
 | Contrôles complémentaires du navigateur | Détection des boutons HTML sans nom apparent, des attributs ARIA inconnus, de certaines valeurs ARIA invalides et des identifiants référencés en double. Ces observations orientent la vérification manuelle du test `7.1.1`. |
 | Qwen3-VL | Observations sur les alternatives visuelles `1.3` et l’information par la couleur `3.1`. Requiert la capture du viewport. |
 | Gemma | Observations sur les intitulés des liens `6.1`, le titre de page `8.6`, les titres de sections `9.1`, les étiquettes `11.2` et les messages d’erreur `11.10`. |
 | Vérification humaine | Les autres critères et conditions nécessitant des interactions, une interprétation, une technologie d’assistance ou des preuves hors de la collecte. |
 
 Les sorties Ollama sont validées avec un schéma JSON. Chaque référence retournée doit correspondre à un candidat du lot transmis. Le backend associe lui-même le critère, la preuve collectée et la recommandation au candidat. Les observations IA sont soumises à vérification humaine. Une indisponibilité ou une réponse invalide laisse un rapport partiel avec les résultats disponibles.
+
+Le statut **Non testé** signale un contrôle programmé auquel il manque une donnée obligatoire, conformément à [CONVENTIONS.md](../CONVENTIONS.md). **Hors périmètre** signale un contrôle absent de l’analyse et apparaît comme un statut nul dans le JSON. **À vérifier** signale un contrôle partiel, incertain ou une observation à confirmer.
 
 Les couvertures affichées correspondent à l’état d’une page, avec des tests parfois partiels. Un audit complet du site exige un échantillon de pages, des entrées au clavier, des vérifications manuelles et les technologies d’assistance prévues par le référentiel. La collecte est limitée à 5 000 éléments et au document principal. Le contenu interne des iframes et des racines Shadow DOM, les zones masquées, les états au survol ou au focus et les interactions ultérieures restent hors du périmètre. Certaines applications modifient leur DOM pendant la collecte. L’extension écarte les données complémentaires qu’elle ne peut plus attribuer avec suffisamment de certitude.
 

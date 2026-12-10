@@ -13,7 +13,7 @@ export function matches(criterion: Criterion, filters: {
 }): boolean {
   const query = filters.query.trim().toLocaleLowerCase('fr');
   return (!filters.theme || criterion.themeId === filters.theme)
-    && (!filters.status || criterion.status === filters.status)
+    && (!filters.status || (criterion.status ?? 'out_of_scope') === filters.status)
     && (!filters.method || criterion.evaluationMethod === filters.method)
     && (!filters.id || criterion.id === filters.id.trim())
     && (!filters.severity || criterion.findings.some(finding => finding.severity === filters.severity))
@@ -32,7 +32,7 @@ export function csvReport(report: Report): string {
     'Preuves et anomalies', 'Recommandations', 'Limites'];
   const rows = report.criteria.map(criterion => [
     report.id, report.url, report.title, report.version, report.mode, criterion.id, criterion.title,
-    criterion.status, criterion.evaluationMethod, JSON.stringify(criterion.tests),
+    criterion.status ?? 'Hors périmètre', criterion.evaluationMethod, JSON.stringify(criterion.tests),
     JSON.stringify(criterion.findings), criterion.recommendations.join(' | '), report.limitations.join(' | '),
   ]);
   return '\uFEFF' + [columns, ...rows].map(row => row.map(csvCell).join(';')).join('\r\n');

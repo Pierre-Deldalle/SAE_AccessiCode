@@ -149,6 +149,8 @@ async def run(browser_path: Path | None = None):
                 )
                 assert "private=token" not in report["url"]
                 assert len(report["criteria"]) == 106
+                assert report["outOfScopeCriteria"] > 0
+                assert await report_page.locator("dt").filter(has_text="Hors périmètre").count() == 1
                 assert report["summary"]["non_compliant"] > 0
                 assert any(
                     finding["origin"] == "browser" for result in report["criteria"] for finding in result["findings"]

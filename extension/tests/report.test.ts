@@ -13,6 +13,9 @@ describe('rapport', () => {
     expect(matches(criterion, { ...filters, query: 'TITRE', status: 'non_compliant' })).toBe(true);
     expect(matches(criterion, { ...filters, query: 'titre', id: '8.3' })).toBe(false);
     expect(matches(criterion, { ...filters, severity: 'review' })).toBe(false);
+    const outsideScope = { ...criterion, status: null, evaluated: false };
+    expect(matches(outsideScope, { ...filters, status: 'out_of_scope' })).toBe(true);
+    expect(matches(outsideScope, { ...filters, status: 'not_tested' })).toBe(false);
   });
   it('exporte les limites et neutralise les valeurs interprétables par un tableur', () => {
     const report: Report = {

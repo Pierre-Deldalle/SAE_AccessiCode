@@ -1,5 +1,6 @@
 import asyncio
 import json
+import sqlite3
 from uuid import uuid4
 
 import pytest
@@ -65,7 +66,7 @@ async def test_real_engine_report_has_catalog_and_traceable_evidence():
     assert len(criteria) == 106
     assert len(report["themes"]) == 13
     assert report["totalTests"] == len(AUTOMATIC_TESTS)
-    assert sum(report["summary"].values()) == 106
+    assert sum(report["summary"].values()) + report["outOfScopeCriteria"] == 106
     assert report["title"] == "Contact [masqué]"
     assert report["url"] == "https://example.fr/aide"
     assert criteria["2.1"]["status"] == criteria["3.2"]["status"] == criteria["6.2"]["status"] == "non_compliant"
@@ -73,8 +74,9 @@ async def test_real_engine_report_has_catalog_and_traceable_evidence():
     assert criteria["3.2"]["findings"][0]["evidence"]["details"]["mesure"]["size"] == 16
     assert criteria["6.2"]["findings"][0]["evidence"]["ref"] == 7
     assert criteria["8.5"]["status"] == "compliant"
-    assert criteria["1.3"]["status"] == "not_tested"
-    assert criteria["5.4"]["status"] == "manual_review"
+    assert criteria["1.3"]["status"] is None
+    assert criteria["5.4"]["status"] is None
+    assert criteria["8.4"]["status"] == "manual_review"
     assert all(c["tests"] and c["officialReference"].endswith(c["id"]) for c in criteria.values())
     assert ("visual", "skipped") == next(args[:2] for args, _ in updates if args[0] == "visual")
     assert max(kw.get("completedTests", 0) for _, kw in updates) == len(AUTOMATIC_TESTS)
@@ -113,6 +115,60 @@ def test_invalid_ai_outputs_cannot_enter_the_report():
 
 
 @pytest.mark.asyncio
+async def test_manual_review_requires_an_observation_or_a_partial_test(monkeypatch):
+    async def observe_ambiguous_link(_snapshot, candidates, _image):
+        return [candidate for candidate in candidates if candidate.node.ref == 8]
+
+    monkeypatch.setattr(assistance, "analyze", observe_ambiguous_link)
+    payload = page(mode="full", checks=[{"rule": "button-name", "ref": 9}])
+    payload["nodes"].append({"ref": 9, "tag": "button", "parent": 4, "visible": True})
+    report = await engine.run(Snapshot.model_validate(payload), lambda *_, **__: None, 0)
+    criteria = {criterion["id"]: criterion for criterion in report["criteria"]}
+    assert criteria["6.1"]["status"] == "manual_review"
+    assert criteria["7.1"]["status"] == "manual_review"
+    assert criteria["8.6"]["evaluationMethod"] == "ai"
+    assert criteria["8.6"]["status"] is None
+    assert criteria["12.9"]["status"] is None
+
+
+@pytest.mark.asyncio
+async def test_scheduled_contrast_tests_report_missing_data():
+    payload = page()
+    payload["nodes"][5].pop("contrast")
+    report = await engine.run(Snapshot.model_validate(payload), lambda *_, **__: None, 0)
+    contrast = next(criterion for criterion in report["criteria"] if criterion["id"] == "3.2")
+    assert contrast["status"] == "not_tested"
+    assert len(contrast["tests"]) == 5
+    assert all(
+        test["summary"] == "Mesures de contraste du texte indisponibles pour ce contrôle." for test in contrast["tests"]
+    )
+
+
+@pytest.mark.asyncio
+async def test_browser_dom_runs_media_table_list_and_landmark_tests():
+    payload = page()
+    payload["nodes"].extend(
+        [
+            {"ref": 9, "tag": "nav", "parent": 4, "visible": True},
+            {"ref": 10, "tag": "ul", "parent": 9, "visible": True},
+            {"ref": 11, "tag": "li", "parent": 10, "visible": True, "text": "Navigation"},
+            {"ref": 12, "tag": "table", "parent": 4, "visible": True},
+            {"ref": 13, "tag": "thead", "parent": 12, "visible": True},
+            {"ref": 14, "tag": "tr", "parent": 13, "visible": True},
+            {"ref": 15, "tag": "th", "parent": 14, "visible": True, "attrs": {"scope": "col"}, "text": "Article"},
+            {"ref": 16, "tag": "video", "parent": 4, "visible": True},
+            {"ref": 17, "tag": "track", "parent": 16, "attrs": {"kind": "captions", "src": "#resource"}},
+        ]
+    )
+    report = await engine.run(Snapshot.model_validate(payload), lambda *_, **__: None, 0)
+    criteria = {criterion["id"]: criterion for criterion in report["criteria"]}
+    assert all(criteria[ref]["evaluated"] for ref in ["4.3", "5.6", "9.3", "12.6"])
+    assert criteria["4.3"]["status"] == "manual_review"
+    assert criteria["4.3"]["findings"][0]["evidence"]["ref"] == 16
+    assert criteria["4.3"]["tests"][1]["status"] is None
+
+
+@pytest.mark.asyncio
 async def test_http_lifecycle_resume_stream_isolation_and_deletion(tmp_path):
     database = tmp_path / "jobs.db"
     payload = page()
@@ -137,9 +193,21 @@ async def test_http_lifecycle_resume_stream_isolation_and_deletion(tmp_path):
         replayed = [json.loads(line[6:]) for line in (await replay.text()).splitlines() if line.startswith("data: ")]
         assert replayed == states[4:]
         assert (await client.get(url, headers={**client_headers, "X-AccessiCode-Client": "b" * 64})).status == 404
+        saved = await (await client.get(url + "/report", headers=client_headers)).json()
+        legacy = next(criterion for criterion in saved["criteria"] if criterion["id"] == "12.9")
+        legacy["status"] = "manual_review"
+        legacy["tests"][0]["status"] = "not_tested"
+        total_outside = saved.pop("outOfScopeCriteria")
+        with sqlite3.connect(database) as db:
+            db.execute("UPDATE analyses SET report = ? WHERE id = ?", (json.dumps(saved), payload["id"]))
     async with TestClient(TestServer(create_app(database))) as client:
         record = await client.get(url + "/report", headers=HEADERS)
-        assert (await record.json())["totalCriteria"] == 106
+        report = await record.json()
+        assert report["totalCriteria"] == 106
+        restored = next(criterion for criterion in report["criteria"] if criterion["id"] == "12.9")
+        assert restored["status"] is None
+        assert restored["tests"][0]["status"] is None
+        assert report["outOfScopeCriteria"] == total_outside
         assert (await client.delete(url, headers=HEADERS)).status == 204
         assert (await client.get(url, headers=HEADERS)).status == 404
         assert (await client.post("/api/extension/analyses", json=payload, headers=HEADERS)).status == 409

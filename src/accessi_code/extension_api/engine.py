@@ -31,6 +31,9 @@ RESULT_STATUS = {
 POSITIVE_TESTS = frozenset({"2.1.1", "8.3.1", "8.5.1"})
 ROOT_TESTS = frozenset({"8.3.1", "8.4.1", "8.5.1"})
 HIGH_IMPACT = frozenset({"6.2.1", "11.1.1"})
+# La capture fournit des indices de structure, sans permettre de confirmer toutes les interprétations.
+PROJECTION_REVIEW_TESTS = frozenset({"5.6.1", "5.6.2", "5.6.3", "5.6.4", "8.10.2", "9.3.1", "9.3.2"})
+UNPLANNED_SUMMARIES = frozenset({"Contrôle hors du périmètre de cette analyse.", "Vérification humaine nécessaire."})
 METHODS = {(True, True): "hybrid", (True, False): "automatic", (False, True): "ai", (False, False): "manual"}
 
 
@@ -84,6 +87,7 @@ def _test_result(test: TestResult, snapshot: Snapshot, nodes: dict[int, Node]) -
             continue
         confirmed = (
             status == "non_compliant"
+            and test.test_id not in PROJECTION_REVIEW_TESTS
             and (node.visible or test.test_id in ROOT_TESTS or test.test_id == "2.1.1")
             and (complete or test.test_id in {"2.1.1", "8.4.1"})
         )
@@ -119,10 +123,15 @@ def _test_result(test: TestResult, snapshot: Snapshot, nodes: dict[int, Node]) -
         or (test.test_id == "8.3.1" and not (root.attrs.get("lang") or root.attrs.get("xml:lang")))
     ):
         status = "manual_review"
+    summary = test.summary
+    if "text_contrast" in test.metadata.get("missing_capabilities", []):
+        summary = "Mesures de contraste du texte indisponibles pour ce contrôle."
+    elif test.status == TestStatus.FAIL and test.test_id in PROJECTION_REVIEW_TESTS:
+        summary = "Les éléments détectés dans le DOM demandent une vérification complémentaire."
     return {
         "id": test.test_id,
         "status": status,
-        "summary": test.summary,
+        "summary": summary,
         "testedElements": test.tested_elements,
         "findings": findings,
     }
@@ -148,7 +157,7 @@ def _browser_results(snapshot: Snapshot, nodes: dict[int, Node]) -> list[dict]:
     return findings
 
 
-def _criterion_status(tests: list[dict], method: str, mode: str) -> str:
+def _criterion_status(tests: list[dict], *, has_observations: bool) -> str | None:
     statuses = {test["status"] for test in tests}
     for status in ("non_compliant", "error"):
         if status in statuses:
@@ -157,9 +166,22 @@ def _criterion_status(tests: list[dict], method: str, mode: str) -> str:
         return "not_applicable"
     if statuses <= {"not_applicable", "compliant"} and "compliant" in statuses:
         return "compliant"
-    if method == "ai" and mode == "quick":
-        return "not_tested"
+    if not has_observations and statuses <= {None, "not_tested", "not_applicable"}:
+        return "not_tested" if "not_tested" in statuses else None
     return "manual_review"
+
+
+def summarize_criteria(criteria: list[dict]) -> tuple[dict[str, int], int]:
+    counts = Counter()
+    for criterion in criteria:
+        for test in criterion["tests"]:
+            # Compatibilité avec les rapports où les tests non programmés portaient NOT_TESTED.
+            if test["status"] == "not_tested" and test["summary"] in UNPLANNED_SUMMARIES:
+                test["status"] = None
+        status = _criterion_status(criterion["tests"], has_observations=bool(criterion["findings"]))
+        criterion["status"] = status
+        counts[status] += 1
+    return {status: counts[status] for status in STATUSES}, counts[None]
 
 
 async def run(snapshot: Snapshot, progress: Progress, started: int) -> dict:
@@ -258,8 +280,8 @@ async def run(snapshot: Snapshot, progress: Progress, started: int) -> dict:
                     official["id"],
                     {
                         "id": official["id"],
-                        "status": "not_tested",
-                        "summary": "Vérification humaine nécessaire.",
+                        "status": None,
+                        "summary": "Contrôle hors du périmètre de cette analyse.",
                         "testedElements": 0,
                         "findings": [],
                     },
@@ -274,7 +296,6 @@ async def run(snapshot: Snapshot, progress: Progress, started: int) -> dict:
                     **descriptor,
                     "tests": tests,
                     "findings": evidence,
-                    "status": _criterion_status(tests, descriptor["method"], snapshot.mode),
                     "evaluated": evaluated,
                     "evaluationMethod": METHODS[evaluated or browser_observation, criterion_id in assisted_criteria],
                     "recommendations": list(
@@ -282,7 +303,7 @@ async def run(snapshot: Snapshot, progress: Progress, started: int) -> dict:
                     ),
                 }
             )
-    counts = Counter(criterion["status"] for criterion in criteria)
+    summary, out_of_scope = summarize_criteria(criteria)
     progress("report", "running", "Enregistrement du rapport.")
     return {
         "id": str(snapshot.id),
@@ -296,7 +317,8 @@ async def run(snapshot: Snapshot, progress: Progress, started: int) -> dict:
         "themes": theme_rows,
         "criteria": criteria,
         "screenshot": "data:image/jpeg;base64," + base64.b64encode(image).decode() if image else None,
-        "summary": {status: counts[status] for status in STATUSES},
+        "summary": summary,
+        "outOfScopeCriteria": out_of_scope,
         "totalCriteria": len(criteria),
         "evaluatedCriteria": len(automatic_criteria),
         "issues": confirmed,
