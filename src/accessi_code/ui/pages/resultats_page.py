@@ -23,6 +23,13 @@ from accessi_code.ui.results_view import (
     score_category,
     show_detail,
 )
+from accessi_code.ui.saved_audits_view import (
+    build_save_dialog,
+    close_save_dialog,
+    duplicate_name_warning,
+    open_save_dialog,
+    save_audit,
+)
 
 __all__ = [
     "DEFAULT_THEME_DETAIL",
@@ -38,12 +45,15 @@ __all__ = [
 
 def results_updates(summaries: tuple[ThemeSummary, ...], notices: list[str], stats: str = "") -> list:
     """
-    Mises à jour Gradio, dans l'ordre : état des résultats, avertissements
+    Mises à jour Gradio, dans l'ordre : état des résultats, données à enregistrer
+    (avertissements et statistiques), message d'enregistrement, avertissements
     (précédés de la durée et des tokens de l'audit), détail, puis les 13 cartes.
     """
     notices_md = build_notices(notices, stats)
     return [
         summaries,
+        (list(notices), stats),
+        gr.update(value="", visible=False),
         gr.update(value=notices_md, visible=bool(notices_md)),
         gr.update(value=DEFAULT_THEME_DETAIL),
         *[gr.update(value=card_label(s), elem_classes=card_classes(s)) for s in summaries],
@@ -54,6 +64,8 @@ def reset_updates() -> list:
     """Mises à jour remettant la page dans son état initial (même ordre)."""
     return [
         (),
+        ([], ""),
+        gr.update(value="", visible=False),
         gr.update(value="", visible=False),
         gr.update(value=DEFAULT_THEME_DETAIL),
         *[gr.update(value=theme.label, elem_classes=initial_card_classes()) for theme in RGAA_THEMES],
@@ -63,6 +75,8 @@ def reset_updates() -> list:
 def build_resultats_page():
     """Construit la page des résultats et sa confirmation de retour."""
     results_state = gr.State(())
+    # Avertissements et statistiques de l'audit affiché, pour son enregistrement.
+    record_state = gr.State(([], ""))
 
     with gr.Column(
         visible=False,
@@ -75,6 +89,13 @@ def build_resultats_page():
                 variant="secondary",
                 elem_id="resultats-home-button",
             )
+            save_button = create_button(
+                "💾 Enregistrer l'audit",
+                variant="primary",
+                elem_id="resultats-save-button",
+            )
+
+        save_status = gr.Markdown("", visible=False, elem_id="resultats-save-status")
 
         gr.Markdown(
             "# Votre audit d'accessibilité",
@@ -144,6 +165,36 @@ def build_resultats_page():
                         elem_id="resultats-confirm-button",
                     )
 
+        (
+            save_dialog,
+            save_name,
+            save_date,
+            save_warning,
+            save_error,
+            save_cancel_button,
+            save_confirm_button,
+        ) = build_save_dialog()
+
+    save_button.click(
+        fn=open_save_dialog,
+        outputs=[save_dialog, save_name, save_date, save_warning, save_error],
+        show_progress="hidden",
+    )
+    save_name.change(
+        fn=duplicate_name_warning,
+        inputs=[save_name],
+        outputs=[save_warning],
+        show_progress="hidden",
+    )
+    save_cancel_button.click(fn=close_save_dialog, outputs=[save_dialog], show_progress="hidden")
+    for trigger in (save_confirm_button.click, save_name.submit):
+        trigger(
+            fn=save_audit,
+            inputs=[save_name, results_state, record_state],
+            outputs=[save_dialog, save_error, save_status],
+            show_progress="hidden",
+        )
+
     for index, button in enumerate(theme_buttons):
         button.click(
             fn=lambda summaries, i=index: show_detail(summaries, i),
@@ -161,5 +212,7 @@ def build_resultats_page():
         cancel_button,
         confirm_button,
         results_state,
+        record_state,
+        save_status,
         audit_notices,
     )

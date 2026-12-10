@@ -5,6 +5,9 @@ Accueil -> Préparation -> Chargement -> Résultats
                   |
                   -> Explications -> Préparation
 
+Le menu « Audits enregistrés » de la préparation rouvre un audit enregistré
+directement sur la page de résultats (voir ui/saved_audits_view.py).
+
 L'accueil laisse automatiquement place à la préparation après un fondu.
 « Lancer l'audit » exécute le moteur RGAA via ui/audit_bridge.py, avec
 une progression réelle sur la page de chargement ;
@@ -32,6 +35,7 @@ from accessi_code.ui.pages.resultats_page import (
     results_updates,
 )
 from accessi_code.ui.results_view import audit_stats
+from accessi_code.ui.saved_audits_view import get_store
 
 UI_DIR = Path(__file__).parent
 STYLES_DIR = UI_DIR / "styles"
@@ -104,6 +108,7 @@ CSS = (
         "explications.css",
         "chargement.css",
         "resultats.css",
+        "audits_enregistres.css",
     )
     + "\n"
     + SCORE_CSS
@@ -192,6 +197,37 @@ def cancel_audit():
     )
 
 
+def open_saved_audit(audit_id):
+    """
+    Affiche les résultats d'un audit enregistré.
+
+    Ordre des sorties : préparation, résultats, menu, message du menu,
+    puis celles de results_updates().
+    """
+    try:
+        saved = get_store().load(audit_id) if audit_id else None
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        saved, problem = None, f"L'audit n'a pas pu être ouvert : {error}"
+    else:
+        problem = "Choisissez d'abord un audit." if saved is None else ""
+
+    if saved is None:
+        return [
+            gr.skip(),
+            gr.skip(),
+            gr.skip(),
+            gr.update(value=problem, visible=True),
+            *[gr.skip() for _ in reset_updates()],
+        ]
+    return [
+        gr.update(visible=False),
+        gr.update(visible=True),
+        gr.update(visible=False),
+        gr.update(value="", visible=False),
+        *results_updates(saved.summaries, saved.notices, saved.stats),
+    ]
+
+
 def show_return_confirmation():
     """Demande confirmation avant de quitter les résultats."""
     return gr.update(visible=True)
@@ -211,7 +247,7 @@ def confirm_return_home():
         gr.update(value=""),  # URL
         gr.update(value=None),  # Fichiers
         gr.update(value=list(RGAA_THEMES)),  # Sélection RGAA
-        *reset_updates(),  # État, avertissements, détail, cartes
+        *reset_updates(),  # États, message d'enregistrement, avertissements, détail, cartes
     )
 
 
@@ -252,6 +288,10 @@ def create_app():
             help_button,
             selected_themes,
             audit_error,
+            saved_menu,
+            saved_list,
+            open_saved_button,
+            saved_message,
         ) = build_preparation_audit_page()
 
         explications_page, back_button = build_explications_page()
@@ -266,11 +306,13 @@ def create_app():
             cancel_button,
             confirm_button,
             results_state,
+            record_state,
+            save_status,
             audit_notices,
         ) = build_resultats_page()
 
         # Sorties communes à l'affichage et à la remise à zéro des résultats.
-        results_outputs = [results_state, audit_notices, theme_detail, *theme_buttons]
+        results_outputs = [results_state, record_state, save_status, audit_notices, theme_detail, *theme_buttons]
 
         accueil_transition = {
             "fn": None,
@@ -327,6 +369,13 @@ def create_app():
             inputs=[],
             outputs=[chargement_page, preparation_audit_page, audit_error],
             cancels=[audit_event],
+            show_progress="hidden",
+        ).then(fn=None, js=SCROLL_TO_TOP_JS, inputs=[], outputs=[], queue=False)
+
+        open_saved_button.click(
+            fn=open_saved_audit,
+            inputs=[saved_list],
+            outputs=[preparation_audit_page, resultats_page, saved_menu, saved_message, *results_outputs],
             show_progress="hidden",
         ).then(fn=None, js=SCROLL_TO_TOP_JS, inputs=[], outputs=[], queue=False)
 

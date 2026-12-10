@@ -8,6 +8,7 @@ from accessi_code.ui.audit_bridge import estimate_audit
 from accessi_code.ui.components.bouton_component import create_button
 from accessi_code.ui.components.file_drop_component import create_file_drop
 from accessi_code.ui.components.texte_box_component import create_textbox
+from accessi_code.ui.saved_audits_view import build_saved_audits_menu
 
 # Libellés « N. Nom » issus du catalogue officiel des 13 thématiques.
 RGAA_THEMES = tuple(theme.label for theme in RGAA_THEME_CATALOG)
@@ -124,6 +125,9 @@ def build_preparation_audit_page():
 
         help_button = create_button("?", variant="primary", elem_id="help-button")
 
+        # Bouton en haut à droite et menu latéral des audits enregistrés.
+        saved_menu, saved_list, open_saved_button, saved_message = build_saved_audits_menu()
+
     select_all_button.click(
         fn=select_all_themes,
         outputs=[selected_themes],
@@ -161,4 +165,8 @@ def build_preparation_audit_page():
         help_button,
         selected_themes,
         audit_error,
+        saved_menu,
+        saved_list,
+        open_saved_button,
+        saved_message,
     )
