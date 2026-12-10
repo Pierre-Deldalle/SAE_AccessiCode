@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 from accessi_code.input.url_capture import CapturedPage, SiteCapture, SiteCaptureError
+from accessi_code.models.result import Finding, TestStatus
 from accessi_code.models.result import TestResult as Result
-from accessi_code.models.result import TestStatus
 from accessi_code.rgaa.base import RGAATest
 from accessi_code.rgaa.registry import TestRegistry as Registry
 from accessi_code.rgaa.themes import (
@@ -219,6 +219,34 @@ async def test_url_only_is_captured_then_audited(orchestrator, capturer):
     assert any("Page auditée : https://exemple.fr/a-propos.html" in notice for notice in outcome.notices)
     # Le dossier temporaire de capture est supprimé.
     assert not any((orchestrator.workspace_root / "telechargements").glob("*"))
+
+
+@pytest.mark.asyncio
+async def test_url_audit_findings_show_page_address(tmp_path, capturer):
+    class FindingTest(RGAATest):
+        test_id = "1.1.1"
+        criterion_id = "1.1"
+
+        async def run(self, context, services=None):
+            findings = [
+                Finding(element="img", message="a", file="index.html", line=3),
+                Finding(element="img", message="b", file="fichiers-importes/notes.txt"),
+            ]
+            return Result(self.test_id, self.criterion_id, TestStatus.FAIL, "ko", findings=findings)
+
+    orchestrator = AuditOrchestrator(
+        workspace_root=tmp_path / "workspace",
+        registry_factory=lambda: Registry([FindingTest()]),
+        services_factory=AuditServices,
+        url_capturer=capturer,
+    )
+    outcome = await orchestrator.run(AuditRequest(url="exemple.fr/a-propos.html", themes=frozenset({1})))
+
+    findings = outcome.result.criteria[0].tests[0].findings
+    assert [(f.file, f.line) for f in findings] == [
+        ("https://exemple.fr/", 3),
+        ("fichiers-importes/notes.txt", None),
+    ]
 
 
 @pytest.mark.asyncio

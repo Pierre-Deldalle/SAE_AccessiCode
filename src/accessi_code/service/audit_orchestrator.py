@@ -115,6 +115,21 @@ AiCheck = Callable[[], Awaitable[bool]]
 DEFAULT_URL_CAPTURER = UrlCapturer()
 
 
+def _show_page_urls(result: AuditResult, page_urls: dict[str, str]) -> None:
+    """
+    Audit d'un lien : les observations désignent la page par son adresse
+    d'origine (« https://exemple.fr/contact/ ») plutôt que par le chemin de sa
+    copie dans l'audit (« contact/index.html »).
+    """
+    if not page_urls:
+        return
+    for criterion in result.criteria:
+        for test in criterion.tests:
+            for finding in test.findings:
+                if finding.file in page_urls:
+                    finding.file = page_urls[finding.file]
+
+
 def _valid_url(url: str) -> bool:
     try:
         normalize_url(url)
@@ -378,6 +393,7 @@ class AuditOrchestrator:
             )
 
         result = await AuditService(registry=registry, services=services).audit(context, on_test_done)
+        _show_page_urls(result, context.page_urls)
 
         # 4. Synthèse puis enregistrement des durées mesurées.
         await report(AuditStep.SYNTHESIS, done=total, remaining=0.0)
