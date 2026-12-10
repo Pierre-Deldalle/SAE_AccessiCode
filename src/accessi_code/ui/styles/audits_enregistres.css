@@ -1,0 +1,281 @@
+/* =========================================
+   AUDITS ENREGISTRÉS
+   - page de résultats : bouton et fenêtre d'enregistrement ;
+   - page de préparation : bouton en haut à droite et menu latéral.
+   ========================================= */
+
+
+/* -----------------------------------------
+   Page de résultats : bouton « Enregistrer l'audit »
+   ----------------------------------------- */
+
+#resultats-header {
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+#resultats-save-button {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 170px !important;
+}
+
+#resultats-save-status {
+    width: min(100%, 1100px) !important;
+    margin: 0 auto 14px !important;
+    padding: 12px 16px !important;
+
+    background: #ecfdf3 !important;
+    border: 1px solid #86d9a5 !important;
+    border-radius: 6px !important;
+}
+
+#resultats-save-status p {
+    margin: 0 !important;
+    color: #14532d !important;
+    font-family: var(--font-body) !important;
+    font-size: 14px !important;
+}
+
+
+/* -----------------------------------------
+   Fenêtre d'enregistrement (même aspect que la confirmation de retour)
+   ----------------------------------------- */
+
+#save-audit-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 20px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background-color: rgb(23 33 43 / 52%) !important;
+    overflow-y: auto !important;
+}
+
+#save-audit-dialog {
+    box-sizing: border-box !important;
+
+    flex: 0 0 auto !important;
+    align-self: center !important;
+
+    width: min(100%, 480px) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 40px) !important;
+
+    margin: auto !important;
+    padding: 28px 30px !important;
+    gap: 16px !important;
+
+    overflow-y: auto !important;
+
+    background: #ffffff !important;
+    border: 1px solid #e1e5e9 !important;
+    border-radius: 8px !important;
+
+    box-shadow: 0 12px 40px rgb(0 0 0 / 14%) !important;
+}
+
+#save-audit-dialog > * {
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+#save-audit-title h2,
+#saved-audits-title h2 {
+    margin: 0 !important;
+
+    font-family: var(--font-title) !important;
+    font-size: 21px !important;
+    font-weight: 600 !important;
+
+    color: #17212b !important;
+}
+
+#save-audit-warning,
+#save-audit-error,
+#saved-audits-message {
+    padding: 10px 14px !important;
+    border-radius: 6px !important;
+}
+
+#save-audit-warning {
+    background: #fff8db !important;
+    border: 1px solid #e6c200 !important;
+}
+
+#save-audit-error {
+    background: #fdecec !important;
+    border: 1px solid #e99a9a !important;
+}
+
+#save-audit-warning p,
+#save-audit-error p,
+#saved-audits-message p {
+    margin: 0 !important;
+    color: #17212b !important;
+    font-family: var(--font-body) !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+#save-audit-actions {
+    justify-content: flex-end !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+}
+
+#save-audit-actions button,
+#saved-audits-actions button,
+#saved-audits-close {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    min-width: 110px !important;
+}
+
+
+/* -----------------------------------------
+   Page de préparation : bouton en haut à droite
+   ----------------------------------------- */
+
+#saved-audits-button {
+    position: absolute !important;
+    top: 24px !important;
+    right: 28px !important;
+    z-index: 10;
+
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+
+/* -----------------------------------------
+   Menu latéral à droite
+   ----------------------------------------- */
+
+#saved-audits-drawer {
+    box-sizing: border-box !important;
+
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 9998 !important;
+
+    width: min(100vw, 420px) !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    gap: 14px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+
+    overflow-y: auto !important;
+
+    background: #ffffff !important;
+    border-left: 1px solid #e1e5e9 !important;
+    box-shadow: -12px 0 40px rgb(0 0 0 / 14%) !important;
+}
+
+#saved-audits-drawer > * {
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+#saved-audits-header {
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+}
+
+#saved-audits-close {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+}
+
+#saved-audits-folder p,
+#saved-audits-empty p {
+    margin: 0 !important;
+    color: #475569 !important;
+    font-family: var(--font-body) !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    word-break: break-all;
+}
+
+#saved-audits-empty p {
+    font-size: 14px !important;
+    word-break: normal;
+}
+
+/* Une ligne par audit. */
+#saved-audits-list .wrap {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+}
+
+#saved-audits-list label {
+    font-family: var(--font-body) !important;
+    font-size: 14px !important;
+}
+
+#saved-audits-actions {
+    gap: 10px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid #e1e5e9 !important;
+}
+
+#saved-audits-edit-actions {
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+}
+
+#saved-audits-message {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+#saved-audits-delete-confirm {
+    padding: 12px !important;
+    gap: 10px !important;
+    background: #fdecec !important;
+    border: 1px solid #e99a9a !important;
+    border-radius: 6px !important;
+}
+
+@media (max-width: 600px) {
+    #saved-audits-button {
+        top: 16px !important;
+        right: 16px !important;
+    }
+
+    #save-audit-dialog {
+        padding: 22px 20px !important;
+    }
+}
+
+
+
+/* Date d'enregistrement : affichée, non modifiable. */
+#save-audit-date p,
+#saved-audits-date p {
+    margin: 0 !important;
+    color: #475569 !important;
+    font-family: var(--font-body) !important;
+    font-size: 14px !important;
+}
