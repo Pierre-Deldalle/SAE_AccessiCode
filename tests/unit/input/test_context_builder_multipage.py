@@ -18,3 +18,28 @@ def test_builder_populates_page_doms_and_1132(tmp_path: Path, run_rgaa):
     result = run_rgaa(Test1132(), context, text_services(relevance_answer=relevance(True)))
     assert result.status == Status.PASS
     assert result.metadata["pages_analyzed"] == 2
+
+
+def test_builder_main_html_overrides_index(tmp_path: Path):
+    site = tmp_path / "site"
+    (site / "contact").mkdir(parents=True)
+    home = site / "index.html"
+    contact = site / "contact" / "index.html"
+    home.write_text("<title>Accueil</title>", encoding="utf-8")
+    contact.write_text("<title>Contact</title>", encoding="utf-8")
+
+    context = AuditContextBuilder(tmp_path / "workspace").build([home, contact], site, main_html=contact)
+
+    assert context.html_path.relative_to(context.workspace_path / "source").as_posix() == "contact/index.html"
+    assert context.dom.title.string == "Contact"
+    assert set(context.page_doms) == {"index.html", "contact/index.html"}
+    assert context.page_doms["contact/index.html"] is context.dom
+
+
+def test_builder_unknown_main_html_falls_back_to_index(tmp_path: Path):
+    home = tmp_path / "index.html"
+    home.write_text("<title>Accueil</title>", encoding="utf-8")
+
+    context = AuditContextBuilder(tmp_path / "workspace").build([home], main_html=tmp_path / "absente.html")
+
+    assert context.html_path.name == "index.html"

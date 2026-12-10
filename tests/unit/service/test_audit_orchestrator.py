@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from accessi_code.input.url_capture import CapturedPage, SiteCapture, SiteCaptureError
 from accessi_code.models.result import TestResult as Result
 from accessi_code.models.result import TestStatus
 from accessi_code.rgaa.base import RGAATest
@@ -21,10 +22,14 @@ from accessi_code.service.audit_orchestrator import (
 )
 from accessi_code.service.audit_services import AuditServices
 
+# Contextes reçus par les tests factices, du plus ancien au plus récent.
+CONTEXTS: list = []
+
 
 def make_test(test_id: str, criterion_id: str, status=TestStatus.PASS, error: Exception | None = None):
     class FakeTest(RGAATest):
         async def run(self, context, services=None):
+            CONTEXTS.append(context)
             if error is not None:
                 raise error
             return Result(test_id=test_id, criterion_id=criterion_id, status=status, summary="ok")
@@ -51,12 +56,67 @@ def html_file(tmp_path: Path) -> Path:
     return path
 
 
+class FakeCapturer:
+    """Capture factice : un petit site de deux pages, sans navigateur ni réseau."""
+
+    def __init__(self) -> None:
+        self.site_calls: list[str] = []
+        self.screenshot_calls: list[str] = []
+        self.error: Exception | None = None
+
+    @property
+    def last_context(self):
+        return CONTEXTS[-1]
+
+    async def site(self, url: str, destination: Path) -> SiteCapture:
+        self.site_calls.append(url)
+        if self.error is not None:
+            raise self.error
+        root = destination / "site"
+        root.mkdir(parents=True)
+        home = root / "index.html"
+        home.write_text("<!DOCTYPE html><html lang='fr'><body><a href='a-propos.html'>À propos</a></body></html>")
+        about = root / "a-propos.html"
+        about.write_text("<!DOCTYPE html><html lang='fr'><body><a href='index.html'>Accueil</a></body></html>")
+        shot = destination / "captures" / "page-entiere.png"
+        shot.parent.mkdir()
+        shot.write_bytes(b"png")
+        return SiteCapture(
+            url="https://exemple.fr/a-propos.html",
+            root=root,
+            main_page=about,
+            pages=[
+                CapturedPage("https://exemple.fr/a-propos.html", "a-propos.html"),
+                CapturedPage("https://exemple.fr/", "index.html"),
+            ],
+            files=[home, about],
+            screenshots=[shot],
+            inventory_complete=False,
+        )
+
+    async def screenshots(self, url: str, destination: Path) -> list[Path]:
+        self.screenshot_calls.append(url)
+        if self.error is not None:
+            raise self.error
+        destination.mkdir(parents=True, exist_ok=True)
+        shot = destination / "premier-ecran.png"
+        shot.write_bytes(b"png")
+        return [shot]
+
+
 @pytest.fixture
-def orchestrator(tmp_path: Path) -> AuditOrchestrator:
+def capturer() -> FakeCapturer:
+    CONTEXTS.clear()
+    return FakeCapturer()
+
+
+@pytest.fixture
+def orchestrator(tmp_path: Path, capturer: FakeCapturer) -> AuditOrchestrator:
     return AuditOrchestrator(
         workspace_root=tmp_path / "workspace",
         registry_factory=registry_factory,
         services_factory=AuditServices,
+        url_capturer=capturer,
     )
 
 
@@ -142,15 +202,76 @@ async def test_missing_file_raises(orchestrator, tmp_path):
 
 
 @pytest.mark.asyncio
-async def test_url_only_is_refused(orchestrator):
-    with pytest.raises(AuditRequestError, match="URL"):
+async def test_url_only_is_captured_then_audited(orchestrator, capturer):
+    outcome = await orchestrator.run(AuditRequest(url="exemple.fr/a-propos.html", themes=frozenset({1})))
+
+    assert capturer.site_calls == ["exemple.fr/a-propos.html"]
+    assert [t.test_id for c in outcome.result.criteria for t in c.tests] == ["1.1.1"]
+    context = capturer.last_context
+    # Page saisie choisie comme page principale, même si index.html est aussi capturée.
+    assert context.html_path.name == "a-propos.html"
+    assert set(context.page_doms) == {"a-propos.html", "index.html"}
+    assert context.source_url == "https://exemple.fr/a-propos.html"
+    assert context.page_urls["index.html"] == "https://exemple.fr/"
+    assert [path.name for path in context.screenshots] == ["page-entiere.png"]
+    assert all(path.is_file() for path in context.screenshots)
+    assert context.site_inventory_complete is False
+    assert any("Page auditée : https://exemple.fr/a-propos.html" in notice for notice in outcome.notices)
+    # Le dossier temporaire de capture est supprimé.
+    assert not any((orchestrator.workspace_root / "telechargements").glob("*"))
+
+
+@pytest.mark.asyncio
+async def test_url_capture_error_is_shown_to_user(orchestrator, capturer):
+    capturer.error = SiteCaptureError("Adresse introuvable : vérifiez le lien saisi.")
+    with pytest.raises(AuditRequestError, match="Adresse introuvable"):
+        await orchestrator.run(AuditRequest(url="https://inconnu.invalid", themes=frozenset({1})))
+
+
+@pytest.mark.asyncio
+async def test_invalid_url_is_refused_before_capture(orchestrator, capturer):
+    with pytest.raises(AuditRequestError, match="http"):
+        await orchestrator.run(AuditRequest(url="ftp://exemple.fr", themes=frozenset({1})))
+    assert capturer.site_calls == []
+
+
+@pytest.mark.asyncio
+async def test_nothing_to_audit_raises(orchestrator):
+    with pytest.raises(AuditRequestError, match="lien"):
+        await orchestrator.run(AuditRequest(themes=frozenset({1})))
+
+
+@pytest.mark.asyncio
+async def test_url_without_capturer_is_refused(tmp_path):
+    orchestrator = AuditOrchestrator(
+        workspace_root=tmp_path / "workspace",
+        registry_factory=registry_factory,
+        services_factory=AuditServices,
+        url_capturer=None,
+    )
+    with pytest.raises(AuditRequestError, match="lien n'est pas disponible"):
         await orchestrator.run(AuditRequest(url="https://exemple.fr", themes=frozenset({1})))
 
 
 @pytest.mark.asyncio
-async def test_url_with_html_is_ignored_with_notice(orchestrator, html_file):
+async def test_files_are_audited_first_and_url_gives_screenshots(orchestrator, capturer, html_file):
     outcome = await orchestrator.run(AuditRequest(files=(html_file,), url="https://exemple.fr", themes=frozenset({1})))
-    assert any("URL" in notice for notice in outcome.notices)
+
+    assert capturer.site_calls == []
+    assert capturer.screenshot_calls == ["https://exemple.fr"]
+    context = capturer.last_context
+    assert context.html_path.name == "page.html"
+    assert [path.name for path in context.screenshots] == ["premier-ecran.png"]
+    assert any("captures d'écran" in notice for notice in outcome.notices)
+
+
+@pytest.mark.asyncio
+async def test_screenshot_failure_does_not_stop_file_audit(orchestrator, capturer, html_file):
+    capturer.error = SiteCaptureError("Le site ne répond pas.")
+    outcome = await orchestrator.run(AuditRequest(files=(html_file,), url="https://exemple.fr", themes=frozenset({1})))
+
+    assert outcome.result.criteria
+    assert any("Le site ne répond pas." in notice for notice in outcome.notices)
 
 
 @pytest.mark.asyncio
@@ -387,3 +508,15 @@ async def test_browser_evidence_failure_is_reported(tmp_path, html_file):
     outcome = await orchestrator.run(AuditRequest(files=(html_file,), themes=frozenset({3})))
 
     assert any("aucun navigateur" in notice for notice in outcome.notices)
+
+
+@pytest.mark.asyncio
+async def test_progress_announces_site_capture_only_for_url_audit(orchestrator, html_file):
+    by_url: list = []
+    await orchestrator.run(AuditRequest(url="exemple.fr", themes=frozenset({1})), on_progress=by_url.append)
+    assert by_url and all(progress.site_url == "https://exemple.fr/" for progress in by_url)
+
+    by_files: list = []
+    request = AuditRequest(files=(html_file,), url="exemple.fr", themes=frozenset({1}))
+    await orchestrator.run(request, on_progress=by_files.append)
+    assert by_files and all(progress.site_url is None for progress in by_files)

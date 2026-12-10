@@ -187,3 +187,13 @@ def test_advance_clock_never_goes_below_the_tests_not_started():
     assert later.remaining_seconds == 30  # le test en cours dure plus que prévu
     assert later.tokens_used == 800
     assert advance_clock(progress, 1, tokens_used=10).tokens_used == 50  # jamais en baisse
+
+
+def test_site_capture_is_announced_during_preparation():
+    html = render_progress(AuditProgress(AuditStep.PREPARATION, total_tests=4, site_url="https://exemple.fr/"))
+    assert "Capture du site" in html
+    assert "Capture du site en cours : ouverture de https://exemple.fr/" in html
+    assert "Préparation des documents" not in html
+
+    files = render_progress(AuditProgress(AuditStep.PREPARATION, total_tests=4))
+    assert "Préparation des documents" in files and "Capture du site" not in files

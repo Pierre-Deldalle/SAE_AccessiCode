@@ -56,6 +56,8 @@ class AuditProgress:
     enrichment_needed: bool = True
     # False si le serveur d'IA ne répond pas ; None tant que ce n'est pas vérifié.
     ai_available: bool | None = None
+    # Adresse du site capturé par le navigateur pendant la préparation (audit à partir d'un lien seul).
+    site_url: str | None = None
 
     @property
     def percent(self) -> int | None:
