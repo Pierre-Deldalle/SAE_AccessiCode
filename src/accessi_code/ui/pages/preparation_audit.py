@@ -122,7 +122,7 @@ def build_preparation_audit_page():
             # Message affiché si l'audit ne peut pas être lancé.
             audit_error = gr.Markdown("", visible=False, elem_id="audit-error-message")
 
-        help_button = create_button("?", elem_id="help-button")
+        help_button = create_button("?", variant="primary", elem_id="help-button")
 
     select_all_button.click(
         fn=select_all_themes,

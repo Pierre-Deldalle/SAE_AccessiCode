@@ -347,25 +347,6 @@
     flex: 0 0 auto !important;
     width: auto !important;
     min-width: 150px !important;
-
-    padding: 10px 16px !important;
-
-    background: #ffffff !important;
-    color: #0153c6 !important;
-
-    border: 1px solid #0153c6 !important;
-    border-radius: 6px !important;
-
-    font-family: var(--font-body) !important;
-    font-size: 14px !important;
-    font-weight: 600 !important;
-
-    box-shadow: none !important;
-    cursor: pointer !important;
-}
-
-#resultats-home-button:hover {
-    background: #edf4fc !important;
 }
 
 
@@ -440,31 +421,6 @@
     flex: 0 1 auto !important;
     width: auto !important;
     min-width: 125px !important;
-
-    padding: 10px 16px !important;
-
-    border-radius: 6px !important;
-    font-family: var(--font-body) !important;
-    font-size: 14px !important;
-    font-weight: 600 !important;
-
-    box-shadow: none !important;
-}
-
-#resultats-cancel-button {
-    color: #17212b !important;
-    background: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
-}
-
-#resultats-confirm-button {
-    color: #ffffff !important;
-    background: #0153c6 !important;
-    border: 1px solid #0153c6 !important;
-}
-
-#resultats-confirm-button:hover {
-    background: #003f99 !important;
 }
 
 @media (max-width: 600px) {

@@ -9,6 +9,7 @@ import gradio as gr
 
 from accessi_code.rgaa.themes import RGAA_THEMES
 from accessi_code.service.theme_summary import ThemeSummary
+from accessi_code.ui.components.bouton_component import create_button
 from accessi_code.ui.results_view import (
     DEFAULT_THEME_DETAIL,
     LEGEND_TEXT,
@@ -69,7 +70,7 @@ def build_resultats_page():
         elem_classes=["page-container"],
     ) as resultats_page:
         with gr.Row(elem_id="resultats-header", equal_height=False):
-            home_button = gr.Button(
+            home_button = create_button(
                 "← Nouvel audit",
                 variant="secondary",
                 elem_id="resultats-home-button",
@@ -132,12 +133,12 @@ def build_resultats_page():
                     elem_id="resultats-confirmation-message",
                 )
                 with gr.Row(elem_id="resultats-confirmation-actions"):
-                    cancel_button = gr.Button(
+                    cancel_button = create_button(
                         "Annuler",
                         variant="secondary",
                         elem_id="resultats-cancel-button",
                     )
-                    confirm_button = gr.Button(
+                    confirm_button = create_button(
                         "Confirmer le retour",
                         variant="primary",
                         elem_id="resultats-confirm-button",
