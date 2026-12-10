@@ -246,6 +246,21 @@ class SensoryAnalysis:
     suggestion: str | None = None
 
 
+@dataclass
+class ScreenshotObservation:
+    """
+    Information repérée par le VLM sur une partie de la capture d'écran, qui
+    semble donnée uniquement par une caractéristique sensorielle.
+
+    visible_text :
+        Texte affiché au plus près, recopié tel quel, pour retrouver l'élément dans le code.
+    """
+
+    description: str
+    visible_text: str = ""
+    confidence: AIConfidence = "low"
+
+
 # ----------------------------------------------------------------------
 # Structuration (titres, listes, citations non balisés)
 # ----------------------------------------------------------------------
