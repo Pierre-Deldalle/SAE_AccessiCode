@@ -11,7 +11,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "carte_riviere"
@@ -29,7 +30,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "sceau_artisan"
@@ -47,7 +49,8 @@
     },
     "expected": {
       "is_detailed_description": false,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "goeland_decor"
@@ -65,7 +68,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "borne_pictogramme"
@@ -83,7 +87,17 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "fermé aujourd hui"
+          ]
+        ],
+        "forbidden": [
+          "ouvert aujourd hui"
+        ]
+      }
     },
     "metadata": {
       "category": "badge_jour"
@@ -101,7 +115,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "grille_horaire"
@@ -119,7 +134,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "fragment_pixel"
@@ -156,7 +172,31 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "formulaires"
+          ],
+          [
+            "accueil"
+          ],
+          [
+            "photos"
+          ],
+          [
+            "validation"
+          ],
+          [
+            "pièces signées",
+            "documents signés"
+          ],
+          [
+            "archive sécurisée",
+            "archives sécurisées"
+          ]
+        ]
+      }
     },
     "metadata": {
       "category": "omission_importante",
@@ -175,7 +215,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "faits_visuels_partiels",
@@ -194,7 +235,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "description_fidele",
@@ -213,7 +255,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "description_fidele",
@@ -232,7 +275,8 @@
     },
     "expected": {
       "is_detailed_description": false,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "intitule_court",
@@ -251,7 +295,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",
@@ -270,7 +315,8 @@
     },
     "expected": {
       "is_detailed_description": false,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",
@@ -346,7 +392,8 @@
     },
     "expected": {
       "is_detailed_description": null,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "texte_candidat_incomplet",
@@ -365,7 +412,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "faits_visuels_partiels",
@@ -384,7 +432,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "description_fidele",
@@ -403,7 +452,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "description_fidele",
@@ -422,7 +472,8 @@
     },
     "expected": {
       "is_detailed_description": null,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "texte_candidat_incomplet",
@@ -441,7 +492,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",
@@ -460,7 +512,8 @@
     },
     "expected": {
       "is_detailed_description": false,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",

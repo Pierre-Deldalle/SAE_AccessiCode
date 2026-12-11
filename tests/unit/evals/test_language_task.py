@@ -37,7 +37,7 @@ async def test_language_task_uses_the_production_prompt_and_grades_the_verdict()
     )
     assert result.status is EvalStatus.CORRECT
     assert result.decision_score == 100
-    assert result.actual == response
+    assert result.actual == {**response, "suggestion": None}
 
 
 @pytest.mark.asyncio

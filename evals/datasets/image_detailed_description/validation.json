@@ -11,7 +11,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "seuil_inondation"
@@ -29,7 +30,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "ruban_cycle"
@@ -47,7 +49,8 @@
     },
     "expected": {
       "is_detailed_description": false,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "horloge"
@@ -65,7 +68,26 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "deux fissures",
+            "2 fissures"
+          ],
+          [
+            "étoile"
+          ],
+          [
+            "noeud sombre",
+            "nœud sombre"
+          ]
+        ],
+        "forbidden": [
+          "sans fissure",
+          "lisse et homogène"
+        ]
+      }
     },
     "metadata": {
       "category": "photo_produit"
@@ -83,7 +105,17 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "ne pas plier"
+          ]
+        ],
+        "forbidden": [
+          "ne pas ranger"
+        ]
+      }
     },
     "metadata": {
       "category": "etiquette_lisible"
@@ -101,7 +133,8 @@
     },
     "expected": {
       "is_detailed_description": false,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "rectangle_recadre"
@@ -119,7 +152,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "trames_archive"
@@ -137,7 +171,8 @@
     },
     "expected": {
       "is_detailed_description": false,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "intitule_court",
@@ -194,7 +229,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "faits_visuels_partiels",
@@ -213,7 +249,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "description_fidele",
@@ -232,7 +269,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "description_fidele",
@@ -251,7 +289,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",
@@ -270,7 +309,8 @@
     },
     "expected": {
       "is_detailed_description": false,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",
@@ -308,7 +348,8 @@
     },
     "expected": {
       "is_detailed_description": false,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "intitule_court",
@@ -346,7 +387,8 @@
     },
     "expected": {
       "is_detailed_description": null,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "texte_candidat_incomplet",
@@ -384,7 +426,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "faits_visuels_partiels",
@@ -403,7 +446,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "description_fidele",
@@ -422,7 +466,8 @@
     },
     "expected": {
       "is_detailed_description": null,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "texte_candidat_incomplet",
@@ -441,7 +486,8 @@
     },
     "expected": {
       "is_detailed_description": true,
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",
@@ -460,7 +506,8 @@
     },
     "expected": {
       "is_detailed_description": false,
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",

@@ -6,7 +6,8 @@
       "content": "La piscine ferme à dix-neuf heures. Les enfants de moins de huit ans doivent rester avec un adulte dans le bassin."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -19,7 +20,8 @@
       "content": "You can collect your parcel from the station kiosk. Bring the confirmation message and a form of identification."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -32,7 +34,8 @@
       "content": "La biblioteca del barrio abre los sábados por la mañana. Puedes devolver los libros en el buzón de la entrada."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -45,7 +48,8 @@
       "content": "Die Anmeldung zum Schwimmkurs beginnt am Montag. Bitte halten Sie die Mitgliedsnummer Ihres Kindes bereit."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -58,7 +62,8 @@
       "content": "La fermata dell'autobus è stata spostata davanti alla farmacia. Controlla gli orari prima di partire."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -71,7 +76,8 @@
       "content": "A consulta pode ser remarcada pelo telefone. Guarde o comprovante com o horário do novo atendimento."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -84,7 +90,8 @@
       "content": "De fietsenstalling bij het station sluit om middernacht. Bewaar het kaartje totdat u uw fiets weer ophaalt."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -97,7 +104,8 @@
       "content": "تفتح الحديقة أبوابها عند شروق الشمس. يُرجى إبقاء الممرات خالية وعدم إطعام الطيور قرب البحيرة."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -110,7 +118,8 @@
       "content": "市役所では出生届を受け付けています。窓口に来る前に、必要な書類を案内ページでご確認ください。"
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -123,7 +132,8 @@
       "content": "图书馆二楼的阅览室正在维修。需要安静学习的读者可以使用一楼靠窗的座位。"
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -136,7 +146,8 @@
       "content": "Справку можно получить в районном отделении. Подайте заявление заранее, чтобы вам назначили время приёма."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -149,7 +160,8 @@
       "content": "Les travaux commenceront lundi dans le rang Saint-Louis. Le chemin sera accessible aux résidents pendant toute la durée du chantier."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "regional_tag"
@@ -162,7 +174,8 @@
       "content": "The lift is out of service until Tuesday. A member of staff can show you the step-free entrance from the courtyard."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "regional_tag"
@@ -175,7 +188,8 @@
       "content": "A sala de vacinação fica ao lado da recepção. Leve a caderneta da criança e informe se ela estiver tomando algum medicamento."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "regional_tag"
@@ -188,7 +202,8 @@
       "content": "El trámite se realiza en la ventanilla del primer piso. Si falta algún requisito, podrás entregar la documentación en otra cita."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "regional_tag"
@@ -201,7 +216,8 @@
       "content": "Le dossier de candidature doit être signé avant son envoi. Le service scolarité avertira chaque candidat par courriel. Contact support in English."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "secondary_passage"
@@ -214,7 +230,8 @@
       "content": "Der Wanderweg ist nach dem Sturm teilweise gesperrt. Folgen Sie ab der Brücke den gelben Schildern bis zum Aussichtspunkt. Please stay on the trail."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "secondary_passage"
@@ -227,7 +244,8 @@
       "content": "The museum has large-print maps by the entrance. Ask the attendant for a copy before you visit the upstairs galleries. Entrée gratuite le dimanche."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "secondary_passage"
@@ -240,7 +258,8 @@
       "content": "Après le briefing, l’équipe déposera le fichier sur le drive commun. Le responsable devra confirmer les changements avant la réunion."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "loans_and_names"
@@ -253,7 +272,8 @@
       "content": "Netflix y Prime Video están disponibles en los televisores del hotel. Consulta en recepción cómo cerrar tu cuenta antes de salir."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "loans_and_names"
@@ -266,7 +286,10 @@
       "content": "La cantine propose un repas végétarien le jeudi. Les familles doivent signaler une allergie avant le premier repas."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "code": "fr"
+      }
     },
     "metadata": {
       "category": "mismatch"
@@ -279,7 +302,10 @@
       "content": "Your receipt includes the reference needed for a refund. Enter that reference on the returns form before sending the item."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "code": "en"
+      }
     },
     "metadata": {
       "category": "mismatch"
@@ -292,7 +318,10 @@
       "content": "Für den Einlass zum Konzert brauchen Sie Ihre Eintrittskarte. Die Abendkasse befindet sich neben dem Haupteingang."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "code": "de"
+      }
     },
     "metadata": {
       "category": "mismatch"
@@ -461,7 +490,8 @@
       "content": "404 / 403 / 500 — #A27 — 09:30 — +33 0 00 00 00 00"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "nonlinguistic"
@@ -474,7 +504,8 @@
       "content": "720 × 480 · 60 Hz · 4K · HDMI · USB-C"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "nonlinguistic"
@@ -487,7 +518,8 @@
       "content": "{ \"ok\": true, \"id\": 42 } → C:\\tmp\\app\\v2"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "nonlinguistic"
@@ -500,7 +532,8 @@
       "content": "Picasso · Miró · Kandinsky · Chicago · Osaka"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "proper_names"
@@ -513,7 +546,8 @@
       "content": "Carrefour, Aldi, Lidl, Tesco"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "proper_names"
@@ -526,7 +560,8 @@
       "content": "Zara · IKEA · Sony · LG"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "proper_names"
@@ -539,7 +574,8 @@
       "content": "Menu"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "short_ambiguous"
@@ -552,7 +588,8 @@
       "content": "OK"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "short_ambiguous"
@@ -565,7 +602,8 @@
       "content": "No"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "short_ambiguous"
@@ -578,7 +616,8 @@
       "content": "Wi-Fi / SMS / FAQ"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "short_ambiguous"
@@ -591,7 +630,8 @@
       "content": "L’entrée de la gare est accessible par la rampe à droite, près du point d’information. The station entrance is reached by the ramp to the right, beside the information desk."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "balanced_bilingual"
@@ -604,7 +644,8 @@
       "content": "You will receive a confirmation by email after submitting the form. Recibirás un correo de confirmación después de enviar el formulario."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "balanced_bilingual"
@@ -617,7 +658,8 @@
       "content": "Der Eingang zum Saal befindet sich im Erdgeschoss. L’ingresso della sala si trova al piano terra."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "balanced_bilingual"
@@ -630,7 +672,8 @@
       "content": "如需取消预约，请在周五之前联系服务中心。 Réservation à annuler ? Contactez le centre de services avant vendredi."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "balanced_bilingual"
@@ -643,7 +686,8 @@
       "content": "npm install @org/ui && npx vite --host 127.0.0.1"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "technical_only"

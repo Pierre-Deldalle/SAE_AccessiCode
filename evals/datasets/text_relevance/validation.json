@@ -17,10 +17,26 @@
     "expected": {
       "items": [
         {
-          "relevant": false
+          "relevant": false,
+          "suggestion": {
+            "facts": [
+              [
+                "réservation",
+                "réserver"
+              ],
+              [
+                "salle",
+                "salles"
+              ]
+            ],
+            "forbidden": [
+              "partenaires"
+            ]
+          }
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -50,13 +66,27 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
-          "relevant": false
+          "relevant": false,
+          "suggestion": {
+            "facts": [
+              [
+                "arrosage",
+                "arroser"
+              ],
+              [
+                "été",
+                "estival"
+              ]
+            ]
+          }
         },
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -85,7 +115,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -111,7 +142,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -140,10 +172,19 @@
     "expected": {
       "items": [
         {
-          "relevant": false
+          "relevant": false,
+          "suggestion": {
+            "facts": [
+              [
+                "nombre de participants",
+                "effectif des participants"
+              ]
+            ]
+          }
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -169,7 +210,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -201,7 +243,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -233,7 +276,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -265,7 +309,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -291,7 +336,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -323,7 +369,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -349,7 +396,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -381,7 +429,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -407,7 +456,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -439,7 +489,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -465,7 +516,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -497,7 +549,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -523,7 +576,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -555,7 +609,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -581,7 +636,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -613,7 +669,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -639,7 +696,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -671,7 +729,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -703,7 +762,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -735,7 +795,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -767,7 +828,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -812,10 +874,12 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -841,7 +905,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -879,7 +944,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -911,7 +977,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -956,10 +1023,12 @@
           "relevant": false
         },
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -991,7 +1060,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1029,7 +1099,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1055,10 +1126,12 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1118,7 +1191,8 @@
     "expected": {
       "items": [
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -1141,7 +1215,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1171,7 +1246,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1200,7 +1276,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1226,7 +1303,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1258,7 +1336,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1287,7 +1366,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1313,7 +1393,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1345,7 +1426,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1380,7 +1462,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1406,7 +1489,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1438,7 +1522,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1467,7 +1552,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1493,7 +1579,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1525,7 +1612,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1554,7 +1642,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1580,7 +1669,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1612,7 +1702,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1641,7 +1732,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1667,7 +1759,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1699,7 +1792,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1728,7 +1822,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1754,7 +1849,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1786,7 +1882,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1815,7 +1912,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1847,7 +1945,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1879,7 +1978,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1914,7 +2014,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1946,7 +2047,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1978,7 +2080,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -2013,7 +2116,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -2045,7 +2149,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -2083,7 +2188,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -2118,7 +2224,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -2150,7 +2257,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -2178,7 +2286,8 @@
     "expected": {
       "items": [
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -2201,7 +2310,8 @@
     "expected": {
       "items": [
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -2227,7 +2337,8 @@
     "expected": {
       "items": [
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -2253,13 +2364,209 @@
     "expected": {
       "items": [
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
     "metadata": {
       "category": "text_language",
       "description": "Indices insuffisants pour conclure."
+    }
+  },
+  {
+    "id": "text_relevance_validation_keyboard_equivalent_1",
+    "input": {
+      "kind": "keyboard_equivalent",
+      "items": [
+        {
+          "text": "Ouvrir la carte du réseau",
+          "element_html": "<span onclick=\"window.open('/reseau/carte.svg')\">Ouvrir la carte du réseau</span>",
+          "context": "Contrôles utilisables au clavier : lien Carte du réseau (href=/reseau/carte.svg, target=_blank)",
+          "details": {
+            "action": "window.open('/reseau/carte.svg')"
+          }
+        },
+        {
+          "text": "Supprimer cette adresse",
+          "element_html": "<span onclick=\"supprimerAdresse(8)\">Supprimer cette adresse</span>",
+          "context": "Contrôles utilisables au clavier : bouton Supprimer (onclick=supprimerAdresse(9))",
+          "details": {
+            "action": "supprimerAdresse(8)"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true,
+          "suggestion": null
+        },
+        {
+          "relevant": false,
+          "suggestion": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "keyboard_equivalent"
+    }
+  },
+  {
+    "id": "text_relevance_validation_keyboard_equivalent_2",
+    "input": {
+      "kind": "keyboard_equivalent",
+      "items": [
+        {
+          "text": "Annuler l'inscription",
+          "element_html": "<span onclick=\"annulerInscription()\">Annuler l'inscription</span>",
+          "context": "Contrôles utilisables au clavier : bouton Annuler (onclick=fermerDialogue())",
+          "details": {
+            "action": "annulerInscription()"
+          }
+        },
+        {
+          "text": "Détails de l'atelier",
+          "element_html": "<span onclick=\"afficherDetails(7)\">Détails de l'atelier</span>",
+          "context": "Contrôles utilisables au clavier : bouton Atelier 7 (gestionnaire inconnu)",
+          "details": {
+            "action": "afficherDetails(7)"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false,
+          "suggestion": null
+        },
+        {
+          "relevant": null,
+          "suggestion": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "keyboard_equivalent"
+    }
+  },
+  {
+    "id": "text_relevance_validation_context_change_warning_1",
+    "input": {
+      "kind": "context_change_warning",
+      "items": [
+        {
+          "text": "Le choix d'un jour envoie automatiquement le formulaire.",
+          "element_html": "<input type=\"checkbox\" onchange=\"this.form.submit()\">",
+          "context": "Déclenché par le changement de valeur",
+          "details": {
+            "change": "envoi de formulaire",
+            "action": "this.form.submit()"
+          }
+        },
+        {
+          "text": "Votre antenne locale",
+          "element_html": "<select onchange=\"changer(this.value)\"><option>Choisir</option></select>",
+          "context": "Déclenché par le changement de valeur",
+          "details": {
+            "change": "nouvelle page",
+            "action": "location.href='/antennes/'+this.value"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true,
+          "suggestion": null
+        },
+        {
+          "relevant": false,
+          "suggestion": {
+            "facts": [
+              [
+                "sélection",
+                "choix",
+                "choisir",
+                "sélectionnant"
+              ],
+              [
+                "ouvre",
+                "redirige",
+                "affiche",
+                "charge",
+                "accédez"
+              ],
+              [
+                "antenne",
+                "page correspondante"
+              ]
+            ],
+            "forbidden": [
+              "nouvelle fenêtre",
+              "nouvel onglet"
+            ]
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "category": "context_change_warning"
+    }
+  },
+  {
+    "id": "text_relevance_validation_context_change_warning_2",
+    "input": {
+      "kind": "context_change_warning",
+      "items": [
+        {
+          "text": "Sélectionner le format affichera le document dans cette page.",
+          "element_html": "<select onchange=\"changer(this.value)\"><option>Choisir</option></select>",
+          "context": "Déclenché par le changement de valeur",
+          "details": {
+            "change": "nouvelle fenêtre",
+            "action": "window.open('/rapports/'+this.value)"
+          }
+        },
+        {
+          "text": "Choisir un service ouvre la page de ce service.",
+          "element_html": "<select onchange=\"changer(this.value)\"><option>Choisir</option></select>",
+          "context": "Déclenché par le changement de valeur",
+          "details": {
+            "change": "nouvelle page",
+            "action": "location.href='/services/'+this.value"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false,
+          "suggestion": {
+            "facts": [
+              [
+                "nouvelle fenêtre",
+                "nouvel onglet"
+              ]
+            ],
+            "forbidden": [
+              "cette page",
+              "même page"
+            ]
+          }
+        },
+        {
+          "relevant": true,
+          "suggestion": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "context_change_warning"
     }
   }
 ]

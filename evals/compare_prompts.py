@@ -83,6 +83,15 @@ def print_comparison(
     )
 
     print(f"Critical errors : {comparison.baseline_critical_errors} → {comparison.candidate_critical_errors}")
+    if comparison.baseline_suggestion_counts or comparison.candidate_suggestion_counts:
+        print(f"Suggestions : {comparison.baseline_suggestion_counts} → {comparison.candidate_suggestion_counts}")
+        for label, changes in (
+            ("Suggestions améliorées", comparison.suggestion_improvements),
+            ("Suggestions dégradées", comparison.suggestion_regressions),
+        ):
+            print(f"{label} : {sum(map(len, changes.values()))}")
+            for case_id, indices in changes.items():
+                print(f"  - {case_id}: éléments {', '.join(str(index + 1) for index in indices)}")
 
     print()
 

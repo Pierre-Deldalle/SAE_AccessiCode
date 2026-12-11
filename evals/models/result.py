@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
 
@@ -62,6 +62,7 @@ class EvalResult:
 
     uses_ternary_decision: bool = True
     critical_error: bool = False
+    suggestion_grades: dict[int, str] = field(default_factory=dict)
 
     @property
     def is_critical(self) -> bool:

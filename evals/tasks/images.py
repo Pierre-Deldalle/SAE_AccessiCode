@@ -215,7 +215,9 @@ def build_image_tasks(services: AuditServices) -> list[EvalTask]:
             DETAILED_DESCRIPTION_PROMPT,
             "Distinguer une description détaillée d’un intitulé court et juger sa fidélité.",
             "Un objet JSON avec is_detailed_description et relevant (true, false ou null), explanation, "
-            "missing_information, contradictions, uncertainties et confidence.",
+            "missing_information, contradictions, uncertainties, confidence et suggestion. "
+            "Si relevant vaut false et la confiance est medium ou high, propose une description fidèle "
+            "aux faits observés quand ils suffisent. Sinon, retourne null dans suggestion.",
             "Identifie d’abord si le texte décrit réellement l’image. Pour une description détaillée, "
             "vérifie les informations essentielles et les contradictions avec les faits observés.",
             description,
@@ -239,7 +241,9 @@ def build_image_tasks(services: AuditServices) -> list[EvalTask]:
             ALTERNATIVE_RELEVANCE_PROMPT,
             "Juger la pertinence et la concision d’une alternative d’image ou de CAPTCHA.",
             "Un objet JSON avec relevant et concise (true, false ou null), explanation, "
-            "missing_information, uncertainties et confidence.",
+            "missing_information, uncertainties, confidence et suggestion. Si relevant ou concise vaut false "
+            "et la confiance est medium ou high, propose une alternative étayée ou retourne null si les "
+            "informations ne suffisent pas. Pour un CAPTCHA, ne révèle ni la réponse ni le code.",
             "Suit le mode injecté. Pour un CAPTCHA, évalue sa nature et sa fonction sans dévoiler la réponse. "
             "Évalue la concision indépendamment de la fidélité au contenu.",
             alternative,

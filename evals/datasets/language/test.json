@@ -6,7 +6,8 @@
       "content": "Les conteneurs pour le verre seront déplacés près du terrain de sport. Déposez les bouteilles entre huit heures et vingt heures pour limiter le bruit."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -19,7 +20,8 @@
       "content": "The community centre lends sewing machines by the hour. Please thread the machine before the session so the instructor can check it."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -32,7 +34,8 @@
       "content": "El sendero atraviesa una zona de cría durante la primavera. Mantén al perro atado y cierra las cancelas a tu paso."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -45,7 +48,8 @@
       "content": "Per ottenere un duplicato della chiave, consegna il modulo al custode. Ti avviserà quando potrai ritirarla nel suo ufficio."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -58,7 +62,8 @@
       "content": "Het loket voor gevonden voorwerpen zit achter de hoofdingang. Beschrijf wat u bent kwijtgeraakt en geef aan op welke dag u hier was."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -71,7 +76,8 @@
       "content": "У разі відключення води зверніться до диспетчера. Працівник повідомить, коли можна буде зайти до будинку."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -84,7 +90,8 @@
       "content": "बाज़ार में नए विक्रेताओं के लिए पंजीकरण सोमवार से शुरू होगा। आवेदन जमा करते समय पहचान पत्र की एक प्रति साथ लाएँ।"
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -97,7 +104,8 @@
       "content": "Keep your skates off the ice until the attendant opens the gate. Helmets are available to borrow at the change room."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "regional_tag"
@@ -110,7 +118,8 @@
       "content": "Am Samstag findet auf dem Dorfplatz ein Veloflohmarkt statt. Wer etwas verkaufen möchte, meldet sich vorher bei der Gemeinde."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "regional_tag"
@@ -123,7 +132,8 @@
       "content": "La oficina de turismo ofrece mapas para recorrer el casco antiguo a pie. Pide también la lista de fuentes de agua potable. Enjoy your visit."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "secondary_passage"
@@ -136,7 +146,10 @@
       "content": "The ticket machine accepts cards and coins. Pay before returning to your vehicle and keep the printed slip until you leave."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "code": "en"
+      }
     },
     "metadata": {
       "category": "mismatch"
@@ -149,7 +162,10 @@
       "content": "雨の日は屋上の遊び場を閉鎖します。お子さま連れの方は、一階の休憩室をご利用ください。"
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "code": "ja"
+      }
     },
     "metadata": {
       "category": "mismatch"
@@ -162,7 +178,10 @@
       "content": "A passagem para a ilha será vendida a bordo. Quem usa cadeira de rodas deve avisar a tripulação antes do embarque."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "code": "pt"
+      }
     },
     "metadata": {
       "category": "mismatch"
@@ -240,7 +259,8 @@
       "content": "€ 24,90 → ¥ 3950 · 18 % · ☑ · 2/3"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "nonlinguistic"
@@ -253,7 +273,8 @@
       "content": "Curie, Turing, Planck, Tesla"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "proper_names"
@@ -266,7 +287,8 @@
       "content": "Stop"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "short_ambiguous"
@@ -279,7 +301,8 @@
       "content": "Taxi / Bar"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "short_ambiguous"
@@ -292,7 +315,8 @@
       "content": "Please leave the pass in the envelope at the end of your visit. Veuillez laisser le laissez-passer dans l’enveloppe à la fin de votre visite."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "balanced_bilingual"
@@ -305,7 +329,8 @@
       "content": "Os trabalhos terão início às oito da manhã na sala de reuniões. El trabajo comenzará a las ocho de la mañana en la sala de reuniones."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "balanced_bilingual"
@@ -318,7 +343,8 @@
       "content": "SHA-256: 2cf24dba5fb0a30e · JWT · 0x7F · v3.2.1"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "technical_only"

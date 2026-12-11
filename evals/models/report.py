@@ -48,6 +48,7 @@ class EvalReport:
     integrity_issue_counts: dict[str, int] = field(default_factory=dict)
     decision_issue_counts: dict[str, int] = field(default_factory=dict)
     uses_ternary_decision: bool = True
+    suggestion_counts: dict[str, int] = field(default_factory=dict)
 
     @classmethod
     def from_results(
@@ -146,6 +147,7 @@ class EvalReport:
             integrity_issue_counts=dict(integrity_issue_counts),
             decision_issue_counts=dict(Counter(issue for result in results for issue in set(result.decision_issues))),
             uses_ternary_decision=bool(ternary_results),
+            suggestion_counts=dict(Counter(grade for result in results for grade in result.suggestion_grades.values())),
         )
 
     @staticmethod

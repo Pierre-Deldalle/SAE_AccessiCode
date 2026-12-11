@@ -72,7 +72,7 @@ class DecisionFieldsTask(AnalyzerTask):
         expected = []
         for entry in entries:
             if not isinstance(entry, dict) or not set(self.fields) <= entry.keys() <= set(
-                self.fields + self.text_fields
+                self.fields + self.text_fields + ("suggestion",)
             ):
                 raise ValueError(f"{case.id} : champs attendus {self.fields}.")
             for field in self.fields:
@@ -80,7 +80,7 @@ class DecisionFieldsTask(AnalyzerTask):
             for field in self.text_fields:
                 if field in entry and not isinstance(entry[field], str):
                     raise ValueError(f"{case.id} : expected.{field} doit être une chaîne.")
-            expected.append(entry)
+            expected.append({field: value for field, value in entry.items() if field != "suggestion"})
         return expected if self.batched else expected[0]
 
     def grade_response(self, expected: Any, actual: dict[str, Any]) -> EvalGrade:

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 
+from evals.graders.suggestion import grade_suggestions
 from evals.models.case import EvalCase
 from evals.models.result import (
     EvalResult,
@@ -85,6 +86,7 @@ class EvalRunner:
                 integrity_issues=grade.integrity_issues,
                 uses_ternary_decision=task.uses_ternary_decision,
                 critical_error=grade.critical_error,
+                suggestion_grades=grade_suggestions(case.expected, actual),
             )
 
         except asyncio.CancelledError:

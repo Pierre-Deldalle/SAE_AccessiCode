@@ -12,7 +12,9 @@ from evals.tasks.base import EvalTask
 SENSORY_FIELDS = ("conveys_information", "relies_only_on_sensory", "alternative_relevant")
 SENSORY_CONTRACT = (
     "conveys_information, relies_only_on_sensory et alternative_relevant (true, false ou null), "
-    "characteristics (liste), explanation, uncertainties (liste) et confidence (low, medium ou high)."
+    "characteristics (liste), explanation, uncertainties (liste) et confidence (low, medium ou high). "
+    "Si la règle injectée demande suggestion, conserve ce champ et ses conditions. "
+    "Propose uniquement une correction étayée par les informations fournies, sinon null."
 )
 BATCH_CONTRACT = (
     "Un objet JSON avec results, une liste contenant un objet avec le même id pour chaque entrée. Champs : "
@@ -53,7 +55,9 @@ def build_text_tasks(services: AuditServices) -> list[EvalTask]:
                 "text_relevance",
                 RELEVANCE_BATCH_PROMPT,
                 "Juger la pertinence de textes pour différents contrôles RGAA.",
-                BATCH_CONTRACT + "relevant (true, false ou null), explanation, problems, uncertainties, confidence.",
+                BATCH_CONTRACT + "relevant (true, false ou null), explanation, problems, uncertainties, confidence. "
+                "Conserve les variables de suggestion injectées. Quand le mode demande suggestion, propose "
+                "la correction demandée à partir des informations fournies, ou null.",
                 "Applique la règle et le type d'élément injectés, sans spécialiser le gabarit à un seul type. "
                 "Évalue chaque élément à partir du contexte et des détails fournis, en conservant ses identifiants.",
                 relevance,
@@ -68,7 +72,9 @@ def build_text_tasks(services: AuditServices) -> list[EvalTask]:
                     "structure_candidates",
                     STRUCTURE_BATCH_PROMPT,
                     "Déterminer si des passages remplissent une fonction structurelle ou de statut.",
-                    BATCH_CONTRACT + "should_be_marked (true, false ou null), explanation, uncertainties, confidence.",
+                    BATCH_CONTRACT + "should_be_marked (true, false ou null), explanation, uncertainties, confidence. "
+                    "Pour presentation_quote, ajoute suggestion selon la règle injectée, avec une correction "
+                    "si should_be_marked vaut false et la confiance est medium ou high, sinon null.",
                     "Applique la règle injectée et distingue les indices de rôle sémantique ou de statut dynamique "
                     "des ressemblances seulement visuelles. Préserve l'identifiant de chaque élément.",
                     structure,

@@ -763,5 +763,88 @@
       "category": "status_success",
       "scene": "Nettoyer l'atelier"
     }
+  },
+  {
+    "id": "structure_candidates_validation_presentation_quote_1",
+    "input": {
+      "kind": "presentation_quote",
+      "items": [
+        {
+          "text": "La qualité de l'eau s'améliore depuis trois ans.",
+          "element_html": "<blockquote>La qualité de l'eau s'améliore depuis trois ans.</blockquote>",
+          "context": "Propos attribués à l'hydrologue dans un entretien lié."
+        },
+        {
+          "text": "Dernière mise à jour le 14 juin",
+          "element_html": "<blockquote>Dernière mise à jour le 14 juin</blockquote>",
+          "context": "Information de maintenance rédigée par l'équipe du site."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true,
+          "suggestion": null
+        },
+        {
+          "should_be_marked": false,
+          "suggestion": {
+            "facts": [
+              [
+                "p",
+                "div",
+                "paragraphe"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "category": "presentation_quote"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_presentation_quote_2",
+    "input": {
+      "kind": "presentation_quote",
+      "items": [
+        {
+          "text": "Gardez vos lunettes pendant l'expérience.",
+          "element_html": "<blockquote>Gardez vos lunettes pendant l'expérience.</blockquote>",
+          "context": "Rappel de sécurité écrit par l'atelier pour ce formulaire."
+        },
+        {
+          "text": "Il faudra encore du temps.",
+          "element_html": "<blockquote>Il faudra encore du temps.</blockquote>",
+          "context": "Une phrase mise en retrait sans contexte permettant d'en déterminer l'origine."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false,
+          "suggestion": {
+            "facts": [
+              [
+                "p",
+                "div",
+                "paragraphe",
+                "aside"
+              ]
+            ]
+          }
+        },
+        {
+          "should_be_marked": null,
+          "suggestion": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "presentation_quote"
+    }
   }
 ]

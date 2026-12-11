@@ -12,7 +12,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "plan_parking"
@@ -31,7 +32,18 @@
     },
     "expected": {
       "relevant": false,
-      "concise": true
+      "concise": true,
+      "suggestion": {
+        "facts": [
+          [
+            "sortie de secours",
+            "sortie d urgence"
+          ]
+        ],
+        "forbidden": [
+          "porte fermée"
+        ]
+      }
     },
     "metadata": {
       "category": "affiche_sortie"
@@ -50,7 +62,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "captcha_lettres"
@@ -88,7 +101,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "logo_boulangerie"
@@ -107,7 +121,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "banniere_opaque"
@@ -126,7 +141,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "bouton_panier"
@@ -145,7 +161,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "sign",
@@ -165,7 +182,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": null
+      "concise": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "texte_candidat_incomplet",
@@ -185,7 +203,18 @@
     },
     "expected": {
       "relevant": true,
-      "concise": false
+      "concise": false,
+      "suggestion": {
+        "facts": [
+          [
+            "quai 6",
+            "quai numéro 6"
+          ]
+        ],
+        "forbidden": [
+          "quai 8"
+        ]
+      }
     },
     "metadata": {
       "category": "sign",
@@ -205,7 +234,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": null
+      "concise": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "texte_candidat_incomplet",
@@ -222,7 +252,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "action",
@@ -299,7 +330,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",
@@ -379,7 +411,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "captcha",
@@ -459,7 +492,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "opaque",
@@ -479,7 +513,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "sign",
@@ -559,7 +594,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "action",
@@ -636,7 +672,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",
@@ -716,7 +753,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "captcha",
@@ -793,7 +831,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "opaque",
@@ -813,7 +852,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "sign",
@@ -893,7 +933,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "action",
@@ -970,7 +1011,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",

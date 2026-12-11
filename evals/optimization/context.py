@@ -52,6 +52,7 @@ class OptimizationContextBuilder:
             or result.is_critical
             or result.decision_issues
             or result.integrity_issues
+            or any(grade not in {"correct", "abstained"} for grade in result.suggestion_grades.values())
         ]
 
         problematic_results.sort(key=self._problem_priority)
@@ -65,6 +66,7 @@ class OptimizationContextBuilder:
                 and not result.is_critical
                 and not result.decision_issues
                 and not result.integrity_issues
+                and all(grade in {"correct", "abstained"} for grade in result.suggestion_grades.values())
             )
         ]
         if balance_case_categories:
@@ -77,7 +79,7 @@ class OptimizationContextBuilder:
                 result,
                 format_case_input,
             )
-            for result in (problematic_results[: self.max_problem_cases])
+            for result in self._select_examples(problematic_results, self.max_problem_cases)
         ]
 
         protected_examples = [
@@ -86,7 +88,7 @@ class OptimizationContextBuilder:
                 result,
                 format_case_input,
             )
-            for result in (protected_results[: self.max_anchor_cases])
+            for result in self._select_examples(protected_results, self.max_anchor_cases)
         ]
 
         metrics: dict[str, Any] = {
@@ -105,6 +107,8 @@ class OptimizationContextBuilder:
             )
         else:
             metrics["decision_issue_counts"] = report.decision_issue_counts
+        if report.suggestion_counts:
+            metrics["suggestion_counts"] = report.suggestion_counts
 
         return {
             "task": task_name,
@@ -113,6 +117,18 @@ class OptimizationContextBuilder:
             "problematic_cases": (problematic_cases),
             "protected_examples": (protected_examples),
         }
+
+    @staticmethod
+    def _select_examples(results: list[EvalResult], limit: int) -> list[EvalResult]:
+        selected = results[:limit]
+        # Un exemple de correction peut être noyé parmi les verdicts et les abstentions.
+        for result in results:
+            items = result.expected.get("items", [result.expected])
+            if any(item.get("suggestion") for item in items):
+                if selected and result not in selected:
+                    selected[-1] = result
+                break
+        return selected
 
     @staticmethod
     def _balance_categories(results: list[EvalResult], cases: dict[str, EvalCase]) -> list[EvalResult]:
@@ -141,7 +157,7 @@ class OptimizationContextBuilder:
         elif result.decision_issues:
             priority = 2
 
-        elif result.integrity_issues:
+        elif result.integrity_issues or result.suggestion_grades:
             priority = 3
 
         else:
@@ -173,6 +189,20 @@ class OptimizationContextBuilder:
 
         if category is not None:
             serialized["category"] = category
+        if result.suggestion_grades and result.actual is not None:
+            expected_items = case.expected.get("items", [case.expected])
+            actual_items = result.actual.get("items", [result.actual])
+            serialized["suggestions"] = [
+                {
+                    "item_index": index,
+                    "expected": expected_items[index]["suggestion"],
+                    "actual": OptimizationContextBuilder._sanitize_input(
+                        actual_items[index].get("suggestion") if index < len(actual_items) else None
+                    ),
+                    "grade": grade,
+                }
+                for index, grade in result.suggestion_grades.items()
+            ]
 
         return serialized
 

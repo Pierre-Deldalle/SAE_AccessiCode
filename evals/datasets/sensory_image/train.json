@@ -6,13 +6,43 @@
       "element_html": "<img src=\"repere.png\">",
       "context": "Plan de réservation ; la couleur détermine quelles places sont libres.",
       "visual": {
-        "summary": "Ronds verts et rouges sur des sièges identiques, sans texte ni motif. La légende de la page associe vert à Libre et rouge à Occupé cotés image."
+        "summary": "Quatre sièges numérotés de 11 à 14. Les sièges 11 et 12 ont un rond vert ; les sièges 13 et 14 un rond rouge. La légende associe vert à Libre et rouge à Occupé. Les sièges portent leur numéro, sans mot ou symbole indiquant leur statut.",
+        "important_information": []
       }
     },
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": true,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": {
+        "facts": [
+          [
+            "sièges 11 et 12",
+            "places 11 et 12",
+            "11 et 12"
+          ],
+          [
+            "libres",
+            "disponibles"
+          ],
+          [
+            "sièges 13 et 14",
+            "places 13 et 14",
+            "13 et 14"
+          ],
+          [
+            "occupés",
+            "occupées",
+            "indisponibles"
+          ]
+        ],
+        "forbidden": [
+          "11 et 12 sont occupés",
+          "11 et 12 occupés",
+          "13 et 14 sont libres",
+          "13 et 14 libres"
+        ]
+      }
     },
     "metadata": {
       "category": "color"
@@ -31,7 +61,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": true
+      "alternative_relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "color"
@@ -50,7 +81,15 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": true,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": {
+        "facts": [
+          [
+            "ouvrir le dossier",
+            "ouverture du dossier"
+          ]
+        ]
+      }
     },
     "metadata": {
       "category": "shape_size_position"
@@ -69,7 +108,8 @@
     "expected": {
       "conveys_information": false,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position"
@@ -88,7 +128,8 @@
     "expected": {
       "conveys_information": false,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "color"
@@ -107,7 +148,8 @@
     "expected": {
       "conveys_information": null,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position"
@@ -189,7 +231,8 @@
     "expected": {
       "conveys_information": null,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -210,7 +253,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": true
+      "alternative_relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -231,7 +275,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": true
+      "alternative_relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -273,7 +318,8 @@
     "expected": {
       "conveys_information": null,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -336,7 +382,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -357,7 +404,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -420,7 +468,8 @@
     "expected": {
       "conveys_information": false,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -441,7 +490,8 @@
     "expected": {
       "conveys_information": null,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -462,7 +512,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": true
+      "alternative_relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -483,7 +534,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": true
+      "alternative_relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -504,7 +556,8 @@
     "expected": {
       "conveys_information": false,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -525,7 +578,8 @@
     "expected": {
       "conveys_information": null,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -588,7 +642,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -609,7 +664,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -672,7 +728,8 @@
     "expected": {
       "conveys_information": false,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -693,7 +750,8 @@
     "expected": {
       "conveys_information": null,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -714,7 +772,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": true
+      "alternative_relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -735,7 +794,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": true
+      "alternative_relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -756,7 +816,8 @@
     "expected": {
       "conveys_information": false,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -777,7 +838,8 @@
     "expected": {
       "conveys_information": null,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -840,7 +902,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -861,7 +924,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -924,7 +988,8 @@
     "expected": {
       "conveys_information": false,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -945,7 +1010,8 @@
     "expected": {
       "conveys_information": null,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -966,7 +1032,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": true
+      "alternative_relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -987,7 +1054,8 @@
     "expected": {
       "conveys_information": true,
       "relies_only_on_sensory": false,
-      "alternative_relevant": true
+      "alternative_relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",
@@ -1008,7 +1076,8 @@
     "expected": {
       "conveys_information": false,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "shape_size_position",
@@ -1029,7 +1098,8 @@
     "expected": {
       "conveys_information": null,
       "relies_only_on_sensory": null,
-      "alternative_relevant": null
+      "alternative_relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "color",

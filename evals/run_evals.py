@@ -134,6 +134,9 @@ def print_result(
             ", ".join(result.integrity_issues),
         )
 
+    if result.suggestion_grades:
+        print(f"Suggestions      : {result.suggestion_grades}")
+
     if result.error_type is not None:
         print(f"Error type       : {result.error_type}")
 
@@ -166,6 +169,8 @@ def print_summary(
     print(f"Accuracy                : {report.accuracy * 100:.2f} %")
 
     print(f"Average decision score  : {report.average_decision_score:.2f} / 100")
+    if report.suggestion_counts:
+        print(f"Suggestions             : {report.suggestion_counts}")
 
     print()
 

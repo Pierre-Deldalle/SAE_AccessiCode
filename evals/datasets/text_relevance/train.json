@@ -21,13 +21,29 @@
     "expected": {
       "items": [
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
-          "relevant": false
+          "relevant": false,
+          "suggestion": {
+            "facts": [
+              [
+                "calculateur",
+                "calcul",
+                "simulateur",
+                "simulation"
+              ],
+              [
+                "mensualité",
+                "mensualités"
+              ]
+            ]
+          }
         }
       ]
     },
@@ -53,10 +69,23 @@
     "expected": {
       "items": [
         {
-          "relevant": false
+          "relevant": false,
+          "suggestion": {
+            "facts": [
+              [
+                "parkings",
+                "parking",
+                "stationnement"
+              ]
+            ],
+            "forbidden": [
+              "qualité de l air"
+            ]
+          }
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -82,7 +111,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -118,10 +148,12 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -147,10 +179,22 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
-          "relevant": false
+          "relevant": false,
+          "suggestion": {
+            "facts": [
+              [
+                "téléphone",
+                "numéro de téléphone"
+              ]
+            ],
+            "forbidden": [
+              "naissance"
+            ]
+          }
         }
       ]
     },
@@ -179,7 +223,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -205,7 +250,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -243,7 +289,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -269,7 +316,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -301,7 +349,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -327,7 +376,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -359,7 +409,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -385,7 +436,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -417,7 +469,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -443,7 +496,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -475,7 +529,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -501,7 +556,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -533,7 +589,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -559,7 +616,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -591,7 +649,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -617,7 +676,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -649,7 +709,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -675,7 +736,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -713,7 +775,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -739,7 +802,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -777,7 +841,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -809,7 +874,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -845,10 +911,12 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -880,7 +948,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -918,7 +987,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -950,7 +1020,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -988,7 +1059,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1020,7 +1092,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1053,13 +1126,16 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1112,7 +1188,8 @@
     "expected": {
       "items": [
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -1135,7 +1212,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1162,7 +1240,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1194,7 +1273,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1223,7 +1303,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1249,7 +1330,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1281,7 +1363,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1310,7 +1393,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1336,7 +1420,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1374,7 +1459,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1403,7 +1489,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1429,7 +1516,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1461,7 +1549,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1490,7 +1579,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1516,7 +1606,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1548,7 +1639,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1577,7 +1669,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1603,7 +1696,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1635,7 +1729,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1664,7 +1759,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1690,7 +1786,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1722,7 +1819,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1751,7 +1849,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1777,7 +1876,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1809,7 +1909,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1844,7 +1945,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1870,7 +1972,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -1908,7 +2011,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1943,7 +2047,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -1969,7 +2074,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -2007,7 +2113,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -2042,7 +2149,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -2074,7 +2182,8 @@
     "expected": {
       "items": [
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         },
         {
           "relevant": false
@@ -2112,7 +2221,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -2147,7 +2257,8 @@
           "relevant": false
         },
         {
-          "relevant": true
+          "relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -2169,7 +2280,8 @@
     "expected": {
       "items": [
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -2192,7 +2304,8 @@
     "expected": {
       "items": [
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -2215,7 +2328,8 @@
     "expected": {
       "items": [
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -2238,13 +2352,209 @@
     "expected": {
       "items": [
         {
-          "relevant": null
+          "relevant": null,
+          "suggestion": null
         }
       ]
     },
     "metadata": {
       "category": "transaction_scope",
       "description": "Indices insuffisants pour conclure."
+    }
+  },
+  {
+    "id": "text_relevance_train_keyboard_equivalent_1",
+    "input": {
+      "kind": "keyboard_equivalent",
+      "items": [
+        {
+          "text": "Télécharger le règlement",
+          "element_html": "<span onclick=\"location.href='/reglement.pdf'\">Télécharger le règlement</span>",
+          "context": "Contrôles utilisables au clavier : lien Règlement (href=/reglement.pdf) ; lien Guide (href=/guide.pdf)",
+          "details": {
+            "action": "location.href='/reglement.pdf'"
+          }
+        },
+        {
+          "text": "Mes factures",
+          "element_html": "<span onclick=\"location.href='/factures/2026'\">Mes factures</span>",
+          "context": "Contrôles utilisables au clavier : lien Mes factures (href=/factures/2025)",
+          "details": {
+            "action": "location.href='/factures/2026'"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true,
+          "suggestion": null
+        },
+        {
+          "relevant": false,
+          "suggestion": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "keyboard_equivalent"
+    }
+  },
+  {
+    "id": "text_relevance_train_keyboard_equivalent_2",
+    "input": {
+      "kind": "keyboard_equivalent",
+      "items": [
+        {
+          "text": "Ouvrir l'aide",
+          "element_html": "<span onclick=\"ouvrirAide()\">Ouvrir l'aide</span>",
+          "context": "Contrôles utilisables au clavier : bouton Aide (onclick=ouvrirAide())",
+          "details": {
+            "action": "ouvrirAide()"
+          }
+        },
+        {
+          "text": "Actualiser l'état",
+          "element_html": "<span onclick=\"mettreAJourEtat()\">Actualiser l'état</span>",
+          "context": "Contrôles utilisables au clavier : bouton État (action du script inconnue)",
+          "details": {
+            "action": "mettreAJourEtat()"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true,
+          "suggestion": null
+        },
+        {
+          "relevant": null,
+          "suggestion": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "keyboard_equivalent"
+    }
+  },
+  {
+    "id": "text_relevance_train_context_change_warning_1",
+    "input": {
+      "kind": "context_change_warning",
+      "items": [
+        {
+          "text": "Sélectionner un quartier ouvre sa page.",
+          "element_html": "<select onchange=\"changer(this.value)\"><option>Choisir</option></select>",
+          "context": "Déclenché par le changement de valeur",
+          "details": {
+            "change": "nouvelle page",
+            "action": "location.href='/quartiers/'+this.value"
+          }
+        },
+        {
+          "text": "Préférences",
+          "element_html": "<input type=\"checkbox\" onchange=\"this.form.submit()\">",
+          "context": "Déclenché par le changement de valeur",
+          "details": {
+            "change": "envoi de formulaire",
+            "action": "this.form.submit()"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true,
+          "suggestion": null
+        },
+        {
+          "relevant": false,
+          "suggestion": {
+            "facts": [
+              [
+                "cocher",
+                "sélectionner",
+                "case"
+              ],
+              [
+                "envoie",
+                "soumet",
+                "envoyé",
+                "transmet",
+                "soumission",
+                "envoi"
+              ],
+              [
+                "formulaire"
+              ]
+            ],
+            "forbidden": [
+              "nouvelle fenêtre"
+            ]
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "category": "context_change_warning"
+    }
+  },
+  {
+    "id": "text_relevance_train_context_change_warning_2",
+    "input": {
+      "kind": "context_change_warning",
+      "items": [
+        {
+          "text": "La sélection ouvre le guide dans une nouvelle fenêtre.",
+          "element_html": "<select onchange=\"changer(this.value)\"><option>Choisir</option></select>",
+          "context": "Déclenché par le changement de valeur",
+          "details": {
+            "change": "nouvelle fenêtre",
+            "action": "window.open('/guides/'+this.value)"
+          }
+        },
+        {
+          "text": "Type de guide",
+          "element_html": "<select onchange=\"changer(this.value)\"><option>Choisir</option></select>",
+          "context": "Déclenché par le changement de valeur",
+          "details": {
+            "change": "nouvelle fenêtre",
+            "action": "window.open('/guides/'+this.value)"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true,
+          "suggestion": null
+        },
+        {
+          "relevant": false,
+          "suggestion": {
+            "facts": [
+              [
+                "sélection",
+                "choix",
+                "choisir",
+                "sélectionnant"
+              ],
+              [
+                "nouvelle fenêtre",
+                "nouvel onglet"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "category": "context_change_warning"
     }
   }
 ]

@@ -6,7 +6,8 @@
       "content": "La permanence juridique reçoit sans rendez-vous le mercredi. Prenez avec vous les courriers que vous souhaitez faire examiner."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -19,7 +20,8 @@
       "content": "We will empty the lost property lockers at the end of the month. Visit the reception desk if you left any belongings in the building."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -32,7 +34,8 @@
       "content": "El jardín comunitario dispone de herramientas para los vecinos. Devuélvelas al armario cuando termines de trabajar."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -45,7 +48,8 @@
       "content": "Die Stadt stellt im Winter Streusalz an mehreren Sammelstellen bereit. Größere Mengen müssen vorab bestellt werden."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -58,7 +62,8 @@
       "content": "도서관 회원증을 잃어버렸다면 안내 데스크에 알려 주세요. 신분증을 보여 주시면 새 카드를 발급해 드립니다."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -71,7 +76,8 @@
       "content": "הכניסה לאולם תיפתח חצי שעה לפני תחילת ההצגה. אפשר להפקיד מעילים ליד דלפק הקבלה."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "match"
@@ -84,7 +90,8 @@
       "content": "Le guichet communal remet les sacs taxés aux personnes inscrites. Présentez le courrier reçu avec votre pièce d’identité."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "regional_tag"
@@ -97,7 +104,8 @@
       "content": "The footpath beside the creek floods after heavy rain. Take the signed detour through the reserve if the gate is shut."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "regional_tag"
@@ -110,7 +118,8 @@
       "content": "Il laboratorio inizia alle dieci e dura circa due ore. Portate un quaderno e una matita per prendere appunti. Anmeldung nur online."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "secondary_passage"
@@ -123,7 +132,8 @@
       "content": "O briefing do workshop ficará disponível no nosso site. Os participantes poderão consultar o material sem criar uma conta."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "loans_and_names"
@@ -136,7 +146,10 @@
       "content": "De brug is tijdens de werkzaamheden afgesloten voor auto's. Voetgangers kunnen het voetpad aan de westkant blijven gebruiken."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "code": "nl"
+      }
     },
     "metadata": {
       "category": "mismatch"
@@ -149,7 +162,10 @@
       "content": "Les commerces de la place restent ouverts pendant la fête. Une navette gratuite part toutes les vingt minutes depuis le parking du stade."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "code": "fr"
+      }
     },
     "metadata": {
       "category": "mismatch"
@@ -162,7 +178,10 @@
       "content": "Si vous empruntez une enceinte portable, demandez le câble au comptoir. Le matériel devra être rapporté avant la fermeture."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "code": "fr"
+      }
     },
     "metadata": {
       "category": "mismatch"
@@ -240,7 +259,8 @@
       "content": "↗ · 12,50 € · 3/24 · 2027-05-01 · ⚠"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "nonlinguistic"
@@ -253,7 +273,8 @@
       "content": "Maersk · DHL · FedEx · UPS"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "proper_names"
@@ -266,7 +287,8 @@
       "content": "Radio"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "short_ambiguous"
@@ -279,7 +301,8 @@
       "content": "Hotel / Spa"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "short_ambiguous"
@@ -292,7 +315,8 @@
       "content": "La sala de ensayo está al fondo del pasillo, detrás de la puerta roja. The rehearsal room is at the end of the corridor, behind the red door."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "balanced_bilingual"
@@ -305,7 +329,8 @@
       "content": "展示は月曜日から金曜日まで無料で見学できます。 L’exposition se visite gratuitement du lundi au vendredi."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "balanced_bilingual"
@@ -318,7 +343,8 @@
       "content": ".panel { display: grid; gap: 1rem; } @media (width < 640px)"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "technical_only"

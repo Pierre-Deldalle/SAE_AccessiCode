@@ -31,7 +31,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "horloge"
@@ -50,7 +51,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "captcha_images"
@@ -69,7 +71,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "photo_produit"
@@ -88,7 +91,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "etiquette_lisible"
@@ -104,7 +108,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "rectangle_recadre"
@@ -123,7 +128,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "sign",
@@ -143,7 +149,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": null
+      "concise": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "texte_candidat_incomplet",
@@ -163,7 +170,16 @@
     },
     "expected": {
       "relevant": true,
-      "concise": false
+      "concise": false,
+      "suggestion": {
+        "facts": [
+          [
+            "bassin interdit",
+            "accès au bassin interdit",
+            "interdiction d accéder au bassin"
+          ]
+        ]
+      }
     },
     "metadata": {
       "category": "sign",
@@ -183,7 +199,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": null
+      "concise": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "texte_candidat_incomplet",
@@ -200,7 +217,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "action",
@@ -220,7 +238,17 @@
     },
     "expected": {
       "relevant": false,
-      "concise": true
+      "concise": true,
+      "suggestion": {
+        "facts": [
+          [
+            "jardin botanique"
+          ]
+        ],
+        "forbidden": [
+          "imprimer"
+        ]
+      }
     },
     "metadata": {
       "category": "action",
@@ -277,7 +305,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",
@@ -357,7 +386,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "captcha",
@@ -437,7 +467,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "opaque",
@@ -457,7 +488,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "sign",

@@ -12,7 +12,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "carte_riviere"
@@ -31,7 +32,14 @@
     },
     "expected": {
       "relevant": false,
-      "concise": true
+      "concise": true,
+      "suggestion": {
+        "facts": [
+          [
+            "atelier ambre"
+          ]
+        ]
+      }
     },
     "metadata": {
       "category": "sceau_artisan"
@@ -50,7 +58,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "captcha_calcul"
@@ -69,7 +78,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "borne_pictogramme"
@@ -88,7 +98,18 @@
     },
     "expected": {
       "relevant": false,
-      "concise": true
+      "concise": true,
+      "suggestion": {
+        "facts": [
+          [
+            "fermé aujourd hui",
+            "fermeture aujourd hui"
+          ]
+        ],
+        "forbidden": [
+          "ouvert aujourd hui"
+        ]
+      }
     },
     "metadata": {
       "category": "badge_jour"
@@ -123,7 +144,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "fragment_pixel"
@@ -142,7 +164,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "sign",
@@ -162,7 +185,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": null
+      "concise": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "texte_candidat_incomplet",
@@ -202,7 +226,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": null
+      "concise": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "texte_candidat_incomplet",
@@ -219,7 +244,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "action",
@@ -296,7 +322,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "complex",
@@ -376,7 +403,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "captcha",
@@ -456,7 +484,8 @@
     },
     "expected": {
       "relevant": null,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "opaque",
@@ -476,7 +505,8 @@
     },
     "expected": {
       "relevant": true,
-      "concise": true
+      "concise": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "sign",

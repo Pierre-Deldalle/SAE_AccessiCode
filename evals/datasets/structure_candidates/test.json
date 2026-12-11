@@ -763,5 +763,88 @@
       "category": "status_success",
       "scene": "Carnet du cartographe"
     }
+  },
+  {
+    "id": "structure_candidates_test_presentation_quote_1",
+    "input": {
+      "kind": "presentation_quote",
+      "items": [
+        {
+          "text": "Je dessinais les plans sur de grandes feuilles de calque.",
+          "element_html": "<blockquote>Je dessinais les plans sur de grandes feuilles de calque.</blockquote>",
+          "context": "Témoignage de l'architecte, cité dans un article avec son nom."
+        },
+        {
+          "text": "Nouvel itinéraire à partir de lundi",
+          "element_html": "<blockquote>Nouvel itinéraire à partir de lundi</blockquote>",
+          "context": "Annonce de service rédigée par l'opérateur, mise en retrait pour attirer l'œil."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true,
+          "suggestion": null
+        },
+        {
+          "should_be_marked": false,
+          "suggestion": {
+            "facts": [
+              [
+                "p",
+                "div",
+                "paragraphe",
+                "aside"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "category": "presentation_quote"
+    }
+  },
+  {
+    "id": "structure_candidates_test_presentation_quote_2",
+    "input": {
+      "kind": "presentation_quote",
+      "items": [
+        {
+          "text": "Les inscriptions ouvrent à midi.",
+          "element_html": "<blockquote>Les inscriptions ouvrent à midi.</blockquote>",
+          "context": "Texte explicatif du portail, sous le formulaire d'inscription."
+        },
+        {
+          "text": "Nous avons terminé avant l'orage.",
+          "element_html": "<blockquote>Nous avons terminé avant l'orage.</blockquote>",
+          "context": "Phrase seule dans un fragment HTML dont le bloc précédent manque."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false,
+          "suggestion": {
+            "facts": [
+              [
+                "p",
+                "div",
+                "paragraphe"
+              ]
+            ]
+          }
+        },
+        {
+          "should_be_marked": null,
+          "suggestion": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "presentation_quote"
+    }
   }
 ]

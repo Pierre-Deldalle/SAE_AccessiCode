@@ -1476,5 +1476,91 @@
       "category": "caption",
       "scene": "Service informatique"
     }
+  },
+  {
+    "id": "structure_candidates_train_presentation_quote_1",
+    "input": {
+      "kind": "presentation_quote",
+      "items": [
+        {
+          "text": "Je lègue mes instruments au conservatoire.",
+          "element_html": "<blockquote>Je lègue mes instruments au conservatoire.</blockquote>",
+          "context": "Extrait du testament d'Adèle Martin, source indiquée juste après."
+        },
+        {
+          "text": "Livraison gratuite à partir de 40 €",
+          "element_html": "<blockquote>Livraison gratuite à partir de 40 €</blockquote>",
+          "context": "Bandeau promotionnel rédigé par la boutique, mis en retrait pour la mise en page."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true,
+          "suggestion": null
+        },
+        {
+          "should_be_marked": false,
+          "suggestion": {
+            "facts": [
+              [
+                "div",
+                "p",
+                "paragraphe"
+              ]
+            ],
+            "forbidden": [
+              "supprimer le contenu"
+            ]
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "category": "presentation_quote"
+    }
+  },
+  {
+    "id": "structure_candidates_train_presentation_quote_2",
+    "input": {
+      "kind": "presentation_quote",
+      "items": [
+        {
+          "text": "Retirez votre badge à l'accueil.",
+          "element_html": "<blockquote>Retirez votre badge à l'accueil.</blockquote>",
+          "context": "Consigne rédigée par l'organisateur et encadrée pour la rendre visible."
+        },
+        {
+          "text": "Nous entrerons par le passage nord.",
+          "element_html": "<blockquote>Nous entrerons par le passage nord.</blockquote>",
+          "context": "Fragment isolé, sans attribution ni provenance accessible."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false,
+          "suggestion": {
+            "facts": [
+              [
+                "p",
+                "div",
+                "paragraphe",
+                "aside"
+              ]
+            ]
+          }
+        },
+        {
+          "should_be_marked": null,
+          "suggestion": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "presentation_quote"
+    }
   }
 ]

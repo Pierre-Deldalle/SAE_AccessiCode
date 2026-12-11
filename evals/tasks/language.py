@@ -18,7 +18,9 @@ Demande uniquement un objet JSON contenant exactement ces champs :
   ou une chaîne vide lorsque le contenu ne permet pas d'en identifier une ;
 - explanation : une chaîne courte ;
 - uncertainties : une liste ;
-- confidence : "low", "medium" ou "high".
+- confidence : "low", "medium" ou "high" ;
+- suggestion : indiquer le code de langue à utiliser si relevant est false et
+  la confiance est medium ou high ; sinon null.
 """.strip(),
     rules="""
 Le code déclaré est fourni par un contrôle distinct. La tâche compare sa langue

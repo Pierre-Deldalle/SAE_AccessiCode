@@ -59,7 +59,9 @@ Demande uniquement un objet JSON contenant exactement ces champs :
   null si les informations ne permettent réellement pas de conclure ;
 - explanation : une chaîne courte ;
 - contradictions et uncertainties : deux listes ;
-- confidence : "low", "medium" ou "high".
+- confidence : "low", "medium" ou "high" ;
+- suggestion : le texte exact du titre corrigé si relevant est false, la confiance
+  est medium ou high et les informations le permettent ; sinon null.
 """.strip(),
     rules="""
 Un titre doit identifier le contenu spécifique de la page. Un thème commun ou le seul

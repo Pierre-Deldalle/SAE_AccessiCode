@@ -19,12 +19,14 @@
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": true
+          "alternative_relevant": true,
+          "suggestion": null
         },
         {
           "conveys_information": true,
           "relies_only_on_sensory": true,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -52,12 +54,14 @@
         {
           "conveys_information": false,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         },
         {
           "conveys_information": null,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -90,7 +94,20 @@
         {
           "conveys_information": true,
           "relies_only_on_sensory": true,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": {
+            "facts": [
+              [
+                "ajouter une pièce",
+                "ajout d une pièce"
+              ],
+              [
+                "bouton",
+                "commande",
+                "libellé"
+              ]
+            ]
+          }
         }
       ]
     },
@@ -118,12 +135,14 @@
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": true
+          "alternative_relevant": true,
+          "suggestion": null
         },
         {
           "conveys_information": true,
           "relies_only_on_sensory": true,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -151,12 +170,14 @@
         {
           "conveys_information": null,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         },
         {
           "conveys_information": false,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -247,7 +268,8 @@
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": true
+          "alternative_relevant": true,
+          "suggestion": null
         },
         {
           "conveys_information": true,
@@ -318,12 +340,14 @@
         {
           "conveys_information": null,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         },
         {
           "conveys_information": null,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -390,12 +414,14 @@
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         },
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": true
+          "alternative_relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -426,12 +452,14 @@
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": true
+          "alternative_relevant": true,
+          "suggestion": null
         },
         {
           "conveys_information": null,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -503,7 +531,8 @@
         {
           "conveys_information": false,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -534,12 +563,14 @@
         {
           "conveys_information": false,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         },
         {
           "conveys_information": null,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -570,12 +601,14 @@
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": true
+          "alternative_relevant": true,
+          "suggestion": null
         },
         {
           "conveys_information": false,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -601,7 +634,8 @@
         {
           "conveys_information": false,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -632,7 +666,8 @@
         {
           "conveys_information": null,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         },
         {
           "conveys_information": true,
@@ -695,12 +730,14 @@
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         },
         {
           "conveys_information": null,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -731,12 +768,14 @@
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": true
+          "alternative_relevant": true,
+          "suggestion": null
         },
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": true
+          "alternative_relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -772,7 +811,8 @@
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": true
+          "alternative_relevant": true,
+          "suggestion": null
         }
       ]
     },
@@ -803,12 +843,14 @@
         {
           "conveys_information": false,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         },
         {
           "conveys_information": null,
           "relies_only_on_sensory": null,
-          "alternative_relevant": null
+          "alternative_relevant": null,
+          "suggestion": null
         }
       ]
     },
@@ -839,12 +881,14 @@
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": true
+          "alternative_relevant": true,
+          "suggestion": null
         },
         {
           "conveys_information": true,
           "relies_only_on_sensory": false,
-          "alternative_relevant": true
+          "alternative_relevant": true,
+          "suggestion": null
         }
       ]
     },

@@ -9,6 +9,7 @@ from accessi_code.ai.prompts import images, page, relevance, sensory, structure
 from accessi_code.service.default_services import build_default_audit_services
 from evals.comparison.comparator import PromptComparator
 from evals.datasets.loader import load_eval_cases
+from evals.graders.suggestion import grade_suggestions
 from evals.models.case import EvalCase
 from evals.models.result import EvalStatus
 from evals.optimization.context import OptimizationContextBuilder
@@ -38,6 +39,16 @@ PROMPTS = {
     "image_profile": images.IMAGE_PROFILE_PROMPT,
     "image_alternative": images.ALTERNATIVE_RELEVANCE_PROMPT,
 }
+SUGGESTION_TASKS = {
+    "title",
+    "language",
+    "text_relevance",
+    "structure_candidates",
+    "sensory_text",
+    "sensory_image",
+    "image_alternative",
+    "image_detailed_description",
+}
 
 
 def build_registry_with_model(response: dict):
@@ -56,9 +67,12 @@ def model_response(task_name: str, expected: dict) -> dict:
     feedback = {"confidence": "high", "explanation": "Les indices du cas étayent cette réponse."}
     if "items" in expected:
         # Le modèle peut fournir les résultats dans un ordre différent.
-        entries = [{"id": index, **item, **feedback} for index, item in enumerate(expected["items"])]
+        entries = [{"id": index, **model_response(task_name, item)} for index, item in enumerate(expected["items"])]
         return {"results": entries[::-1]}
-    return {**expected, **feedback}
+    response = {**expected, **feedback}
+    if suggestion := expected.get("suggestion"):
+        response["suggestion"] = suggestion.get("code") or ". ".join(fact[0] for fact in suggestion["facts"])
+    return response
 
 
 @pytest.mark.parametrize("task_name", PROMPTS)
@@ -70,6 +84,14 @@ async def test_real_analyzer_routes_and_datasets(task_name):
     for split in SPLITS:
         cases = load_eval_cases(DATASETS / task_name / f"{split}.json")
         assert len(cases) >= MIN_CASES[split]
+        if task_name in SUGGESTION_TASKS:
+            expectations = [
+                item["suggestion"]
+                for case in cases
+                for item in case.expected.get("items", [case.expected])
+                if "suggestion" in item
+            ]
+            assert any(expectations) and None in expectations, (task_name, split)
         for case in cases:
             serialized = json.dumps(case.input_data, sort_keys=True)
             assert case.id not in ids and serialized not in inputs
@@ -90,10 +112,17 @@ async def test_real_analyzer_routes_and_datasets(task_name):
             model, other = (vlm, llm) if task_name == "image_observation" else (llm, vlm)
             baseline = await runner.run_one(task, case)
             assert baseline.status is EvalStatus.CORRECT, (case.id, baseline)
+            items = case.expected.get("items", [case.expected])
+            assert baseline.suggestion_grades == {
+                index: "correct" if item["suggestion"] else "abstained"
+                for index, item in enumerate(items)
+                if "suggestion" in item
+            }, case.id
             assert not model.await_args.args[0].startswith("MARQUEUR DE TEST")
             model.reset_mock()
             result = await runner.run_one(task, case, prompt_template=candidate)
             assert result.status is EvalStatus.CORRECT, (case.id, result)
+            assert result.suggestion_grades == baseline.suggestion_grades
             assert model.await_count == 1
             assert model.await_args.args[0].startswith("MARQUEUR DE TEST")
             other.assert_not_awaited()
@@ -114,6 +143,8 @@ def test_shared_templates_cover_every_mode_in_each_split(split):
         assert {case.input_data[key] for case in cases} == kinds.keys()
         if task == "text_relevance":
             assert min(Counter(case.input_data[key] for case in cases).values()) >= 2
+        if task == "structure_candidates":
+            assert sum(case.input_data[key] == "presentation_quote" for case in cases) >= 2
 
 
 @pytest.mark.asyncio
@@ -141,6 +172,86 @@ async def test_missing_batch_element_is_not_scored_as_a_correct_abstention():
     assert result.status is EvalStatus.INCORRECT
     assert result.decision_score == 0
     assert "missing_or_invalid_batch_item" in result.decision_issues
+
+
+@pytest.mark.parametrize(
+    ("suggestion", "grade"),
+    [
+        ("Utiliser le code en.", "correct"),
+        ('Déclarer lang="en" sur html.', "correct"),
+        ("Ce document est rédigé en anglais.", "incorrect"),
+        ("Utiliser fr comme code de langue.", "incorrect"),
+        (None, "missing"),
+    ],
+)
+def test_suggestion_requires_a_correct_language_code(suggestion, grade):
+    assert grade_suggestions({"suggestion": {"code": "en"}}, {"suggestion": suggestion}) == {0: grade}
+
+
+def test_suggestion_grades_batched_facts_abstention_and_missing_element():
+    expected = {
+        "items": [
+            {"suggestion": {"facts": [["voie sud", "accès sud"]], "forbidden": ["fermée"]}},
+            {"suggestion": None},
+            {"suggestion": None},
+            {"suggestion": None},
+            {},
+        ]
+    }
+    actual = {
+        "items": [
+            {"suggestion": "Accès sud ouvert."},
+            {"suggestion": None},
+            {"suggestion": "Inventée."},
+            {"explanation": "L'élément est absent de la réponse IA."},
+            {"suggestion": "Hors annotation."},
+        ]
+    }
+    assert grade_suggestions(expected, actual) == {0: "correct", 1: "abstained", 2: "unexpected", 3: "unavailable"}
+    actual["items"][0]["suggestion"] = "La voie sud est fermée."
+    assert grade_suggestions(expected, actual)[0] == "incorrect"
+
+
+@pytest.mark.asyncio
+async def test_optimizer_rejects_losing_an_annotated_suggestion_even_with_better_verdicts(tmp_path):
+    validation = load_eval_cases(DATASETS / "language" / "validation.json")
+    repair = next(case for case in validation if case.expected.get("suggestion"))
+    conforming = next(case for case in validation if case.expected["relevant"] is True)
+    train = load_eval_cases(DATASETS / "language" / "train.json")[0]
+    registry, llm, _ = build_registry_with_model({})
+    good_repair = model_response("language", repair.expected)
+    good_conforming = model_response("language", conforming.expected)
+    train_response = model_response("language", train.expected)
+    llm.side_effect = [
+        json.dumps(response)
+        for response in (
+            train_response,
+            good_repair,
+            {**good_conforming, "relevant": None},
+            train_response,
+            {**good_repair, "suggestion": None},
+            good_conforming,
+        )
+    ]
+    generator_model = AsyncMock()
+    generator_model.generate.return_value = json.dumps({"prompt": "Variante complète.\n" + page.LANGUAGE_PROMPT})
+    optimizer = PromptOptimizer(
+        runner=EvalRunner(),
+        comparator=PromptComparator(),
+        context_builder=OptimizationContextBuilder(),
+        generator=PromptCandidateGenerator(generator_model),
+        store=PromptCandidateStore(tmp_path),
+    )
+    outcome = await optimizer.optimize(
+        task=registry.get("language"), train_cases=[train], validation_cases=[repair, conforming], candidate_count=1
+    )
+    comparison = outcome.candidates[0].validation_comparison
+    assert comparison.accuracy_delta == 0.5
+    assert comparison.suggestion_regressions == {repair.id: [0]}
+    assert outcome.candidates[0].validation_report.suggestion_counts == {"missing": 1, "abstained": 1}
+    saved = json.loads((outcome.output_directory / "evaluation.json").read_text(encoding="utf-8"))
+    assert saved[0]["validation"]["comparison"]["suggestion_regressions"] == {repair.id: [0]}
+    assert PromptSelector().select(outcome).keep_production
 
 
 @pytest.mark.parametrize("task_name", ["text_relevance", "image_observation"])

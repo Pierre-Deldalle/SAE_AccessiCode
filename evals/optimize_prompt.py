@@ -158,6 +158,12 @@ def print_result(result) -> None:
         print(f"VALID regressions : {len(validation_comparison.regressions)}")
 
         print(f"Critical errors   : {evaluation.validation_report.critical_errors}")
+        if validation_comparison.baseline_suggestion_counts or validation_comparison.candidate_suggestion_counts:
+            print(
+                f"Suggestions VALID : {validation_comparison.baseline_suggestion_counts} → "
+                f"{validation_comparison.candidate_suggestion_counts}"
+            )
+            print(f"Suggestions dégradées : {sum(map(len, validation_comparison.suggestion_regressions.values()))}")
 
         if validation_comparison.improvements:
             print("Validation improvements:")
