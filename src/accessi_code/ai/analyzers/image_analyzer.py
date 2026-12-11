@@ -56,15 +56,13 @@ class OllamaImageAnalyzer:
     async def analyze_information_role(
         self,
         image: ImageInfo,
+        *,
+        prompt_template: str | None = None,
     ) -> ImageRoleAnalysis:
-        image_input = await self._get_image_input(image)
+        visual = await self.observe(image)
 
-        visual = await self._get_visual_observation(
-            image,
-            image_input,
-        )
-
-        prompt = IMAGE_INFORMATION_ROLE_PROMPT.format(
+        template = IMAGE_INFORMATION_ROLE_PROMPT if prompt_template is None else prompt_template
+        prompt = template.format(
             element_html=image.element_html,
             context=image.context_text,
             visual_observations=json.dumps(
@@ -81,12 +79,15 @@ class OllamaImageAnalyzer:
         self,
         element_html: str,
         context: str,
+        *,
+        prompt_template: str | None = None,
     ) -> ImageRoleAnalysis:
         """
         Analyse un role=img lorsque nous n'avons pas de fichier image
         directement exploitable.
         """
-        prompt = IMAGE_ELEMENT_ROLE_PROMPT.format(
+        template = IMAGE_ELEMENT_ROLE_PROMPT if prompt_template is None else prompt_template
+        prompt = template.format(
             element_html=element_html,
             context=context,
         )
@@ -98,6 +99,8 @@ class OllamaImageAnalyzer:
     async def analyze_area_information_role(
         self,
         area: ImageMapAreaInfo,
+        *,
+        prompt_template: str | None = None,
     ) -> ImageRoleAnalysis:
         visual_payload: dict[str, Any] = {
             "available": False,
@@ -105,12 +108,7 @@ class OllamaImageAnalyzer:
 
         if area.image is not None:
             try:
-                image_input = await self._get_image_input(area.image)
-
-                visual = await self._get_visual_observation(
-                    area.image,
-                    image_input,
-                )
+                visual = await self.observe(area.image)
 
                 visual_payload = {
                     "available": True,
@@ -123,7 +121,8 @@ class OllamaImageAnalyzer:
                     "error": str(error),
                 }
 
-        prompt = IMAGE_MAP_AREA_ROLE_PROMPT.format(
+        template = IMAGE_MAP_AREA_ROLE_PROMPT if prompt_template is None else prompt_template
+        prompt = template.format(
             area_html=area.element_html,
             href=area.href or "",
             shape=area.shape or "",
@@ -143,15 +142,13 @@ class OllamaImageAnalyzer:
         self,
         image: ImageInfo,
         description: DetailedDescription,
+        *,
+        prompt_template: str | None = None,
     ) -> DescriptionAnalysis:
-        image_input = await self._get_image_input(image)
+        visual = await self.observe(image)
 
-        visual = await self._get_visual_observation(
-            image,
-            image_input,
-        )
-
-        prompt = DETAILED_DESCRIPTION_PROMPT.format(
+        template = DETAILED_DESCRIPTION_PROMPT if prompt_template is None else prompt_template
+        prompt = template.format(
             image_role=visual.summary,
             description=description.content,
             context=image.context_text,
@@ -200,6 +197,8 @@ class OllamaImageAnalyzer:
     async def observe(
         self,
         image: ImageInfo,
+        *,
+        prompt_template: str | None = None,
     ) -> VisualObservation:
         """
         Observation factuelle de l'image par le VLM (mise en cache).
@@ -212,11 +211,14 @@ class OllamaImageAnalyzer:
         return await self._get_visual_observation(
             image,
             image_input,
+            prompt_template=prompt_template,
         )
 
     async def profile(
         self,
         image: ImageInfo,
+        *,
+        prompt_template: str | None = None,
     ) -> ImageProfile:
         """
         Profil d'une image disposant d'un fichier exploitable.
@@ -226,6 +228,7 @@ class OllamaImageAnalyzer:
         """
         key = make_key(
             "profile",
+            prompt_template,
             image.image_path or image.src,
             image.element_html,
             image.context_text,
@@ -242,6 +245,7 @@ class OllamaImageAnalyzer:
             image.element_html,
             image.context_text,
             json.dumps(asdict(visual), ensure_ascii=False),
+            prompt_template=prompt_template,
         )
 
         self._profile_cache.set(key, profile)
@@ -252,12 +256,14 @@ class OllamaImageAnalyzer:
         self,
         element_html: str,
         context: str,
+        *,
+        prompt_template: str | None = None,
     ) -> ImageProfile:
         """
         Profil d'une image sans fichier exploitable (svg en ligne,
         canvas, role="img"…), établi à partir du HTML et du contexte.
         """
-        key = make_key("profile_element", element_html, context)
+        key = make_key("profile_element", prompt_template, element_html, context)
 
         cached = self._profile_cache.get(key)
 
@@ -268,6 +274,7 @@ class OllamaImageAnalyzer:
             element_html,
             context,
             json.dumps({"available": False}, ensure_ascii=False),
+            prompt_template=prompt_template,
         )
 
         self._profile_cache.set(key, profile)
@@ -282,6 +289,7 @@ class OllamaImageAnalyzer:
         context: str,
         image: ImageInfo | None = None,
         mode: str = "alternative",
+        prompt_template: str | None = None,
     ) -> AlternativeAnalysis:
         """
         Compare une alternative textuelle au contenu de l'image.
@@ -300,6 +308,7 @@ class OllamaImageAnalyzer:
 
         key = make_key(
             "alternative",
+            prompt_template,
             mode,
             image.image_path or image.src if image is not None else None,
             element_html,
@@ -318,7 +327,8 @@ class OllamaImageAnalyzer:
             visual = await self.observe(image)
             visual_payload = {"available": True, **asdict(visual)}
 
-        prompt = ALTERNATIVE_RELEVANCE_PROMPT.format(
+        template = ALTERNATIVE_RELEVANCE_PROMPT if prompt_template is None else prompt_template
+        prompt = template.format(
             rule=rule,
             element_html=element_html,
             alternative=alternative,
@@ -350,8 +360,11 @@ class OllamaImageAnalyzer:
         element_html: str,
         context: str,
         visual_observations: str,
+        *,
+        prompt_template: str | None = None,
     ) -> ImageProfile:
-        prompt = IMAGE_PROFILE_PROMPT.format(
+        template = IMAGE_PROFILE_PROMPT if prompt_template is None else prompt_template
+        prompt = template.format(
             element_html=element_html,
             context=context,
             visual_observations=visual_observations,
@@ -419,15 +432,18 @@ class OllamaImageAnalyzer:
         self,
         image: ImageInfo,
         image_input: str | bytes,
+        *,
+        prompt_template: str | None = None,
     ) -> VisualObservation:
-        cache_key = image.image_path or image.src or str(id(image_input))
+        cache_key = make_key("visual", prompt_template, image.image_path or image.src or str(id(image_input)))
 
         cached = self._visual_cache.get(cache_key)
 
         if cached is not None:
             return cached
 
-        data = await self._generate_visual_json(image_input)
+        prompt = IMAGE_INFORMATION_PROMPT if prompt_template is None else prompt_template.format()
+        data = await self._generate_visual_json(image_input, prompt=prompt)
 
         visual = VisualObservation(
             summary=clean_explanation(data.get("summary"))[0],
@@ -442,13 +458,15 @@ class OllamaImageAnalyzer:
     async def _generate_visual_json(
         self,
         image_input: str | bytes,
+        *,
+        prompt: str,
     ) -> dict[str, Any]:
-        strict_prompt = f"{IMAGE_INFORMATION_PROMPT}\n\nIMPORTANT : retourne uniquement un objet JSON valide."
+        strict_prompt = f"{prompt}\n\nIMPORTANT : retourne uniquement un objet JSON valide."
 
         last_error: Exception | None = None
 
         for prompt in (
-            IMAGE_INFORMATION_PROMPT,
+            prompt,
             strict_prompt,
         ):
             try:

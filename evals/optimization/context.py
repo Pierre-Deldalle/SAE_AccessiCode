@@ -37,6 +37,7 @@ class OptimizationContextBuilder:
         results: list[EvalResult],
         report: EvalReport,
         format_case_input: Callable[[EvalCase], dict[str, Any]] | None = None,
+        balance_case_categories: bool = False,
     ) -> dict[str, Any]:
         cases_by_id = {case.id: case for case in cases}
 
@@ -66,6 +67,9 @@ class OptimizationContextBuilder:
                 and not result.integrity_issues
             )
         ]
+        if balance_case_categories:
+            problematic_results = self._balance_categories(problematic_results, cases_by_id)
+            protected_results = self._balance_categories(protected_results, cases_by_id)
 
         problematic_cases = [
             self._serialize_case(
@@ -109,6 +113,20 @@ class OptimizationContextBuilder:
             "problematic_cases": (problematic_cases),
             "protected_examples": (protected_examples),
         }
+
+    @staticmethod
+    def _balance_categories(results: list[EvalResult], cases: dict[str, EvalCase]) -> list[EvalResult]:
+        first_by_category: list[EvalResult] = []
+        remaining: list[EvalResult] = []
+        seen: set[str] = set()
+        for result in results:
+            category = cases[result.case_id].metadata.get("category")
+            if not isinstance(category, str) or category in seen:
+                remaining.append(result)
+                continue
+            seen.add(category)
+            first_by_category.append(result)
+        return first_by_category + remaining
 
     @staticmethod
     def _problem_priority(

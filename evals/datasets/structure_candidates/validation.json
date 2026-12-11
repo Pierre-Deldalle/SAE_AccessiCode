@@ -1,0 +1,767 @@
+[
+  {
+    "id": "structure_candidates_validation_001",
+    "input": {
+      "kind": "caption",
+      "items": [
+        {
+          "text": "Conditions d'accès",
+          "context": "Introduit une section distincte sous la galerie"
+        },
+        {
+          "text": "Figure 2 : température en septembre",
+          "context": "Sous le graphique des températures"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "caption"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_002",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "Payer par mandat",
+          "context": "Libellé court puis explications dédiées"
+        },
+        {
+          "text": "Important",
+          "context": "Mot en gras au milieu d'une consigne"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_003",
+    "input": {
+      "kind": "list",
+      "items": [
+        {
+          "text": "Nous recommandons le bois, car il se coupe facilement et sèche vite.",
+          "context": "Phrase continue à propos d'un matériau"
+        },
+        {
+          "text": "• Clé de 12\n• Niveau\n• Vis de fixation",
+          "context": "Trois éléments séparés par des sauts de ligne"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "list"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_004",
+    "input": {
+      "kind": "status_success",
+      "items": [
+        {
+          "text": "Le formulaire a été conservé en brouillon.",
+          "context": "Apparaît après Enregistrer, focus inchangé"
+        },
+        {
+          "text": "Vos brouillons",
+          "context": "En-tête fixe"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_success"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_005",
+    "input": {
+      "kind": "status_error",
+      "items": [
+        {
+          "text": "Sélectionnez un document PDF.",
+          "context": "Instruction affichée dès le chargement"
+        },
+        {
+          "text": "Numéro de carte obligatoire.",
+          "context": "Aucun état initial ni événement disponible"
+        },
+        {
+          "text": "Ajoutez une pièce jointe au format PDF.",
+          "context": "S'affiche seulement après une tentative d'envoi non valide, focus inchangé"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_error"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_006",
+    "input": {
+      "kind": "status_progress",
+      "items": [
+        {
+          "text": "Synchronisation de 2 fichiers sur 9.",
+          "context": "Apparaît et se met à jour pendant l'envoi"
+        },
+        {
+          "text": "Synchroniser les fichiers",
+          "context": "Intitulé permanent du bouton"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_progress"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_007",
+    "input": {
+      "kind": "quote",
+      "items": [
+        {
+          "text": "Les mesures débutent en mars selon notre regroupement de données.",
+          "context": "Synthèse de l’auteur, sans extrait littéral"
+        },
+        {
+          "text": "Le rapport précise : « Les mesures ont commencé en mars. »",
+          "context": "Extrait littéral d'un rapport distinct"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "quote"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_008",
+    "input": {
+      "kind": "caption",
+      "items": [
+        {
+          "text": "Concerts caritatifs",
+          "element_html": "<p class=\"titre-section\">Concerts caritatifs</p>",
+          "context": "Le texte introduit la rubrique suivante (« Participation au concert de juin »). L’illustration de la rubrique précédente se termine avant cette section."
+        },
+        {
+          "text": "Photographie — Groupe débutant",
+          "element_html": "<p class=\"sous-photo\">Photographie — Groupe débutant</p>",
+          "context": "Ce texte est directement sous la figure de Chorale du quartier et présente précisément son sujet."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "caption",
+      "scene": "Chorale du quartier"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_009",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "Exposition permanente",
+          "element_html": "<p>Pour continuer, <strong>Exposition permanente</strong> est facultatif.</p>",
+          "context": "Ces mots font partie d'une phrase de la consigne. Aucune section n'en dépend."
+        },
+        {
+          "text": "Ateliers de céramique",
+          "element_html": "<p class=\"titre\">Ateliers de céramique</p>",
+          "context": "Le passage annonce la section Maison des artisans, qui développe ensuite « Choisir une glaçure »."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading",
+      "scene": "Maison des artisans"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_010",
+    "input": {
+      "kind": "list",
+      "items": [
+        {
+          "text": "Pour le thème « Créer une association », la présentation commence par rédiger les statuts et se termine par déclarer l'association.",
+          "context": "Une phrase continue est rendue sur plusieurs lignes en raison de la largeur de la fenêtre."
+        },
+        {
+          "text": "1. Rédiger les statuts\\n2. Déclarer l'association\\n3. Choisir une adresse",
+          "element_html": "<div>1. Rédiger les statuts\\n2. Déclarer l'association\\n3. Choisir une adresse</div>",
+          "context": "Trois entrées parallèles d'une même collection pour Créer une association, séparées par des sauts de ligne."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "list",
+      "scene": "Créer une association"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_011",
+    "input": {
+      "kind": "status_success",
+      "items": [
+        {
+          "text": "Consultez les informations pour validation d’un billet.",
+          "context": "Dans Cours de plongée, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        },
+        {
+          "text": "Le billet a été contrôlé.",
+          "element_html": "<div class=\"retour 3-0\">Le billet a été contrôlé.</div>",
+          "context": "Dans Cours de plongée, ce texte apparaît après validation d’un billet. Le focus reste sur la commande."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_success",
+      "scene": "Cours de plongée"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_012",
+    "input": {
+      "kind": "status_error",
+      "items": [
+        {
+          "text": "Conseil avant chargement d’un dossier : Un document dépasse la taille maximale.",
+          "context": "Dans Petits travaux d'isolation, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        },
+        {
+          "text": "Un document dépasse la taille maximale.",
+          "element_html": "<div class=\"retour 4-0\">Un document dépasse la taille maximale.</div>",
+          "context": "Dans Petits travaux d'isolation, ce texte apparaît après chargement d’un dossier. Le focus reste sur la commande."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_error",
+      "scene": "Petits travaux d'isolation"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_013",
+    "input": {
+      "kind": "status_progress",
+      "items": [
+        {
+          "text": "Temps indicatif pour ouverture d’une session : dix minutes.",
+          "context": "Dans Service de traduction, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        },
+        {
+          "text": "Connexion au serveur : 23 %.",
+          "element_html": "<div class=\"retour 5-0\">Connexion au serveur : 23 %.</div>",
+          "context": "Dans Service de traduction, ce texte apparaît pendant l'opération et voit son pourcentage évoluer. Le focus reste sur la commande."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_progress",
+      "scene": "Service de traduction"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_014",
+    "input": {
+      "kind": "quote",
+      "items": [
+        {
+          "text": "Sélectionnez « Participer à l'échange » pour afficher la rubrique.",
+          "context": "Les guillemets reprennent le libellé propre d'une commande de la même page."
+        },
+        {
+          "text": "« Nous publierons les informations sur préparer ses sachets demain. »",
+          "element_html": "<p>« Nous publierons les informations sur préparer ses sachets demain. »</p>",
+          "context": "Reprise mot pour mot des propos d'une intervenante dans le dossier sur Foire aux graines."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "quote",
+      "scene": "Foire aux graines"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_015",
+    "input": {
+      "kind": "caption",
+      "items": [
+        {
+          "text": "Réparer les pneus",
+          "element_html": "<p class=\"titre-section\">Réparer les pneus</p>",
+          "context": "Le texte introduit la rubrique suivante (« Trouver la crevaison »). L’illustration de la rubrique précédente se termine avant cette section."
+        },
+        {
+          "text": "Vue 3 — Entretenir les vélos",
+          "context": "Fragment de paragraphe sans l'image ni sa position dans la page."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "caption",
+      "scene": "Entretenir les vélos"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_016",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "Informer les riverains",
+          "element_html": "<p>Pour continuer, <strong>Informer les riverains</strong> est facultatif.</p>",
+          "context": "Ces mots font partie d'une phrase de la consigne. Aucune section n'en dépend."
+        },
+        {
+          "text": "Messages aux quartiers",
+          "context": "Extrait de Veille des inondations sans les éléments avant ni après ce texte."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading",
+      "scene": "Veille des inondations"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_017",
+    "input": {
+      "kind": "list",
+      "items": [
+        {
+          "text": "Pour le thème « Trier les courriers », la présentation commence par courrier entrant et se termine par courrier sortant.",
+          "context": "Une phrase continue est rendue sur plusieurs lignes en raison de la largeur de la fenêtre."
+        },
+        {
+          "text": "Courrier entrant / Courrier sortant",
+          "context": "L'extrait ne permet pas de savoir si les mots constituent des catégories distinctes ou un seul intitulé."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "list",
+      "scene": "Trier les courriers"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_018",
+    "input": {
+      "kind": "status_success",
+      "items": [
+        {
+          "text": "Consultez les informations pour chargement d’un dossier.",
+          "context": "Dans Circuit des œuvres, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        },
+        {
+          "text": "Les pièces originales ont été copiées.",
+          "context": "Un seul état de Circuit des œuvres a été transmis. L'origine du message et le parcours qui le précède sont inconnus."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_success",
+      "scene": "Circuit des œuvres"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_019",
+    "input": {
+      "kind": "status_error",
+      "items": [
+        {
+          "text": "Conseil avant ouverture d’une session : Vérifiez votre code avant de poursuivre.",
+          "context": "Dans Aides aux animaux, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        },
+        {
+          "text": "Vérifiez votre code avant de poursuivre.",
+          "context": "Un seul état de Aides aux animaux a été transmis. L'origine du message et le parcours qui le précède sont inconnus."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_error",
+      "scene": "Aides aux animaux"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_020",
+    "input": {
+      "kind": "status_progress",
+      "items": [
+        {
+          "text": "Temps indicatif pour enregistrement des préférences : dix minutes.",
+          "context": "Dans Classer les manuscrits, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        },
+        {
+          "text": "Mise à jour des réglages : 34 %.",
+          "context": "Un seul état de Classer les manuscrits a été transmis. L'origine du message et le parcours qui le précède sont inconnus."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_progress",
+      "scene": "Classer les manuscrits"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_021",
+    "input": {
+      "kind": "quote",
+      "items": [
+        {
+          "text": "Sélectionnez « Pièces demandées » pour afficher la rubrique.",
+          "context": "Les guillemets reprennent le libellé propre d'une commande de la même page."
+        },
+        {
+          "text": "Nous ouvrirons de nouveau la section règles d'emprunt.",
+          "context": "Fragment attribué dans les données à Créer un compte bibliothèque, sans source ni auteur renseigné."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "quote",
+      "scene": "Créer un compte bibliothèque"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_022",
+    "input": {
+      "kind": "caption",
+      "items": [
+        {
+          "text": "Photographie — Réserve d'eau",
+          "element_html": "<p class=\"sous-photo\">Photographie — Réserve d'eau</p>",
+          "context": "Ce texte est directement sous la figure de Préparer un trail et présente précisément son sujet."
+        },
+        {
+          "text": "Vue 4 — Préparer un trail",
+          "context": "Fragment de paragraphe sans l'image ni sa position dans la page."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "caption",
+      "scene": "Préparer un trail"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_023",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "Préparer les dossiers",
+          "element_html": "<p class=\"titre\">Préparer les dossiers</p>",
+          "context": "Le passage annonce la section Déménager le secrétariat, qui développe ensuite « Classer les pièces »."
+        },
+        {
+          "text": "Modifier la signalétique",
+          "context": "Extrait de Déménager le secrétariat sans les éléments avant ni après ce texte."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading",
+      "scene": "Déménager le secrétariat"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_024",
+    "input": {
+      "kind": "list",
+      "items": [
+        {
+          "text": "1. Conditions météo\\n2. Choisir une visite\\n3. Visites au crépuscule",
+          "element_html": "<div>1. Conditions météo\\n2. Choisir une visite\\n3. Visites au crépuscule</div>",
+          "context": "Trois entrées parallèles d'une même collection pour Visiter la grotte, séparées par des sauts de ligne."
+        },
+        {
+          "text": "Conditions météo / Choisir une visite",
+          "context": "L'extrait ne permet pas de savoir si les mots constituent des catégories distinctes ou un seul intitulé."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "list",
+      "scene": "Visiter la grotte"
+    }
+  },
+  {
+    "id": "structure_candidates_validation_025",
+    "input": {
+      "kind": "status_success",
+      "items": [
+        {
+          "text": "Votre session est maintenant ouverte.",
+          "element_html": "<div class=\"retour 3-2\">Votre session est maintenant ouverte.</div>",
+          "context": "Dans Nettoyer l'atelier, ce texte apparaît après ouverture d’une session. Le focus reste sur la commande."
+        },
+        {
+          "text": "Votre session est maintenant ouverte.",
+          "context": "Un seul état de Nettoyer l'atelier a été transmis. L'origine du message et le parcours qui le précède sont inconnus."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_success",
+      "scene": "Nettoyer l'atelier"
+    }
+  }
+]

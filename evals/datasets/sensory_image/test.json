@@ -1,0 +1,515 @@
+[
+  {
+    "id": "sensory_image_test_001",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "Plan de collecte ; les bacs non acceptés sont en violet.",
+      "visual": {
+        "summary": "Bacs de même forme dont certains sont violets, sans texte ni motif pour différencier leur statut."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": true,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "color"
+    }
+  },
+  {
+    "id": "sensory_image_test_002",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "Graphique des disponibilités dans trois salles.",
+      "visual": {
+        "summary": "Chaque colonne combine sa couleur et une étiquette écrite Libre, Réservée ou Fermée."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": true
+    },
+    "metadata": {
+      "category": "color"
+    }
+  },
+  {
+    "id": "sensory_image_test_003",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "La consigne indique que seuls les panneaux rectangulaires montrent le bon chemin.",
+      "visual": {
+        "summary": "Le plan emploie des rectangles et des ovales sans libellé."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": true,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "shape_size_position"
+    }
+  },
+  {
+    "id": "sensory_image_test_004",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "La position en bas doit identifier la commande de réservation. Une alternative existe mais ne permet pas de choisir le bon contrôle.",
+      "visual": {
+        "summary": "Les deux zones s'appellent Action, y compris celle du bas."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "shape_size_position"
+    }
+  },
+  {
+    "id": "sensory_image_test_005",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "Petit ornement coloré placé en bas de chaque reçu.",
+      "visual": {
+        "summary": "Bande multicolore sans texte, légende, lien ou contenu."
+      }
+    },
+    "expected": {
+      "conveys_information": false,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "color"
+    }
+  },
+  {
+    "id": "sensory_image_test_006",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "Une carte mal numérisée a perdu sa légende.",
+      "visual": {
+        "summary": "Il reste différentes tailles de points sans lien explicite avec les éléments du texte."
+      }
+    },
+    "expected": {
+      "conveys_information": null,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "shape_size_position"
+    }
+  },
+  {
+    "id": "sensory_image_test_007",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"salle_de_lecture_horaire.png\">",
+      "context": "La note écrite dit que certaines portes ferment à midi, sans dire lesquelles. Le code couleur donne les portes concernées.",
+      "visual": {
+        "summary": "Sur le plan des salles, les portes B et D sont en mauve pour la fermeture à midi, les deux autres en orange."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "salle_de_lecture_horaire",
+      "description": "Une partie de l’information est écrite, avec une lacune importante."
+    }
+  },
+  {
+    "id": "sensory_image_test_008",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"curseurs_de_reglage.png\">",
+      "context": "Le texte présente le réglage de la sonnerie et du micro, sans associer chaque commande à son réglage. La position fait la différence.",
+      "visual": {
+        "summary": "Deux curseurs portent la même mention Réglage. Celui du haut ajuste le micro, celui du bas la sonnerie."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "curseurs_de_reglage",
+      "description": "Une partie de l’information est écrite, avec une lacune importante."
+    }
+  },
+  {
+    "id": "sensory_image_test_009",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"disponibilite_velos.png\">",
+      "context": "Le texte indique que des vélos sont réservés et que d'autres sont libres, mais ne précise pas l'état de chaque vélo.",
+      "visual": {
+        "summary": "Le vert et le rouge distinguent les vélos libres et réservés. Les numéros sont lisibles mais l'état associé n'est indiqué que par la couleur."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "disponibilite_velos",
+      "description": "Une partie de l’information est écrite, avec une lacune importante."
+    }
+  },
+  {
+    "id": "sensory_image_test_010",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"feuillet_question-repere.png\">",
+      "context": "Repérez Programme de la semaine à l'aide du marquage. Le visuel apparaît avant le chargement du reste du contenu. L'extrait ne montre pas le marquage ni les éléments voisins.",
+      "visual": {
+        "summary": "La vignette affiche un motif indiscernable derrière du bruit numérique."
+      }
+    },
+    "expected": {
+      "conveys_information": null,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "feuillet_question",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_image_test_011",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"badge-repere.png\">",
+      "context": "Repérez « BADGE À PRÉSENTER » dans la zone repéré par un cercle. La page contient le libellé visible « BADGE À PRÉSENTER » une seule fois. L'indice visuel le met aussi en évidence.",
+      "visual": {
+        "summary": "La zone repéré par un cercle porte l'inscription « BADGE À PRÉSENTER ». Les autres zones ont chacune un texte différent."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": true
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "badge",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_image_test_012",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"boussole-repere.png\">",
+      "context": "Repérez « Recentrer la vue sur le nord » dans la commande en orange. La page contient le libellé visible « Recentrer la vue sur le nord » une seule fois. L'indice visuel le met aussi en évidence.",
+      "visual": {
+        "summary": "La zone en orange porte l'inscription « Recentrer la vue sur le nord ». Les autres zones ont chacune un texte différent."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": true
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "boussole",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_image_test_013",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"deplacement_du_robot.png\">",
+      "context": "La légende écrite précise que des zones sont à éviter, mais les nomme toutes de la même façon. Un repère de position indique celle qu'il faut éviter maintenant.",
+      "visual": {
+        "summary": "Un plan montre quatre zones de même nom. Le passage à éviter en priorité est dans le quadrant supérieur droit."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "deplacement_du_robot",
+      "description": "Une partie de l’information est écrite, avec une lacune importante."
+    }
+  },
+  {
+    "id": "sensory_image_test_014",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"snapshot_ancien-repere.png\">",
+      "context": "Repérez Plan des horaires à l'aide du marquage. Extrait gris de capture où le visuel et son usage ont été occultés. L'extrait ne montre pas le marquage ni les éléments voisins.",
+      "visual": {
+        "summary": "Trois segments avec bords flous, ni objet ni texte reconnaissable."
+      }
+    },
+    "expected": {
+      "conveys_information": null,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "snapshot_ancien",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_image_test_015",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"boites-repere.png\">",
+      "context": "NE PAS SUPERPOSER se trouve en turquoise ; cherchez aussi le libellé « Action ». Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+      "visual": {
+        "summary": "La zone visée est en turquoise. Un texte de remplacement donne « Action », comme pour tous les éléments voisins."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "boites",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_image_test_016",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"zoom_icones-repere.png\">",
+      "context": "Réduire le zoom du plan se trouve dans la colonne de droite ; cherchez aussi le libellé « Action ». Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+      "visual": {
+        "summary": "La zone visée est dans la colonne de droite. Un texte de remplacement donne « Action », comme pour tous les éléments voisins."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "zoom_icones",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_image_test_017",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"citerne-repere.png\">",
+      "context": "Sélectionnez le repère repéré par un ovale pour accéder à « EAU NON POTABLE ». Un autre repère est mentionné dans la rubrique « aide », dont le contenu ne figure pas dans l'extrait.",
+      "visual": {
+        "summary": "La cible correspond au repère repéré par un ovale. La page annonce une solution complémentaire dont le contenu est hors cadre."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "citerne",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_image_test_018",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"trimestre-repere.png\">",
+      "context": "Sélectionnez le repère en bleu pour accéder à « Afficher le trimestre suivant ». Un autre repère est mentionné dans la rubrique « aide », dont le contenu ne figure pas dans l'extrait.",
+      "visual": {
+        "summary": "La cible correspond au repère en bleu. La page annonce une solution complémentaire dont le contenu est hors cadre."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "trimestre",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_image_test_019",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"monuments-repere.png\">",
+      "context": "Pour visites de monuments, choisissez la série en violet. Consigne de repérage sur la page. La série et les zones voisines ont le même libellé générique. Aucun autre indice de repérage.",
+      "visual": {
+        "summary": "Plusieurs zones similaires portent toutes le libellé générique « Action ». La zone correspondant à « Visites de monuments » se distingue seulement ainsi : en violet."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": true,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "monuments",
+      "description": "complex, contexte 3"
+    }
+  },
+  {
+    "id": "sensory_image_test_020",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"case_passages-repere.png\">",
+      "context": "Pour vérification par sélection des passages piétons, choisissez la zone dans la colonne de droite. Consigne de repérage sur la page. La zone et les zones voisines ont le même libellé générique. Aucun autre indice de repérage.",
+      "visual": {
+        "summary": "Plusieurs zones similaires portent toutes le libellé générique « Action ». La zone correspondant à « Vérification par sélection des passages piétons » se distingue seulement ainsi : dans la colonne de droite."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": true,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "case_passages",
+      "description": "captcha, contexte 4"
+    }
+  },
+  {
+    "id": "sensory_image_test_021",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"confettis-repere.png\">",
+      "context": "Le motif « Confettis colorés » est reproduit en turquoise pour l'habillage. Habillage de tout le site y compris les pages d'erreur, commun sans rôle d'état. Le motif n'identifie aucun état, choix, lien ni information.",
+      "visual": {
+        "summary": "Confettis multicolores, aucun chiffre ni mot dans le dessin."
+      }
+    },
+    "expected": {
+      "conveys_information": false,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "confettis",
+      "description": "decor, contexte 5"
+    }
+  },
+  {
+    "id": "sensory_image_test_022",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"image_frameless-repere.png\">",
+      "context": "Repérez Exemple de facture à l'aide du marquage. La source de la vignette et le paragraphe voisin ne sont pas fournis. L'extrait ne montre pas le marquage ni les éléments voisins.",
+      "visual": {
+        "summary": "Seul un fragment beige d'origine inconnue est visible."
+      }
+    },
+    "expected": {
+      "conveys_information": null,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "image_frameless",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_image_test_023",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"balisage-repere.png\">",
+      "context": "Repérez « Accès au massif » dans la série repéré par un cercle. La page contient le libellé visible « Accès au massif » une seule fois. L'indice visuel le met aussi en évidence.",
+      "visual": {
+        "summary": "La zone repéré par un cercle porte l'inscription « Accès au massif ». Les autres zones ont chacune un texte différent."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": true
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "balisage",
+      "description": "complex, contexte 3"
+    }
+  },
+  {
+    "id": "sensory_image_test_024",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"case_recopie-repere.png\">",
+      "context": "Repérez « Recopier le code de vérification visuel » dans la zone en orange. La page contient le libellé visible « Recopier le code de vérification visuel » une seule fois. L'indice visuel le met aussi en évidence.",
+      "visual": {
+        "summary": "La zone en orange porte l'inscription « Recopier le code de vérification visuel ». Les autres zones ont chacune un texte différent."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": true
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "case_recopie",
+      "description": "captcha, contexte 4"
+    }
+  },
+  {
+    "id": "sensory_image_test_025",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"degrade_oct-repere.png\">",
+      "context": "Le motif « Indicateur de disponibilité » est reproduit repéré par un ovale pour l'habillage. Fond des cartes d'événements identique quelle que soit leur disponibilité. Le motif n'identifie aucun état, choix, lien ni information.",
+      "visual": {
+        "summary": "Trame dégradée d'octogones sans caractère lisible."
+      }
+    },
+    "expected": {
+      "conveys_information": false,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "degrade_oct",
+      "description": "decor, contexte 5"
+    }
+  }
+]

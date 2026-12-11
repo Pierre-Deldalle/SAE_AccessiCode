@@ -10,3 +10,4 @@ class PromptOptimizationSpec:
     output_contract: str
     rules: str
     candidate_strategies: tuple[str, ...] = ()
+    balance_case_categories: bool = False

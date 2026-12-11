@@ -1,0 +1,345 @@
+[
+  {
+    "id": "image_element_role_test_001",
+    "input": {
+      "element_html": "<span role=\"img\">❧</span>",
+      "context": "Fleur décorative répétée au-dessus de chaque page."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "span"
+    }
+  },
+  {
+    "id": "image_element_role_test_002",
+    "input": {
+      "element_html": "<canvas role=\"img\" width=\"100\" height=\"50\"></canvas>",
+      "context": "Le contenu dessiné et la rubrique où il apparaît ne sont pas fournis."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "canvas"
+    }
+  },
+  {
+    "id": "image_element_role_test_003",
+    "input": {
+      "element_html": "<svg role=\"img\"><text x=\"0\" y=\"25\">Température maximale 40 °C</text></svg>",
+      "context": "Cette consigne n'apparaît nulle part ailleurs."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "svg"
+    }
+  },
+  {
+    "id": "image_element_role_test_004",
+    "input": {
+      "element_html": "<span role=\"img\" style=\"border-radius:50%\">○</span>",
+      "context": "Rond placé comme décoration sur une bannière de bienvenue, sans action."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "span"
+    }
+  },
+  {
+    "id": "image_element_role_test_005",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Voie 2 interdite au public</title><path d=\"M1 1L4 6\"/></svg>",
+      "context": "Le plan graphique est la seule indication de l'interdiction."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "svg"
+    }
+  },
+  {
+    "id": "image_element_role_test_006",
+    "input": {
+      "element_html": "<div role=\"img\" data-name=\"etape-2\"></div>",
+      "context": "Le visuel et les premières étapes de la démarche manquent."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "div"
+    }
+  },
+  {
+    "id": "image_element_role_test_007",
+    "input": {
+      "element_html": "<span role=\"img\">◆</span>",
+      "context": "Signe répété pour décorer la fin des paragraphes, sans relation avec leur texte."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "span"
+    }
+  },
+  {
+    "id": "image_element_role_test_008",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">ASCENSEUR EN PANNE</text></svg>",
+      "context": "État d'un équipement dans le hall. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "ascenseur"
+    }
+  },
+  {
+    "id": "image_element_role_test_009",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-audio_transcrit\"></span>",
+      "context": "Démarre la présentation parlée. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "audio_transcrit"
+    }
+  },
+  {
+    "id": "image_element_role_test_010",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Visites de monuments</title><text>tour : 43 ; crypte : 28 ; arches : 66</text></svg>",
+      "context": "Visites de monuments. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "monuments"
+    }
+  },
+  {
+    "id": "image_element_role_test_011",
+    "input": {
+      "element_html": "<svg role=\"img\" class=\"losanges_pale\"><path d=\"M1 1L12 3L4 13\"/></svg>",
+      "context": "Marge d'un rapport, reproduite sur toutes les pages, sans autre utilisation."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "losanges_pale"
+    }
+  },
+  {
+    "id": "image_element_role_test_012",
+    "input": {
+      "element_html": "<canvas role=\"img\" id=\"feuillet_question\"></canvas>",
+      "context": "Le visuel apparaît avant le chargement du reste du contenu."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "feuillet_question"
+    }
+  },
+  {
+    "id": "image_element_role_test_013",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">BADGE À PRÉSENTER</text></svg>",
+      "context": "Consigne d'accès au festival. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "badge"
+    }
+  },
+  {
+    "id": "image_element_role_test_014",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-boussole\"></span>",
+      "context": "Réoriente l'affichage du plan. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "boussole"
+    }
+  },
+  {
+    "id": "image_element_role_test_015",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Accès au massif</title><text>col : accès fermé ; refuge : accès balisé ; vallée : accès avec détour</text></svg>",
+      "context": "Accès au massif. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "balisage"
+    }
+  },
+  {
+    "id": "image_element_role_test_016",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"pointille_courbe\">❧</span>",
+      "context": "Encadrement d'un intertitre de la FAQ, sans action associée."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "pointille_courbe"
+    }
+  },
+  {
+    "id": "image_element_role_test_017",
+    "input": {
+      "element_html": "<svg role=\"img\"><use href=\"symboles.svg#snapshot_ancien\"/></svg>",
+      "context": "Extrait gris de capture où le visuel et son usage ont été occultés."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "snapshot_ancien"
+    }
+  },
+  {
+    "id": "image_element_role_test_018",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">NE PAS SUPERPOSER</text></svg>",
+      "context": "Étiquette de manutention. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "boites"
+    }
+  },
+  {
+    "id": "image_element_role_test_019",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-zoom_icones\"></span>",
+      "context": "Affiche une portion plus large du plan. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "zoom_icones"
+    }
+  },
+  {
+    "id": "image_element_role_test_020",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Débit en station</title><text>entrée : 75 L/min ; dérivation : 28 L/min ; sortie : 49 L/min</text></svg>",
+      "context": "Débit en station. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "pompage"
+    }
+  },
+  {
+    "id": "image_element_role_test_021",
+    "input": {
+      "element_html": "<svg role=\"img\" class=\"confettis\"><path d=\"M1 1L12 3L4 13\"/></svg>",
+      "context": "Habillage de tout le site y compris les pages d'erreur, commun sans rôle d'état."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "confettis"
+    }
+  },
+  {
+    "id": "image_element_role_test_022",
+    "input": {
+      "element_html": "<canvas role=\"img\" id=\"image_frameless\"></canvas>",
+      "context": "La source de la vignette et le paragraphe voisin ne sont pas fournis."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "image_frameless"
+    }
+  },
+  {
+    "id": "image_element_role_test_023",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">EAU NON POTABLE</text></svg>",
+      "context": "Inscription sur une citerne d'une aire de repos. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "citerne"
+    }
+  },
+  {
+    "id": "image_element_role_test_024",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-trimestre\"></span>",
+      "context": "Avance le calendrier de trois mois. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "trimestre"
+    }
+  },
+  {
+    "id": "image_element_role_test_025",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Location de matériel</title><text>canoës : 12 ; pagaies : 52 ; gilets : 37</text></svg>",
+      "context": "Location de matériel. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "location"
+    }
+  }
+]

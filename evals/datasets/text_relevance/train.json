@@ -1,0 +1,2250 @@
+[
+  {
+    "id": "text_relevance_train_001",
+    "input": {
+      "kind": "frame_title",
+      "items": [
+        {
+          "text": "Présentation",
+          "context": "Cadre sans source lisible ni aperçu"
+        },
+        {
+          "text": "Horaires des bus",
+          "context": "Cadre contenant le tableau des départs de la ligne 8"
+        },
+        {
+          "text": "Page intégrée",
+          "context": "Cadre contenant un calculateur de mensualité"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": null
+        },
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "frame_title"
+    }
+  },
+  {
+    "id": "text_relevance_train_002",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "Qualité de l'air",
+          "context": "La section énumère des emplacements de parkings"
+        },
+        {
+          "text": "Tarifs de la piscine",
+          "context": "La section présente les entrées et abonnements"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading"
+    }
+  },
+  {
+    "id": "text_relevance_train_003",
+    "input": {
+      "kind": "link",
+      "items": [
+        {
+          "text": "Télécharger la feuille d'inscription",
+          "context": "Lien direct vers la fiche d'inscription en PDF"
+        },
+        {
+          "text": "Cliquer",
+          "context": "Seul lien d'un bloc intitulé Divers"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "link"
+    }
+  },
+  {
+    "id": "text_relevance_train_004",
+    "input": {
+      "kind": "sitemap_link",
+      "items": [
+        {
+          "text": "Plan de circulation",
+          "context": "Titre cible : Paiement de la cantine"
+        },
+        {
+          "text": "Règlement de la cantine",
+          "context": "Titre de la cible : Règlement de la restauration scolaire"
+        },
+        {
+          "text": "Point relais",
+          "context": "Page cible indisponible"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        },
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "sitemap_link"
+    }
+  },
+  {
+    "id": "text_relevance_train_005",
+    "input": {
+      "kind": "form_label",
+      "items": [
+        {
+          "text": "Numéro de dossier",
+          "context": "Champ demandant la référence de suivi"
+        },
+        {
+          "text": "Date de naissance",
+          "context": "Champ de téléphone"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "form_label"
+    }
+  },
+  {
+    "id": "text_relevance_train_006",
+    "input": {
+      "kind": "fieldset_legend",
+      "items": [
+        {
+          "text": "Groupe 2",
+          "context": "Champs : nom et téléphone de la personne à prévenir"
+        },
+        {
+          "text": "Coordonnées de facturation",
+          "context": "Champs : rue de facturation, ville, code postal"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "fieldset_legend"
+    }
+  },
+  {
+    "id": "text_relevance_train_007",
+    "input": {
+      "kind": "button",
+      "items": [
+        {
+          "text": "Supprimer le brouillon",
+          "context": "Retire le brouillon sélectionné"
+        },
+        {
+          "text": "Retour",
+          "context": "Valide définitivement le paiement"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "button"
+    }
+  },
+  {
+    "id": "text_relevance_train_008",
+    "input": {
+      "kind": "component_name",
+      "items": [
+        {
+          "text": "Informations",
+          "context": "Ouvre un menu de choix de paiement",
+          "details": {
+            "role": "link"
+          }
+        },
+        {
+          "text": "Afficher les filtres",
+          "context": "Ouvre le panneau de filtres",
+          "details": {
+            "role": "button"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "component_name"
+    }
+  },
+  {
+    "id": "text_relevance_train_009",
+    "input": {
+      "kind": "table_title",
+      "items": [
+        {
+          "text": "Fréquentation mensuelle du musée",
+          "context": "Colonnes : mois, entrées adultes, entrées enfants"
+        },
+        {
+          "text": "Tableau de données",
+          "context": "Colonnes : quai, destination, retard"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "table_title"
+    }
+  },
+  {
+    "id": "text_relevance_train_010",
+    "input": {
+      "kind": "table_summary",
+      "items": [
+        {
+          "text": "Bilan des budgets",
+          "context": "Titre affiché : Bilan des budgets. Deux niveaux de colonnes."
+        },
+        {
+          "text": "Les lignes représentent les communes et les colonnes distinguent les budgets par année et par service.",
+          "context": "Tableau croisant communes, années et services"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "table_summary"
+    }
+  },
+  {
+    "id": "text_relevance_train_011",
+    "input": {
+      "kind": "layout_table_linearized",
+      "items": [
+        {
+          "text": "Nom du site : Les Sources. Heure : 8 h 30. Salle : Orme.",
+          "context": "Ordre de restitution par cellules"
+        },
+        {
+          "text": "Nom du site. Heure. Salle. Les Sources. 8 h 30. Orme.",
+          "context": "Trois libellés puis trois valeurs"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "layout_table_linearized"
+    }
+  },
+  {
+    "id": "text_relevance_train_012",
+    "input": {
+      "kind": "media_title",
+      "items": [
+        {
+          "text": "Cliquez sur lecture",
+          "context": "Vidéo de démonstration de gestes de secours"
+        },
+        {
+          "text": "Entretien avec la responsable du jardin partagé",
+          "context": "Vidéo montrant cet entretien"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "media_title"
+    }
+  },
+  {
+    "id": "text_relevance_train_013",
+    "input": {
+      "kind": "label_consistency",
+      "items": [
+        {
+          "text": "Téléphone portable / Numéro de mobile",
+          "context": "Même champ de contact sur deux pages"
+        },
+        {
+          "text": "Courriel / Numéro d'adhérent",
+          "context": "Les deux champs demandent le courriel"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "label_consistency"
+    }
+  },
+  {
+    "id": "text_relevance_train_014",
+    "input": {
+      "kind": "field_grouping",
+      "items": [
+        {
+          "text": "Rue ; code postal ; commune",
+          "context": "Champs d'une même adresse sans groupe"
+        },
+        {
+          "text": "Mot de recherche ; nombre de résultats par page",
+          "context": "Deux réglages indépendants sans groupe"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "field_grouping"
+    }
+  },
+  {
+    "id": "text_relevance_train_015",
+    "input": {
+      "kind": "option_grouping",
+      "items": [
+        {
+          "text": "XS, S, M, L",
+          "context": "Tailles du même manteau"
+        },
+        {
+          "text": "Trompette, violon, cor, alto",
+          "context": "Choix parmi deux familles d'instruments"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "option_grouping"
+    }
+  },
+  {
+    "id": "text_relevance_train_016",
+    "input": {
+      "kind": "optgroup_label",
+      "items": [
+        {
+          "text": "Boissons",
+          "context": "Options : gant, chapeau, écharpe"
+        },
+        {
+          "text": "Produits laitiers",
+          "context": "Options : lait, yaourt, beurre"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "optgroup_label"
+    }
+  },
+  {
+    "id": "text_relevance_train_017",
+    "input": {
+      "kind": "error_identification",
+      "items": [
+        {
+          "text": "Le code postal doit contenir cinq chiffres.",
+          "context": "Champ : Code postal"
+        },
+        {
+          "text": "Une valeur est invalide.",
+          "context": "Champ : Numéro de billet"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_identification"
+    }
+  },
+  {
+    "id": "text_relevance_train_018",
+    "input": {
+      "kind": "format_instruction",
+      "items": [
+        {
+          "text": "Référence",
+          "context": "Champ avec motif deux lettres suivies de six chiffres"
+        },
+        {
+          "text": "Date du départ (JJ/MM/AAAA)",
+          "context": "Champ de date au format JJ/MM/AAAA"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "format_instruction"
+    }
+  },
+  {
+    "id": "text_relevance_train_019",
+    "input": {
+      "kind": "error_suggestion_format",
+      "items": [
+        {
+          "text": "Entrez la date de départ au format JJ/MM/AAAA.",
+          "context": "Erreur de format de date"
+        },
+        {
+          "text": "Date de départ invalide.",
+          "context": "Aucun format fourni pour une saisie stricte"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_suggestion_format"
+    }
+  },
+  {
+    "id": "text_relevance_train_020",
+    "input": {
+      "kind": "error_suggestion_example",
+      "items": [
+        {
+          "text": "Référence incorrecte.",
+          "context": "Saisie inhabituelle sans exemple"
+        },
+        {
+          "text": "Indiquez une référence du type AB-0256.",
+          "context": "Format précis deux lettres et quatre chiffres"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_suggestion_example"
+    }
+  },
+  {
+    "id": "text_relevance_train_021",
+    "input": {
+      "kind": "transaction_scope",
+      "items": [
+        {
+          "text": "Valider la commande et payer 84 €",
+          "context": "Panier et paiement par carte"
+        },
+        {
+          "text": "Chercher les horaires",
+          "context": "Saisie d'un mot-clef puis recherche"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "transaction_scope"
+    }
+  },
+  {
+    "id": "text_relevance_train_022",
+    "input": {
+      "kind": "sensitive_data_modification",
+      "items": [
+        {
+          "text": "Consulter le prix d'un voyage",
+          "context": "Simple simulation sans enregistrement"
+        },
+        {
+          "text": "Supprimer mon adresse enregistrée",
+          "context": "Le profil efface l'adresse personnelle sélectionnée"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "sensitive_data_modification"
+    }
+  },
+  {
+    "id": "text_relevance_train_023",
+    "input": {
+      "kind": "user_data_field",
+      "items": [
+        {
+          "text": "Votre adresse de domicile",
+          "context": "Champ rempli par la personne concernée"
+        },
+        {
+          "text": "Nom du médecin prescripteur",
+          "context": "Donnée d'un tiers"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "user_data_field"
+    }
+  },
+  {
+    "id": "text_relevance_train_024",
+    "input": {
+      "kind": "autocomplete_value",
+      "items": [
+        {
+          "text": "Commune",
+          "context": "Champ pour une ville",
+          "details": {
+            "autocomplete": "email"
+          }
+        },
+        {
+          "text": "Prénom",
+          "context": "Champ du prénom du titulaire",
+          "details": {
+            "autocomplete": "given-name"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "autocomplete_value"
+    }
+  },
+  {
+    "id": "text_relevance_train_025",
+    "input": {
+      "kind": "captcha_alternative",
+      "items": [
+        {
+          "text": "Recevoir le défi sonore",
+          "context": "Mène à un CAPTCHA audio pour le même envoi"
+        },
+        {
+          "text": "Nouvelle vignette",
+          "context": "Renouvelle seulement le défi graphique"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "captcha_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_train_026",
+    "input": {
+      "kind": "text_language",
+      "items": [
+        {
+          "text": "Votre reçu est disponible. Please print this page.",
+          "context": "Les deux phrases héritent de la langue déclarée",
+          "details": {
+            "declared_language": "fr"
+          }
+        },
+        {
+          "text": "Votre e-mail a bien été mis à jour. [passage balisé]",
+          "context": "Contexte de profil",
+          "details": {
+            "declared_language": "fr"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "text_language"
+    }
+  },
+  {
+    "id": "text_relevance_train_027",
+    "input": {
+      "kind": "language_change",
+      "items": [
+        {
+          "text": "Your appointment starts at noon.",
+          "context": "Texte avec une langue explicite",
+          "details": {
+            "declared_language": "en"
+          }
+        },
+        {
+          "text": "Bitte zeigen Sie Ihre Eintrittskarte.",
+          "context": "Texte avec une langue explicite",
+          "details": {
+            "declared_language": "it"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "language_change"
+    }
+  },
+  {
+    "id": "text_relevance_train_028",
+    "input": {
+      "kind": "script_alternative",
+      "items": [
+        {
+          "text": "Veuillez activer JavaScript",
+          "context": "Seul message pour la carte des abris"
+        },
+        {
+          "text": "Liste des départs pour aujourd'hui",
+          "context": "Section sans script listant les mêmes départs que le panneau interactif"
+        },
+        {
+          "text": "Poursuivre la démarche",
+          "context": "La fonction du script et la destination ne sont pas décrites"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        },
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "script_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_train_029",
+    "input": {
+      "kind": "cryptic_context",
+      "items": [
+        {
+          "text": ":D",
+          "context": "Le message adjacent précise que la personne éclate de rire.",
+          "details": {
+            "kind": "emoticon"
+          }
+        },
+        {
+          "text": ":'(",
+          "context": "Résultat affiché uniquement par ce signe, sans légende.",
+          "details": {
+            "kind": "emoticon"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "cryptic_context"
+    }
+  },
+  {
+    "id": "text_relevance_train_030",
+    "input": {
+      "kind": "cryptic_alternative",
+      "items": [
+        {
+          "text": "Dessin",
+          "context": "Ce texte n'indique pas le sens donné.",
+          "details": {
+            "cryptic_content": "^_^"
+          }
+        },
+        {
+          "text": "Sourire",
+          "context": "Le titre est placé sur le contenu cryptique donné.",
+          "details": {
+            "cryptic_content": ":-)"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "cryptic_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_train_031",
+    "input": {
+      "kind": "gesture_alternative",
+      "items": [
+        {
+          "text": "Faire pivoter la photo",
+          "context": "Boutons Rotation horaire et Rotation inverse disponibles au toucher.",
+          "details": {
+            "gesture": "multipoint"
+          }
+        },
+        {
+          "text": "Changer de jour dans l'agenda",
+          "context": "Seul un balayage permet d'atteindre le lendemain.",
+          "details": {
+            "gesture": "trajectoire"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "gesture_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_train_032",
+    "input": {
+      "kind": "motion_alternative",
+      "items": [
+        {
+          "text": "Incliner pour changer de catégorie",
+          "context": "Aucun lien ni bouton ne permet de changer de catégorie.",
+          "details": {
+            "motion": "inclinaison"
+          }
+        },
+        {
+          "text": "Secouer pour actualiser",
+          "context": "Un bouton Actualiser recharge les mêmes données.",
+          "details": {
+            "motion": "accélération"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "motion_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_train_033",
+    "input": {
+      "kind": "motion_disable",
+      "items": [
+        {
+          "text": "Secouer pour tirer une carte",
+          "context": "Un interrupteur Désactiver les gestes arrête explicitement l'écoute du capteur.",
+          "details": {
+            "disable_code": "removeEventListener"
+          }
+        },
+        {
+          "text": "Incliner pour choisir un onglet",
+          "context": "Aucun réglage ne désactive le capteur.",
+          "details": {
+            "disable_code": "non"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "motion_disable"
+    }
+  },
+  {
+    "id": "text_relevance_train_034",
+    "input": {
+      "kind": "link",
+      "items": [
+        {
+          "text": "Consulter les jours de grève",
+          "context": "Lien vers la liste des interruptions de tram"
+        },
+        {
+          "text": "Télécharger le catalogue printemps",
+          "context": "Lien vers le PDF éponyme"
+        },
+        {
+          "text": "Inscrire mon équipe",
+          "context": "Lien vers la page d'inscription au championnat"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": true
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "link",
+      "description": "lot_tout_pertinent"
+    }
+  },
+  {
+    "id": "text_relevance_train_035",
+    "input": {
+      "kind": "form_label",
+      "items": [
+        {
+          "text": "Valeur",
+          "context": "Champ demandant le nombre d'enfants"
+        },
+        {
+          "text": "Nom de votre entreprise",
+          "context": "Champ pour l'adresse personnelle"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "form_label",
+      "description": "lot_tout_non_pertinent"
+    }
+  },
+  {
+    "id": "text_relevance_train_036",
+    "input": {
+      "kind": "layout_table_linearized",
+      "items": [
+        {
+          "text": "Ferme des Peupliers ; 18 h.",
+          "context": "Un seul extrait détaché du tableau pour un libellé et une heure, sans ordre complet"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "layout_table_linearized",
+      "description": "entree_isolee"
+    }
+  },
+  {
+    "id": "text_relevance_train_037",
+    "input": {
+      "kind": "button",
+      "items": [
+        {
+          "text": "Voir le détail du paiement",
+          "context": "Ouvre le panneau de détail de ce paiement"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "button",
+      "description": "entree_isolee"
+    }
+  },
+  {
+    "id": "text_relevance_train_038",
+    "input": {
+      "kind": "frame_title",
+      "items": [
+        {
+          "text": "Formulaire d'inscription à la randonnée",
+          "context": "Cadre affichant le choix de créneau et d'accompagnants"
+        },
+        {
+          "text": "Galerie des sommets",
+          "context": "Cadre affichant un formulaire de modification du mot de passe"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "frame_title"
+    }
+  },
+  {
+    "id": "text_relevance_train_039",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "Notre réseau de bénévoles",
+          "context": "Section qui décrit l'annulation d'un prélèvement"
+        },
+        {
+          "text": "Réparer le joint du robinet",
+          "context": "Étapes pour démonter et remplacer le joint"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading"
+    }
+  },
+  {
+    "id": "text_relevance_train_040",
+    "input": {
+      "kind": "link",
+      "items": [
+        {
+          "text": "ici",
+          "context": "Lien isolé sous une liste d'adresses aux destinations différentes"
+        },
+        {
+          "text": "Écouter le bulletin des marées",
+          "context": "Le lien ouvre la piste audio de ce bulletin"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "link"
+    }
+  },
+  {
+    "id": "text_relevance_train_041",
+    "input": {
+      "kind": "sitemap_link",
+      "items": [
+        {
+          "text": "Professionnels de garde",
+          "context": "Titre de la page liée : Pharmacies de garde"
+        },
+        {
+          "text": "Demander une carte",
+          "context": "La cible est une page d'horaires du secrétariat"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "sitemap_link"
+    }
+  },
+  {
+    "id": "text_relevance_train_042",
+    "input": {
+      "kind": "form_label",
+      "items": [
+        {
+          "text": "Numéro de vol",
+          "context": "Champ qui attend la date de départ"
+        },
+        {
+          "text": "Quantité de billets enfant",
+          "context": "Champ du formulaire pour le nombre de billets enfant"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "form_label"
+    }
+  },
+  {
+    "id": "text_relevance_train_043",
+    "input": {
+      "kind": "fieldset_legend",
+      "items": [
+        {
+          "text": "Configuration",
+          "context": "Choix de la taille de l'équipement"
+        },
+        {
+          "text": "Créneaux d'accompagnement",
+          "context": "Boutons radio : lundi, samedi, dimanche"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "fieldset_legend"
+    }
+  },
+  {
+    "id": "text_relevance_train_044",
+    "input": {
+      "kind": "button",
+      "items": [
+        {
+          "text": "Reporter le rendez-vous",
+          "context": "Ouvre la prise d'un autre créneau"
+        },
+        {
+          "text": "Annuler",
+          "context": "Valide une réservation et débite la carte"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "button"
+    }
+  },
+  {
+    "id": "text_relevance_train_045",
+    "input": {
+      "kind": "component_name",
+      "items": [
+        {
+          "text": "Nom du compte",
+          "context": "Cette commande désactive une alarme et ouvre un panneau de réglages",
+          "details": {
+            "role": "tab"
+          }
+        },
+        {
+          "text": "Activer le verrouillage",
+          "context": "Active un état binaire de protection",
+          "details": {
+            "role": "switch"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "component_name"
+    }
+  },
+  {
+    "id": "text_relevance_train_046",
+    "input": {
+      "kind": "table_title",
+      "items": [
+        {
+          "text": "Suivi annuel",
+          "context": "Tableau de tarifs journée et nuit dans trois parcs"
+        },
+        {
+          "text": "Remboursements par catégorie de soin",
+          "context": "Colonnes catégorie, montant de remboursement, année"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "table_title"
+    }
+  },
+  {
+    "id": "text_relevance_train_047",
+    "input": {
+      "kind": "table_summary",
+      "items": [
+        {
+          "text": "Les salles constituent les lignes ; pour chaque jour, la colonne matin précède la colonne après-midi.",
+          "context": "Deux niveaux d'en-têtes par jour et horaire"
+        },
+        {
+          "text": "Planning",
+          "context": "Simple répétition du titre, colonnes et sous-colonnes ignorées"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "table_summary"
+    }
+  },
+  {
+    "id": "text_relevance_train_048",
+    "input": {
+      "kind": "layout_table_linearized",
+      "items": [
+        {
+          "text": "Visite guidée ; atelier ; accueil ; 14 h ; 16 h ; 18 h.",
+          "context": "Libellés séparés de leurs valeurs"
+        },
+        {
+          "text": "Visite guidée — 14 h ; atelier — 16 h ; accueil — 18 h.",
+          "context": "Chaque paire est lue dans l'ordre des cellules"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "layout_table_linearized"
+    }
+  },
+  {
+    "id": "text_relevance_train_049",
+    "input": {
+      "kind": "media_title",
+      "items": [
+        {
+          "text": "Fichier 1",
+          "context": "Piste audio de conseils pour préparer les vendanges"
+        },
+        {
+          "text": "Écouter les témoignages sur l'apprentissage",
+          "context": "Fichier audio des témoignages"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "media_title"
+    }
+  },
+  {
+    "id": "text_relevance_train_050",
+    "input": {
+      "kind": "label_consistency",
+      "items": [
+        {
+          "text": "Téléphone de la personne à prévenir / Numéro d’urgence du contact",
+          "context": "Il s'agit du même numéro de téléphone d'une personne à contacter"
+        },
+        {
+          "text": "Année de naissance / Date du rendez-vous",
+          "context": "Le même champ attend la date de naissance"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "label_consistency"
+    }
+  },
+  {
+    "id": "text_relevance_train_051",
+    "input": {
+      "kind": "field_grouping",
+      "items": [
+        {
+          "text": "Téléphone fixe ; mobile ; numéro de secours",
+          "context": "Ces trois champs décrivent les moyens de joindre la même personne"
+        },
+        {
+          "text": "Nom de la pièce jointe ; activer le mode sombre",
+          "context": "Deux paramètres sans relation et sans sous-groupe"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "field_grouping"
+    }
+  },
+  {
+    "id": "text_relevance_train_052",
+    "input": {
+      "kind": "option_grouping",
+      "items": [
+        {
+          "text": "Goéland, truite, mouette, brochet",
+          "context": "Espèces d'oiseaux et de poissons réparties sans groupe"
+        },
+        {
+          "text": "Trimestres 1, 2, 3, 4",
+          "context": "Périodes de même nature"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "option_grouping"
+    }
+  },
+  {
+    "id": "text_relevance_train_053",
+    "input": {
+      "kind": "optgroup_label",
+      "items": [
+        {
+          "text": "Appareil de mesure",
+          "context": "Thermomètre, pluviomètre, anémomètre"
+        },
+        {
+          "text": "Instruments à cordes",
+          "context": "Trompette, cor, tuba"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "optgroup_label"
+    }
+  },
+  {
+    "id": "text_relevance_train_054",
+    "input": {
+      "kind": "error_identification",
+      "items": [
+        {
+          "text": "Indiquez cette donnée à nouveau.",
+          "context": "Champ : Numéro du casier"
+        },
+        {
+          "text": "Le jour de retrait est manquant.",
+          "context": "Champ : Jour de retrait"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_identification"
+    }
+  },
+  {
+    "id": "text_relevance_train_055",
+    "input": {
+      "kind": "format_instruction",
+      "items": [
+        {
+          "text": "Numéro de dossier",
+          "context": "Champ de dossier nécessitant préfixe et suffixe selon un motif"
+        },
+        {
+          "text": "Référence (deux lettres suivies de trois chiffres)",
+          "context": "Champ d'identifiant au format AA000"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "format_instruction"
+    }
+  },
+  {
+    "id": "text_relevance_train_056",
+    "input": {
+      "kind": "error_suggestion_format",
+      "items": [
+        {
+          "text": "Le montant doit être un nombre positif en euros et contenir deux décimales.",
+          "context": "Un format est requis"
+        },
+        {
+          "text": "Ce prix ne convient pas.",
+          "context": "Le tarif attend le format numérique avec séparateur décimal"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_suggestion_format"
+    }
+  },
+  {
+    "id": "text_relevance_train_057",
+    "input": {
+      "kind": "error_suggestion_example",
+      "items": [
+        {
+          "text": "Référence non reconnue.",
+          "context": "Ce code départemental impose un format inhabituel"
+        },
+        {
+          "text": "Identifiant incorrect, utilisez par exemple RZ-0124.",
+          "context": "Identifiant exigeant deux lettres et quatre chiffres"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_suggestion_example"
+    }
+  },
+  {
+    "id": "text_relevance_train_058",
+    "input": {
+      "kind": "transaction_scope",
+      "items": [
+        {
+          "text": "Consulter le prix par zone",
+          "context": "Simple simulation sans envoi de données"
+        },
+        {
+          "text": "Signer la cession",
+          "context": "La validation engage juridiquement le titulaire"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "transaction_scope"
+    }
+  },
+  {
+    "id": "text_relevance_train_059",
+    "input": {
+      "kind": "sensitive_data_modification",
+      "items": [
+        {
+          "text": "Supprimer mon bénéficiaire",
+          "context": "Supprime la fiche personnelle du bénéficiaire"
+        },
+        {
+          "text": "Créer un devis indicatif",
+          "context": "Aucune donnée juridique ou personnelle stockée n'est modifiée"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "sensitive_data_modification"
+    }
+  },
+  {
+    "id": "text_relevance_train_060",
+    "input": {
+      "kind": "user_data_field",
+      "items": [
+        {
+          "text": "Titre de votre fichier",
+          "context": "Nom d'un document à téléverser"
+        },
+        {
+          "text": "Votre e-mail pour le suivi du dossier",
+          "context": "Information du demandeur lui-même"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "user_data_field"
+    }
+  },
+  {
+    "id": "text_relevance_train_061",
+    "input": {
+      "kind": "autocomplete_value",
+      "items": [
+        {
+          "text": "Prénom",
+          "context": "Champ du prénom du titulaire",
+          "details": {
+            "autocomplete": "family-name"
+          }
+        },
+        {
+          "text": "Téléphone du titulaire",
+          "context": "Champ de téléphone",
+          "details": {
+            "autocomplete": "tel"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "autocomplete_value"
+    }
+  },
+  {
+    "id": "text_relevance_train_062",
+    "input": {
+      "kind": "captcha_alternative",
+      "items": [
+        {
+          "text": "Recevoir le contrôle audio",
+          "context": "Donne accès au défi sonore pour la même inscription"
+        },
+        {
+          "text": "Augmenter le contraste du code",
+          "context": "Le code reste seulement graphique"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "captcha_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_train_063",
+    "input": {
+      "kind": "text_language",
+      "items": [
+        {
+          "text": "La bibliothèque est ouverte. Visitors must return their pass on exit.",
+          "context": "La seconde phrase n'a pas d'attribut lang distinct",
+          "details": {
+            "declared_language": "fr"
+          }
+        },
+        {
+          "text": "Vous trouverez le planning mis à jour. [passage balisé]",
+          "context": "Le contenu dans une autre langue est déjà marqué",
+          "details": {
+            "declared_language": "fr"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "text_language"
+    }
+  },
+  {
+    "id": "text_relevance_train_064",
+    "input": {
+      "kind": "language_change",
+      "items": [
+        {
+          "text": "Il biglietto scade a mezzanotte.",
+          "context": "Texte dans un changement de langue balisé",
+          "details": {
+            "declared_language": "fr"
+          }
+        },
+        {
+          "text": "El ascensor está cerrado por mantenimiento.",
+          "context": "Passage muni d'un attribut lang",
+          "details": {
+            "declared_language": "es"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "language_change"
+    }
+  },
+  {
+    "id": "text_relevance_train_065",
+    "input": {
+      "kind": "script_alternative",
+      "items": [
+        {
+          "text": "Version imprimable des mêmes horaires",
+          "context": "La page statique contient bien le même réseau, dates et horaires que la carte interactive"
+        },
+        {
+          "text": "Votre navigateur n'est pas compatible",
+          "context": "Seul substitut à l'inscription via un formulaire JavaScript"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "script_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_train_066",
+    "input": {
+      "kind": "cryptic_context",
+      "items": [
+        {
+          "text": "^^",
+          "context": "Ce signe isolé est la seule indication de résultat du vote.",
+          "details": {
+            "kind": "emoticon"
+          }
+        },
+        {
+          "text": "xD",
+          "context": "Le message introduit le signe en précisant que son auteur rit aux éclats.",
+          "details": {
+            "kind": "emoticon"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "cryptic_context"
+    }
+  },
+  {
+    "id": "text_relevance_train_067",
+    "input": {
+      "kind": "cryptic_alternative",
+      "items": [
+        {
+          "text": "Inscription décorative",
+          "context": "Alternative qui décrit seulement le support graphique",
+          "details": {
+            "cryptic_content": ":-D"
+          }
+        },
+        {
+          "text": "Personne étonnée",
+          "context": "Texte alternatif du signe",
+          "details": {
+            "cryptic_content": ":-o"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "cryptic_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_train_068",
+    "input": {
+      "kind": "gesture_alternative",
+      "items": [
+        {
+          "text": "Mettre le dessin en rotation",
+          "context": "Deux boutons dédiés font pivoter l'image avec un tap unique.",
+          "details": {
+            "gesture": "multipoint"
+          }
+        },
+        {
+          "text": "Afficher la galerie suivante",
+          "context": "Un geste de balayage est nécessaire, aucune flèche ni lien.",
+          "details": {
+            "gesture": "trajectoire"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "gesture_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_train_069",
+    "input": {
+      "kind": "motion_alternative",
+      "items": [
+        {
+          "text": "Appeler le menu par geste de la main",
+          "context": "Aucun bouton ne permet d'afficher ce menu.",
+          "details": {
+            "motion": "mouvement"
+          }
+        },
+        {
+          "text": "Baisser l'orientation de l'aperçu",
+          "context": "Un bouton Incliner vers le bas produit exactement le même effet.",
+          "details": {
+            "motion": "inclinaison"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "motion_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_train_070",
+    "input": {
+      "kind": "motion_disable",
+      "items": [
+        {
+          "text": "Faire défiler les cartes par rotation",
+          "context": "Le réglage disponible règle seulement le volume ; la rotation reste active.",
+          "details": {
+            "disable_code": "non"
+          }
+        },
+        {
+          "text": "Agiter pour ouvrir les options",
+          "context": "Une case Préférences désactive la détection sans supprimer les boutons.",
+          "details": {
+            "disable_code": "retire l'écoute du capteur"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "motion_disable"
+    }
+  },
+  {
+    "id": "text_relevance_train_071",
+    "input": {
+      "kind": "form_label",
+      "items": [
+        {
+          "text": "Référence de traitement",
+          "context": "Type texte générique ; le formulaire et le format attendu sont hors de l'extrait"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "form_label",
+      "description": "Indices insuffisants pour conclure."
+    }
+  },
+  {
+    "id": "text_relevance_train_072",
+    "input": {
+      "kind": "media_title",
+      "items": [
+        {
+          "text": "Présentation du réseau",
+          "context": "Source et contenu du lecteur non fournis"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "media_title",
+      "description": "Indices insuffisants pour conclure."
+    }
+  },
+  {
+    "id": "text_relevance_train_073",
+    "input": {
+      "kind": "script_alternative",
+      "items": [
+        {
+          "text": "Continuer sans ce module",
+          "context": "La fonction à remplacer et le contenu du lien manquent"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "script_alternative",
+      "description": "Indices insuffisants pour conclure."
+    }
+  },
+  {
+    "id": "text_relevance_train_074",
+    "input": {
+      "kind": "transaction_scope",
+      "items": [
+        {
+          "text": "Enregistrer les modifications",
+          "context": "La seule capture ne montre ni les champs, ni les effets enregistrés"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "transaction_scope",
+      "description": "Indices insuffisants pour conclure."
+    }
+  }
+]

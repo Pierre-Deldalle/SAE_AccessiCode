@@ -83,6 +83,7 @@ class PromptOptimizer:
             results=baseline_train_results,
             report=baseline_train_report,
             format_case_input=task.format_case_for_optimization,
+            balance_case_categories=spec.balance_case_categories,
         )
 
         #

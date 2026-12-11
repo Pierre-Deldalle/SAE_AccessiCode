@@ -1,0 +1,1745 @@
+[
+  {
+    "id": "sensory_text_train_001",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Les cases en violet doivent être complétées.",
+          "context": "Aucune autre indication des cases obligatoires"
+        },
+        {
+          "text": "Les dates en vert sont libres et portent le texte Disponible.",
+          "context": "Même information en texte"
+        },
+        {
+          "text": "Le titre est orange pour harmoniser la mise en page.",
+          "context": "Choix décoratif"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        },
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color"
+    }
+  },
+  {
+    "id": "sensory_text_train_002",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Les cartes utilisent des coins arrondis.",
+          "context": "Présentation sans signification"
+        },
+        {
+          "text": "À droite, cliquez pour valider ; le texte voisin dit seulement Action.",
+          "context": "L'indice textuel n'identifie pas la bonne action"
+        },
+        {
+          "text": "Utilisez le bouton rond pour enregistrer.",
+          "context": "Le bouton n'a aucun autre repère"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position"
+    }
+  },
+  {
+    "id": "sensory_text_train_003",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Les places violettes sont prioritaires.",
+          "context": "Le plan n'a ni texte ni symbole de priorité"
+        },
+        {
+          "text": "Les lignes bleues portent aussi la mention Expédié.",
+          "context": "La mention confirme la couleur"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color"
+    }
+  },
+  {
+    "id": "sensory_text_train_004",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Suivez les marques.",
+          "context": "Aucune information disponible sur la nature des marques"
+        },
+        {
+          "text": "Renseignez uniquement les petits encadrés.",
+          "context": "La taille est le seul moyen de les reconnaître"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position"
+    }
+  },
+  {
+    "id": "sensory_text_train_005",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Les incidents rouges sont signalés par la mention Fermeture.",
+          "context": "Les étiquettes sont visibles sur chaque incident correspondant"
+        },
+        {
+          "text": "Les séparateurs sont jaunes sans indication associée.",
+          "context": "Ils servent seulement de décor"
+        },
+        {
+          "text": "Versez le matériel dans le bac orange.",
+          "context": "Seule la couleur distingue le bon bac"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        },
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color"
+    }
+  },
+  {
+    "id": "sensory_text_train_006",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Pour aCCUEIL AU 2E ÉTAGE, choisissez la zone en violet.",
+          "context": "Consigne de repérage sur la page. La zone et les zones voisines ont le même libellé générique. Aucun autre indice de repérage.",
+          "element_html": "<span style=\"color:#5b1a87\">Pour aCCUEIL AU 2E ÉTAGE, choisissez la zone en violet.</span>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "accueil_centre",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_text_train_007",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Une consigne textuelle indique la rubrique Dépôt. La position à gauche permet de distinguer le dépôt temporaire de l'envoi définitif, ce que le texte ne dit pas.",
+          "context": "Deux rectangles intitulés Dépôt comportent la même inscription ; leur position différencie les deux procédures."
+        },
+        {
+          "text": "Pour télécharger ma facture, choisissez la commande à gauche.",
+          "context": "Consigne de repérage sur la page. La commande et les zones voisines ont le même libellé générique. Aucun autre indice de repérage.",
+          "element_html": "<p>Pour télécharger ma facture, choisissez la commande à gauche.</p>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "facture",
+      "description": "Le texte apporte une partie de l’information. L’indice sensoriel demeure nécessaire pour le reste."
+    }
+  },
+  {
+    "id": "sensory_text_train_008",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Le réglage « Image de vérification : sélectionner les photos de ponts » est annoncé par le mot Actif et par le repère dans la colonne de droite.",
+          "context": "Le mot Actif est affiché sur ce réglage et Inactif sur les autres."
+        },
+        {
+          "text": "Le manuel textuel dit d'utiliser les flèches pour naviguer, mais omet que seul le grand bouton passe à la section suivante.",
+          "context": "Sur la barre, deux flèches sont regroupées sous Navigation. Le plus grand bouton ouvre la section suivante, le petit déplace le focus d'un seul bloc."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "case_silhouette",
+      "description": "Le texte apporte une partie de l’information. L’indice sensoriel demeure nécessaire pour le reste."
+    }
+  },
+  {
+    "id": "sensory_text_train_009",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "La légende textuelle indique quelles balises signalent une zone surveillée, mais elle omet la limite horaire portée par la teinte foncée.",
+          "context": "La carte combine un texte Surveillé et deux teintes rouges. Seule la plus sombre indique la surveillance de nuit."
+        },
+        {
+          "text": "Dans « Quadrillage gris », choisissez uniquement les cases repérées en violet.",
+          "context": "Le panneau ne fournit aucun symbole, légende textuelle ou association accessible pour cette sélection."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "papier_tache",
+      "description": "Le texte apporte une partie de l’information. L’indice sensoriel demeure nécessaire pour le reste."
+    }
+  },
+  {
+    "id": "sensory_text_train_010",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "« Plan d'évacuation » : voir le tableau.",
+          "context": "Extrait de la page amorces milieu. Tableau et contexte visuel hors de l'extrait."
+        },
+        {
+          "text": "Repérez Plan d'évacuation à l'aide du marquage.",
+          "context": "L'extrait ne comporte ni la légende ni le cadre autour du visuel. L'extrait ne montre pas le marquage ni les éléments voisins.",
+          "element_html": "<p>Repérez Plan d'évacuation à l'aide du marquage.</p>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "amorces_milieu",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_text_train_011",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "DÉPART QUAI 6 se trouve en turquoise ; cherchez aussi le libellé « Action ».",
+          "context": "Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+          "element_html": "<span style=\"color:#087a6b\">DÉPART QUAI 6 se trouve en turquoise ; cherchez aussi le libellé « Action ».</span>"
+        },
+        {
+          "text": "Les cartes colorées distinguent les zones protégées toute l'année. La description texte identifie les quartiers protégés, sans préciser la durée de la protection.",
+          "context": "Chaque zone est nommée ; un quartier en vert sombre est protégé toute l'année, un autre en vert clair seulement en été."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "quai_bus",
+      "description": "Le texte apporte une partie de l’information. L’indice sensoriel demeure nécessaire pour le reste."
+    }
+  },
+  {
+    "id": "sensory_text_train_012",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Sélectionnez le repère repéré par un ovale pour accéder à « COULOIR RÉSERVÉ AU PERSONNEL ».",
+          "context": "Un autre repère est mentionné dans la rubrique « aide », dont le contenu ne figure pas dans l'extrait.",
+          "element_html": "<p>Sélectionnez le repère repéré par un ovale pour accéder à « COULOIR RÉSERVÉ AU PERSONNEL ».</p>"
+        },
+        {
+          "text": "Le réglage « COULOIR RÉSERVÉ AU PERSONNEL » est annoncé par le mot Actif et par le repère repéré par un ovale.",
+          "context": "Le mot Actif est affiché sur ce réglage et Inactif sur les autres."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "entree_service",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_text_train_013",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Le réglage « Portrait de l'auteur » est annoncé par le mot Actif et par le repère en bleu.",
+          "context": "Le mot Actif est affiché sur ce réglage et Inactif sur les autres."
+        },
+        {
+          "text": "Repérez Portrait de l'auteur à l'aide du marquage.",
+          "context": "Le cadre est visible avant le chargement de l'image du dossier. L'extrait ne montre pas le marquage ni les éléments voisins.",
+          "element_html": "<span style=\"color:#4270a8\">Repérez Portrait de l'auteur à l'aide du marquage.</span>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        },
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "avant_chargement",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_text_train_014",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Dans « Carte de la colline », choisissez uniquement les cases repérées dans la colonne de droite.",
+          "context": "Le panneau ne fournit aucun symbole, légende textuelle ou association accessible pour cette sélection."
+        },
+        {
+          "text": "Repérez Carte de la colline à l'aide du marquage.",
+          "context": "Image jointe à une section tronquée, sans titre de lieu ni légende. L'extrait ne montre pas le marquage ni les éléments voisins.",
+          "element_html": "<p>Repérez Carte de la colline à l'aide du marquage.</p>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "toponyme_inconnu",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_text_train_015",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "« Bannière anniversaire » : voir le tableau.",
+          "context": "Extrait de la page banniere en cours. Tableau et contexte visuel hors de l'extrait."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "banniere_en_cours",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_text_train_016",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Pour visites du centre, choisissez la série en violet.",
+          "context": "Consigne de repérage sur la page. La série et les zones voisines ont le même libellé générique. Aucun autre indice de repérage.",
+          "element_html": "<span style=\"color:#5b1a87\">Pour visites du centre, choisissez la série en violet.</span>"
+        },
+        {
+          "text": "La fiche « Visites du centre » dispose d'un ornement en violet.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "visites",
+      "description": "complex, contexte 3"
+    }
+  },
+  {
+    "id": "sensory_text_train_017",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Le motif « Bordure bleue » est reproduit repéré par un cercle pour l'habillage.",
+          "context": "Frise identique au-dessus de toutes les pages du journal. Le motif n'identifie aucun état, choix, lien ni information.",
+          "element_html": "<p>Le motif « Bordure bleue » est reproduit repéré par un cercle pour l'habillage.</p>"
+        },
+        {
+          "text": "« Bordure bleue » : voir le tableau.",
+          "context": "Extrait de la page ruban banniere. Tableau et contexte visuel hors de l'extrait."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "ruban_banniere",
+      "description": "decor, contexte 5"
+    }
+  },
+  {
+    "id": "sensory_text_train_018",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Repérez « PASSAGE CONDAMNÉ » dans la zone repéré par un cercle.",
+          "context": "La page contient le libellé visible « PASSAGE CONDAMNÉ » une seule fois. L'indice visuel le met aussi en évidence.",
+          "element_html": "<p>Repérez « PASSAGE CONDAMNÉ » dans la zone repéré par un cercle.</p>"
+        },
+        {
+          "text": "La fiche « PASSAGE CONDAMNÉ » dispose d'un ornement repéré par un cercle.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        },
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "chantier",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_text_train_019",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "La fiche « Couper les alertes sonores » dispose d'un ornement en orange.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "sirene",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_text_train_020",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "« Défi de vérification avec une soustraction » : voir le tableau.",
+          "context": "Extrait de la page case calcul. Tableau et contexte visuel hors de l'extrait."
+        },
+        {
+          "text": "Défi de vérification avec une soustraction se trouve dans la rangée du bas ; cherchez aussi le libellé « Action ».",
+          "context": "Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+          "element_html": "<p>Défi de vérification avec une soustraction se trouve dans la rangée du bas ; cherchez aussi le libellé « Action ».</p>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "case_calcul",
+      "description": "captcha, contexte 4"
+    }
+  },
+  {
+    "id": "sensory_text_train_021",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Traversées annulées se trouve en turquoise ; cherchez aussi le libellé « Action ».",
+          "context": "Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+          "element_html": "<span style=\"color:#087a6b\">Traversées annulées se trouve en turquoise ; cherchez aussi le libellé « Action ».</span>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "traversees",
+      "description": "complex, contexte 3"
+    }
+  },
+  {
+    "id": "sensory_text_train_022",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Sélectionnez le repère repéré par un ovale pour accéder à « Plantations par secteur ».",
+          "context": "Un autre repère est mentionné dans la rubrique « aide », dont le contenu ne figure pas dans l'extrait.",
+          "element_html": "<p>Sélectionnez le repère repéré par un ovale pour accéder à « Plantations par secteur ».</p>"
+        },
+        {
+          "text": "« Plantations par secteur » : voir le tableau.",
+          "context": "Extrait de la page glycines. Tableau et contexte visuel hors de l'extrait."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "glycines",
+      "description": "complex, contexte 3"
+    }
+  },
+  {
+    "id": "sensory_text_train_023",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Le réglage « CAPTCHA demandant de sélectionner les animaux » est annoncé par le mot Actif et par le repère en vert.",
+          "context": "Le mot Actif est affiché sur ce réglage et Inactif sur les autres."
+        },
+        {
+          "text": "Repérez « CAPTCHA demandant de sélectionner les animaux » dans la zone en vert.",
+          "context": "La page contient le libellé visible « CAPTCHA demandant de sélectionner les animaux » une seule fois. L'indice visuel le met aussi en évidence.",
+          "element_html": "<span style=\"color:#3f7634\">Repérez « CAPTCHA demandant de sélectionner les animaux » dans la zone en vert.</span>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "case_animaux",
+      "description": "captcha, contexte 4"
+    }
+  },
+  {
+    "id": "sensory_text_train_024",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Dans « Suite de caractères de vérification à retaper », choisissez uniquement les cases repérées dans la colonne de droite.",
+          "context": "Le panneau ne fournit aucun symbole, légende textuelle ou association accessible pour cette sélection."
+        },
+        {
+          "text": "Suite de caractères de vérification à retaper se trouve dans la colonne de droite ; cherchez aussi le libellé « Action ».",
+          "context": "Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+          "element_html": "<p>Suite de caractères de vérification à retaper se trouve dans la colonne de droite ; cherchez aussi le libellé « Action ».</p>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "case_colonne",
+      "description": "captcha, contexte 4"
+    }
+  },
+  {
+    "id": "sensory_text_train_025",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "« Test de vérification demandant de calculer une somme » : voir le tableau.",
+          "context": "Extrait de la page case somme. Tableau et contexte visuel hors de l'extrait."
+        },
+        {
+          "text": "Sélectionnez le repère en orange pour accéder à « Test de vérification demandant de calculer une somme ».",
+          "context": "Un autre repère est mentionné dans la rubrique « aide », dont le contenu ne figure pas dans l'extrait.",
+          "element_html": "<span style=\"color:#a64909\">Sélectionnez le repère en orange pour accéder à « Test de vérification demandant de calculer une somme ».</span>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "case_somme",
+      "description": "captcha, contexte 4"
+    }
+  },
+  {
+    "id": "sensory_text_train_026",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Dans « Code de sécurité à recopier », choisissez uniquement les cases repérées en orange.",
+          "context": "Le panneau ne fournit aucun symbole, légende textuelle ou association accessible pour cette sélection."
+        },
+        {
+          "text": "Repérez « Code de sécurité à recopier » dans la zone en orange.",
+          "context": "La page contient le libellé visible « Code de sécurité à recopier » une seule fois. L'indice visuel le met aussi en évidence.",
+          "element_html": "<span style=\"color:#a64909\">Repérez « Code de sécurité à recopier » dans la zone en orange.</span>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "case_text",
+      "description": "captcha, contexte 4"
+    }
+  },
+  {
+    "id": "sensory_text_train_027",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "La fiche « Répartition de la fréquentation » dispose d'un ornement à gauche.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        },
+        {
+          "text": "Repérez Répartition de la fréquentation à l'aide du marquage.",
+          "context": "Le titre du document et la légende ne font pas partie de la capture. L'extrait ne montre pas le marquage ni les éléments voisins.",
+          "element_html": "<p>Repérez Répartition de la fréquentation à l'aide du marquage.</p>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "bas_diagramme",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_text_train_028",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Repérez « Collecte de textiles » dans la série repéré par un cercle.",
+          "context": "La page contient le libellé visible « Collecte de textiles » une seule fois. L'indice visuel le met aussi en évidence.",
+          "element_html": "<p>Repérez « Collecte de textiles » dans la série repéré par un cercle.</p>"
+        },
+        {
+          "text": "Le réglage « Collecte de textiles » est annoncé par le mot Actif et par le repère repéré par un cercle.",
+          "context": "Le mot Actif est affiché sur ce réglage et Inactif sur les autres."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "reemploi",
+      "description": "complex, contexte 3"
+    }
+  },
+  {
+    "id": "sensory_text_train_029",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "La fiche « Photo du tarif » dispose d'un ornement en orange.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        },
+        {
+          "text": "Repérez Photo du tarif à l'aide du marquage.",
+          "context": "Une image générique apparaît dans un fragment de code HTML, sans texte environnant. L'extrait ne montre pas le marquage ni les éléments voisins.",
+          "element_html": "<span style=\"color:#a64909\">Repérez Photo du tarif à l'aide du marquage.</span>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "fichier_opaque",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_text_train_030",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "« Recadrer le portrait » : voir le tableau.",
+          "context": "Extrait de la page recadrage. Tableau et contexte visuel hors de l'extrait."
+        },
+        {
+          "text": "Pour recadrer le portrait, choisissez la commande dans la rangée du bas.",
+          "context": "Consigne de repérage sur la page. La commande et les zones voisines ont le même libellé générique. Aucun autre indice de repérage.",
+          "element_html": "<p>Pour recadrer le portrait, choisissez la commande dans la rangée du bas.</p>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "recadrage",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_text_train_031",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "LOCAL TECHNIQUE se trouve en violet ; cherchez aussi le libellé « Action ».",
+          "context": "Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+          "element_html": "<span style=\"color:#5b1a87\">LOCAL TECHNIQUE se trouve en violet ; cherchez aussi le libellé « Action ».</span>"
+        },
+        {
+          "text": "La fiche « LOCAL TECHNIQUE » dispose d'un ornement en violet.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        },
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "locaux_tech",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_text_train_032",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Sélectionnez le repère repéré par un cercle pour accéder à « STOCK ÉPUISÉ ».",
+          "context": "Un autre repère est mentionné dans la rubrique « aide », dont le contenu ne figure pas dans l'extrait.",
+          "element_html": "<p>Sélectionnez le repère repéré par un cercle pour accéder à « STOCK ÉPUISÉ ».</p>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "vide_stock",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_text_train_033",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Le réglage « Modifier les coordonnées » est annoncé par le mot Actif et par le repère en orange.",
+          "context": "Le mot Actif est affiché sur ce réglage et Inactif sur les autres."
+        },
+        {
+          "text": "Sélectionnez le repère en orange pour accéder à « Modifier les coordonnées ».",
+          "context": "Un autre repère est mentionné dans la rubrique « aide », dont le contenu ne figure pas dans l'extrait.",
+          "element_html": "<span style=\"color:#a64909\">Sélectionnez le repère en orange pour accéder à « Modifier les coordonnées ».</span>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "retouche",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_text_train_034",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Dans « Masquer le code saisi », choisissez uniquement les cases repérées dans la colonne de droite.",
+          "context": "Le panneau ne fournit aucun symbole, légende textuelle ou association accessible pour cette sélection."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "masquer",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_text_train_035",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "« Ornement géométrique » : voir le tableau.",
+          "context": "Extrait de la page ecusson neutre. Tableau et contexte visuel hors de l'extrait."
+        },
+        {
+          "text": "Le motif « Ornement géométrique » est reproduit en bleu pour l'habillage.",
+          "context": "Enluminure répétée en marge des longues consignes. Le motif n'identifie aucun état, choix, lien ni information.",
+          "element_html": "<span style=\"color:#4270a8\">Le motif « Ornement géométrique » est reproduit en bleu pour l'habillage.</span>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "ecusson_neutre",
+      "description": "decor, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_text_train_036",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Dans « Ajouter aux favoris », choisissez uniquement les cases repérées en bleu.",
+          "context": "Le panneau ne fournit aucun symbole, légende textuelle ou association accessible pour cette sélection."
+        },
+        {
+          "text": "Sélectionnez le repère en bleu pour accéder à « Ajouter aux favoris ».",
+          "context": "Un autre repère est mentionné dans la rubrique « aide », dont le contenu ne figure pas dans l'extrait.",
+          "element_html": "<span style=\"color:#4270a8\">Sélectionnez le repère en bleu pour accéder à « Ajouter aux favoris ».</span>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "curation",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_text_train_037",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Le motif « Halo jaune » est reproduit repéré par un ovale pour l'habillage.",
+          "context": "Habillage identique de chaque carte produit, sans état associé. Le motif n'identifie aucun état, choix, lien ni information.",
+          "element_html": "<p>Le motif « Halo jaune » est reproduit repéré par un ovale pour l'habillage.</p>"
+        },
+        {
+          "text": "La fiche « Halo jaune » dispose d'un ornement repéré par un ovale.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "halo",
+      "description": "decor, contexte 5"
+    }
+  },
+  {
+    "id": "sensory_text_train_038",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Le réglage « Afficher le panorama en plein écran » est annoncé par le mot Actif et par le repère dans la colonne de droite.",
+          "context": "Le mot Actif est affiché sur ce réglage et Inactif sur les autres."
+        },
+        {
+          "text": "Afficher le panorama en plein écran se trouve dans la colonne de droite ; cherchez aussi le libellé « Action ».",
+          "context": "Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+          "element_html": "<p>Afficher le panorama en plein écran se trouve dans la colonne de droite ; cherchez aussi le libellé « Action ».</p>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "panorama",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_text_train_039",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Le motif « Une texture d'aquarelle » est reproduit en turquoise pour l'habillage.",
+          "context": "Pied de page dont tous les liens sont textuels ; la texture est derrière. Le motif n'identifie aucun état, choix, lien ni information.",
+          "element_html": "<span style=\"color:#087a6b\">Le motif « Une texture d'aquarelle » est reproduit en turquoise pour l'habillage.</span>"
+        },
+        {
+          "text": "La fiche « Une texture d'aquarelle » dispose d'un ornement en turquoise.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "peinture_pied",
+      "description": "decor, contexte 5"
+    }
+  },
+  {
+    "id": "sensory_text_train_040",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "« Circuit du stock réfrigéré » : voir le tableau.",
+          "context": "Extrait de la page circuits frais. Tableau et contexte visuel hors de l'extrait."
+        },
+        {
+          "text": "Circuit du stock réfrigéré se trouve dans la colonne de droite ; cherchez aussi le libellé « Action ».",
+          "context": "Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+          "element_html": "<p>Circuit du stock réfrigéré se trouve dans la colonne de droite ; cherchez aussi le libellé « Action ».</p>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "circuits_frais",
+      "description": "complex, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_text_train_041",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Réservations de la maison de quartier se trouve en violet ; cherchez aussi le libellé « Action ».",
+          "context": "Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+          "element_html": "<span style=\"color:#5b1a87\">Réservations de la maison de quartier se trouve en violet ; cherchez aussi le libellé « Action ».</span>"
+        },
+        {
+          "text": "Le réglage « Réservations de la maison de quartier » est annoncé par le mot Actif et par le repère en violet.",
+          "context": "Le mot Actif est affiché sur ce réglage et Inactif sur les autres."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "maison",
+      "description": "complex, contexte 3"
+    }
+  },
+  {
+    "id": "sensory_text_train_042",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Sélectionnez le repère repéré par un cercle pour accéder à « Relevés du laboratoire de cuisson ».",
+          "context": "Un autre repère est mentionné dans la rubrique « aide », dont le contenu ne figure pas dans l'extrait.",
+          "element_html": "<p>Sélectionnez le repère repéré par un cercle pour accéder à « Relevés du laboratoire de cuisson ».</p>"
+        },
+        {
+          "text": "Dans « Relevés du laboratoire de cuisson », choisissez uniquement les cases repérées repéré par un cercle.",
+          "context": "Le panneau ne fournit aucun symbole, légende textuelle ou association accessible pour cette sélection."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "cuissons",
+      "description": "complex, contexte 3"
+    }
+  },
+  {
+    "id": "sensory_text_train_043",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Pour tICKET OBLIGATOIRE, choisissez la zone en rose.",
+          "context": "Consigne de repérage sur la page. La zone et les zones voisines ont le même libellé générique. Aucun autre indice de repérage.",
+          "element_html": "<span style=\"color:#853e63\">Pour tICKET OBLIGATOIRE, choisissez la zone en rose.</span>"
+        },
+        {
+          "text": "Dans « TICKET OBLIGATOIRE », choisissez uniquement les cases repérées en rose.",
+          "context": "Le panneau ne fournit aucun symbole, légende textuelle ou association accessible pour cette sélection."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "borne_ticket",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_text_train_044",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "La fiche « Code visuel de vérification à recopier » dispose d'un ornement à gauche.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        },
+        {
+          "text": "Pour code visuel de vérification à recopier, choisissez la zone à gauche.",
+          "context": "Consigne de repérage sur la page. La zone et les zones voisines ont le même libellé générique. Aucun autre indice de repérage.",
+          "element_html": "<p>Pour code visuel de vérification à recopier, choisissez la zone à gauche.</p>"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "case_crypte",
+      "description": "captcha, contexte 4"
+    }
+  },
+  {
+    "id": "sensory_text_train_045",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Repérez « RETRAIT PORTE SUD » dans la zone repéré par un losange.",
+          "context": "La page contient le libellé visible « RETRAIT PORTE SUD » une seule fois. L'indice visuel le met aussi en évidence.",
+          "element_html": "<p>Repérez « RETRAIT PORTE SUD » dans la zone repéré par un losange.</p>"
+        },
+        {
+          "text": "« RETRAIT PORTE SUD » : voir le tableau.",
+          "context": "Extrait de la page retrait sud. Tableau et contexte visuel hors de l'extrait."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        },
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "retrait_sud",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_text_train_046",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "La fiche « Défi de vérification par sélection d'image » dispose d'un ornement en bleu.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "case_images",
+      "description": "captcha, contexte 4"
+    }
+  },
+  {
+    "id": "sensory_text_train_047",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Prendre une photo d'un reçu se trouve en rose ; cherchez aussi le libellé « Action ».",
+          "context": "Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+          "element_html": "<span style=\"color:#853e63\">Prendre une photo d'un reçu se trouve en rose ; cherchez aussi le libellé « Action ».</span>"
+        },
+        {
+          "text": "« Prendre une photo d'un reçu » : voir le tableau.",
+          "context": "Extrait de la page photo plan. Tableau et contexte visuel hors de l'extrait."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": false
+        },
+        {
+          "conveys_information": null,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "photo_plan",
+      "description": "action, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_text_train_048",
+    "input": {
+      "kind": "color",
+      "items": [
+        {
+          "text": "Pour production des éoliennes, choisissez la série en rose.",
+          "context": "Consigne de repérage sur la page. La série et les zones voisines ont le même libellé générique. Aucun autre indice de repérage.",
+          "element_html": "<span style=\"color:#853e63\">Pour production des éoliennes, choisissez la série en rose.</span>"
+        },
+        {
+          "text": "La fiche « Production des éoliennes » dispose d'un ornement en rose.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "eoliennes",
+      "description": "complex, contexte 3"
+    }
+  },
+  {
+    "id": "sensory_text_train_049",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Le motif « Trame en diagonale » est reproduit repéré par un losange pour l'habillage.",
+          "context": "Dégradé visuel en arrière-plan, reproduit sur les pages météo et agenda. Le motif n'identifie aucun état, choix, lien ni information.",
+          "element_html": "<p>Le motif « Trame en diagonale » est reproduit repéré par un losange pour l'habillage.</p>"
+        },
+        {
+          "text": "Dans « Trame en diagonale », choisissez uniquement les cases repérées repéré par un losange.",
+          "context": "Le panneau ne fournit aucun symbole, légende textuelle ou association accessible pour cette sélection."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        },
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": true,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "pluie",
+      "description": "decor, contexte 5"
+    }
+  },
+  {
+    "id": "sensory_text_train_050",
+    "input": {
+      "kind": "shape_size_position",
+      "items": [
+        {
+          "text": "Repérez « Livraisons de médicaments » dans la série repéré par un losange.",
+          "context": "La page contient le libellé visible « Livraisons de médicaments » une seule fois. L'indice visuel le met aussi en évidence.",
+          "element_html": "<p>Repérez « Livraisons de médicaments » dans la série repéré par un losange.</p>"
+        },
+        {
+          "text": "La fiche « Livraisons de médicaments » dispose d'un ornement repéré par un losange.",
+          "context": "Petite frise ajoutée à toutes les fiches ; l'ornement n'a aucune fonction."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "conveys_information": true,
+          "relies_only_on_sensory": false,
+          "alternative_relevant": true
+        },
+        {
+          "conveys_information": false,
+          "relies_only_on_sensory": null,
+          "alternative_relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "medicaments",
+      "description": "complex, contexte 3"
+    }
+  }
+]

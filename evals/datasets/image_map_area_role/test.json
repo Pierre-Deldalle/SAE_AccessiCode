@@ -1,0 +1,446 @@
+[
+  {
+    "id": "image_map_area_role_test_001",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"34,21,50,32\" href=\"/billets/porte-ouest\">",
+      "href": "/billets/porte-ouest",
+      "shape": "rect",
+      "coords": "34,21,50,32",
+      "context": "Cette zone ouvre les disponibilités de la porte ouest.",
+      "visual": {
+        "summary": "Plan du hall avec l'entrée ouest."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_002",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"1,1,12,4,4,12\">",
+      "shape": "poly",
+      "coords": "1,1,12,4,4,12",
+      "context": "La zone est une silhouette décorative grisée qui n'est pas interactive.",
+      "visual": {
+        "summary": "Triangle de bordure."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_003",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"15,55,7\">",
+      "shape": "circle",
+      "coords": "15,55,7",
+      "context": "Scène tronquée, source et fonction possibles de la zone inconnues."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "zone_sans_observation"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_004",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"66,4,91,5,84,29\" href=\"/parking/acces-pmr\">",
+      "href": "/parking/acces-pmr",
+      "shape": "poly",
+      "coords": "66,4,91,5,84,29",
+      "context": "Sélectionne le secteur accessible et affiche ses horaires."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "zone_sans_observation"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_005",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"1,1,8,14\">",
+      "shape": "rect",
+      "coords": "1,1,8,14",
+      "context": "La zone recouvre un trait dans la marge, sans lien ni action.",
+      "visual": {
+        "summary": "Ligne décorative verticale."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_006",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"70,51,11\" href=\"/expo/media\">",
+      "href": "/expo/media",
+      "shape": "circle",
+      "coords": "70,51,11",
+      "context": "Ouvre l'audioguide de l'œuvre visible sur la carte.",
+      "visual": {
+        "summary": "Une œuvre identifiée par un symbole audio."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_007",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"41,12,64,43\">",
+      "shape": "rect",
+      "coords": "41,12,64,43",
+      "context": "Coordonnées seules, sans indication sur l'image associée ni sur la destination."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "zone_sans_observation"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_008",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" href=\"/carte/ascenseur\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "href": "/carte/ascenseur",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « ASCENSEUR EN PANNE ».",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « ASCENSEUR EN PANNE ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "ascenseur"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_009",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" href=\"/carte/badge\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "href": "/carte/badge",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « BADGE À PRÉSENTER »."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "badge"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_010",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" href=\"/carte/audio_transcrit\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "href": "/carte/audio_transcrit",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Démarre la présentation parlée.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant un casque audio, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "audio_transcrit"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_011",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" href=\"/carte/boussole\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "href": "/carte/boussole",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Réoriente l'affichage du plan."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "boussole"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_012",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" href=\"/carte/monuments\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "href": "/carte/monuments",
+      "context": "Zone du schéma « Visites de monuments » ouvrant la fiche tour.",
+      "visual": {
+        "summary": "Le graphique intitulé « Visites de monuments » contient trois entrées : tour : 43 ; crypte : 28 ; arches : 66."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "monuments"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_013",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" href=\"/carte/balisage\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "href": "/carte/balisage",
+      "context": "Zone du schéma « Accès au massif » ouvrant la fiche col."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "balisage"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_014",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Marge d'un rapport, reproduite sur toutes les pages, sans autre utilisation.",
+      "visual": {
+        "summary": "Suite de losanges paysagés pâles sans texte."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "losanges_pale"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_015",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" alt=\"\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Encadrement d'un intertitre de la FAQ, sans action associée."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "pointille_courbe"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_016",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "context": "Zone sans destination déclarée, fonction éventuellement fournie par un script indisponible. Le visuel apparaît avant le chargement du reste du contenu."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "feuillet_question"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_017",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" href=\"/carte/citerne\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "href": "/carte/citerne",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « EAU NON POTABLE ».",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « EAU NON POTABLE ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "citerne"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_018",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" href=\"/carte/boites\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "href": "/carte/boites",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « NE PAS SUPERPOSER »."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "boites"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_019",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" href=\"/carte/trimestre\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "href": "/carte/trimestre",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Avance le calendrier de trois mois.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une grille de calendrier avec une flèche, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "trimestre"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_020",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" href=\"/carte/zoom_icones\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "href": "/carte/zoom_icones",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Affiche une portion plus large du plan."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "zoom_icones"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_021",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" href=\"/carte/location\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "href": "/carte/location",
+      "context": "Zone du schéma « Location de matériel » ouvrant la fiche canoës.",
+      "visual": {
+        "summary": "Le graphique intitulé « Location de matériel » contient trois entrées : canoës : 12 ; pagaies : 52 ; gilets : 37."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "location"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_022",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" href=\"/carte/pompage\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "href": "/carte/pompage",
+      "context": "Zone du schéma « Débit en station » ouvrant la fiche entrée."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "pompage"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_023",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Fond des cartes d'événements identique quelle que soit leur disponibilité.",
+      "visual": {
+        "summary": "Trame dégradée d'octogones sans caractère lisible."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "degrade_oct"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_024",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" alt=\"\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Habillage de tout le site y compris les pages d'erreur, commun sans rôle d'état."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "confettis"
+    }
+  },
+  {
+    "id": "image_map_area_role_test_025",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" alt=\"\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "context": "Zone sans destination déclarée, fonction éventuellement fournie par un script indisponible. Extrait gris de capture où le visuel et son usage ont été occultés."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "snapshot_ancien"
+    }
+  }
+]

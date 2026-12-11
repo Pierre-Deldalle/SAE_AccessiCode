@@ -1,0 +1,767 @@
+[
+  {
+    "id": "structure_candidates_test_001",
+    "input": {
+      "kind": "caption",
+      "items": [
+        {
+          "text": "Plan du niveau inférieur, échelle 1:200",
+          "context": "Adjacent au plan du niveau inférieur"
+        },
+        {
+          "text": "Annulation possible jusqu'à 48 h",
+          "context": "Paragraphe générique du règlement de la page"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "caption"
+    }
+  },
+  {
+    "id": "structure_candidates_test_002",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "12,50 euros",
+          "context": "Simple valeur mise en gras dans un bloc de prix"
+        },
+        {
+          "text": "Équipement à emporter",
+          "context": "Introduit la section de matériel pour le stage"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading"
+    }
+  },
+  {
+    "id": "structure_candidates_test_003",
+    "input": {
+      "kind": "list",
+      "items": [
+        {
+          "text": "Matin — Préparation\nMidi — Pause\nSoir — Débriefing",
+          "context": "Trois entrées parallèles présentées sans sémantique de liste"
+        },
+        {
+          "text": "Station de tram : À présent les travaux sont terminés et les lignes circulent de nouveau.",
+          "context": "Un intitulé et une unique phrase"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "list"
+    }
+  },
+  {
+    "id": "structure_candidates_test_004",
+    "input": {
+      "kind": "status_success",
+      "items": [
+        {
+          "text": "Jours d'ouverture",
+          "context": "Intitulé fixe d'une section"
+        },
+        {
+          "text": "7 créneaux disponibles.",
+          "context": "Apparaît après modification du filtre, sans déplacer le focus"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_success"
+    }
+  },
+  {
+    "id": "structure_candidates_test_005",
+    "input": {
+      "kind": "status_error",
+      "items": [
+        {
+          "text": "Le montant doit être inférieur à 500 euros.",
+          "context": "Apparaît après saisie d'un montant trop élevé, focus inchangé"
+        },
+        {
+          "text": "Montant maximal : 500 euros.",
+          "context": "Information permanente sous l'étiquette"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_error"
+    }
+  },
+  {
+    "id": "structure_candidates_test_006",
+    "input": {
+      "kind": "status_progress",
+      "items": [
+        {
+          "text": "Étape suivante",
+          "context": "Libellé statique du bouton de navigation"
+        },
+        {
+          "text": "Importation : lecture de la quatrième page.",
+          "context": "Affiché pendant l'import, sans déplacement du focus"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": false
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_progress"
+    }
+  },
+  {
+    "id": "structure_candidates_test_007",
+    "input": {
+      "kind": "quote",
+      "items": [
+        {
+          "text": "« Nous reprendrons la collecte lundi. »",
+          "context": "Citation attribuée au communiqué publié par l'équipe"
+        },
+        {
+          "text": "La parcelle devra rester accessible.",
+          "context": "Extrait sans source ni contexte"
+        },
+        {
+          "text": "Les collectes reprendront lundi.",
+          "context": "Information rédigée par l'auteur de la page"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "quote"
+    }
+  },
+  {
+    "id": "structure_candidates_test_008",
+    "input": {
+      "kind": "caption",
+      "items": [
+        {
+          "text": "Photographie — Groupes par âge",
+          "element_html": "<p class=\"sous-photo\">Photographie — Groupes par âge</p>",
+          "context": "Ce texte est directement sous la figure de Championnat d'échecs et présente précisément son sujet."
+        },
+        {
+          "text": "Tour final",
+          "element_html": "<p class=\"titre-section\">Tour final</p>",
+          "context": "Le texte introduit la rubrique suivante (« Règles de départage »). L’illustration de la rubrique précédente se termine avant cette section."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "caption",
+      "scene": "Championnat d'échecs"
+    }
+  },
+  {
+    "id": "structure_candidates_test_009",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "Dossier déposé",
+          "element_html": "<p class=\"titre\">Dossier déposé</p>",
+          "context": "Le passage annonce la section Déclarations de travaux, qui développe ensuite « Vérifier les plans »."
+        },
+        {
+          "text": "Permis accordé",
+          "element_html": "<p>Pour continuer, <strong>Permis accordé</strong> est facultatif.</p>",
+          "context": "Ces mots font partie d'une phrase de la consigne. Aucune section n'en dépend."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading",
+      "scene": "Déclarations de travaux"
+    }
+  },
+  {
+    "id": "structure_candidates_test_010",
+    "input": {
+      "kind": "list",
+      "items": [
+        {
+          "text": "1. Réserver une couchette\\n2. Préparer le départ\\n3. Contrôle du billet",
+          "element_html": "<div>1. Réserver une couchette\\n2. Préparer le départ\\n3. Contrôle du billet</div>",
+          "context": "Trois entrées parallèles d'une même collection pour Guide des trains de nuit, séparées par des sauts de ligne."
+        },
+        {
+          "text": "Pour le thème « Guide des trains de nuit », la présentation commence par réserver une couchette et se termine par préparer le départ.",
+          "context": "Une phrase continue est rendue sur plusieurs lignes en raison de la largeur de la fenêtre."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "list",
+      "scene": "Guide des trains de nuit"
+    }
+  },
+  {
+    "id": "structure_candidates_test_011",
+    "input": {
+      "kind": "status_success",
+      "items": [
+        {
+          "text": "Les pièces originales ont été copiées.",
+          "element_html": "<div class=\"retour 3-0\">Les pièces originales ont été copiées.</div>",
+          "context": "Dans Sécuriser le tunnel, ce texte apparaît après chargement d’un dossier. Le focus reste sur la commande."
+        },
+        {
+          "text": "Consultez les informations pour chargement d’un dossier.",
+          "context": "Dans Sécuriser le tunnel, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_success",
+      "scene": "Sécuriser le tunnel"
+    }
+  },
+  {
+    "id": "structure_candidates_test_012",
+    "input": {
+      "kind": "status_error",
+      "items": [
+        {
+          "text": "Vérifiez votre code avant de poursuivre.",
+          "element_html": "<div class=\"retour 4-0\">Vérifiez votre code avant de poursuivre.</div>",
+          "context": "Dans Livraison en montagne, ce texte apparaît après ouverture d’une session. Le focus reste sur la commande."
+        },
+        {
+          "text": "Conseil avant ouverture d’une session : Vérifiez votre code avant de poursuivre.",
+          "context": "Dans Livraison en montagne, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_error",
+      "scene": "Livraison en montagne"
+    }
+  },
+  {
+    "id": "structure_candidates_test_013",
+    "input": {
+      "kind": "status_progress",
+      "items": [
+        {
+          "text": "Mise à jour des réglages : 23 %.",
+          "element_html": "<div class=\"retour 5-0\">Mise à jour des réglages : 23 %.</div>",
+          "context": "Dans Pièces de collection, ce texte apparaît pendant l'opération et voit son pourcentage évoluer. Le focus reste sur la commande."
+        },
+        {
+          "text": "Temps indicatif pour enregistrement des préférences : dix minutes.",
+          "context": "Dans Pièces de collection, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_progress",
+      "scene": "Pièces de collection"
+    }
+  },
+  {
+    "id": "structure_candidates_test_014",
+    "input": {
+      "kind": "quote",
+      "items": [
+        {
+          "text": "« Nous publierons les informations sur indiquer le lieu demain. »",
+          "element_html": "<p>« Nous publierons les informations sur indiquer le lieu demain. »</p>",
+          "context": "Reprise mot pour mot des propos d'une intervenante dans le dossier sur Retrouver un objet perdu."
+        },
+        {
+          "text": "Sélectionnez « Déclarer la perte » pour afficher la rubrique.",
+          "context": "Les guillemets reprennent le libellé propre d'une commande de la même page."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": true
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "quote",
+      "scene": "Retrouver un objet perdu"
+    }
+  },
+  {
+    "id": "structure_candidates_test_015",
+    "input": {
+      "kind": "caption",
+      "items": [
+        {
+          "text": "Vue 3 — Déversement accidentel",
+          "context": "Fragment de paragraphe sans l'image ni sa position dans la page."
+        },
+        {
+          "text": "Signaler l'incident",
+          "element_html": "<p class=\"titre-section\">Signaler l'incident</p>",
+          "context": "Le texte introduit la rubrique suivante (« Joindre des photos »). L’illustration de la rubrique précédente se termine avant cette section."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "caption",
+      "scene": "Déversement accidentel"
+    }
+  },
+  {
+    "id": "structure_candidates_test_016",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "Commander les fournitures",
+          "context": "Extrait de Inscrire un enfant à l'étude sans les éléments avant ni après ce texte."
+        },
+        {
+          "text": "Préparer la rentrée",
+          "element_html": "<p>Pour continuer, <strong>Préparer la rentrée</strong> est facultatif.</p>",
+          "context": "Ces mots font partie d'une phrase de la consigne. Aucune section n'en dépend."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading",
+      "scene": "Inscrire un enfant à l'étude"
+    }
+  },
+  {
+    "id": "structure_candidates_test_017",
+    "input": {
+      "kind": "list",
+      "items": [
+        {
+          "text": "Travaux du sol / Travaux d'éclairage",
+          "context": "L'extrait ne permet pas de savoir si les mots constituent des catégories distinctes ou un seul intitulé."
+        },
+        {
+          "text": "Pour le thème « Rénovation d'un quai », la présentation commence par travaux du sol et se termine par travaux d'éclairage.",
+          "context": "Une phrase continue est rendue sur plusieurs lignes en raison de la largeur de la fenêtre."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "list",
+      "scene": "Rénovation d'un quai"
+    }
+  },
+  {
+    "id": "structure_candidates_test_018",
+    "input": {
+      "kind": "status_success",
+      "items": [
+        {
+          "text": "Votre session est maintenant ouverte.",
+          "context": "Un seul état de Cartothèque a été transmis. L'origine du message et le parcours qui le précède sont inconnus."
+        },
+        {
+          "text": "Consultez les informations pour ouverture d’une session.",
+          "context": "Dans Cartothèque, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_success",
+      "scene": "Cartothèque"
+    }
+  },
+  {
+    "id": "structure_candidates_test_019",
+    "input": {
+      "kind": "status_error",
+      "items": [
+        {
+          "text": "Deux réglages sélectionnés ne sont pas compatibles.",
+          "context": "Un seul état de Réception d'une facture a été transmis. L'origine du message et le parcours qui le précède sont inconnus."
+        },
+        {
+          "text": "Conseil avant enregistrement des préférences : Deux réglages sélectionnés ne sont pas compatibles.",
+          "context": "Dans Réception d'une facture, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_error",
+      "scene": "Réception d'une facture"
+    }
+  },
+  {
+    "id": "structure_candidates_test_020",
+    "input": {
+      "kind": "status_progress",
+      "items": [
+        {
+          "text": "Envoi des fichiers : 34 %.",
+          "context": "Un seul état de Observer les étoiles a été transmis. L'origine du message et le parcours qui le précède sont inconnus."
+        },
+        {
+          "text": "Temps indicatif pour envoi de plusieurs demandes : dix minutes.",
+          "context": "Dans Observer les étoiles, ce paragraphe est affiché dès l'ouverture, sans changement pendant l'action."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_progress",
+      "scene": "Observer les étoiles"
+    }
+  },
+  {
+    "id": "structure_candidates_test_021",
+    "input": {
+      "kind": "quote",
+      "items": [
+        {
+          "text": "Nous ouvrirons de nouveau la section assembler le toit.",
+          "context": "Fragment attribué dans les données à Construire un abri, sans source ni auteur renseigné."
+        },
+        {
+          "text": "Sélectionnez « Couper les montants » pour afficher la rubrique.",
+          "context": "Les guillemets reprennent le libellé propre d'une commande de la même page."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "quote",
+      "scene": "Construire un abri"
+    }
+  },
+  {
+    "id": "structure_candidates_test_022",
+    "input": {
+      "kind": "caption",
+      "items": [
+        {
+          "text": "Vue 4 — Participer au jury",
+          "context": "Fragment de paragraphe sans l'image ni sa position dans la page."
+        },
+        {
+          "text": "Photographie — Lire les dossiers",
+          "element_html": "<p class=\"sous-photo\">Photographie — Lire les dossiers</p>",
+          "context": "Ce texte est directement sous la figure de Participer au jury et présente précisément son sujet."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "caption",
+      "scene": "Participer au jury"
+    }
+  },
+  {
+    "id": "structure_candidates_test_023",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "Recharger le compte",
+          "context": "Extrait de Accès à la cantine sans les éléments avant ni après ce texte."
+        },
+        {
+          "text": "Choisir un repas",
+          "element_html": "<p class=\"titre\">Choisir un repas</p>",
+          "context": "Le passage annonce la section Accès à la cantine, qui développe ensuite « Option végétarienne »."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading",
+      "scene": "Accès à la cantine"
+    }
+  },
+  {
+    "id": "structure_candidates_test_024",
+    "input": {
+      "kind": "list",
+      "items": [
+        {
+          "text": "Réserver un équipement / Rendre un équipement",
+          "context": "L'extrait ne permet pas de savoir si les mots constituent des catégories distinctes ou un seul intitulé."
+        },
+        {
+          "text": "1. Réserver un équipement\\n2. Rendre un équipement\\n3. État au retour",
+          "element_html": "<div>1. Réserver un équipement\\n2. Rendre un équipement\\n3. État au retour</div>",
+          "context": "Trois entrées parallèles d'une même collection pour Prêter des accessoires sportifs, séparées par des sauts de ligne."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "list",
+      "scene": "Prêter des accessoires sportifs"
+    }
+  },
+  {
+    "id": "structure_candidates_test_025",
+    "input": {
+      "kind": "status_success",
+      "items": [
+        {
+          "text": "Les préférences ont été enregistrées.",
+          "context": "Un seul état de Carnet du cartographe a été transmis. L'origine du message et le parcours qui le précède sont inconnus."
+        },
+        {
+          "text": "Les préférences ont été enregistrées.",
+          "element_html": "<div class=\"retour 3-2\">Les préférences ont été enregistrées.</div>",
+          "context": "Dans Carnet du cartographe, ce texte apparaît après enregistrement des préférences. Le focus reste sur la commande."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "should_be_marked": null
+        },
+        {
+          "should_be_marked": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "status_success",
+      "scene": "Carnet du cartographe"
+    }
+  }
+]

@@ -56,6 +56,7 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help=("Modèle textuel Ollama à utiliser pour l'évaluation. Par défaut, utilise settings.LLM_MODEL."),
     )
+    parser.add_argument("--vlm-model", help="Modèle visuel Ollama à utiliser (par défaut : VLM_MODEL).")
 
     return parser.parse_args()
 
@@ -229,7 +230,7 @@ async def main() -> None:
     services = build_default_audit_services(
         ollama_host=settings.OLLAMA_HOST,
         llm_model=evaluation_model,
-        vlm_model=settings.VLM_MODEL,
+        vlm_model=args.vlm_model or settings.VLM_MODEL,
     )
 
     registry = build_default_eval_registry(
@@ -288,6 +289,7 @@ async def main() -> None:
     print(f"Concurrency: {args.concurrency}")
 
     print(f"Modèle textuel évalué : {evaluation_model}")
+    print(f"Modèle visuel configuré : {args.vlm_model or settings.VLM_MODEL}")
 
     print("=" * 60)
     print()

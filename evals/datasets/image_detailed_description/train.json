@@ -1,0 +1,945 @@
+[
+  {
+    "id": "image_detailed_description_train_001",
+    "input": {
+      "element_html": "<img src=\"parking.png\">",
+      "context": "Plan d'accès à la gare ; seule l'image indique les cheminements.",
+      "visual": {
+        "summary": "Le parking P2 se trouve à gauche du bâtiment. Les places accessibles sont près de la rampe nord. Le passage piéton rejoint l'entrée B."
+      },
+      "description": "Le parking P2 est à gauche du bâtiment. Ses places accessibles jouxtent la rampe nord. Un passage piéton mène de là à l'entrée B."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_parking"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_002",
+    "input": {
+      "element_html": "<img src=\"spirales.png\" alt=\"\">",
+      "context": "Motif répété derrière un article ; aucune donnée transmise par ce fond.",
+      "visual": {
+        "summary": "Motif abstrait de spirales grises, sans inscription ni signification dans l'article."
+      },
+      "description": "Motif abstrait."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "spirales"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_003",
+    "input": {
+      "element_html": "<img src=\"sortie.png\" alt=\"image\">",
+      "context": "Seul repère de la sortie d'urgence ; l'image est une inscription simple.",
+      "visual": {
+        "summary": "Un rectangle uni affiche le texte lisible « SORTIE DE SECOURS » en capitales ordinaires."
+      },
+      "description": "Sur fond uni, les capitales affichent « SORTIE DE SECOURS », sans flèche ni pictogramme."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "affiche_sortie"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_004",
+    "input": {
+      "element_html": "<img src=\"meteo.png\">",
+      "context": "Bilan mensuel de pluie, données uniquement présentes dans le graphique.",
+      "visual": {
+        "summary": "Diagramme de pluie à trois barres. Mai : 30 mm, juin : 70 mm et juillet : 45 mm. Les axes et mois sont textuels."
+      },
+      "description": "Le graphique indique 30 mm en mai, 45 mm en juin et 70 mm en juillet, avec un maximum en juillet."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "graphe_meteo"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_005",
+    "input": {
+      "element_html": "<img src=\"marque.png\">",
+      "context": "Identité commerciale du producteur dans une liste de sponsors.",
+      "visual": {
+        "summary": "Logo de la marque « Four des Rives », le nom intégré à un monogramme de blé."
+      },
+      "description": "Le nom « Four des Rives » accompagne un épi stylisé dans le monogramme, en lettres accolées au dessin."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "logo_boulangerie"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_006",
+    "input": {
+      "element_html": "<img src=\"bloc.png\" alt=\"Visuel\">",
+      "context": "Section incomplète. Aucun usage de l'image n'est identifiable.",
+      "visual": {
+        "summary": "Image coupée. Un aplat brun est visible, sans élément permettant de déterminer ce qui se trouve hors cadre."
+      },
+      "description": "On voit une zone brune partielle. Le reste de la surface est hors cadre et sa fonction n'est pas identifiable."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "banniere_opaque"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_007",
+    "input": {
+      "element_html": "<button><img src=\"panier.png\"></button>",
+      "context": "Ce bouton ajoute le produit en cours au panier.",
+      "visual": {
+        "summary": "Pictogramme de panier avec un signe plus. Aucun texte."
+      },
+      "description": "Panier flanqué d'un signe plus dessinés au trait, sans aucun texte ni couleur distinctive."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "bouton_panier"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_008",
+    "input": {
+      "element_html": "<img src=\"circuit_de_collecte_nocturne.png\">",
+      "context": "Circuit de collecte nocturne. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le quai 1 reçoit les déchets papier de 21 h à 23 h ; le quai 3 reçoit le verre de minuit à 2 h ; le métal emprunte la zone extérieure toute la nuit."
+      },
+      "description": "Le quai 1 reçoit les déchets papier de 21 h à 23 h ; le quai 3 reçoit le verre de minuit à 2 h ; le métal emprunte la zone extérieure toute la nuit."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Circuit de collecte nocturne"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_009",
+    "input": {
+      "element_html": "<img src=\"disposition_des_panneaux_solaires.png\">",
+      "context": "Disposition des panneaux solaires. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Six panneaux apparaissent sur la pente sud ; aucun panneau sur la pente nord ; l'onduleur se trouve dans le local est."
+      },
+      "description": "Disposition des panneaux solaires — voir le visuel."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "intitule_court",
+      "scene": "Disposition des panneaux solaires"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_010",
+    "input": {
+      "element_html": "<img src=\"ligne_du_temps_du_chantier.png\">",
+      "context": "Ligne du temps du chantier. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La démolition se termine le 2 février ; le contrôle du sol a lieu le 18 mars ; la reconstruction démarre le 5 mai."
+      },
+      "description": "La reconstruction a débuté le 2 février, puis le contrôle du sol le 18 mars et la démolition le 5 mai."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "contradiction",
+      "scene": "Ligne du temps du chantier"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_011",
+    "input": {
+      "element_html": "<img src=\"comparaison_des_voies_d_acces.png\">",
+      "context": "Comparaison des voies d'accès. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La voie nord est en travaux avec une déviation par la passerelle ; l'accès sud reste ouvert ; l'entrée est donne sur un escalier."
+      },
+      "description": "Dans la figure se trouvent les éléments suivants : La voie nord est en travaux avec une déviation par la passerelle ; l'accès sud reste ouvert."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "omission_importante",
+      "scene": "Comparaison des voies d'accès"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_012",
+    "input": {
+      "element_html": "<img src=\"population_des_ateliers.png\">",
+      "context": "Population des ateliers. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le spectacle compte 28 enfants et 17 adultes. Le reste de la figure est masqué et ne peut pas être vérifié."
+      },
+      "description": "Le spectacle compte 28 enfants et 17 adultes ; la poterie, 11 enfants et 34 adultes ; le dessin, 19 enfants et 15 adultes."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "faits_visuels_partiels",
+      "scene": "Population des ateliers"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_013",
+    "input": {
+      "element_html": "<img src=\"flux_de_traitement_d_une_alerte.png\">",
+      "context": "Flux de traitement d'une alerte. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le formulaire envoie une copie au secrétariat ; le secrétariat contrôle les pièces ; seul un dossier complet rejoint le service technique."
+      },
+      "description": "Le document intitulé « Flux de traitement d'une alerte » représente les relations suivantes. Le formulaire envoie une copie au secrétariat ; le secrétariat contrôle les pièces ; seul un dossier complet rejoint le service technique."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Flux de traitement d'une alerte"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_014",
+    "input": {
+      "element_html": "<img src=\"visites.png\">",
+      "context": "Visites du centre. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Visites du centre » contient trois entrées : lundi : 18 visites ; jeudi : 42 visites ; samedi : 71 visites."
+      },
+      "description": "Le visuel « Visites du centre » présente ces trois associations : lundi : 18 visites ; jeudi : 42 visites ; samedi : 71 visites."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "visites"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_015",
+    "input": {
+      "element_html": "<img src=\"reemploi.png\">",
+      "context": "Collecte de textiles. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Collecte de textiles » contient trois entrées : mars : 12 kg ; avril : 21 kg ; mai : 34 kg."
+      },
+      "description": "Collecte de textiles."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "reemploi"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_016",
+    "input": {
+      "element_html": "<img src=\"traversees.png\">",
+      "context": "Traversées annulées. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Traversées annulées » contient trois entrées : brume : 2 traversées ; vent : 9 traversées ; panne : 4 traversées."
+      },
+      "description": "Le visuel « Traversées annulées » présente ces trois associations : brume : 9 traversées ; vent : 4 traversées ; panne : 2 traversées."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "traversees"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_017",
+    "input": {
+      "element_html": "<img src=\"carte_des_salles_de_lecture.png\">",
+      "context": "Carte des salles de lecture. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La salle jeunesse est au rez-de-chaussée ; le fonds régional se trouve au premier ; le deuxième accueille les archives fermées au public."
+      },
+      "description": "La salle jeunesse est au rez-de-chaussée ; le fonds régional se trouve au premier ; le deuxième accueille les archives fermées au public."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Carte des salles de lecture"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_018",
+    "input": {
+      "element_html": "<img src=\"consommation_du_centre_aquatique.png\">",
+      "context": "Consommation du centre aquatique. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le grand bassin utilise 182 m³ en juin, 214 en juillet et 196 en août ; le petit bassin passe de 60 à 70 puis à 58."
+      },
+      "description": "Consommation du centre aquatique — voir le visuel."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "intitule_court",
+      "scene": "Consommation du centre aquatique"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_019",
+    "input": {
+      "element_html": "<img src=\"amorces_milieu.png\">",
+      "context": "L'extrait ne comporte ni la légende ni le cadre autour du visuel.",
+      "visual": {
+        "summary": "Seule la moitié inférieure d'un dégradé est visible. Aucun signe complet."
+      },
+      "description": "Deux rangées de dents et un petit cercle blanc marquent le bord du pignon. Le côté droit est séparé de l'axe par un trait noir."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "amorces_milieu"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_020",
+    "input": {
+      "element_html": "<img src=\"reseau_des_navettes_electriques.png\">",
+      "context": "Réseau des navettes électriques. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La ligne S relie le terminus au port ; la ligne T dessert les écoles ; les deux lignes se croisent uniquement à la place du Théâtre."
+      },
+      "description": "La ligne T va au port et la S aux écoles. Les deux lignes se croisent au terminus et au passage des écoles."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "contradiction",
+      "scene": "Réseau des navettes électriques"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_021",
+    "input": {
+      "element_html": "<img src=\"composition_des_stocks_de_secours.png\">",
+      "context": "Composition des stocks de secours. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le dépôt A conserve 19 couvertures, 13 lampes et 7 trousses ; le dépôt B, 12 couvertures, 18 lampes et 5 trousses."
+      },
+      "description": "Le dépôt A possède 18 lampes et 5 trousses tandis que le dépôt B en possède respectivement 13 et 7 ; les couvertures occupent une salle commune."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "omission_importante",
+      "scene": "Composition des stocks de secours"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_022",
+    "input": {
+      "element_html": "<img src=\"cheminement_d_un_objet_en_reparation.png\">",
+      "context": "Cheminement d'un objet en réparation. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La capture est tronquée. Le titre reste lisible, mais les associations du visuel ont disparu."
+      },
+      "description": "L'objet est identifié au comptoir, puis testé en atelier, puis sa remise se fait au casier avec un code temporaire."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "faits_visuels_partiels",
+      "scene": "Cheminement d'un objet en réparation"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_023",
+    "input": {
+      "element_html": "<img src=\"niveaux_de_remise_d_un_capteur.png\">",
+      "context": "Niveaux de remise d'un capteur. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Sous 5 unités, la vanne reste fermée ; entre 5 et 10, elle tourne à mi-débit ; au-delà de 10, elle ouvre entièrement."
+      },
+      "description": "Le document intitulé « Niveaux de remise d'un capteur » représente les relations suivantes. Sous 5 unités, la vanne reste fermée ; entre 5 et 10, elle tourne à mi-débit ; au-delà de 10, elle ouvre entièrement."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Niveaux de remise d'un capteur"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_024",
+    "input": {
+      "element_html": "<img src=\"calendrier_des_reservations_annuelles.png\">",
+      "context": "Calendrier des réservations annuelles. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Les groupes scolaires réservent de septembre à octobre ; les centres sociaux en novembre ; les familles en décembre."
+      },
+      "description": "Les groupes scolaires réservent de septembre à octobre ; les centres sociaux en novembre ; les familles en décembre."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Calendrier des réservations annuelles"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_025",
+    "input": {
+      "element_html": "<img src=\"circuit_d_inscription_au_marche.png\">",
+      "context": "Circuit d'inscription au marché. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "L'association régionale collecte le formulaire ; le service du marché attribue les emplacements ; la mairie envoie les confirmations."
+      },
+      "description": "Circuit d'inscription au marché — voir le visuel."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "intitule_court",
+      "scene": "Circuit d'inscription au marché"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_026",
+    "input": {
+      "element_html": "<img src=\"eoliennes.png\">",
+      "context": "Production des éoliennes. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Production des éoliennes » contient trois entrées : aube : 14 MWh ; midi : 41 MWh ; nuit : 23 MWh."
+      },
+      "description": "Le visuel « Production des éoliennes » présente ces trois associations : aube : 14 MWh ; midi : 41 MWh ; nuit : 23 MWh."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "eoliennes"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_027",
+    "input": {
+      "element_html": "<img src=\"glycines.png\">",
+      "context": "Plantations par secteur. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Plantations par secteur » contient trois entrées : canal : 30 plants ; école : 12 plants ; place : 5 plants."
+      },
+      "description": "Plantations par secteur."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "glycines"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_028",
+    "input": {
+      "element_html": "<img src=\"maison.png\">",
+      "context": "Réservations de la maison de quartier. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Réservations de la maison de quartier » contient trois entrées : atelier : 26 réservations ; répétition : 52 réservations ; conférence : 11 réservations."
+      },
+      "description": "Le visuel « Réservations de la maison de quartier » présente ces trois associations : atelier : 52 réservations ; répétition : 11 réservations ; conférence : 26 réservations."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "maison"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_029",
+    "input": {
+      "element_html": "<img src=\"plan_du_circuit_de_baignade.png\">",
+      "context": "Plan du circuit de baignade. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le départ est à l'est sur le ponton ; la bouée centrale sépare les deux niveaux ; l'arrivée est au sud près du poste de secours."
+      },
+      "description": "Le départ et l'arrivée se trouvent tous deux au nord, et la bouée sépare l'extérieur du parcours."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "contradiction",
+      "scene": "Plan du circuit de baignade"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_030",
+    "input": {
+      "element_html": "<img src=\"bilan_des_emprunts_du_trimestre.png\">",
+      "context": "Bilan des emprunts du trimestre. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Les livres représentent 120 prêts ; les jeux, 47 ; les tablettes, 25. Les jeux dépassent les tablettes de 22."
+      },
+      "description": "Dans la figure se trouvent les éléments suivants : Les livres représentent 120 prêts ; les jeux, 47."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "omission_importante",
+      "scene": "Bilan des emprunts du trimestre"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_031",
+    "input": {
+      "element_html": "<img src=\"fichier_opaque.png\">",
+      "context": "Une image générique apparaît dans un fragment de code HTML, sans texte environnant.",
+      "visual": {
+        "summary": "Un flou masque entièrement les éléments au premier plan."
+      },
+      "description": "Deux rangées de dents et un petit cercle blanc marquent le bord du pignon. Le côté droit est séparé de l'axe par un trait noir."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "fichier_opaque"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_032",
+    "input": {
+      "element_html": "<img src=\"ordre_de_montage_d_une_verriere.png\">",
+      "context": "Ordre de montage d'une verrière. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La base doit être fixée avant la traverse. Le reste de la figure est masqué et ne peut pas être vérifié."
+      },
+      "description": "La base doit être fixée avant la traverse ; les plaques sont insérées ensuite ; le contrôle des joints termine le montage."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "faits_visuels_partiels",
+      "scene": "Ordre de montage d'une verrière"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_033",
+    "input": {
+      "element_html": "<img src=\"coupe_du_terrain_de_fouilles.png\">",
+      "context": "Coupe du terrain de fouilles. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La couche de sable se trouve sous la terre végétale ; le niveau avec céramiques est sous le sable ; le rocher occupe le fond."
+      },
+      "description": "Le document intitulé « Coupe du terrain de fouilles » représente les relations suivantes. La couche de sable se trouve sous la terre végétale ; le niveau avec céramiques est sous le sable ; le rocher occupe le fond."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Coupe du terrain de fouilles"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_034",
+    "input": {
+      "element_html": "<img src=\"inventaire_des_conteneurs.png\">",
+      "context": "Inventaire des conteneurs. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La zone Cargo reçoit 72 colis ; la zone Transit reçoit 56 ; la zone Express en reçoit 31 avant le départ nocturne."
+      },
+      "description": "La zone Cargo reçoit 72 colis ; la zone Transit reçoit 56 ; la zone Express en reçoit 31 avant le départ nocturne."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Inventaire des conteneurs"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_035",
+    "input": {
+      "element_html": "<img src=\"plan_des_prises_de_circulation.png\">",
+      "context": "Plan des prises de circulation. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Deux collecteurs rouges convergent vers la pompe ; la sortie est à droite ; le retour emprunte un tuyau bleu distinct."
+      },
+      "description": "Plan des prises de circulation — voir le visuel."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "intitule_court",
+      "scene": "Plan des prises de circulation"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_036",
+    "input": {
+      "element_html": "<img src=\"zones_de_fermeture_du_parc.png\">",
+      "context": "Zones de fermeture du parc. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La zone prairie est ouverte jusqu'à 19 h ; la zone étang est fermée ; la boucle du bois reste accessible depuis le hameau."
+      },
+      "description": "L'accès à l'étang est autorisé jusqu'à 19 h. La prairie est fermée et le bois reste accessible uniquement depuis le pont."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "contradiction",
+      "scene": "Zones de fermeture du parc"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_037",
+    "input": {
+      "element_html": "<img src=\"comparaison_de_deux_ouvrages.png\">",
+      "context": "Comparaison de deux ouvrages. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le pont A mesure 84 m et passe sous la route ; le B mesure 67 m et franchit la rivière ; la passerelle mesure 29 m."
+      },
+      "description": "Dans la figure se trouvent les éléments suivants : Le pont A mesure 84 m et passe sous la route ; le B mesure 67 m et franchit la rivière."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "omission_importante",
+      "scene": "Comparaison de deux ouvrages"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_038",
+    "input": {
+      "element_html": "<img src=\"moules.png\">",
+      "context": "Production de pièces. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Production de pièces » contient trois entrées : acier : 19 pièces ; fonte : 31 pièces ; aluminium : 62 pièces."
+      },
+      "description": "Le visuel « Production de pièces » présente ces trois associations : acier : 19 pièces ; fonte : 31 pièces ; aluminium : 62 pièces."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "moules"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_039",
+    "input": {
+      "element_html": "<img src=\"medicaments.png\">",
+      "context": "Livraisons de médicaments. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Livraisons de médicaments » contient trois entrées : urgence : 16 colis ; tournée : 37 colis ; retrait : 8 colis."
+      },
+      "description": "Livraisons de médicaments."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "medicaments"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_040",
+    "input": {
+      "element_html": "<img src=\"sejours.png\">",
+      "context": "Séjours à vélo. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Séjours à vélo » contient trois entrées : solo : 24 séjours ; groupe : 56 séjours ; famille : 38 séjours."
+      },
+      "description": "Le visuel « Séjours à vélo » présente ces trois associations : solo : 56 séjours ; groupe : 38 séjours ; famille : 24 séjours."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "sejours"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_041",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "Le champ Description détaillée sur la page renvoie une copie incomplète du document.",
+      "visual": {
+        "summary": "Le schéma montre deux passages depuis la réception ; l'un rejoint l'ascenseur, l'autre la passerelle du bâtiment central."
+      },
+      "description": "Sur le plan, la réception se trouve…"
+    },
+    "expected": {
+      "is_detailed_description": null,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "cache du texte"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_042",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "La description candidate n'a pas été récupérée entièrement et sa fin manque.",
+      "visual": {
+        "summary": "L'image expose les hauteurs d'eau de trois stations à 9 h et à midi."
+      },
+      "description": "Deux stations ont des valeurs communes à…"
+    },
+    "expected": {
+      "is_detailed_description": null,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "lien vers une pièce absente"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_043",
+    "input": {
+      "element_html": "<img src=\"bas_diagramme.png\">",
+      "context": "Le titre du document et la légende ne font pas partie de la capture.",
+      "visual": {
+        "summary": "Bord inférieur d'une figure avec deux traits distincts, sans axe ni objet identifiable."
+      },
+      "description": "Trois silhouettes se suivent de gauche à droite vers une porte ouverte. Une flèche relie les personnes au couloir."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "bas_diagramme"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_044",
+    "input": {
+      "element_html": "<img src=\"vide_stock.png\">",
+      "context": "État du produit sur sa fiche. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « STOCK ÉPUISÉ ». Aucun pictogramme."
+      },
+      "description": "Image du document."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "vide_stock"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_045",
+    "input": {
+      "element_html": "<a href=\"/action/retouche\"><img src=\"retouche.png\"></a>",
+      "context": "Ouvre l'édition de la fiche de contact. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant un crayon incliné, sans inscription."
+      },
+      "description": "Image du document."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "retouche"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_046",
+    "input": {
+      "element_html": "<img src=\"espece.png\">",
+      "context": "Comptage des oiseaux. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Comptage des oiseaux » contient trois entrées : merles : 36 ; étourneaux : 51 ; pies : 17."
+      },
+      "description": "Le visuel « Comptage des oiseaux » présente ces trois associations : merles : 36 ; étourneaux : 51 ; pies : 17."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "espece"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_047",
+    "input": {
+      "element_html": "<img src=\"cuissons.png\">",
+      "context": "Relevés du laboratoire de cuisson. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Relevés du laboratoire de cuisson » contient trois entrées : préchauffage : 10 min ; cuisson : 46 min ; refroidissement : 32 min."
+      },
+      "description": "Relevés du laboratoire de cuisson."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "cuissons"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_048",
+    "input": {
+      "element_html": "<img src=\"reservation_salles.png\">",
+      "context": "Configuration des salles. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Configuration des salles » contient trois entrées : Cèdre : 22 places ; Lilas : 19 places ; Saule : 28 places."
+      },
+      "description": "Le visuel « Configuration des salles » présente ces trois associations : Cèdre : 19 places ; Lilas : 28 places ; Saule : 22 places."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "reservation_salles"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_049",
+    "input": {
+      "element_html": "<img src=\"ramures.png\" alt=\"\">",
+      "context": "Feuillage de bordure qui ne fait partie ni des photos ni des consignes.",
+      "visual": {
+        "summary": "Rameaux stylisés répétés derrière le titre, aucune lettre."
+      },
+      "description": "Le motif se répète autour du contenu de la page. Rameaux stylisés répétés derrière le titre, aucune lettre."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "ramures"
+    }
+  },
+  {
+    "id": "image_detailed_description_train_050",
+    "input": {
+      "element_html": "<img src=\"cadre_pastille.png\" alt=\"\">",
+      "context": "Décor de la couverture, sans valeur d'état ni interaction.",
+      "visual": {
+        "summary": "Quatre pastilles mauves dans les coins, sans texte."
+      },
+      "description": "Illustration de marge."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "cadre_pastille"
+    }
+  }
+]

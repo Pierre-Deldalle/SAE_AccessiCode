@@ -1,0 +1,980 @@
+[
+  {
+    "id": "image_alternative_train_001",
+    "input": {
+      "element_html": "<img src=\"parking.png\">",
+      "context": "Plan d'accès à la gare ; seule l'image indique les cheminements.",
+      "visual": {
+        "summary": "Le parking P2 se trouve à gauche du bâtiment. Les places accessibles sont près de la rampe nord. Le passage piéton rejoint l'entrée B."
+      },
+      "mode": "alternative",
+      "alternative": "Plan du parking : places accessibles près de la rampe nord du parking P2"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "plan_parking"
+    }
+  },
+  {
+    "id": "image_alternative_train_002",
+    "input": {
+      "element_html": "<img src=\"sortie.png\" alt=\"image\">",
+      "context": "Seul repère de la sortie d'urgence ; l'image est une inscription simple.",
+      "visual": {
+        "summary": "Un rectangle uni affiche le texte lisible « SORTIE DE SECOURS » en capitales ordinaires."
+      },
+      "mode": "alternative",
+      "alternative": "Porte fermée"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "affiche_sortie"
+    }
+  },
+  {
+    "id": "image_alternative_train_003",
+    "input": {
+      "element_html": "<img src=\"captcha.png\" id=\"verification\">",
+      "context": "Le formulaire demande de recopier le code visible pour vérifier qu'il s'agit d'une personne.",
+      "visual": {
+        "summary": "Six lettres déformées à recopier, avec un fond de lignes irrégulières."
+      },
+      "mode": "captcha",
+      "alternative": "Code de sécurité à recopier"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "captcha_lettres"
+    }
+  },
+  {
+    "id": "image_alternative_train_004",
+    "input": {
+      "element_html": "<img src=\"meteo.png\">",
+      "context": "Bilan mensuel de pluie, données uniquement présentes dans le graphique.",
+      "visual": {
+        "summary": "Diagramme de pluie à trois barres. Mai : 30 mm, juin : 70 mm et juillet : 45 mm. Les axes et mois sont textuels."
+      },
+      "mode": "alternative",
+      "alternative": "Les pluies culminent en août."
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "graphe_meteo"
+    }
+  },
+  {
+    "id": "image_alternative_train_005",
+    "input": {
+      "element_html": "<img src=\"marque.png\">",
+      "context": "Identité commerciale du producteur dans une liste de sponsors.",
+      "visual": {
+        "summary": "Logo de la marque « Four des Rives », le nom intégré à un monogramme de blé."
+      },
+      "mode": "alternative",
+      "alternative": "Four des Rives"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "logo_boulangerie"
+    }
+  },
+  {
+    "id": "image_alternative_train_006",
+    "input": {
+      "element_html": "<img src=\"bloc.png\" alt=\"Visuel\">",
+      "context": "Section incomplète. Aucun usage de l'image n'est identifiable.",
+      "visual": {
+        "summary": "Image coupée. Un aplat brun est visible, sans élément permettant de déterminer ce qui se trouve hors cadre."
+      },
+      "mode": "alternative",
+      "alternative": "Palette de couleurs saisonnière"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": true
+    },
+    "metadata": {
+      "category": "banniere_opaque"
+    }
+  },
+  {
+    "id": "image_alternative_train_007",
+    "input": {
+      "element_html": "<button><img src=\"panier.png\"></button>",
+      "context": "Ce bouton ajoute le produit en cours au panier.",
+      "visual": {
+        "summary": "Pictogramme de panier avec un signe plus. Aucun texte."
+      },
+      "mode": "alternative",
+      "alternative": "Ajouter au panier"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "bouton_panier"
+    }
+  },
+  {
+    "id": "image_alternative_train_008",
+    "input": {
+      "element_html": "<img src=\"accueil_centre.png\">",
+      "context": "Panneau d'orientation du centre municipal. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « ACCUEIL AU 2E ÉTAGE ». Aucun pictogramme."
+      },
+      "alternative": "ACCUEIL AU 2E ÉTAGE",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "accueil_centre"
+    }
+  },
+  {
+    "id": "image_alternative_train_009",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "On ne dispose que du début de la valeur alt. Le reste de l'attribut a été tronqué par l'outil d'extraction.",
+      "visual": {
+        "summary": "Un billet horodaté indiquant l'accès à une projection."
+      },
+      "alternative": "Billet pour la projection de…",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "billet tronqué"
+    }
+  },
+  {
+    "id": "image_alternative_train_010",
+    "input": {
+      "element_html": "<img src=\"quai_bus.png\">",
+      "context": "Indication d'embarquement sur une fiche de trajet. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « DÉPART QUAI 6 ». Aucun pictogramme."
+      },
+      "alternative": "DÉPART QUAI 6. Indication d'embarquement sur une fiche de trajet. Le texte voisin ne reprend pas l'inscription. Le panneau ou la vignette s'inscrit dans « Indication d'embarquement sur une fiche de trajet ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "quai_bus"
+    }
+  },
+  {
+    "id": "image_alternative_train_011",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "Le champ alt fourni est un préfixe et la fin est indisponible.",
+      "visual": {
+        "summary": "Un plan annoté avec la sortie côté rivière."
+      },
+      "alternative": "Plan d'accès à la…",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "préfixe interrompu"
+    }
+  },
+  {
+    "id": "image_alternative_train_012",
+    "input": {
+      "element_html": "<button><img src=\"facture.png\"></button>",
+      "context": "Ouvre directement la facture PDF du mois. L'image constitue à elle seule le contenu visible du contrôle.",
+      "alternative": "Télécharger ma facture",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "facture"
+    }
+  },
+  {
+    "id": "image_alternative_train_013",
+    "input": {
+      "element_html": "<a href=\"/action/sirene\"><img src=\"sirene.png\"></a>",
+      "context": "Désactive le son sans désactiver les notifications texte. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une cloche barrée, sans inscription."
+      },
+      "alternative": "Supprimer mon compte",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "sirene"
+    }
+  },
+  {
+    "id": "image_alternative_train_014",
+    "input": {
+      "element_html": "<button><img src=\"panorama.png\"></button>",
+      "context": "Agrandit l'image à la taille de l'écran. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant deux flèches rejoignant des coins opposés, sans inscription."
+      },
+      "alternative": "Afficher le panorama en plein écran. Agrandit l'image à la taille de l'écran. L'image constitue à elle seule le contenu visible du contrôle. Le panneau ou la vignette s'inscrit dans « Agrandit l'image à la taille de l'écran ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "panorama"
+    }
+  },
+  {
+    "id": "image_alternative_train_015",
+    "input": {
+      "element_html": "<a href=\"/action/curation\"><img src=\"curation.png\"></a>",
+      "context": "Mémorise l'article sur le profil. L'image constitue à elle seule le contenu visible du contrôle.",
+      "alternative": "Masquer l'article.  Le panneau ou la vignette s'inscrit dans « Mémorise l'article sur le profil ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "curation"
+    }
+  },
+  {
+    "id": "image_alternative_train_016",
+    "input": {
+      "element_html": "<img src=\"visites.png\">",
+      "context": "Le graphique et sa description détaillée sont associés. Le paragraphe suivant donne toutes les données du graphique. Le graphique intitulé « Visites du centre » contient trois entrées : lundi : 18 visites ; jeudi : 42 visites ; samedi : 71 visites.",
+      "visual": {
+        "summary": "Le graphique intitulé « Visites du centre » contient trois entrées : lundi : 18 visites ; jeudi : 42 visites ; samedi : 71 visites."
+      },
+      "alternative": "Visites du centre — voir le détail sous le graphique",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "visites"
+    }
+  },
+  {
+    "id": "image_alternative_train_017",
+    "input": {
+      "element_html": "<img src=\"reemploi.png\">",
+      "context": "Collecte de textiles. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Collecte de textiles » contient trois entrées : mars : 12 kg ; avril : 21 kg ; mai : 34 kg."
+      },
+      "alternative": "La collecte de mai ne dépasse pas 12 kg.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "reemploi"
+    }
+  },
+  {
+    "id": "image_alternative_train_018",
+    "input": {
+      "element_html": "<img src=\"traversees.png\">",
+      "context": "Traversées annulées. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Traversées annulées » contient trois entrées : brume : 2 traversées ; vent : 9 traversées ; panne : 4 traversées."
+      },
+      "alternative": "Le graphique intitulé « Traversées annulées » contient trois entrées : brume : 2 traversées ; vent : 9 traversées ; panne : 4 traversées. Le panneau ou la vignette s'inscrit dans « Traversées annulées ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "traversees"
+    }
+  },
+  {
+    "id": "image_alternative_train_019",
+    "input": {
+      "element_html": "<img src=\"glycines.png\">",
+      "context": "Plantations par secteur. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Plantations par secteur » contient trois entrées : canal : 30 plants ; école : 12 plants ; place : 5 plants."
+      },
+      "alternative": "La place a reçu 30 plants, le canal seulement 5. Le panneau ou la vignette s'inscrit dans « Plantations par secteur ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "glycines"
+    }
+  },
+  {
+    "id": "image_alternative_train_020",
+    "input": {
+      "element_html": "<img src=\"case_silhouette.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Sélectionner toutes les images de ponts avant l'envoi.",
+      "visual": {
+        "summary": "Grille de neuf miniatures de villes sans texte ; certaines montrent un pont."
+      },
+      "alternative": "Image de vérification : sélectionner les photos de ponts",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_silhouette"
+    }
+  },
+  {
+    "id": "image_alternative_train_021",
+    "input": {
+      "element_html": "<img src=\"case_text.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Recopier les caractères pour protéger le formulaire.",
+      "visual": {
+        "summary": "Suite de cinq lettres déformées par des zigzags ; aucune consigne écrite dans l'image."
+      },
+      "alternative": "Illustration de la page",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_text"
+    }
+  },
+  {
+    "id": "image_alternative_train_022",
+    "input": {
+      "element_html": "<img src=\"case_calcul.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Résoudre un calcul pour confirmer que la demande est humaine.",
+      "visual": {
+        "summary": "Sept moins deux suivi d'un signe égal vide."
+      },
+      "alternative": "Défi de vérification avec une soustraction. Étape de vérification humaine du formulaire. Résoudre un calcul pour confirmer que la demande est humaine. L'ensemble est présenté dans « Étape de vérification humaine du formulaire ». Sont ensuite repris le passage qui précède et celui qui suit, le texte du document ainsi que la présentation des autres éléments de la page.",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_calcul"
+    }
+  },
+  {
+    "id": "image_alternative_train_023",
+    "input": {
+      "element_html": "<img src=\"case_images.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Valider la présence d'un humain en choisissant la bicyclette.",
+      "visual": {
+        "summary": "Six scènes urbaines sans légende dont une bicyclette."
+      },
+      "alternative": "Illustration de la page.  L'ensemble est présenté dans « Étape de vérification humaine du formulaire ». Sont ensuite repris le passage qui précède et celui qui suit, le texte du document ainsi que la présentation des autres éléments de la page.",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_images"
+    }
+  },
+  {
+    "id": "image_alternative_train_024",
+    "input": {
+      "element_html": "<img src=\"amorces_milieu.png\">",
+      "context": "L'extrait ne comporte ni la légende ni le cadre autour du visuel.",
+      "visual": {
+        "summary": "Seule la moitié inférieure d'un dégradé est visible. Aucun signe complet."
+      },
+      "alternative": "Plan d'évacuation",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": true
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "amorces_milieu"
+    }
+  },
+  {
+    "id": "image_alternative_train_025",
+    "input": {
+      "element_html": "<img src=\"borne_ticket.png\">",
+      "context": "Instruction affichée à côté d'une borne. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « TICKET OBLIGATOIRE ». Aucun pictogramme."
+      },
+      "alternative": "TICKET OBLIGATOIRE",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "borne_ticket"
+    }
+  },
+  {
+    "id": "image_alternative_train_026",
+    "input": {
+      "element_html": "<img src=\"retrait_sud.png\">",
+      "context": "Panneau indiquant le point de retrait. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « RETRAIT PORTE SUD ». Aucun pictogramme."
+      },
+      "alternative": "Retrait par la porte nord",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "retrait_sud"
+    }
+  },
+  {
+    "id": "image_alternative_train_027",
+    "input": {
+      "element_html": "<img src=\"locaux_tech.png\">",
+      "context": "Plaque rectangulaire sur le plan de sécurité. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « LOCAL TECHNIQUE ». Aucun pictogramme."
+      },
+      "alternative": "LOCAL TECHNIQUE. Plaque rectangulaire sur le plan de sécurité. Le texte voisin ne reprend pas l'inscription. L'ensemble est présenté dans « Plaque rectangulaire sur le plan de sécurité ». Sont ensuite repris le passage qui précède et celui qui suit, le texte du document ainsi que la présentation des autres éléments de la page.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "locaux_tech"
+    }
+  },
+  {
+    "id": "image_alternative_train_028",
+    "input": {
+      "element_html": "<img src=\"vide_stock.png\">",
+      "context": "État du produit sur sa fiche. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « STOCK ÉPUISÉ ». Aucun pictogramme."
+      },
+      "alternative": "Stock disponible.  Le panneau ou la vignette s'inscrit dans « État du produit sur sa fiche ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "vide_stock"
+    }
+  },
+  {
+    "id": "image_alternative_train_029",
+    "input": {
+      "element_html": "<button><img src=\"recadrage.png\"></button>",
+      "context": "Ouvre le réglage de la zone à conserver. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant deux angles droits entrecroisés, sans inscription."
+      },
+      "alternative": "Recadrer le portrait",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "recadrage"
+    }
+  },
+  {
+    "id": "image_alternative_train_030",
+    "input": {
+      "element_html": "<a href=\"/action/virement\"><img src=\"virement.png\"></a>",
+      "context": "Ouvre le choix du compte bancaire destinataire. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant deux flèches horizontales opposées, sans inscription."
+      },
+      "alternative": "Afficher la date du versement",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "virement"
+    }
+  },
+  {
+    "id": "image_alternative_train_031",
+    "input": {
+      "element_html": "<button><img src=\"lien_court.png\"></button>",
+      "context": "Copie dans le presse-papiers l'adresse de l'article. L'image constitue à elle seule le contenu visible du contrôle.",
+      "alternative": "Copier le lien de partage. Copie dans le presse-papiers l'adresse de l'article. L'image constitue à elle seule le contenu visible du contrôle. Le panneau ou la vignette s'inscrit dans « Copie dans le presse-papiers l'adresse de l'article ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "lien_court"
+    }
+  },
+  {
+    "id": "image_alternative_train_032",
+    "input": {
+      "element_html": "<a href=\"/action/retouche\"><img src=\"retouche.png\"></a>",
+      "context": "Ouvre l'édition de la fiche de contact. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant un crayon incliné, sans inscription."
+      },
+      "alternative": "Lire les coordonnées.  Le panneau ou la vignette s'inscrit dans « Ouvre l'édition de la fiche de contact ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "retouche"
+    }
+  },
+  {
+    "id": "image_alternative_train_033",
+    "input": {
+      "element_html": "<img src=\"eoliennes.png\">",
+      "context": "Le graphique et sa description détaillée sont associés. Le paragraphe suivant donne toutes les données du graphique. Le graphique intitulé « Production des éoliennes » contient trois entrées : aube : 14 MWh ; midi : 41 MWh ; nuit : 23 MWh.",
+      "visual": {
+        "summary": "Le graphique intitulé « Production des éoliennes » contient trois entrées : aube : 14 MWh ; midi : 41 MWh ; nuit : 23 MWh."
+      },
+      "alternative": "Production des éoliennes — voir le détail sous le graphique",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "eoliennes"
+    }
+  },
+  {
+    "id": "image_alternative_train_034",
+    "input": {
+      "element_html": "<img src=\"medicaments.png\">",
+      "context": "Livraisons de médicaments. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Livraisons de médicaments » contient trois entrées : urgence : 16 colis ; tournée : 37 colis ; retrait : 8 colis."
+      },
+      "alternative": "La tournée ne concerne que 8 colis.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "medicaments"
+    }
+  },
+  {
+    "id": "image_alternative_train_035",
+    "input": {
+      "element_html": "<img src=\"maison.png\">",
+      "context": "Réservations de la maison de quartier. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Réservations de la maison de quartier » contient trois entrées : atelier : 26 réservations ; répétition : 52 réservations ; conférence : 11 réservations."
+      },
+      "alternative": "Le graphique intitulé « Réservations de la maison de quartier » contient trois entrées : atelier : 26 réservations ; répétition : 52 réservations ; conférence : 11 réservations. Le panneau ou la vignette s'inscrit dans « Réservations de la maison de quartier ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "maison"
+    }
+  },
+  {
+    "id": "image_alternative_train_036",
+    "input": {
+      "element_html": "<img src=\"cuissons.png\">",
+      "context": "Relevés du laboratoire de cuisson. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Relevés du laboratoire de cuisson » contient trois entrées : préchauffage : 10 min ; cuisson : 46 min ; refroidissement : 32 min."
+      },
+      "alternative": "Le préchauffage dure 46 minutes. Le panneau ou la vignette s'inscrit dans « Relevés du laboratoire de cuisson ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "cuissons"
+    }
+  },
+  {
+    "id": "image_alternative_train_037",
+    "input": {
+      "element_html": "<img src=\"case_crypte.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Recopier le code avant de récupérer un document.",
+      "visual": {
+        "summary": "Deux chiffres et deux lettres fortement inclinés sur un fond pointillé."
+      },
+      "alternative": "Code visuel de vérification à recopier",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_crypte"
+    }
+  },
+  {
+    "id": "image_alternative_train_038",
+    "input": {
+      "element_html": "<img src=\"case_animaux.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Sélectionner les animaux demandés pour poursuivre.",
+      "visual": {
+        "summary": "Une mosaïque de photographies sans texte."
+      },
+      "alternative": "Illustration de la page",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_animaux"
+    }
+  },
+  {
+    "id": "image_alternative_train_039",
+    "input": {
+      "element_html": "<img src=\"case_colonne.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Taper la série alphanumérique pour envoyer les justificatifs.",
+      "visual": {
+        "summary": "Quatre caractères déformés disposés en colonne."
+      },
+      "alternative": "Suite de caractères de vérification à retaper. Étape de vérification humaine du formulaire. Taper la série alphanumérique pour envoyer les justificatifs. Le panneau ou la vignette s'inscrit dans « Étape de vérification humaine du formulaire ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_colonne"
+    }
+  },
+  {
+    "id": "image_alternative_train_040",
+    "input": {
+      "element_html": "<img src=\"case_somme.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Donner le résultat du défi pour ouvrir l'espace de dépôt.",
+      "visual": {
+        "summary": "Calcul d'addition dans un champ à compléter, seul texte de l'image."
+      },
+      "alternative": "Illustration de la page.  Le panneau ou la vignette s'inscrit dans « Étape de vérification humaine du formulaire ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_somme"
+    }
+  },
+  {
+    "id": "image_alternative_train_041",
+    "input": {
+      "element_html": "<img src=\"fichier_opaque.png\">",
+      "context": "Une image générique apparaît dans un fragment de code HTML, sans texte environnant.",
+      "alternative": "Photo du tarif",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": true
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "fichier_opaque"
+    }
+  },
+  {
+    "id": "image_alternative_train_042",
+    "input": {
+      "element_html": "<img src=\"tri_papier.png\">",
+      "context": "Inscription sur le bac de tri. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « PAPIER UNIQUEMENT ». Aucun pictogramme."
+      },
+      "alternative": "PAPIER UNIQUEMENT",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "tri_papier"
+    }
+  },
+  {
+    "id": "image_alternative_train_043",
+    "input": {
+      "element_html": "<img src=\"permanence.png\">",
+      "context": "Horaire de permanence sur une affiche. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « JEUDI 17 H ». Aucun pictogramme."
+      },
+      "alternative": "Jeudi matin",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "permanence"
+    }
+  },
+  {
+    "id": "image_alternative_train_044",
+    "input": {
+      "element_html": "<img src=\"eclairage.png\">",
+      "context": "État affiché à côté d'une commande. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « LUMIÈRE ÉTEINTE ». Aucun pictogramme."
+      },
+      "alternative": "LUMIÈRE ÉTEINTE. État affiché à côté d'une commande. Le texte voisin ne reprend pas l'inscription. L'ensemble est présenté dans « État affiché à côté d'une commande ». Sont ensuite repris le passage qui précède et celui qui suit, le texte du document ainsi que la présentation des autres éléments de la page.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "eclairage"
+    }
+  },
+  {
+    "id": "image_alternative_train_045",
+    "input": {
+      "element_html": "<img src=\"extension.png\">",
+      "context": "Entrée temporaire de l'établissement. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « ACCÈS PAR L'ANNEXE ». Aucun pictogramme."
+      },
+      "alternative": "Entrée principale.  L'ensemble est présenté dans « Entrée temporaire de l'établissement ». Sont ensuite repris le passage qui précède et celui qui suit, le texte du document ainsi que la présentation des autres éléments de la page.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "extension"
+    }
+  },
+  {
+    "id": "image_alternative_train_046",
+    "input": {
+      "element_html": "<button><img src=\"masquer.png\"></button>",
+      "context": "Masque les caractères d'un champ de saisie. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant un œil barré, sans inscription."
+      },
+      "alternative": "Masquer le code saisi",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "masquer"
+    }
+  },
+  {
+    "id": "image_alternative_train_047",
+    "input": {
+      "element_html": "<a href=\"/action/choisir_fichier\"><img src=\"choisir_fichier.png\"></a>",
+      "context": "Ouvre la sélection du document à joindre. L'image constitue à elle seule le contenu visible du contrôle.",
+      "alternative": "Afficher le règlement",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "choisir_fichier"
+    }
+  },
+  {
+    "id": "image_alternative_train_048",
+    "input": {
+      "element_html": "<button><img src=\"rejouer.png\"></button>",
+      "context": "Relance la lecture du message depuis le début. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une flèche circulaire, sans inscription."
+      },
+      "alternative": "Rejouer le message audio. Relance la lecture du message depuis le début. L'image constitue à elle seule le contenu visible du contrôle. L'ensemble est présenté dans « Relance la lecture du message depuis le début ». Sont ensuite repris le passage qui précède et celui qui suit, le texte du document ainsi que la présentation des autres éléments de la page.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "rejouer"
+    }
+  },
+  {
+    "id": "image_alternative_train_049",
+    "input": {
+      "element_html": "<a href=\"/action/photo_plan\"><img src=\"photo_plan.png\"></a>",
+      "context": "Ouvre l'appareil photo pour numériser le reçu. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une icône d'appareil photo, sans inscription."
+      },
+      "alternative": "Ajouter le reçu par e-mail.  Le panneau ou la vignette s'inscrit dans « Ouvre l'appareil photo pour numériser le reçu ». Le cadre, les marges et l'alignement sont ensuite décrits ligne après ligne sur une fiche séparée, avec des renseignements secondaires pour l'utilisateur.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "photo_plan"
+    }
+  },
+  {
+    "id": "image_alternative_train_050",
+    "input": {
+      "element_html": "<img src=\"moules.png\">",
+      "context": "Le graphique et sa description détaillée sont associés. Le paragraphe suivant donne toutes les données du graphique. Le graphique intitulé « Production de pièces » contient trois entrées : acier : 19 pièces ; fonte : 31 pièces ; aluminium : 62 pièces.",
+      "visual": {
+        "summary": "Le graphique intitulé « Production de pièces » contient trois entrées : acier : 19 pièces ; fonte : 31 pièces ; aluminium : 62 pièces."
+      },
+      "alternative": "Production de pièces — voir le détail sous le graphique",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "moules"
+    }
+  }
+]

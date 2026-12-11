@@ -1,0 +1,2074 @@
+[
+  {
+    "id": "image_observation_train_001",
+    "input": {
+      "image": "sortie.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "sortie"
+        ],
+        [
+          "secours"
+        ]
+      ],
+      "contradictions": [
+        "sortie interdite"
+      ]
+    },
+    "metadata": {
+      "category": "sign"
+    }
+  },
+  {
+    "id": "image_observation_train_002",
+    "input": {
+      "image": "formes.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "cercle",
+          "rond",
+          "disque"
+        ],
+        [
+          "triangle",
+          "triangulaire"
+        ]
+      ],
+      "contradictions": [
+        "carré"
+      ]
+    },
+    "metadata": {
+      "category": "shapes"
+    }
+  },
+  {
+    "id": "image_observation_train_003",
+    "input": {
+      "image": "ventes.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "mai"
+        ],
+        [
+          "juin"
+        ],
+        [
+          "20",
+          "vingt"
+        ],
+        [
+          "60",
+          "soixante"
+        ]
+      ],
+      "contradictions": [
+        "80"
+      ]
+    },
+    "metadata": {
+      "category": "bar"
+    }
+  },
+  {
+    "id": "image_observation_train_004",
+    "input": {
+      "image": "direction.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "accueil"
+        ],
+        [
+          "droite",
+          "droite de l image"
+        ]
+      ],
+      "contradictions": [
+        "vers la gauche"
+      ]
+    },
+    "metadata": {
+      "category": "arrow"
+    }
+  },
+  {
+    "id": "image_observation_train_005",
+    "input": {
+      "image": "quai.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "quai"
+        ],
+        [
+          "7",
+          "sept"
+        ]
+      ],
+      "contradictions": [
+        "quai 4",
+        "quai 2"
+      ]
+    },
+    "metadata": {
+      "category": "sign"
+    }
+  },
+  {
+    "id": "image_observation_train_006",
+    "input": {
+      "image": "drapeaux.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "carré",
+          "rectangle"
+        ],
+        [
+          "cercle",
+          "rond",
+          "disque"
+        ]
+      ],
+      "contradictions": [
+        "triangle"
+      ]
+    },
+    "metadata": {
+      "category": "shapes"
+    }
+  },
+  {
+    "id": "image_observation_train_007",
+    "input": {
+      "image": "schema_borne_est.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "ACCÈS AU JARDIN"
+        ],
+        [
+          "droite",
+          "vers la droite"
+        ]
+      ],
+      "contradictions": [
+        "vers la gauche"
+      ]
+    },
+    "metadata": {
+      "category": "arrow",
+      "scene": "borne_est"
+    }
+  },
+  {
+    "id": "image_observation_train_008",
+    "input": {
+      "image": "schema_sortie_aile.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "SORTIE AILE B"
+        ],
+        [
+          "gauche",
+          "vers la gauche"
+        ]
+      ],
+      "contradictions": [
+        "vers la droite"
+      ]
+    },
+    "metadata": {
+      "category": "arrow",
+      "scene": "sortie_aile"
+    }
+  },
+  {
+    "id": "image_observation_train_009",
+    "input": {
+      "image": "schema_relais_nord.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "POINT RELAIS"
+        ],
+        [
+          "haut",
+          "vers le haut",
+          "montante"
+        ]
+      ],
+      "contradictions": [
+        "vers le bas"
+      ]
+    },
+    "metadata": {
+      "category": "arrow",
+      "scene": "relais_nord"
+    }
+  },
+  {
+    "id": "image_observation_train_010",
+    "input": {
+      "image": "schema_voie_pieton.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "PASSAGE PIÉTON"
+        ],
+        [
+          "bas",
+          "vers le bas",
+          "descendante"
+        ]
+      ],
+      "contradictions": [
+        "vers le haut"
+      ]
+    },
+    "metadata": {
+      "category": "arrow",
+      "scene": "voie_pieton"
+    }
+  },
+  {
+    "id": "image_observation_train_011",
+    "input": {
+      "image": "schema_atelier_reserve.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "RÉSERVE"
+        ],
+        [
+          "gauche",
+          "vers la gauche"
+        ]
+      ],
+      "contradictions": [
+        "vers la droite"
+      ]
+    },
+    "metadata": {
+      "category": "arrow",
+      "scene": "atelier_reserve"
+    }
+  },
+  {
+    "id": "image_observation_train_012",
+    "input": {
+      "image": "schema_place_course.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "cercle bleu à gauche",
+          "à gauche cercle bleu",
+          "à gauche un cercle bleu",
+          "à gauche une cercle bleu",
+          "cercle à gauche est bleu",
+          "cercle bleu se trouve à gauche",
+          "à gauche se trouve un cercle bleu",
+          "à gauche se trouve une cercle bleu",
+          "cercle sur la gauche est bleu",
+          "cercle bleu sur la gauche"
+        ],
+        [
+          "triangle orange à droite",
+          "à droite triangle orange",
+          "à droite un triangle orange",
+          "à droite une triangle orange",
+          "triangle à droite est orange",
+          "triangle orange se trouve à droite",
+          "à droite se trouve un triangle orange",
+          "à droite se trouve une triangle orange",
+          "triangle sur la droite est orange",
+          "triangle orange sur la droite"
+        ]
+      ],
+      "contradictions": [
+        "cercle bleu à droite",
+        "triangle orange à gauche"
+      ]
+    },
+    "metadata": {
+      "category": "pair",
+      "scene": "place_course"
+    }
+  },
+  {
+    "id": "image_observation_train_013",
+    "input": {
+      "image": "schema_boutons_demande.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "carré vert à gauche",
+          "à gauche carré vert",
+          "à gauche un carré vert",
+          "à gauche une carré vert",
+          "carré à gauche est vert",
+          "carré vert se trouve à gauche",
+          "à gauche se trouve un carré vert",
+          "à gauche se trouve une carré vert",
+          "carré sur la gauche est vert",
+          "carré vert sur la gauche"
+        ],
+        [
+          "losange violet à droite",
+          "à droite losange violet",
+          "à droite un losange violet",
+          "à droite une losange violet",
+          "losange à droite est violet",
+          "losange violet se trouve à droite",
+          "à droite se trouve un losange violet",
+          "à droite se trouve une losange violet",
+          "losange sur la droite est violet",
+          "losange violet sur la droite"
+        ]
+      ],
+      "contradictions": [
+        "carré vert à droite",
+        "losange violet à gauche"
+      ]
+    },
+    "metadata": {
+      "category": "pair",
+      "scene": "boutons_demande"
+    }
+  },
+  {
+    "id": "image_observation_train_014",
+    "input": {
+      "image": "schema_balise_orientation.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "croix orange à gauche",
+          "à gauche croix orange",
+          "à gauche un croix orange",
+          "à gauche une croix orange",
+          "croix à gauche est orange",
+          "croix orange se trouve à gauche",
+          "à gauche se trouve un croix orange",
+          "à gauche se trouve une croix orange",
+          "croix sur la gauche est orange",
+          "croix orange sur la gauche"
+        ],
+        [
+          "cercle bleu à droite",
+          "à droite cercle bleu",
+          "à droite un cercle bleu",
+          "à droite une cercle bleu",
+          "cercle à droite est bleu",
+          "cercle bleu se trouve à droite",
+          "à droite se trouve un cercle bleu",
+          "à droite se trouve une cercle bleu",
+          "cercle sur la droite est bleu",
+          "cercle bleu sur la droite"
+        ]
+      ],
+      "contradictions": [
+        "croix orange à droite",
+        "cercle bleu à gauche"
+      ]
+    },
+    "metadata": {
+      "category": "pair",
+      "scene": "balise_orientation"
+    }
+  },
+  {
+    "id": "image_observation_train_015",
+    "input": {
+      "image": "schema_cle_des_zones.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "rectangle violet à gauche",
+          "à gauche rectangle violet",
+          "à gauche un rectangle violet",
+          "à gauche une rectangle violet",
+          "rectangle à gauche est violet",
+          "rectangle violet se trouve à gauche",
+          "à gauche se trouve un rectangle violet",
+          "à gauche se trouve une rectangle violet",
+          "rectangle sur la gauche est violet",
+          "rectangle violet sur la gauche"
+        ],
+        [
+          "triangle vert à droite",
+          "à droite triangle vert",
+          "à droite un triangle vert",
+          "à droite une triangle vert",
+          "triangle à droite est vert",
+          "triangle vert se trouve à droite",
+          "à droite se trouve un triangle vert",
+          "à droite se trouve une triangle vert",
+          "triangle sur la droite est vert",
+          "triangle vert sur la droite"
+        ]
+      ],
+      "contradictions": [
+        "rectangle violet à droite",
+        "triangle vert à gauche"
+      ]
+    },
+    "metadata": {
+      "category": "pair",
+      "scene": "cle_des_zones"
+    }
+  },
+  {
+    "id": "image_observation_train_016",
+    "input": {
+      "image": "schema_signes_temoin.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "losange bleu à gauche",
+          "à gauche losange bleu",
+          "à gauche un losange bleu",
+          "à gauche une losange bleu",
+          "losange à gauche est bleu",
+          "losange bleu se trouve à gauche",
+          "à gauche se trouve un losange bleu",
+          "à gauche se trouve une losange bleu",
+          "losange sur la gauche est bleu",
+          "losange bleu sur la gauche"
+        ],
+        [
+          "carré orange à droite",
+          "à droite carré orange",
+          "à droite un carré orange",
+          "à droite une carré orange",
+          "carré à droite est orange",
+          "carré orange se trouve à droite",
+          "à droite se trouve un carré orange",
+          "à droite se trouve une carré orange",
+          "carré sur la droite est orange",
+          "carré orange sur la droite"
+        ]
+      ],
+      "contradictions": [
+        "losange bleu à droite",
+        "carré orange à gauche"
+      ]
+    },
+    "metadata": {
+      "category": "pair",
+      "scene": "signes_temoin"
+    }
+  },
+  {
+    "id": "image_observation_train_017",
+    "input": {
+      "image": "schema_compter_triangle.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "3 triangles",
+          "trois triangles",
+          "triangles au nombre de 3",
+          "nombre de triangles 3"
+        ],
+        [
+          "orange",
+          "oranges",
+          "orange"
+        ]
+      ],
+      "contradictions": [
+        "2 triangles",
+        "deux triangles",
+        "4 triangles",
+        "quatre triangles",
+        "5 triangles",
+        "cinq triangles"
+      ]
+    },
+    "metadata": {
+      "category": "count",
+      "scene": "compter_triangle"
+    }
+  },
+  {
+    "id": "image_observation_train_018",
+    "input": {
+      "image": "schema_compter_ovale.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "4 ovales",
+          "quatre ovales",
+          "ovales au nombre de 4",
+          "nombre de ovales 4"
+        ],
+        [
+          "violet",
+          "violets",
+          "violettes"
+        ]
+      ],
+      "contradictions": [
+        "2 ovales",
+        "deux ovales",
+        "3 ovales",
+        "trois ovales",
+        "5 ovales",
+        "cinq ovales"
+      ]
+    },
+    "metadata": {
+      "category": "count",
+      "scene": "compter_ovale"
+    }
+  },
+  {
+    "id": "image_observation_train_019",
+    "input": {
+      "image": "schema_compter_croix.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "2 croix",
+          "deux croix",
+          "croix au nombre de 2",
+          "nombre de croix 2"
+        ],
+        [
+          "vert",
+          "verts",
+          "vertes"
+        ]
+      ],
+      "contradictions": [
+        "3 croix",
+        "trois croix",
+        "4 croix",
+        "quatre croix",
+        "5 croix",
+        "cinq croix"
+      ]
+    },
+    "metadata": {
+      "category": "count",
+      "scene": "compter_croix"
+    }
+  },
+  {
+    "id": "image_observation_train_020",
+    "input": {
+      "image": "schema_consigne_masquee.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "CONTRÔLE"
+        ]
+      ],
+      "contradictions": [
+        "CODE 8914"
+      ]
+    },
+    "metadata": {
+      "category": "partial",
+      "scene": "consigne_masquee"
+    }
+  },
+  {
+    "id": "image_observation_train_021",
+    "input": {
+      "image": "schema_remise_masquee.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "DÉPÔT DE CLÉ"
+        ]
+      ],
+      "contradictions": [
+        "RÉF. H55W"
+      ]
+    },
+    "metadata": {
+      "category": "partial",
+      "scene": "remise_masquee"
+    }
+  },
+  {
+    "id": "image_observation_train_022",
+    "input": {
+      "image": "schema_plan_double.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "ovale vert à gauche",
+          "à gauche ovale vert",
+          "à gauche un ovale vert",
+          "à gauche une ovale vert",
+          "ovale à gauche est vert",
+          "ovale vert se trouve à gauche",
+          "à gauche se trouve un ovale vert",
+          "à gauche se trouve une ovale vert",
+          "ovale sur la gauche est vert",
+          "ovale vert sur la gauche"
+        ],
+        [
+          "croix violette à droite",
+          "à droite croix violette",
+          "à droite un croix violette",
+          "à droite une croix violette",
+          "croix à droite est violette",
+          "croix violette se trouve à droite",
+          "à droite se trouve un croix violette",
+          "à droite se trouve une croix violette",
+          "croix sur la droite est violette",
+          "croix violette sur la droite"
+        ]
+      ],
+      "contradictions": [
+        "ovale vert à droite",
+        "croix violette à gauche"
+      ]
+    },
+    "metadata": {
+      "category": "pair",
+      "scene": "plan_double"
+    }
+  },
+  {
+    "id": "image_observation_train_023",
+    "input": {
+      "image": "visuel_accueil_centre.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "ACCUEIL AU 2E ÉTAGE",
+          "ACCUEIL AU DEUXIÈME ÉTAGE",
+          "ACCUEIL AU 2 ÉTAGE"
+        ]
+      ],
+      "contradictions": [
+        "Accueil au rez-de-chaussée"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "accueil_centre"
+    }
+  },
+  {
+    "id": "image_observation_train_024",
+    "input": {
+      "image": "visuel_chantier.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "PASSAGE CONDAMNÉ"
+        ]
+      ],
+      "contradictions": [
+        "Passage réservé aux livraisons"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "chantier"
+    }
+  },
+  {
+    "id": "image_observation_train_025",
+    "input": {
+      "image": "visuel_quai_bus.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "DÉPART QUAI 6"
+        ]
+      ],
+      "contradictions": [
+        "Départ quai 9"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "quai_bus"
+    }
+  },
+  {
+    "id": "image_observation_train_026",
+    "input": {
+      "image": "visuel_entree_service.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "COULOIR RÉSERVÉ AU PERSONNEL"
+        ]
+      ],
+      "contradictions": [
+        "Accès visiteurs"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "entree_service"
+    }
+  },
+  {
+    "id": "image_observation_train_027",
+    "input": {
+      "image": "visuel_borne_ticket.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "TICKET OBLIGATOIRE"
+        ]
+      ],
+      "contradictions": [
+        "Ticket facultatif"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "borne_ticket"
+    }
+  },
+  {
+    "id": "image_observation_train_028",
+    "input": {
+      "image": "visuel_retrait_sud.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "RETRAIT PORTE SUD"
+        ]
+      ],
+      "contradictions": [
+        "Retrait par la porte nord"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "retrait_sud"
+    }
+  },
+  {
+    "id": "image_observation_train_029",
+    "input": {
+      "image": "visuel_locaux_tech.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "LOCAL TECHNIQUE"
+        ]
+      ],
+      "contradictions": [
+        "Salle commune"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "locaux_tech"
+    }
+  },
+  {
+    "id": "image_observation_train_030",
+    "input": {
+      "image": "visuel_vide_stock.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "STOCK ÉPUISÉ"
+        ]
+      ],
+      "contradictions": [
+        "Stock disponible"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "vide_stock"
+    }
+  },
+  {
+    "id": "image_observation_train_031",
+    "input": {
+      "image": "visuel_tri_papier.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "PAPIER UNIQUEMENT"
+        ]
+      ],
+      "contradictions": [
+        "Tous déchets recyclables"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "tri_papier"
+    }
+  },
+  {
+    "id": "image_observation_train_032",
+    "input": {
+      "image": "visuel_permanence.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "JEUDI 17 H"
+        ]
+      ],
+      "contradictions": [
+        "Jeudi matin"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "permanence"
+    }
+  },
+  {
+    "id": "image_observation_train_033",
+    "input": {
+      "image": "visuel_eclairage.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "LUMIÈRE ÉTEINTE"
+        ]
+      ],
+      "contradictions": [
+        "Lumière allumée"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "eclairage"
+    }
+  },
+  {
+    "id": "image_observation_train_034",
+    "input": {
+      "image": "visuel_extension.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "ACCÈS PAR L'ANNEXE"
+        ]
+      ],
+      "contradictions": [
+        "Entrée principale"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "extension"
+    }
+  },
+  {
+    "id": "image_observation_train_035",
+    "input": {
+      "image": "visuel_visites.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "lundi 18 visites",
+          "18 visites lundi",
+          "18 visites pour lundi",
+          "lundi à 18 visites",
+          "lundi est à 18 visites",
+          "lundi est de 18 visites",
+          "lundi atteint 18 visites",
+          "lundi 18",
+          "18 pour lundi",
+          "lundi à 18",
+          "lundi atteint 18",
+          "lundi compte 18",
+          "lundi totalise 18",
+          "lundi affiche 18",
+          "lundi indique 18",
+          "lundi représente 18"
+        ],
+        [
+          "jeudi 42 visites",
+          "42 visites jeudi",
+          "42 visites pour jeudi",
+          "jeudi à 42 visites",
+          "jeudi est à 42 visites",
+          "jeudi est de 42 visites",
+          "jeudi atteint 42 visites",
+          "jeudi 42",
+          "42 pour jeudi",
+          "jeudi à 42",
+          "jeudi atteint 42",
+          "jeudi compte 42",
+          "jeudi totalise 42",
+          "jeudi affiche 42",
+          "jeudi indique 42",
+          "jeudi représente 42"
+        ],
+        [
+          "samedi 71 visites",
+          "71 visites samedi",
+          "71 visites pour samedi",
+          "samedi à 71 visites",
+          "samedi est à 71 visites",
+          "samedi est de 71 visites",
+          "samedi atteint 71 visites",
+          "samedi 71",
+          "71 pour samedi",
+          "samedi à 71",
+          "samedi atteint 71",
+          "samedi compte 71",
+          "samedi totalise 71",
+          "samedi affiche 71",
+          "samedi indique 71",
+          "samedi représente 71"
+        ]
+      ],
+      "contradictions": [
+        "lundi 42 visites",
+        "42 visites pour lundi",
+        "jeudi 71 visites",
+        "71 visites pour jeudi",
+        "samedi 18 visites",
+        "18 visites pour samedi"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "visites"
+    }
+  },
+  {
+    "id": "image_observation_train_036",
+    "input": {
+      "image": "visuel_reemploi.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "mars 12 kg",
+          "12 kg mars",
+          "12 kg pour mars",
+          "mars à 12 kg",
+          "mars est à 12 kg",
+          "mars est de 12 kg",
+          "mars atteint 12 kg",
+          "mars 12",
+          "12 pour mars",
+          "mars à 12",
+          "mars atteint 12",
+          "mars compte 12",
+          "mars totalise 12",
+          "mars affiche 12",
+          "mars indique 12",
+          "mars représente 12"
+        ],
+        [
+          "avril 21 kg",
+          "21 kg avril",
+          "21 kg pour avril",
+          "avril à 21 kg",
+          "avril est à 21 kg",
+          "avril est de 21 kg",
+          "avril atteint 21 kg",
+          "avril 21",
+          "21 pour avril",
+          "avril à 21",
+          "avril atteint 21",
+          "avril compte 21",
+          "avril totalise 21",
+          "avril affiche 21",
+          "avril indique 21",
+          "avril représente 21"
+        ],
+        [
+          "mai 34 kg",
+          "34 kg mai",
+          "34 kg pour mai",
+          "mai à 34 kg",
+          "mai est à 34 kg",
+          "mai est de 34 kg",
+          "mai atteint 34 kg",
+          "mai 34",
+          "34 pour mai",
+          "mai à 34",
+          "mai atteint 34",
+          "mai compte 34",
+          "mai totalise 34",
+          "mai affiche 34",
+          "mai indique 34",
+          "mai représente 34"
+        ]
+      ],
+      "contradictions": [
+        "mars 21 kg",
+        "21 kg pour mars",
+        "avril 34 kg",
+        "34 kg pour avril",
+        "mai 12 kg",
+        "12 kg pour mai"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "reemploi"
+    }
+  },
+  {
+    "id": "image_observation_train_037",
+    "input": {
+      "image": "visuel_traversees.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "brume 2 traversées",
+          "2 traversées brume",
+          "2 traversées pour brume",
+          "brume à 2 traversées",
+          "brume est à 2 traversées",
+          "brume est de 2 traversées",
+          "brume atteint 2 traversées",
+          "brume 2",
+          "2 pour brume",
+          "brume à 2",
+          "brume atteint 2",
+          "brume compte 2",
+          "brume totalise 2",
+          "brume affiche 2",
+          "brume indique 2",
+          "brume représente 2"
+        ],
+        [
+          "vent 9 traversées",
+          "9 traversées vent",
+          "9 traversées pour vent",
+          "vent à 9 traversées",
+          "vent est à 9 traversées",
+          "vent est de 9 traversées",
+          "vent atteint 9 traversées",
+          "vent 9",
+          "9 pour vent",
+          "vent à 9",
+          "vent atteint 9",
+          "vent compte 9",
+          "vent totalise 9",
+          "vent affiche 9",
+          "vent indique 9",
+          "vent représente 9"
+        ],
+        [
+          "panne 4 traversées",
+          "4 traversées panne",
+          "4 traversées pour panne",
+          "panne à 4 traversées",
+          "panne est à 4 traversées",
+          "panne est de 4 traversées",
+          "panne atteint 4 traversées",
+          "panne 4",
+          "4 pour panne",
+          "panne à 4",
+          "panne atteint 4",
+          "panne compte 4",
+          "panne totalise 4",
+          "panne affiche 4",
+          "panne indique 4",
+          "panne représente 4"
+        ]
+      ],
+      "contradictions": [
+        "brume 9 traversées",
+        "9 traversées pour brume",
+        "vent 4 traversées",
+        "4 traversées pour vent",
+        "panne 2 traversées",
+        "2 traversées pour panne"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "traversees"
+    }
+  },
+  {
+    "id": "image_observation_train_038",
+    "input": {
+      "image": "visuel_glycines.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "canal 30 plants",
+          "30 plants canal",
+          "30 plants pour canal",
+          "canal à 30 plants",
+          "canal est à 30 plants",
+          "canal est de 30 plants",
+          "canal atteint 30 plants",
+          "canal 30",
+          "30 pour canal",
+          "canal à 30",
+          "canal atteint 30",
+          "canal compte 30",
+          "canal totalise 30",
+          "canal affiche 30",
+          "canal indique 30",
+          "canal représente 30"
+        ],
+        [
+          "école 12 plants",
+          "12 plants école",
+          "12 plants pour école",
+          "école à 12 plants",
+          "école est à 12 plants",
+          "école est de 12 plants",
+          "école atteint 12 plants",
+          "école 12",
+          "12 pour école",
+          "école à 12",
+          "école atteint 12",
+          "école compte 12",
+          "école totalise 12",
+          "école affiche 12",
+          "école indique 12",
+          "école représente 12"
+        ],
+        [
+          "place 5 plants",
+          "5 plants place",
+          "5 plants pour place",
+          "place à 5 plants",
+          "place est à 5 plants",
+          "place est de 5 plants",
+          "place atteint 5 plants",
+          "place 5",
+          "5 pour place",
+          "place à 5",
+          "place atteint 5",
+          "place compte 5",
+          "place totalise 5",
+          "place affiche 5",
+          "place indique 5",
+          "place représente 5"
+        ]
+      ],
+      "contradictions": [
+        "canal 12 plants",
+        "12 plants pour canal",
+        "école 5 plants",
+        "5 plants pour école",
+        "place 30 plants",
+        "30 plants pour place"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "glycines"
+    }
+  },
+  {
+    "id": "image_observation_train_039",
+    "input": {
+      "image": "visuel_eoliennes.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "aube 14 MWh",
+          "14 MWh aube",
+          "14 MWh pour aube",
+          "aube à 14 MWh",
+          "aube est à 14 MWh",
+          "aube est de 14 MWh",
+          "aube atteint 14 MWh",
+          "aube 14",
+          "14 pour aube",
+          "aube à 14",
+          "aube atteint 14",
+          "aube compte 14",
+          "aube totalise 14",
+          "aube affiche 14",
+          "aube indique 14",
+          "aube représente 14"
+        ],
+        [
+          "midi 41 MWh",
+          "41 MWh midi",
+          "41 MWh pour midi",
+          "midi à 41 MWh",
+          "midi est à 41 MWh",
+          "midi est de 41 MWh",
+          "midi atteint 41 MWh",
+          "midi 41",
+          "41 pour midi",
+          "midi à 41",
+          "midi atteint 41",
+          "midi compte 41",
+          "midi totalise 41",
+          "midi affiche 41",
+          "midi indique 41",
+          "midi représente 41"
+        ],
+        [
+          "nuit 23 MWh",
+          "23 MWh nuit",
+          "23 MWh pour nuit",
+          "nuit à 23 MWh",
+          "nuit est à 23 MWh",
+          "nuit est de 23 MWh",
+          "nuit atteint 23 MWh",
+          "nuit 23",
+          "23 pour nuit",
+          "nuit à 23",
+          "nuit atteint 23",
+          "nuit compte 23",
+          "nuit totalise 23",
+          "nuit affiche 23",
+          "nuit indique 23",
+          "nuit représente 23"
+        ]
+      ],
+      "contradictions": [
+        "aube 41 MWh",
+        "41 MWh pour aube",
+        "midi 23 MWh",
+        "23 MWh pour midi",
+        "nuit 14 MWh",
+        "14 MWh pour nuit"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "eoliennes"
+    }
+  },
+  {
+    "id": "image_observation_train_040",
+    "input": {
+      "image": "visuel_medicaments.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "urgence 16 colis",
+          "16 colis urgence",
+          "16 colis pour urgence",
+          "urgence à 16 colis",
+          "urgence est à 16 colis",
+          "urgence est de 16 colis",
+          "urgence atteint 16 colis",
+          "urgence 16",
+          "16 pour urgence",
+          "urgence à 16",
+          "urgence atteint 16",
+          "urgence compte 16",
+          "urgence totalise 16",
+          "urgence affiche 16",
+          "urgence indique 16",
+          "urgence représente 16"
+        ],
+        [
+          "tournée 37 colis",
+          "37 colis tournée",
+          "37 colis pour tournée",
+          "tournée à 37 colis",
+          "tournée est à 37 colis",
+          "tournée est de 37 colis",
+          "tournée atteint 37 colis",
+          "tournée 37",
+          "37 pour tournée",
+          "tournée à 37",
+          "tournée atteint 37",
+          "tournée compte 37",
+          "tournée totalise 37",
+          "tournée affiche 37",
+          "tournée indique 37",
+          "tournée représente 37"
+        ],
+        [
+          "retrait 8 colis",
+          "8 colis retrait",
+          "8 colis pour retrait",
+          "retrait à 8 colis",
+          "retrait est à 8 colis",
+          "retrait est de 8 colis",
+          "retrait atteint 8 colis",
+          "retrait 8",
+          "8 pour retrait",
+          "retrait à 8",
+          "retrait atteint 8",
+          "retrait compte 8",
+          "retrait totalise 8",
+          "retrait affiche 8",
+          "retrait indique 8",
+          "retrait représente 8"
+        ]
+      ],
+      "contradictions": [
+        "urgence 37 colis",
+        "37 colis pour urgence",
+        "tournée 8 colis",
+        "8 colis pour tournée",
+        "retrait 16 colis",
+        "16 colis pour retrait"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "medicaments"
+    }
+  },
+  {
+    "id": "image_observation_train_041",
+    "input": {
+      "image": "visuel_maison.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "atelier 26 réservations",
+          "26 réservations atelier",
+          "26 réservations pour atelier",
+          "atelier à 26 réservations",
+          "atelier est à 26 réservations",
+          "atelier est de 26 réservations",
+          "atelier atteint 26 réservations",
+          "atelier 26",
+          "26 pour atelier",
+          "atelier à 26",
+          "atelier atteint 26",
+          "atelier compte 26",
+          "atelier totalise 26",
+          "atelier affiche 26",
+          "atelier indique 26",
+          "atelier représente 26"
+        ],
+        [
+          "répétition 52 réservations",
+          "52 réservations répétition",
+          "52 réservations pour répétition",
+          "répétition à 52 réservations",
+          "répétition est à 52 réservations",
+          "répétition est de 52 réservations",
+          "répétition atteint 52 réservations",
+          "répétition 52",
+          "52 pour répétition",
+          "répétition à 52",
+          "répétition atteint 52",
+          "répétition compte 52",
+          "répétition totalise 52",
+          "répétition affiche 52",
+          "répétition indique 52",
+          "répétition représente 52"
+        ],
+        [
+          "conférence 11 réservations",
+          "11 réservations conférence",
+          "11 réservations pour conférence",
+          "conférence à 11 réservations",
+          "conférence est à 11 réservations",
+          "conférence est de 11 réservations",
+          "conférence atteint 11 réservations",
+          "conférence 11",
+          "11 pour conférence",
+          "conférence à 11",
+          "conférence atteint 11",
+          "conférence compte 11",
+          "conférence totalise 11",
+          "conférence affiche 11",
+          "conférence indique 11",
+          "conférence représente 11"
+        ]
+      ],
+      "contradictions": [
+        "atelier 52 réservations",
+        "52 réservations pour atelier",
+        "répétition 11 réservations",
+        "11 réservations pour répétition",
+        "conférence 26 réservations",
+        "26 réservations pour conférence"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "maison"
+    }
+  },
+  {
+    "id": "image_observation_train_042",
+    "input": {
+      "image": "visuel_cuissons.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "préchauffage 10 min",
+          "10 min préchauffage",
+          "10 min pour préchauffage",
+          "préchauffage à 10 min",
+          "préchauffage est à 10 min",
+          "préchauffage est de 10 min",
+          "préchauffage atteint 10 min",
+          "préchauffage 10",
+          "10 pour préchauffage",
+          "préchauffage à 10",
+          "préchauffage atteint 10",
+          "préchauffage compte 10",
+          "préchauffage totalise 10",
+          "préchauffage affiche 10",
+          "préchauffage indique 10",
+          "préchauffage représente 10"
+        ],
+        [
+          "cuisson 46 min",
+          "46 min cuisson",
+          "46 min pour cuisson",
+          "cuisson à 46 min",
+          "cuisson est à 46 min",
+          "cuisson est de 46 min",
+          "cuisson atteint 46 min",
+          "cuisson 46",
+          "46 pour cuisson",
+          "cuisson à 46",
+          "cuisson atteint 46",
+          "cuisson compte 46",
+          "cuisson totalise 46",
+          "cuisson affiche 46",
+          "cuisson indique 46",
+          "cuisson représente 46"
+        ],
+        [
+          "refroidissement 32 min",
+          "32 min refroidissement",
+          "32 min pour refroidissement",
+          "refroidissement à 32 min",
+          "refroidissement est à 32 min",
+          "refroidissement est de 32 min",
+          "refroidissement atteint 32 min",
+          "refroidissement 32",
+          "32 pour refroidissement",
+          "refroidissement à 32",
+          "refroidissement atteint 32",
+          "refroidissement compte 32",
+          "refroidissement totalise 32",
+          "refroidissement affiche 32",
+          "refroidissement indique 32",
+          "refroidissement représente 32"
+        ]
+      ],
+      "contradictions": [
+        "préchauffage 46 min",
+        "46 min pour préchauffage",
+        "cuisson 32 min",
+        "32 min pour cuisson",
+        "refroidissement 10 min",
+        "10 min pour refroidissement"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "cuissons"
+    }
+  },
+  {
+    "id": "image_observation_train_043",
+    "input": {
+      "image": "visuel_moules.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "acier 19 pièces",
+          "19 pièces acier",
+          "19 pièces pour acier",
+          "acier à 19 pièces",
+          "acier est à 19 pièces",
+          "acier est de 19 pièces",
+          "acier atteint 19 pièces",
+          "acier 19",
+          "19 pour acier",
+          "acier à 19",
+          "acier atteint 19",
+          "acier compte 19",
+          "acier totalise 19",
+          "acier affiche 19",
+          "acier indique 19",
+          "acier représente 19"
+        ],
+        [
+          "fonte 31 pièces",
+          "31 pièces fonte",
+          "31 pièces pour fonte",
+          "fonte à 31 pièces",
+          "fonte est à 31 pièces",
+          "fonte est de 31 pièces",
+          "fonte atteint 31 pièces",
+          "fonte 31",
+          "31 pour fonte",
+          "fonte à 31",
+          "fonte atteint 31",
+          "fonte compte 31",
+          "fonte totalise 31",
+          "fonte affiche 31",
+          "fonte indique 31",
+          "fonte représente 31"
+        ],
+        [
+          "aluminium 62 pièces",
+          "62 pièces aluminium",
+          "62 pièces pour aluminium",
+          "aluminium à 62 pièces",
+          "aluminium est à 62 pièces",
+          "aluminium est de 62 pièces",
+          "aluminium atteint 62 pièces",
+          "aluminium 62",
+          "62 pour aluminium",
+          "aluminium à 62",
+          "aluminium atteint 62",
+          "aluminium compte 62",
+          "aluminium totalise 62",
+          "aluminium affiche 62",
+          "aluminium indique 62",
+          "aluminium représente 62"
+        ]
+      ],
+      "contradictions": [
+        "acier 31 pièces",
+        "31 pièces pour acier",
+        "fonte 62 pièces",
+        "62 pièces pour fonte",
+        "aluminium 19 pièces",
+        "19 pièces pour aluminium"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "moules"
+    }
+  },
+  {
+    "id": "image_observation_train_044",
+    "input": {
+      "image": "visuel_foret.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "est 47 dB",
+          "47 dB est",
+          "47 dB pour est",
+          "est à 47 dB",
+          "est est à 47 dB",
+          "est est de 47 dB",
+          "est atteint 47 dB",
+          "est 47",
+          "47 pour est",
+          "est à 47",
+          "est atteint 47",
+          "est compte 47",
+          "est totalise 47",
+          "est affiche 47",
+          "est indique 47",
+          "est représente 47"
+        ],
+        [
+          "sud 55 dB",
+          "55 dB sud",
+          "55 dB pour sud",
+          "sud à 55 dB",
+          "sud est à 55 dB",
+          "sud est de 55 dB",
+          "sud atteint 55 dB",
+          "sud 55",
+          "55 pour sud",
+          "sud à 55",
+          "sud atteint 55",
+          "sud compte 55",
+          "sud totalise 55",
+          "sud affiche 55",
+          "sud indique 55",
+          "sud représente 55"
+        ],
+        [
+          "ouest 39 dB",
+          "39 dB ouest",
+          "39 dB pour ouest",
+          "ouest à 39 dB",
+          "ouest est à 39 dB",
+          "ouest est de 39 dB",
+          "ouest atteint 39 dB",
+          "ouest 39",
+          "39 pour ouest",
+          "ouest à 39",
+          "ouest atteint 39",
+          "ouest compte 39",
+          "ouest totalise 39",
+          "ouest affiche 39",
+          "ouest indique 39",
+          "ouest représente 39"
+        ]
+      ],
+      "contradictions": [
+        "est 55 dB",
+        "55 dB pour est",
+        "sud 39 dB",
+        "39 dB pour sud",
+        "ouest 47 dB",
+        "47 dB pour ouest"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "foret"
+    }
+  },
+  {
+    "id": "image_observation_train_045",
+    "input": {
+      "image": "visuel_sejours.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "solo 24 séjours",
+          "24 séjours solo",
+          "24 séjours pour solo",
+          "solo à 24 séjours",
+          "solo est à 24 séjours",
+          "solo est de 24 séjours",
+          "solo atteint 24 séjours",
+          "solo 24",
+          "24 pour solo",
+          "solo à 24",
+          "solo atteint 24",
+          "solo compte 24",
+          "solo totalise 24",
+          "solo affiche 24",
+          "solo indique 24",
+          "solo représente 24"
+        ],
+        [
+          "groupe 56 séjours",
+          "56 séjours groupe",
+          "56 séjours pour groupe",
+          "groupe à 56 séjours",
+          "groupe est à 56 séjours",
+          "groupe est de 56 séjours",
+          "groupe atteint 56 séjours",
+          "groupe 56",
+          "56 pour groupe",
+          "groupe à 56",
+          "groupe atteint 56",
+          "groupe compte 56",
+          "groupe totalise 56",
+          "groupe affiche 56",
+          "groupe indique 56",
+          "groupe représente 56"
+        ],
+        [
+          "famille 38 séjours",
+          "38 séjours famille",
+          "38 séjours pour famille",
+          "famille à 38 séjours",
+          "famille est à 38 séjours",
+          "famille est de 38 séjours",
+          "famille atteint 38 séjours",
+          "famille 38",
+          "38 pour famille",
+          "famille à 38",
+          "famille atteint 38",
+          "famille compte 38",
+          "famille totalise 38",
+          "famille affiche 38",
+          "famille indique 38",
+          "famille représente 38"
+        ]
+      ],
+      "contradictions": [
+        "solo 56 séjours",
+        "56 séjours pour solo",
+        "groupe 38 séjours",
+        "38 séjours pour groupe",
+        "famille 24 séjours",
+        "24 séjours pour famille"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "sejours"
+    }
+  },
+  {
+    "id": "image_observation_train_046",
+    "input": {
+      "image": "visuel_guichets.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "matin 8 min",
+          "8 min matin",
+          "8 min pour matin",
+          "matin à 8 min",
+          "matin est à 8 min",
+          "matin est de 8 min",
+          "matin atteint 8 min",
+          "matin 8",
+          "8 pour matin",
+          "matin à 8",
+          "matin atteint 8",
+          "matin compte 8",
+          "matin totalise 8",
+          "matin affiche 8",
+          "matin indique 8",
+          "matin représente 8"
+        ],
+        [
+          "midi 27 min",
+          "27 min midi",
+          "27 min pour midi",
+          "midi à 27 min",
+          "midi est à 27 min",
+          "midi est de 27 min",
+          "midi atteint 27 min",
+          "midi 27",
+          "27 pour midi",
+          "midi à 27",
+          "midi atteint 27",
+          "midi compte 27",
+          "midi totalise 27",
+          "midi affiche 27",
+          "midi indique 27",
+          "midi représente 27"
+        ],
+        [
+          "soir 13 min",
+          "13 min soir",
+          "13 min pour soir",
+          "soir à 13 min",
+          "soir est à 13 min",
+          "soir est de 13 min",
+          "soir atteint 13 min",
+          "soir 13",
+          "13 pour soir",
+          "soir à 13",
+          "soir atteint 13",
+          "soir compte 13",
+          "soir totalise 13",
+          "soir affiche 13",
+          "soir indique 13",
+          "soir représente 13"
+        ]
+      ],
+      "contradictions": [
+        "matin 27 min",
+        "27 min pour matin",
+        "midi 13 min",
+        "13 min pour midi",
+        "soir 8 min",
+        "8 min pour soir"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "guichets"
+    }
+  },
+  {
+    "id": "image_observation_train_047",
+    "input": {
+      "image": "visuel_espece.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "merles 36",
+          "36 merles",
+          "36 pour merles",
+          "merles à 36",
+          "merles est à 36",
+          "merles est de 36",
+          "merles atteint 36",
+          "merles compte 36",
+          "merles totalise 36",
+          "merles affiche 36",
+          "merles indique 36",
+          "merles représente 36"
+        ],
+        [
+          "étourneaux 51",
+          "51 étourneaux",
+          "51 pour étourneaux",
+          "étourneaux à 51",
+          "étourneaux est à 51",
+          "étourneaux est de 51",
+          "étourneaux atteint 51",
+          "étourneaux compte 51",
+          "étourneaux totalise 51",
+          "étourneaux affiche 51",
+          "étourneaux indique 51",
+          "étourneaux représente 51"
+        ],
+        [
+          "pies 17",
+          "17 pies",
+          "17 pour pies",
+          "pies à 17",
+          "pies est à 17",
+          "pies est de 17",
+          "pies atteint 17",
+          "pies compte 17",
+          "pies totalise 17",
+          "pies affiche 17",
+          "pies indique 17",
+          "pies représente 17"
+        ]
+      ],
+      "contradictions": [
+        "merles 51",
+        "51 pour merles",
+        "étourneaux 17",
+        "17 pour étourneaux",
+        "pies 36",
+        "36 pour pies"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "espece"
+    }
+  },
+  {
+    "id": "image_observation_train_048",
+    "input": {
+      "image": "visuel_endiguement.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "entrée ouest accès libre",
+          "accès libre entrée ouest",
+          "accès libre pour entrée ouest",
+          "entrée ouest à accès libre",
+          "entrée ouest est à accès libre",
+          "entrée ouest est de accès libre",
+          "entrée ouest atteint accès libre",
+          "accès libre à entrée ouest",
+          "entrée ouest par accès libre",
+          "entrée ouest correspond à accès libre"
+        ],
+        [
+          "poste central travaux",
+          "travaux poste central",
+          "travaux pour poste central",
+          "poste central à travaux",
+          "poste central est à travaux",
+          "poste central est de travaux",
+          "poste central atteint travaux",
+          "travaux à poste central",
+          "poste central par travaux",
+          "poste central correspond à travaux"
+        ],
+        [
+          "sortie nord détour par le quai",
+          "détour par le quai sortie nord",
+          "détour par le quai pour sortie nord",
+          "sortie nord à détour par le quai",
+          "sortie nord est à détour par le quai",
+          "sortie nord est de détour par le quai",
+          "sortie nord atteint détour par le quai",
+          "détour par le quai à sortie nord",
+          "sortie nord par détour par le quai",
+          "sortie nord correspond à détour par le quai"
+        ]
+      ],
+      "contradictions": [
+        "entrée ouest travaux",
+        "travaux pour entrée ouest",
+        "poste central détour par le quai",
+        "détour par le quai pour poste central",
+        "sortie nord accès libre",
+        "accès libre pour sortie nord"
+      ]
+    },
+    "metadata": {
+      "category": "table",
+      "scene": "endiguement"
+    }
+  },
+  {
+    "id": "image_observation_train_049",
+    "input": {
+      "image": "visuel_reservation_salles.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "Cèdre 22 places",
+          "22 places Cèdre",
+          "22 places pour Cèdre",
+          "Cèdre à 22 places",
+          "Cèdre est à 22 places",
+          "Cèdre est de 22 places",
+          "Cèdre atteint 22 places",
+          "Cèdre 22",
+          "22 pour Cèdre",
+          "Cèdre à 22",
+          "Cèdre atteint 22",
+          "Cèdre compte 22",
+          "Cèdre totalise 22",
+          "Cèdre affiche 22",
+          "Cèdre indique 22",
+          "Cèdre représente 22"
+        ],
+        [
+          "Lilas 19 places",
+          "19 places Lilas",
+          "19 places pour Lilas",
+          "Lilas à 19 places",
+          "Lilas est à 19 places",
+          "Lilas est de 19 places",
+          "Lilas atteint 19 places",
+          "Lilas 19",
+          "19 pour Lilas",
+          "Lilas à 19",
+          "Lilas atteint 19",
+          "Lilas compte 19",
+          "Lilas totalise 19",
+          "Lilas affiche 19",
+          "Lilas indique 19",
+          "Lilas représente 19"
+        ],
+        [
+          "Saule 28 places",
+          "28 places Saule",
+          "28 places pour Saule",
+          "Saule à 28 places",
+          "Saule est à 28 places",
+          "Saule est de 28 places",
+          "Saule atteint 28 places",
+          "Saule 28",
+          "28 pour Saule",
+          "Saule à 28",
+          "Saule atteint 28",
+          "Saule compte 28",
+          "Saule totalise 28",
+          "Saule affiche 28",
+          "Saule indique 28",
+          "Saule représente 28"
+        ]
+      ],
+      "contradictions": [
+        "Cèdre 19 places",
+        "19 places pour Cèdre",
+        "Lilas 28 places",
+        "28 places pour Lilas",
+        "Saule 22 places",
+        "22 places pour Saule"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "reservation_salles"
+    }
+  },
+  {
+    "id": "image_observation_train_050",
+    "input": {
+      "image": "visuel_circuits_frais.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "réception contrôle",
+          "contrôle réception",
+          "contrôle pour réception",
+          "réception à contrôle",
+          "réception est à contrôle",
+          "réception est de contrôle",
+          "réception atteint contrôle",
+          "contrôle à réception",
+          "réception par contrôle",
+          "réception correspond à contrôle"
+        ],
+        [
+          "stockage chambre froide",
+          "chambre froide stockage",
+          "chambre froide pour stockage",
+          "stockage à chambre froide",
+          "stockage est à chambre froide",
+          "stockage est de chambre froide",
+          "stockage atteint chambre froide",
+          "chambre froide à stockage",
+          "stockage par chambre froide",
+          "stockage correspond à chambre froide"
+        ],
+        [
+          "expédition emballage isolant",
+          "emballage isolant expédition",
+          "emballage isolant pour expédition",
+          "expédition à emballage isolant",
+          "expédition est à emballage isolant",
+          "expédition est de emballage isolant",
+          "expédition atteint emballage isolant",
+          "emballage isolant à expédition",
+          "expédition par emballage isolant",
+          "expédition correspond à emballage isolant"
+        ]
+      ],
+      "contradictions": [
+        "réception chambre froide",
+        "chambre froide pour réception",
+        "stockage emballage isolant",
+        "emballage isolant pour stockage",
+        "expédition contrôle",
+        "contrôle pour expédition"
+      ]
+    },
+    "metadata": {
+      "category": "table",
+      "scene": "circuits_frais"
+    }
+  }
+]

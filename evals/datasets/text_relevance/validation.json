@@ -1,0 +1,2265 @@
+[
+  {
+    "id": "text_relevance_validation_001",
+    "input": {
+      "kind": "frame_title",
+      "items": [
+        {
+          "text": "Nos partenaires",
+          "context": "Cadre de réservation de salles"
+        },
+        {
+          "text": "Accès au refuge en hiver",
+          "context": "Carte avec itinéraire et zones fermées"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "frame_title"
+    }
+  },
+  {
+    "id": "text_relevance_validation_002",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "Accepter un devis",
+          "context": "Instructions pour signer et renvoyer le devis"
+        },
+        {
+          "text": "Section A",
+          "context": "Conseils d'arrosage en été"
+        },
+        {
+          "text": "Au quotidien",
+          "context": "Le corps de la section n'a pas été fourni"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        },
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading"
+    }
+  },
+  {
+    "id": "text_relevance_validation_003",
+    "input": {
+      "kind": "link",
+      "items": [
+        {
+          "text": "En savoir plus",
+          "context": "Deux produits sont présentés et aucune destination n'est indiquée"
+        },
+        {
+          "text": "Ici",
+          "context": "Pour consulter les horaires d'ouverture du dépôt, cliquez ici."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "link"
+    }
+  },
+  {
+    "id": "text_relevance_validation_004",
+    "input": {
+      "kind": "sitemap_link",
+      "items": [
+        {
+          "text": "Stages pendant les vacances",
+          "context": "Cible : programme des stages d'été du conservatoire"
+        },
+        {
+          "text": "Inscription à la course",
+          "context": "Cible : annuaire des associations"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "sitemap_link"
+    }
+  },
+  {
+    "id": "text_relevance_validation_005",
+    "input": {
+      "kind": "form_label",
+      "items": [
+        {
+          "text": "Saisie",
+          "context": "Champ numérique qui attend un nombre de participants"
+        },
+        {
+          "text": "Rue et numéro",
+          "context": "Champ de l'adresse postale"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "form_label"
+    }
+  },
+  {
+    "id": "text_relevance_validation_006",
+    "input": {
+      "kind": "fieldset_legend",
+      "items": [
+        {
+          "text": "Choix du jour de livraison",
+          "context": "Plusieurs boutons radio de date de livraison"
+        },
+        {
+          "text": "Informations",
+          "context": "Champs : choix du mode de paiement"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "fieldset_legend"
+    }
+  },
+  {
+    "id": "text_relevance_validation_007",
+    "input": {
+      "kind": "button",
+      "items": [
+        {
+          "text": "Flèche ronde",
+          "context": "Relance une synchronisation"
+        },
+        {
+          "text": "Agrandir la carte",
+          "context": "Augmente le niveau de zoom"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "button"
+    }
+  },
+  {
+    "id": "text_relevance_validation_008",
+    "input": {
+      "kind": "component_name",
+      "items": [
+        {
+          "text": "Choisir l’onglet Résumé",
+          "context": "Active le panneau Résumé",
+          "details": {
+            "role": "tab"
+          }
+        },
+        {
+          "text": "Supprimer le favori",
+          "context": "Déclenche une action sur la liste actuelle",
+          "details": {
+            "role": "link"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "component_name"
+    }
+  },
+  {
+    "id": "text_relevance_validation_009",
+    "input": {
+      "kind": "table_title",
+      "items": [
+        {
+          "text": "Horaires d'hiver",
+          "context": "Colonnes : produit, poids, prix"
+        },
+        {
+          "text": "Résultats du relais junior",
+          "context": "Colonnes : équipe, coureur, temps"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "table_title"
+    }
+  },
+  {
+    "id": "text_relevance_validation_010",
+    "input": {
+      "kind": "table_summary",
+      "items": [
+        {
+          "text": "Chaque ligne représente une tranche horaire. Pour chaque salle, les deux colonnes donnent les places libres puis réservées.",
+          "context": "Plusieurs salles regroupent chacune deux colonnes."
+        },
+        {
+          "text": "Il y a un tableau.",
+          "context": "Grille d'horaire à doubles en-têtes."
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "table_summary"
+    }
+  },
+  {
+    "id": "text_relevance_validation_011",
+    "input": {
+      "kind": "layout_table_linearized",
+      "items": [
+        {
+          "text": "Les familles La station est peuvent entrer ouverte jusqu'à dès 9 h. 18 h.",
+          "context": "Phrases intercalées par les colonnes"
+        },
+        {
+          "text": "Billet adulte : 12 €. Billet enfant : 6 €.",
+          "context": "Ordre de restitution par cellules"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "layout_table_linearized"
+    }
+  },
+  {
+    "id": "text_relevance_validation_012",
+    "input": {
+      "kind": "media_title",
+      "items": [
+        {
+          "text": "Guide audio des œuvres de la salle bleue",
+          "context": "Piste audio de ce parcours"
+        },
+        {
+          "text": "Compétition régionale",
+          "context": "Audio consacré à la fabrication du pain"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "media_title"
+    }
+  },
+  {
+    "id": "text_relevance_validation_013",
+    "input": {
+      "kind": "label_consistency",
+      "items": [
+        {
+          "text": "Adresse privée / Adresse professionnelle",
+          "context": "Deux libellés pour l'adresse personnelle"
+        },
+        {
+          "text": "Ville de livraison / Commune de livraison",
+          "context": "Même destination postale"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "label_consistency"
+    }
+  },
+  {
+    "id": "text_relevance_validation_014",
+    "input": {
+      "kind": "field_grouping",
+      "items": [
+        {
+          "text": "Un commentaire libre ; une case de langue d'affichage",
+          "context": "Aucun ensemble de champs de même nature"
+        },
+        {
+          "text": "Heure ; minute ; seconde",
+          "context": "Trois champs de la même durée sans groupe"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "field_grouping"
+    }
+  },
+  {
+    "id": "text_relevance_validation_015",
+    "input": {
+      "kind": "option_grouping",
+      "items": [
+        {
+          "text": "Ski, gant, snowboard, chaussures de ski",
+          "context": "Matériel et vêtements mélangés"
+        },
+        {
+          "text": "Premier, deuxième, troisième",
+          "context": "Choix d'un étage"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "option_grouping"
+    }
+  },
+  {
+    "id": "text_relevance_validation_016",
+    "input": {
+      "kind": "optgroup_label",
+      "items": [
+        {
+          "text": "Bretagne",
+          "context": "Options : Rennes, Brest, Quimper"
+        },
+        {
+          "text": "Accessoires photo",
+          "context": "Options : escapades, voyages, séjours"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "optgroup_label"
+    }
+  },
+  {
+    "id": "text_relevance_validation_017",
+    "input": {
+      "kind": "error_identification",
+      "items": [
+        {
+          "text": "Réessayez.",
+          "context": "Champ : Courriel du bénéficiaire"
+        },
+        {
+          "text": "L'adresse de livraison est obligatoire.",
+          "context": "Champ : Adresse de livraison"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_identification"
+    }
+  },
+  {
+    "id": "text_relevance_validation_018",
+    "input": {
+      "kind": "format_instruction",
+      "items": [
+        {
+          "text": "Code de dossier : trois lettres et deux chiffres",
+          "context": "Motif AAA00"
+        },
+        {
+          "text": "Poids",
+          "context": "Doit être renseigné au format nombre suivi de kg, mot Poids seul"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "format_instruction"
+    }
+  },
+  {
+    "id": "text_relevance_validation_019",
+    "input": {
+      "kind": "error_suggestion_format",
+      "items": [
+        {
+          "text": "Adresse du site incorrecte.",
+          "context": "Le protocole https:// est obligatoire"
+        },
+        {
+          "text": "Votre code adhérent doit contenir six chiffres.",
+          "context": "Longueur et type de données contraints"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_suggestion_format"
+    }
+  },
+  {
+    "id": "text_relevance_validation_020",
+    "input": {
+      "kind": "error_suggestion_example",
+      "items": [
+        {
+          "text": "Écrivez un code de remise comme PROMO-321.",
+          "context": "Le code exige texte et chiffres avec tiret"
+        },
+        {
+          "text": "Numéro incorrect.",
+          "context": "Format complexe maison sans exemple"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_suggestion_example"
+    }
+  },
+  {
+    "id": "text_relevance_validation_021",
+    "input": {
+      "kind": "transaction_scope",
+      "items": [
+        {
+          "text": "Poser une question au support",
+          "context": "Simple envoi d'un message, sans modification de données"
+        },
+        {
+          "text": "Résilier mon contrat d'assurance",
+          "context": "Confirmer une demande juridiquement engageante"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "transaction_scope"
+    }
+  },
+  {
+    "id": "text_relevance_validation_022",
+    "input": {
+      "kind": "sensitive_data_modification",
+      "items": [
+        {
+          "text": "Modifier le compte de versement",
+          "context": "Modifie les coordonnées bancaires du profil"
+        },
+        {
+          "text": "Payer ce ticket une seule fois",
+          "context": "Paiement sans modification de données enregistrées"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "sensitive_data_modification"
+    }
+  },
+  {
+    "id": "text_relevance_validation_023",
+    "input": {
+      "kind": "user_data_field",
+      "items": [
+        {
+          "text": "Quantité souhaitée",
+          "context": "Nombre d'articles commandés"
+        },
+        {
+          "text": "Votre prénom d'usage",
+          "context": "Champ du profil personnel"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "user_data_field"
+    }
+  },
+  {
+    "id": "text_relevance_validation_024",
+    "input": {
+      "kind": "autocomplete_value",
+      "items": [
+        {
+          "text": "Numéro de téléphone",
+          "context": "Champ de coordonnées",
+          "details": {
+            "autocomplete": "tel"
+          }
+        },
+        {
+          "text": "Nom de famille",
+          "context": "Champ pour le patronyme",
+          "details": {
+            "autocomplete": "given-name"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "autocomplete_value"
+    }
+  },
+  {
+    "id": "text_relevance_validation_025",
+    "input": {
+      "kind": "captcha_alternative",
+      "items": [
+        {
+          "text": "Agrandir l'image",
+          "context": "Présente le même défi graphique plus grand"
+        },
+        {
+          "text": "Vérifier mon adresse par téléphone",
+          "context": "Procédure pour accéder au même compte sans image"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "captcha_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_validation_026",
+    "input": {
+      "kind": "text_language",
+      "items": [
+        {
+          "text": "Please check your inbox before Monday.",
+          "context": "Texte du bloc",
+          "details": {
+            "declared_language": "en"
+          }
+        },
+        {
+          "text": "Vielen Dank für Ihren Besuch. Volveremos el martes.",
+          "context": "Aucune sous-partie balisée",
+          "details": {
+            "declared_language": "de"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "text_language"
+    }
+  },
+  {
+    "id": "text_relevance_validation_027",
+    "input": {
+      "kind": "language_change",
+      "items": [
+        {
+          "text": "Per ulteriori informazioni rivolgersi alla segreteria.",
+          "context": "Changement de langue balisé",
+          "details": {
+            "declared_language": "es"
+          }
+        },
+        {
+          "text": "O elevador está fora de serviço até quinta-feira.",
+          "context": "Changement de langue balisé",
+          "details": {
+            "declared_language": "pt"
+          }
+        },
+        {
+          "text": "OK",
+          "context": "Libellé isolé",
+          "details": {
+            "declared_language": "sv"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        },
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "language_change"
+    }
+  },
+  {
+    "id": "text_relevance_validation_028",
+    "input": {
+      "kind": "script_alternative",
+      "items": [
+        {
+          "text": "Tableau complet des places restantes",
+          "context": "Version statique des mêmes données du graphique interactif"
+        },
+        {
+          "text": "Voir le logo de la ville",
+          "context": "Le script permet de réserver une salle"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "script_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_validation_029",
+    "input": {
+      "kind": "cryptic_context",
+      "items": [
+        {
+          "text": "slt",
+          "context": "Une étiquette autonome et sans contexte emploie cette abréviation de SMS.",
+          "details": {
+            "kind": "sms"
+          }
+        },
+        {
+          "text": "<3",
+          "context": "Le message précédent précise « un cœur pour soutenir la collecte ».",
+          "details": {
+            "kind": "emoticon"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "cryptic_context"
+    }
+  },
+  {
+    "id": "text_relevance_validation_030",
+    "input": {
+      "kind": "cryptic_alternative",
+      "items": [
+        {
+          "text": "Clin d'œil",
+          "context": "Alternative de l'émoticône.",
+          "details": {
+            "cryptic_content": ";-)"
+          }
+        },
+        {
+          "text": "Émoticône",
+          "context": "Alternative qui décrit seulement la catégorie.",
+          "details": {
+            "cryptic_content": ":("
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "cryptic_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_validation_031",
+    "input": {
+      "kind": "gesture_alternative",
+      "items": [
+        {
+          "text": "Agrandi uniquement en pinçant",
+          "context": "La carte n'a pas de commande de zoom à un doigt.",
+          "details": {
+            "gesture": "multipoint"
+          }
+        },
+        {
+          "text": "Activer le mouvement",
+          "context": "L'extrait ne montre ni les contrôles ni l'action résultante",
+          "details": {
+            "gesture": "trajectoire"
+          }
+        },
+        {
+          "text": "Ouvrir les détails d'un produit",
+          "context": "Un bouton Détails permet la même action sans balayage.",
+          "details": {
+            "gesture": "trajectoire"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": null
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "gesture_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_validation_032",
+    "input": {
+      "kind": "motion_alternative",
+      "items": [
+        {
+          "text": "Incliner pour avancer dans le diaporama",
+          "context": "Boutons Suivant et Précédent présents.",
+          "details": {
+            "motion": "inclinaison"
+          }
+        },
+        {
+          "text": "Agiter pour ouvrir le scanner",
+          "context": "Seul geste disponible, aucun contrôle visible.",
+          "details": {
+            "motion": "secouement"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "motion_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_validation_033",
+    "input": {
+      "kind": "motion_disable",
+      "items": [
+        {
+          "text": "Pointer la caméra pour tourner la page",
+          "context": "Le seul réglage disponible change la couleur du fond.",
+          "details": {
+            "disable_code": "non"
+          }
+        },
+        {
+          "text": "Actualiser par secouement",
+          "context": "Une préférence permet de désactiver la détection sans désactiver l'actualisation manuelle.",
+          "details": {
+            "disable_code": "oui"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "motion_disable"
+    }
+  },
+  {
+    "id": "text_relevance_validation_034",
+    "input": {
+      "kind": "media_title",
+      "items": [
+        {
+          "text": "Écouter le débat sur le recyclage",
+          "context": "Document audio du débat du samedi"
+        },
+        {
+          "text": "Tutoriel vidéo : plier un porte-cartes",
+          "context": "Média de démonstration du pliage"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "media_title",
+      "description": "lot_tout_pertinent"
+    }
+  },
+  {
+    "id": "text_relevance_validation_035",
+    "input": {
+      "kind": "table_summary",
+      "items": [
+        {
+          "text": "Données B",
+          "context": "Grille multidimensionnelle avec années et départements"
+        },
+        {
+          "text": "Liste",
+          "context": "Tableau à doubles en-têtes opposant les objectifs et réalisations"
+        },
+        {
+          "text": "Rapport de synthèse",
+          "context": "Titre déjà affiché ; croisements par quartier et âge"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": false
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "table_summary",
+      "description": "lot_tout_non_pertinent"
+    }
+  },
+  {
+    "id": "text_relevance_validation_036",
+    "input": {
+      "kind": "link",
+      "items": [
+        {
+          "text": "Détails",
+          "context": "Contexte de ce lien et cible absents"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "link",
+      "description": "entree_isolee"
+    }
+  },
+  {
+    "id": "text_relevance_validation_037",
+    "input": {
+      "kind": "form_label",
+      "items": [
+        {
+          "text": "Délai de livraison en jours",
+          "context": "Champ numérique contrôlant un nombre de jours"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "form_label",
+      "description": "entree_isolee"
+    }
+  },
+  {
+    "id": "text_relevance_validation_038",
+    "input": {
+      "kind": "frame_title",
+      "items": [
+        {
+          "text": "Cadre 7",
+          "context": "Cadre contenant le prix des entrées du stade"
+        },
+        {
+          "text": "Plan d'accès au parc zoologique",
+          "context": "Cadre cartographique interactif de ce parc"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "frame_title"
+    }
+  },
+  {
+    "id": "text_relevance_validation_039",
+    "input": {
+      "kind": "heading",
+      "items": [
+        {
+          "text": "Étape suivante",
+          "context": "Section sur les protections à porter en atelier"
+        },
+        {
+          "text": "Retrouver sa carte professionnelle",
+          "context": "Le passage décrit la demande de duplicata"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "heading"
+    }
+  },
+  {
+    "id": "text_relevance_validation_040",
+    "input": {
+      "kind": "link",
+      "items": [
+        {
+          "text": "Voir le calendrier des collectes",
+          "context": "Ouvre les jours de collecte par rue"
+        },
+        {
+          "text": "Plus d'infos",
+          "context": "Aucune indication sur la destination, six actualités différentes entourent ce lien"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "link"
+    }
+  },
+  {
+    "id": "text_relevance_validation_041",
+    "input": {
+      "kind": "sitemap_link",
+      "items": [
+        {
+          "text": "À consulter",
+          "context": "Lien d'une page de plan de site, cible : répertoire des énergies"
+        },
+        {
+          "text": "Déposer une demande de subvention",
+          "context": "La cible contient le formulaire de subvention"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "sitemap_link"
+    }
+  },
+  {
+    "id": "text_relevance_validation_042",
+    "input": {
+      "kind": "form_label",
+      "items": [
+        {
+          "text": "Valeur",
+          "context": "Le champ attend une durée de stationnement en heures"
+        },
+        {
+          "text": "Adresse de l'établissement visité",
+          "context": "Le champ demande le lieu de visite"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "form_label"
+    }
+  },
+  {
+    "id": "text_relevance_validation_043",
+    "input": {
+      "kind": "fieldset_legend",
+      "items": [
+        {
+          "text": "Lien de parenté",
+          "context": "Options radio adaptées à la relation avec la personne accompagnée"
+        },
+        {
+          "text": "Compte client",
+          "context": "Champs relatifs à la taille et la masse d'un colis"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "fieldset_legend"
+    }
+  },
+  {
+    "id": "text_relevance_validation_044",
+    "input": {
+      "kind": "button",
+      "items": [
+        {
+          "text": "Lancer",
+          "context": "Ouvre simplement la page d'aide"
+        },
+        {
+          "text": "Retirer mon autorisation",
+          "context": "Révoque la permission donnée à un proche"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "button"
+    }
+  },
+  {
+    "id": "text_relevance_validation_045",
+    "input": {
+      "kind": "component_name",
+      "items": [
+        {
+          "text": "Valider mon billet",
+          "context": "Ouvre la fiche de validation sans changer de page",
+          "details": {
+            "role": "link"
+          }
+        },
+        {
+          "text": "Dernières informations",
+          "context": "Sélectionne le panneau Dernières informations",
+          "details": {
+            "role": "tab"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "component_name"
+    }
+  },
+  {
+    "id": "text_relevance_validation_046",
+    "input": {
+      "kind": "table_title",
+      "items": [
+        {
+          "text": "Prix de location par durée",
+          "context": "Colonnes équipement, jour, semaine"
+        },
+        {
+          "text": "Nombre d'emplois",
+          "context": "Colonnes rayons, stock, pièces réservées"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "table_title"
+    }
+  },
+  {
+    "id": "text_relevance_validation_047",
+    "input": {
+      "kind": "table_summary",
+      "items": [
+        {
+          "text": "Les finances de la ville",
+          "context": "Le tableau comporte des communes et deux niveaux d'années, sans commentaire de leur organisation"
+        },
+        {
+          "text": "Pour chaque commune, lire les sous-colonnes Recettes et Dépenses pour chaque exercice.",
+          "context": "Tableau dont les colonnes d'années regroupent recettes puis dépenses"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "table_summary"
+    }
+  },
+  {
+    "id": "text_relevance_validation_048",
+    "input": {
+      "kind": "layout_table_linearized",
+      "items": [
+        {
+          "text": "Ouvert Les billets en semaine sont remboursés de 9 h à 17 h sous condition.",
+          "context": "Deux phrases mêlées par les colonnes"
+        },
+        {
+          "text": "Juillet : sorties en mer ; août : randonnée.",
+          "context": "Lecture de gauche à droite"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "layout_table_linearized"
+    }
+  },
+  {
+    "id": "text_relevance_validation_049",
+    "input": {
+      "kind": "media_title",
+      "items": [
+        {
+          "text": "Démonstration vidéo du remplacement d'une roue",
+          "context": "La piste montre les différentes étapes"
+        },
+        {
+          "text": "Lecteur numérique",
+          "context": "Un bulletin audio de prévention des incendies"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "media_title"
+    }
+  },
+  {
+    "id": "text_relevance_validation_050",
+    "input": {
+      "kind": "label_consistency",
+      "items": [
+        {
+          "text": "Rue / Code postal",
+          "context": "Les deux champs demandent le nom de la voie"
+        },
+        {
+          "text": "Votre date de naissance / Date de naissance du titulaire",
+          "context": "Les deux écrans s'adressent au titulaire"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "label_consistency"
+    }
+  },
+  {
+    "id": "text_relevance_validation_051",
+    "input": {
+      "kind": "field_grouping",
+      "items": [
+        {
+          "text": "Ville ; code postal ; pays",
+          "context": "Trois champs indépendants dans le DOM mais qui décrivent la même destination"
+        },
+        {
+          "text": "Indice de zoom ; adresse de facturation",
+          "context": "Ces réglages sont indépendants"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "field_grouping"
+    }
+  },
+  {
+    "id": "text_relevance_validation_052",
+    "input": {
+      "kind": "option_grouping",
+      "items": [
+        {
+          "text": "Démonstration 9 h, démonstration 10 h, démonstration 11 h",
+          "context": "Créneaux équivalents de même type"
+        },
+        {
+          "text": "Camionnette, pur-sang, poney, fourgon",
+          "context": "Deux catégories parmi les options"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "option_grouping"
+    }
+  },
+  {
+    "id": "text_relevance_validation_053",
+    "input": {
+      "kind": "optgroup_label",
+      "items": [
+        {
+          "text": "Produits secs",
+          "context": "Poires, prunes, abricots"
+        },
+        {
+          "text": "Éclairage portatif",
+          "context": "Lampes frontales, torches, lanternes"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "optgroup_label"
+    }
+  },
+  {
+    "id": "text_relevance_validation_054",
+    "input": {
+      "kind": "error_identification",
+      "items": [
+        {
+          "text": "La saisie est invalide.",
+          "context": "Champ : Nom de famille"
+        },
+        {
+          "text": "Choisissez un pays de résidence différent.",
+          "context": "Champ : Pays de résidence"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_identification"
+    }
+  },
+  {
+    "id": "text_relevance_validation_055",
+    "input": {
+      "kind": "format_instruction",
+      "items": [
+        {
+          "text": "Téléphone (indicatif international suivi du numéro)",
+          "context": "Saisie imposant un indicatif international"
+        },
+        {
+          "text": "Remplissez cette zone",
+          "context": "Champ exigeant une date au format AAAA-MM-JJ"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "format_instruction"
+    }
+  },
+  {
+    "id": "text_relevance_validation_056",
+    "input": {
+      "kind": "error_suggestion_format",
+      "items": [
+        {
+          "text": "Nom trop court.",
+          "context": "Le nom doit contenir au moins trois lettres"
+        },
+        {
+          "text": "La date doit comporter deux chiffres pour le jour, deux pour le mois et quatre pour l'année.",
+          "context": "Champ de date obligatoire"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_suggestion_format"
+    }
+  },
+  {
+    "id": "text_relevance_validation_057",
+    "input": {
+      "kind": "error_suggestion_example",
+      "items": [
+        {
+          "text": "Le modèle de référence ne convient pas.",
+          "context": "Ce champ exige une référence complexe sans explication"
+        },
+        {
+          "text": "Notre format est du type AA/2026/012 ; par exemple AB/2026/039.",
+          "context": "Une référence composite doit être suggérée"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "error_suggestion_example"
+    }
+  },
+  {
+    "id": "text_relevance_validation_058",
+    "input": {
+      "kind": "transaction_scope",
+      "items": [
+        {
+          "text": "Acheter un accès au salon",
+          "context": "Finalise une commande et engage un paiement"
+        },
+        {
+          "text": "Envoyer au service des informations générales",
+          "context": "Formulaire de contact sans changement dans le compte"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "transaction_scope"
+    }
+  },
+  {
+    "id": "text_relevance_validation_059",
+    "input": {
+      "kind": "sensitive_data_modification",
+      "items": [
+        {
+          "text": "Arrondir mon paiement",
+          "context": "Paiement unique, aucune donnée enregistrée n'est modifiée"
+        },
+        {
+          "text": "Mettre à jour mon adresse fiscale",
+          "context": "Le profil fiscal est écrit en base"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "sensitive_data_modification"
+    }
+  },
+  {
+    "id": "text_relevance_validation_060",
+    "input": {
+      "kind": "user_data_field",
+      "items": [
+        {
+          "text": "Adresse de la personne à prévenir",
+          "context": "Donnée d'un tiers"
+        },
+        {
+          "text": "Votre ville de naissance",
+          "context": "Profil du déclarant"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "user_data_field"
+    }
+  },
+  {
+    "id": "text_relevance_validation_061",
+    "input": {
+      "kind": "autocomplete_value",
+      "items": [
+        {
+          "text": "Nom de famille",
+          "context": "Champ du nom de la personne qui remplit le formulaire",
+          "details": {
+            "autocomplete": "family-name"
+          }
+        },
+        {
+          "text": "Ville de résidence",
+          "context": "Champ du lieu de résidence",
+          "details": {
+            "autocomplete": "country"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "autocomplete_value"
+    }
+  },
+  {
+    "id": "text_relevance_validation_062",
+    "input": {
+      "kind": "captcha_alternative",
+      "items": [
+        {
+          "text": "Afficher les règles du site",
+          "context": "La page des règles ne donne pas accès à la démarche"
+        },
+        {
+          "text": "Poursuivre par validation au guichet",
+          "context": "Le guichet réalise la même démarche sans écran graphique"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "captcha_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_validation_063",
+    "input": {
+      "kind": "text_language",
+      "items": [
+        {
+          "text": "Está prohibido aparcar en la entrada. Les secours empruntent cette porte.",
+          "context": "Les deux phrases sont dans le même passage sans marquage distinct",
+          "details": {
+            "declared_language": "es"
+          }
+        },
+        {
+          "text": "Das neue Konto ist seit Mittwoch freigeschaltet.",
+          "context": "Passage autonome de la page de gestion",
+          "details": {
+            "declared_language": "de"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "text_language"
+    }
+  },
+  {
+    "id": "text_relevance_validation_064",
+    "input": {
+      "kind": "language_change",
+      "items": [
+        {
+          "text": "Sie können den Pass morgen abholen.",
+          "context": "Phrase externe dans un passage balisé",
+          "details": {
+            "declared_language": "de"
+          }
+        },
+        {
+          "text": "Les portes ouvrent à midi.",
+          "context": "Passage avec son propre code",
+          "details": {
+            "declared_language": "en"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "language_change"
+    }
+  },
+  {
+    "id": "text_relevance_validation_065",
+    "input": {
+      "kind": "script_alternative",
+      "items": [
+        {
+          "text": "Liste des partenaires",
+          "context": "Le script sert au paiement d'un abonnement"
+        },
+        {
+          "text": "Accès au même questionnaire par étapes statiques",
+          "context": "Les réponses peuvent être soumises sans script"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "script_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_validation_066",
+    "input": {
+      "kind": "cryptic_context",
+      "items": [
+        {
+          "text": "rdv",
+          "context": "Le fragment abrégé apparaît seul, aucune phrase ne dit qu'il s'agit d'un rendez-vous.",
+          "details": {
+            "kind": "sms"
+          }
+        },
+        {
+          "text": "O_O",
+          "context": "L'auteur écrit juste avant « je suis vraiment surpris ».",
+          "details": {
+            "kind": "emoticon"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "cryptic_context"
+    }
+  },
+  {
+    "id": "text_relevance_validation_067",
+    "input": {
+      "kind": "cryptic_alternative",
+      "items": [
+        {
+          "text": "Tristesse",
+          "context": "Alternative indiquant la réaction",
+          "details": {
+            "cryptic_content": ":'("
+          }
+        },
+        {
+          "text": "Signe en texte",
+          "context": "Alternative donnée au symbole",
+          "details": {
+            "cryptic_content": ";‑)"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "cryptic_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_validation_068",
+    "input": {
+      "kind": "gesture_alternative",
+      "items": [
+        {
+          "text": "Réduire la carte",
+          "context": "Seul le pincement réduit le zoom, le bouton Plein écran ne fait pas cette action.",
+          "details": {
+            "gesture": "multipoint"
+          }
+        },
+        {
+          "text": "Signer à main levée",
+          "context": "La signature manuscrite est l'objet même de l'activité.",
+          "details": {
+            "gesture": "trajectoire"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "gesture_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_validation_069",
+    "input": {
+      "kind": "motion_alternative",
+      "items": [
+        {
+          "text": "Rafraîchir l'offre active",
+          "context": "Il faut secouer l'appareil, aucun bouton ni commande d'actualisation.",
+          "details": {
+            "motion": "secouement"
+          }
+        },
+        {
+          "text": "Tracer l'orientation absolue du niveau numérique",
+          "context": "Incliner l'appareil est essentiel à la fonction de mesure.",
+          "details": {
+            "motion": "inclinaison"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": false
+        },
+        {
+          "relevant": true
+        }
+      ]
+    },
+    "metadata": {
+      "category": "motion_alternative"
+    }
+  },
+  {
+    "id": "text_relevance_validation_070",
+    "input": {
+      "kind": "motion_disable",
+      "items": [
+        {
+          "text": "Actualiser par inclinaison",
+          "context": "La préférence « désactiver l'inclinaison » retire l'événement ; le bouton fonctionne toujours.",
+          "details": {
+            "disable_code": "oui"
+          }
+        },
+        {
+          "text": "Incliner vers l'arrière pour fermer",
+          "context": "Le menu désactive le son seulement, sans aucun contrôle du capteur.",
+          "details": {
+            "disable_code": "non"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": true
+        },
+        {
+          "relevant": false
+        }
+      ]
+    },
+    "metadata": {
+      "category": "motion_disable"
+    }
+  },
+  {
+    "id": "text_relevance_validation_071",
+    "input": {
+      "kind": "component_name",
+      "items": [
+        {
+          "text": "Activer",
+          "context": "Nom générique et comportement inconnu ; extrait limité à une définition de composant",
+          "details": {
+            "role": "button"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "component_name",
+      "description": "Indices insuffisants pour conclure."
+    }
+  },
+  {
+    "id": "text_relevance_validation_072",
+    "input": {
+      "kind": "table_summary",
+      "items": [
+        {
+          "text": "Première partie",
+          "context": "Les en-têtes et la structure de ce tableau complexe ne figurent pas dans l'extrait"
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "table_summary",
+      "description": "Indices insuffisants pour conclure."
+    }
+  },
+  {
+    "id": "text_relevance_validation_073",
+    "input": {
+      "kind": "motion_disable",
+      "items": [
+        {
+          "text": "Réglage d'orientation",
+          "context": "La fenêtre de paramètres et l'écoute du capteur ne sont pas décrites",
+          "details": {
+            "disable_code": "inconnu"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "motion_disable",
+      "description": "Indices insuffisants pour conclure."
+    }
+  },
+  {
+    "id": "text_relevance_validation_074",
+    "input": {
+      "kind": "text_language",
+      "items": [
+        {
+          "text": "No",
+          "context": "Libellé isolé pouvant appartenir à différentes langues",
+          "details": {
+            "declared_language": "it"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "items": [
+        {
+          "relevant": null
+        }
+      ]
+    },
+    "metadata": {
+      "category": "text_language",
+      "description": "Indices insuffisants pour conclure."
+    }
+  }
+]

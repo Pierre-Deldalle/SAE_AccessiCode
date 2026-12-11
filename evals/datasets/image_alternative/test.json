@@ -1,0 +1,486 @@
+[
+  {
+    "id": "image_alternative_test_001",
+    "input": {
+      "element_html": "<img src=\"carte.png\">",
+      "context": "Les chemins de fermeture du parc ne sont visibles que dans le plan.",
+      "visual": {
+        "summary": "Carte avec trois zones ; Ouest accessible, Centre fermé, Est accessible par la passerelle."
+      },
+      "mode": "alternative",
+      "alternative": "Chemins du parc : passage à l'est par la passerelle et fermeture du centre"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "carte_riviere"
+    }
+  },
+  {
+    "id": "image_alternative_test_002",
+    "input": {
+      "element_html": "<img src=\"sceau.png\">",
+      "context": "Le cachet indique quel atelier a fabriqué l'objet.",
+      "visual": {
+        "summary": "Le texte « ATELIER AMBRE » se superpose à un logo de marteau gravé."
+      },
+      "mode": "alternative",
+      "alternative": "Photo du produit"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "sceau_artisan"
+    }
+  },
+  {
+    "id": "image_alternative_test_003",
+    "input": {
+      "element_html": "<img src=\"question.png\">",
+      "context": "Une réponse au calcul est demandée avant de soumettre. Le dispositif vérifie que l'utilisateur est humain.",
+      "visual": {
+        "summary": "Une question arithmétique lisible sur une image de défi."
+      },
+      "mode": "captcha",
+      "alternative": "Image de vérification humaine : résoudre le calcul"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "captcha_calcul"
+    }
+  },
+  {
+    "id": "image_alternative_test_004",
+    "input": {
+      "element_html": "<a href=\"/charge\"><img src=\"charge.png\"></a>",
+      "context": "Lien vers les emplacements des bornes de recharge.",
+      "visual": {
+        "summary": "Icône simple de prise électrique sans texte."
+      },
+      "mode": "alternative",
+      "alternative": "Voir les bornes de recharge"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "borne_pictogramme"
+    }
+  },
+  {
+    "id": "image_alternative_test_005",
+    "input": {
+      "element_html": "<img src=\"ouvert.png\">",
+      "context": "Seule mention du statut du guichet aujourd'hui.",
+      "visual": {
+        "summary": "Le texte « FERMÉ AUJOURD'HUI » est affiché en lettres simples dans un cadre rectangulaire."
+      },
+      "mode": "alternative",
+      "alternative": "Ouvert aujourd'hui"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "badge_jour"
+    }
+  },
+  {
+    "id": "image_alternative_test_006",
+    "input": {
+      "element_html": "<img src=\"departs.png\">",
+      "context": "La grille des retraits n'est disponible qu'en image.",
+      "visual": {
+        "summary": "Tableau avec quatre sites et plusieurs horaires ; Monts 8 h, Rivage 10 h, Tour 12 h, Saint-Luc 14 h."
+      },
+      "mode": "alternative",
+      "alternative": "Horaires des retraits par site"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "grille_horaire"
+    }
+  },
+  {
+    "id": "image_alternative_test_007",
+    "input": {
+      "element_html": "<img src=\"segment.png\" alt=\"Illustration\">",
+      "context": "La provenance de cet extrait n'est pas indiquée et le paragraphe voisin est tronqué.",
+      "mode": "alternative",
+      "alternative": "Photographie de la façade du centre"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": true
+    },
+    "metadata": {
+      "category": "fragment_pixel"
+    }
+  },
+  {
+    "id": "image_alternative_test_008",
+    "input": {
+      "element_html": "<img src=\"ascenseur.png\">",
+      "context": "État d'un équipement dans le hall. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « ASCENSEUR EN PANNE ». Aucun pictogramme."
+      },
+      "alternative": "ASCENSEUR EN PANNE",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "ascenseur"
+    }
+  },
+  {
+    "id": "image_alternative_test_009",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "Le texte alternatif visible dans les données d'inspection est incomplet, et aucun extrait intégral n'est fourni.",
+      "visual": {
+        "summary": "Un diagramme de la circulation des bus avec un point de départ."
+      },
+      "alternative": "Plan de dév…",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "capture avant repli"
+    }
+  },
+  {
+    "id": "image_alternative_test_010",
+    "input": {
+      "element_html": "<img src=\"boites.png\">",
+      "context": "Étiquette de manutention. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « NE PAS SUPERPOSER ». Aucun pictogramme."
+      },
+      "alternative": "NE PAS SUPERPOSER. Étiquette de manutention. Le texte voisin ne reprend pas l'inscription. Cette formulation s'étend à la page « Étiquette de manutention ». Elle explique également la succession des blocs, le format du document, les positions de tous les éléments et les éléments de décor dans les marges.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "boites"
+    }
+  },
+  {
+    "id": "image_alternative_test_011",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "La chaîne d'origine a été interrompue au milieu du premier mot lors de l'extraction.",
+      "visual": {
+        "summary": "Une carte à trois niveaux indiquant les étages publics."
+      },
+      "alternative": "Niv…",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "lecture interrompue"
+    }
+  },
+  {
+    "id": "image_alternative_test_012",
+    "input": {
+      "element_html": "<button><img src=\"audio_transcrit.png\"></button>",
+      "context": "Démarre la présentation parlée. L'image constitue à elle seule le contenu visible du contrôle.",
+      "alternative": "Écouter la présentation",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "audio_transcrit"
+    }
+  },
+  {
+    "id": "image_alternative_test_013",
+    "input": {
+      "element_html": "<a href=\"/action/boussole\"><img src=\"boussole.png\"></a>",
+      "context": "Réoriente l'affichage du plan. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une boussole avec une aiguille, sans inscription."
+      },
+      "alternative": "Calculer ma position",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "boussole"
+    }
+  },
+  {
+    "id": "image_alternative_test_014",
+    "input": {
+      "element_html": "<button><img src=\"zoom_icones.png\"></button>",
+      "context": "Affiche une portion plus large du plan. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une loupe avec un signe moins, sans inscription."
+      },
+      "alternative": "Réduire le zoom du plan. Affiche une portion plus large du plan. L'image constitue à elle seule le contenu visible du contrôle. Plusieurs passages supplémentaires concernent « Affiche une portion plus large du plan », y compris l'organisation entière du document et de ses blocs. Les mêmes formulations sont réexpliquées en détail du début à la fin.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "zoom_icones"
+    }
+  },
+  {
+    "id": "image_alternative_test_015",
+    "input": {
+      "element_html": "<a href=\"/action/trimestre\"><img src=\"trimestre.png\"></a>",
+      "context": "Avance le calendrier de trois mois. L'image constitue à elle seule le contenu visible du contrôle.",
+      "alternative": "Revenir à la semaine précédente.  Plusieurs passages supplémentaires concernent « Avance le calendrier de trois mois », y compris l'organisation entière du document et de ses blocs. Les mêmes formulations sont réexpliquées en détail du début à la fin.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "trimestre"
+    }
+  },
+  {
+    "id": "image_alternative_test_016",
+    "input": {
+      "element_html": "<img src=\"monuments.png\">",
+      "context": "Le graphique et sa description détaillée sont associés. Le paragraphe suivant donne toutes les données du graphique. Le graphique intitulé « Visites de monuments » contient trois entrées : tour : 43 ; crypte : 28 ; arches : 66.",
+      "visual": {
+        "summary": "Le graphique intitulé « Visites de monuments » contient trois entrées : tour : 43 ; crypte : 28 ; arches : 66."
+      },
+      "alternative": "Visites de monuments — voir le détail sous le graphique",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "monuments"
+    }
+  },
+  {
+    "id": "image_alternative_test_017",
+    "input": {
+      "element_html": "<img src=\"balisage.png\">",
+      "context": "Accès au massif. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Accès au massif » contient trois entrées : col : accès fermé ; refuge : accès balisé ; vallée : accès avec détour."
+      },
+      "alternative": "Le col reste accessible par la vallée.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "balisage"
+    }
+  },
+  {
+    "id": "image_alternative_test_018",
+    "input": {
+      "element_html": "<img src=\"pompage.png\">",
+      "context": "Débit en station. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Débit en station » contient trois entrées : entrée : 75 L/min ; dérivation : 28 L/min ; sortie : 49 L/min."
+      },
+      "alternative": "Le graphique intitulé « Débit en station » contient trois entrées : entrée : 75 L/min ; dérivation : 28 L/min ; sortie : 49 L/min. Plusieurs passages supplémentaires concernent « Débit en station », y compris l'organisation entière du document et de ses blocs. Les mêmes formulations sont réexpliquées en détail du début à la fin.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "pompage"
+    }
+  },
+  {
+    "id": "image_alternative_test_019",
+    "input": {
+      "element_html": "<img src=\"location.png\">",
+      "context": "Location de matériel. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Location de matériel » contient trois entrées : canoës : 12 ; pagaies : 52 ; gilets : 37."
+      },
+      "alternative": "On compte plus de gilets que de pagaies. Cette formulation s'étend à la page « Location de matériel ». Elle explique également la succession des blocs, le format du document, les positions de tous les éléments et les éléments de décor dans les marges.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "location"
+    }
+  },
+  {
+    "id": "image_alternative_test_020",
+    "input": {
+      "element_html": "<img src=\"case_passages.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Sélectionner les passages piétons du défi de connexion.",
+      "visual": {
+        "summary": "Mosaïque de vues de route sans inscription lisible."
+      },
+      "alternative": "Vérification par sélection des passages piétons",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_passages"
+    }
+  },
+  {
+    "id": "image_alternative_test_021",
+    "input": {
+      "element_html": "<img src=\"case_recopie.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Transcrire le code sous l'image pour créer un compte.",
+      "visual": {
+        "summary": "Deux rangées de lettres inclinées ; une grille brouille la lecture."
+      },
+      "alternative": "Illustration de la page",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_recopie"
+    }
+  },
+  {
+    "id": "image_alternative_test_022",
+    "input": {
+      "element_html": "<img src=\"case_dessin.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Reconnaître la forme différente dans le contrôle anti-robot.",
+      "visual": {
+        "summary": "Une série de petits triangles et d'un losange sans texte."
+      },
+      "alternative": "Vérification humaine : repérer la forme différente. Étape de vérification humaine du formulaire. Reconnaître la forme différente dans le contrôle anti-robot. Plusieurs passages supplémentaires concernent « Étape de vérification humaine du formulaire », y compris l'organisation entière du document et de ses blocs. Les mêmes formulations sont réexpliquées en détail du début à la fin.",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_dessin"
+    }
+  },
+  {
+    "id": "image_alternative_test_023",
+    "input": {
+      "element_html": "<img src=\"case_defi.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Résoudre la multiplication imprimée avant de soumettre un commentaire.",
+      "visual": {
+        "summary": "Expression arithmétique suivie de deux points d'interrogation."
+      },
+      "alternative": "Illustration de la page.  Plusieurs passages supplémentaires concernent « Étape de vérification humaine du formulaire », y compris l'organisation entière du document et de ses blocs. Les mêmes formulations sont réexpliquées en détail du début à la fin.",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_defi"
+    }
+  },
+  {
+    "id": "image_alternative_test_024",
+    "input": {
+      "element_html": "<img src=\"feuillet_question.png\">",
+      "context": "Le visuel apparaît avant le chargement du reste du contenu.",
+      "visual": {
+        "summary": "La vignette affiche un motif indiscernable derrière du bruit numérique."
+      },
+      "alternative": "Programme de la semaine",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": true
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "feuillet_question"
+    }
+  },
+  {
+    "id": "image_alternative_test_025",
+    "input": {
+      "element_html": "<img src=\"four.png\">",
+      "context": "Consigne illustrée dans une recette. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « PRÉCHAUFFER À 180 °C ». Aucun pictogramme."
+      },
+      "alternative": "PRÉCHAUFFER À 180 °C",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "four"
+    }
+  }
+]

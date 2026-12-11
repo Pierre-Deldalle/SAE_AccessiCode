@@ -1,0 +1,523 @@
+[
+  {
+    "id": "image_profile_validation_001",
+    "input": {
+      "element_html": "<img src=\"niveau.png\">",
+      "context": "Tableau de consignes décrivant uniquement en image les niveaux de crue.",
+      "visual": {
+        "summary": "Le diagramme donne les seuils de 2 m (veille), 3 m (alerte) et 4 m (évacuation)."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": true,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "seuil_inondation"
+    }
+  },
+  {
+    "id": "image_profile_validation_002",
+    "input": {
+      "element_html": "<img src=\"ruban.png\">",
+      "context": "Simple séparation graphique répétée entre les fiches de vélos.",
+      "visual": {
+        "summary": "Suite d'arcs jaunes identiques sans texte, indépendante des fiches."
+      }
+    },
+    "expected": {
+      "information_bearing": false,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "ruban_cycle"
+    }
+  },
+  {
+    "id": "image_profile_validation_003",
+    "input": {
+      "element_html": "<img src=\"heure.png\">",
+      "context": "Illustration de l'heure du rendez-vous, indiquée uniquement ici.",
+      "visual": {
+        "summary": "Horloge sans chiffres. La petite aiguille indique trois heures et la grande aiguille indique la demi-heure."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null,
+      "text_content": ""
+    },
+    "metadata": {
+      "category": "horloge"
+    }
+  },
+  {
+    "id": "image_profile_validation_004",
+    "input": {
+      "element_html": "<img src=\"puzzle.png\">",
+      "context": "Le défi demande de choisir toutes les photographies contenant un vélo avant d'envoyer le formulaire.",
+      "visual": {
+        "summary": "Grille de neuf scènes de rue ; aucune inscription lisible."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": true,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "captcha_images"
+    }
+  },
+  {
+    "id": "image_profile_validation_005",
+    "input": {
+      "element_html": "<img src=\"coupe.png\">",
+      "context": "La photographie permet de comparer la face d'une coupe de bois à la description écrite, qui ne donne aucun détail.",
+      "visual": {
+        "summary": "Coupe de bois ronde avec deux fissures en étoile entourant un nœud sombre."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "photo_produit"
+    }
+  },
+  {
+    "id": "image_profile_validation_006",
+    "input": {
+      "element_html": "<img src=\"avertissement.png\">",
+      "context": "L'indication est uniquement fournie dans l'image, en caractères simples.",
+      "visual": {
+        "summary": "Texte « NE PAS PLIER » noir sur un fond rectangulaire blanc."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": true,
+      "text_content": "NE PAS PLIER"
+    },
+    "metadata": {
+      "category": "etiquette_lisible"
+    }
+  },
+  {
+    "id": "image_profile_validation_007",
+    "input": {
+      "element_html": "<img src=\"extrait.png\">",
+      "context": "Extrait sans légende dont le sujet et l'usage ne sont pas établis."
+    },
+    "expected": {
+      "information_bearing": null,
+      "is_captcha": null,
+      "contains_text": null,
+      "needs_detailed_description": null,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "rectangle_recadre"
+    }
+  },
+  {
+    "id": "image_profile_validation_008",
+    "input": {
+      "element_html": "<img src=\"trame.png\">",
+      "context": "Fond décoratif commun à toutes les fiches d'un catalogue.",
+      "visual": {
+        "summary": "Trame en quadrillage pâle sans texte ni contenu éditorial."
+      }
+    },
+    "expected": {
+      "information_bearing": false,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null,
+      "text_content": ""
+    },
+    "metadata": {
+      "category": "trames_archive"
+    }
+  },
+  {
+    "id": "image_profile_validation_009",
+    "input": {
+      "element_html": "<img src=\"vestiaires.png\">",
+      "context": "Plan d'une salle de sport. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « VESTIAIRES À GAUCHE ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": true,
+      "text_content": "VESTIAIRES À GAUCHE"
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "vestiaires"
+    }
+  },
+  {
+    "id": "image_profile_validation_010",
+    "input": {
+      "element_html": "<button><img src=\"ordonner.png\"></button>",
+      "context": "Modifie l'ordre des résultats de recherche. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une flèche verticale et trois traits, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null,
+      "text_content": ""
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "ordonner"
+    }
+  },
+  {
+    "id": "image_profile_validation_011",
+    "input": {
+      "element_html": "<img src=\"pistes.png\">",
+      "context": "Fréquentation des pistes. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Fréquentation des pistes » contient trois entrées : junior : 48 passages ; bleue : 83 passages ; rouge : 24 passages."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": true,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "pistes"
+    }
+  },
+  {
+    "id": "image_profile_validation_012",
+    "input": {
+      "element_html": "<img src=\"case_panneaux.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Sélectionner des feux tricolores avant d'envoyer un avis.",
+      "visual": {
+        "summary": "Photographies de rues sans lettres lisibles."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": true,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_panneaux"
+    }
+  },
+  {
+    "id": "image_profile_validation_013",
+    "input": {
+      "element_html": "<img src=\"cannelures.png\" alt=\"\">",
+      "context": "Frise de la page, répétée indépendamment du sujet.",
+      "visual": {
+        "summary": "Cannelures blanches et gris clair, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": false,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null,
+      "text_content": ""
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "cannelures"
+    }
+  },
+  {
+    "id": "image_profile_validation_014",
+    "input": {
+      "element_html": "<img src=\"photo_ligne.png\">",
+      "context": "La photo est incomplète et sans légende ni indication de fonction.",
+      "visual": {
+        "summary": "On distingue un trait mince et trois zones floues."
+      }
+    },
+    "expected": {
+      "information_bearing": null,
+      "is_captcha": null,
+      "contains_text": null,
+      "needs_detailed_description": null,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "photo_ligne"
+    }
+  },
+  {
+    "id": "image_profile_validation_015",
+    "input": {
+      "element_html": "<img src=\"file_prioritaire.png\">",
+      "context": "Panneau au-dessus d'un accès au guichet. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « FILE PRIORITAIRE ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": true,
+      "text_content": "FILE PRIORITAIRE"
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "file_prioritaire"
+    }
+  },
+  {
+    "id": "image_profile_validation_016",
+    "input": {
+      "element_html": "<a href=\"/action/plan_marque\"><img src=\"plan_marque.png\"></a>",
+      "context": "Déplace la carte vers le jardin botanique. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une épingle de carte, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "plan_marque"
+    }
+  },
+  {
+    "id": "image_profile_validation_017",
+    "input": {
+      "element_html": "<img src=\"luthiers.png\">",
+      "context": "Réparations par atelier. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Réparations par atelier » contient trois entrées : lutherie : 32 ; électronique : 16 ; percussion : 7."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": true,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "luthiers"
+    }
+  },
+  {
+    "id": "image_profile_validation_018",
+    "input": {
+      "element_html": "<img src=\"case_mot.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Recopier le mot dans la vérification d'un paiement.",
+      "visual": {
+        "summary": "Mot court stylisé de travers, sur une trame grise."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": true,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_mot"
+    }
+  },
+  {
+    "id": "image_profile_validation_019",
+    "input": {
+      "element_html": "<img src=\"triangles_marge.png\" alt=\"\">",
+      "context": "Texture imprimée en marge du programme ; chaque entrée est lisible sans elle.",
+      "visual": {
+        "summary": "Triangles transparents sans dessin figuratif."
+      }
+    },
+    "expected": {
+      "information_bearing": false,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "triangles_marge"
+    }
+  },
+  {
+    "id": "image_profile_validation_020",
+    "input": {
+      "element_html": "<img src=\"codes_zone.png\">",
+      "context": "Un bloc de code HTML montre une image sans contexte autour."
+    },
+    "expected": {
+      "information_bearing": null,
+      "is_captcha": null,
+      "contains_text": null,
+      "needs_detailed_description": null,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "codes_zone"
+    }
+  },
+  {
+    "id": "image_profile_validation_021",
+    "input": {
+      "element_html": "<img src=\"bassin.png\">",
+      "context": "Panneau d'interdiction sur un plan de piscine. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « BASSIN INTERDIT ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": true,
+      "text_content": "BASSIN INTERDIT"
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "bassin"
+    }
+  },
+  {
+    "id": "image_profile_validation_022",
+    "input": {
+      "element_html": "<button><img src=\"conserver.png\"></button>",
+      "context": "Déplace le fil dans les archives. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une flèche entrant dans un plateau, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null,
+      "text_content": ""
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "conserver"
+    }
+  },
+  {
+    "id": "image_profile_validation_023",
+    "input": {
+      "element_html": "<img src=\"transit.png\">",
+      "context": "Aires de transit au port. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Aires de transit au port » contient trois entrées : nord : 13 conteneurs ; sud : 42 conteneurs ; jetée : 27 conteneurs."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": true,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "transit"
+    }
+  },
+  {
+    "id": "image_profile_validation_024",
+    "input": {
+      "element_html": "<img src=\"case_ordre.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Recomposer la suite de chiffres du défi anti-robot.",
+      "visual": {
+        "summary": "Quatre chiffres déformés affichés en désordre, sans autre texte."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": true,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_ordre"
+    }
+  },
+  {
+    "id": "image_profile_validation_025",
+    "input": {
+      "element_html": "<img src=\"papillon.png\" alt=\"\">",
+      "context": "Dessins de bordure décorant les cartes d'activités du club.",
+      "visual": {
+        "summary": "Silhouettes de papillons dispersées, sans texte."
+      }
+    },
+    "expected": {
+      "information_bearing": false,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null,
+      "text_content": ""
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "papillon"
+    }
+  }
+]
