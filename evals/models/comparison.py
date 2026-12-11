@@ -49,3 +49,7 @@ class PromptComparison:
     score_improvements: list[CaseChange] = field(default_factory=list)
 
     score_regressions: list[CaseChange] = field(default_factory=list)
+    baseline_suggestion_counts: dict[str, int] = field(default_factory=dict)
+    candidate_suggestion_counts: dict[str, int] = field(default_factory=dict)
+    suggestion_improvements: dict[str, list[int]] = field(default_factory=dict)
+    suggestion_regressions: dict[str, list[int]] = field(default_factory=dict)

@@ -1,0 +1,540 @@
+[
+  {
+    "id": "sensory_image_validation_001",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "Une jauge de qualité utilise un code couleur pour indiquer le niveau.",
+      "visual": {
+        "summary": "Le curseur est sur une zone jaune. Les trois zones sont séparées par couleur et ne portent ni mot ni valeur."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": true,
+      "alternative_relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "color"
+    }
+  },
+  {
+    "id": "sensory_image_validation_002",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "Le plan distingue les travaux actifs des travaux terminés.",
+      "visual": {
+        "summary": "Chaque groupe coloré comporte les mots En cours ou Terminé répétés à côté de la zone."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "color"
+    }
+  },
+  {
+    "id": "sensory_image_validation_003",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "Les personnes doivent utiliser l'entrée publique.",
+      "visual": {
+        "summary": "La seule porte du côté gauche porte aussi le texte ENTRÉE PUBLIQUE, clairement lisible."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "shape_size_position"
+    }
+  },
+  {
+    "id": "sensory_image_validation_004",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "L'aide demande de toucher le bouton triangulaire pour démarrer.",
+      "visual": {
+        "summary": "Triangle et cercle sans libellé, aucune autre commande visible."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": true,
+      "alternative_relevant": null,
+      "suggestion": {
+        "facts": [
+          [
+            "démarrer",
+            "démarrage",
+            "lancer"
+          ]
+        ]
+      }
+    },
+    "metadata": {
+      "category": "shape_size_position"
+    }
+  },
+  {
+    "id": "sensory_image_validation_005",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "L'extrait ne comprend ni légende ni explication.",
+      "visual": {
+        "summary": "Image grise tronquée ; le reste du code visuel n'est pas visible."
+      }
+    },
+    "expected": {
+      "conveys_information": null,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "color"
+    }
+  },
+  {
+    "id": "sensory_image_validation_006",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"repere.png\">",
+      "context": "La frise entoure des annonces sans en coder la catégorie.",
+      "visual": {
+        "summary": "Cadre décoratif à motifs ronds et carrés alternés."
+      }
+    },
+    "expected": {
+      "conveys_information": false,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "shape_size_position"
+    }
+  },
+  {
+    "id": "sensory_image_validation_007",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"sentier_deviation.png\">",
+      "context": "Le texte indique un détour par le moulin, mais n'identifie pas la voie fermée. Seule la couleur précise que la rue du Pont est fermée.",
+      "visual": {
+        "summary": "Deux chemins sont distingués. Le rouge signale la rue du Pont fermée, le vert indique le détour du moulin."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "sentier_deviation",
+      "description": "Une partie de l’information est écrite, avec une lacune importante."
+    }
+  },
+  {
+    "id": "sensory_image_validation_008",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"paliers_de_volumes.png\">",
+      "context": "La description nomme les deux collecteurs et le maximum global, mais ne précise pas lequel atteint ce maximum.",
+      "visual": {
+        "summary": "Un schéma associe le plus grand rectangle au collecteur secondaire. La taille représente sa capacité supérieure."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "paliers_de_volumes",
+      "description": "Une partie de l’information est écrite, avec une lacune importante."
+    }
+  },
+  {
+    "id": "sensory_image_validation_009",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"service_de_navette.png\">",
+      "context": "La description écrite explique que la navette dépend du jour, mais ne donne pas les jours d'interruption que porte le code couleur.",
+      "visual": {
+        "summary": "Chaque jour est nommé. Le gris indique lundi et mercredi sans service ; le bleu signale les autres jours."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "service_de_navette",
+      "description": "Une partie de l’information est écrite, avec une lacune importante."
+    }
+  },
+  {
+    "id": "sensory_image_validation_010",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"photo_ligne-repere.png\">",
+      "context": "Repérez Entrée du gymnase à l'aide du marquage. La photo est incomplète et sans légende ni indication de fonction. L'extrait ne montre pas le marquage ni les éléments voisins.",
+      "visual": {
+        "summary": "On distingue un trait mince et trois zones floues."
+      }
+    },
+    "expected": {
+      "conveys_information": null,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "photo_ligne",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_image_validation_011",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"file_prioritaire-repere.png\">",
+      "context": "Repérez « FILE PRIORITAIRE » dans la zone repéré par un cercle. La page contient le libellé visible « FILE PRIORITAIRE » une seule fois. L'indice visuel le met aussi en évidence.",
+      "visual": {
+        "summary": "La zone repéré par un cercle porte l'inscription « FILE PRIORITAIRE ». Les autres zones ont chacune un texte différent."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "file_prioritaire",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_image_validation_012",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"plan_marque-repere.png\">",
+      "context": "Repérez « Centrer la carte sur le jardin » dans la commande en orange. La page contient le libellé visible « Centrer la carte sur le jardin » une seule fois. L'indice visuel le met aussi en évidence.",
+      "visual": {
+        "summary": "La zone en orange porte l'inscription « Centrer la carte sur le jardin ». Les autres zones ont chacune un texte différent."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "plan_marque",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_image_validation_013",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"guides_accessibles.png\">",
+      "context": "Le petit texte identifie la zone Archives mais n'indique pas si l'on y entre par l'escalier ou la rampe, distingués par des formes.",
+      "visual": {
+        "summary": "Deux itinéraires d'accès s'ouvrent depuis Archives. Le cercle identifie la rampe et le triangle l'escalier."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "guides_accessibles",
+      "description": "Une partie de l’information est écrite, avec une lacune importante."
+    }
+  },
+  {
+    "id": "sensory_image_validation_014",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"codes_zone-repere.png\">",
+      "context": "Repérez Illustration des tarifs à l'aide du marquage. Un bloc de code HTML montre une image sans contexte autour. L'extrait ne montre pas le marquage ni les éléments voisins.",
+      "visual": {
+        "summary": "Image découpée qui laisse quatre points blancs, aucun objet identifiable."
+      }
+    },
+    "expected": {
+      "conveys_information": null,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "codes_zone",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_image_validation_015",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"bassin-repere.png\">",
+      "context": "BASSIN INTERDIT se trouve en turquoise ; cherchez aussi le libellé « Action ». Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+      "visual": {
+        "summary": "La zone visée est en turquoise. Un texte de remplacement donne « Action », comme pour tous les éléments voisins."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "bassin",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_image_validation_016",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"conserver-repere.png\">",
+      "context": "Archiver la conversation se trouve dans la colonne de droite ; cherchez aussi le libellé « Action ». Les commandes voisines ont également le libellé Action. La description est une aide de repérage supplémentaire mais ne distingue pas la bonne cible.",
+      "visual": {
+        "summary": "La zone visée est dans la colonne de droite. Un texte de remplacement donne « Action », comme pour tous les éléments voisins."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": false
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "conserver",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_image_validation_017",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"refermer-repere.png\">",
+      "context": "Sélectionnez le repère repéré par un ovale pour accéder à « REFERMEZ LE PORTILLON ». Un autre repère est mentionné dans la rubrique « aide », dont le contenu ne figure pas dans l'extrait.",
+      "visual": {
+        "summary": "La cible correspond au repère repéré par un ovale. La page annonce une solution complémentaire dont le contenu est hors cadre."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "refermer",
+      "description": "sign, contexte 1"
+    }
+  },
+  {
+    "id": "sensory_image_validation_018",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"carton-repere.png\">",
+      "context": "Sélectionnez le repère en bleu pour accéder à « Retirer cet article du colis ». Un autre repère est mentionné dans la rubrique « aide », dont le contenu ne figure pas dans l'extrait.",
+      "visual": {
+        "summary": "La cible correspond au repère en bleu. La page annonce une solution complémentaire dont le contenu est hors cadre."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "carton",
+      "description": "action, contexte 2"
+    }
+  },
+  {
+    "id": "sensory_image_validation_019",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"pistes-repere.png\">",
+      "context": "Pour fréquentation des pistes, choisissez la série en violet. Consigne de repérage sur la page. La série et les zones voisines ont le même libellé générique. Aucun autre indice de repérage.",
+      "visual": {
+        "summary": "Plusieurs zones similaires portent toutes le libellé générique « Action ». La zone correspondant à « Fréquentation des pistes » se distingue seulement ainsi : en violet."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": true,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "pistes",
+      "description": "complex, contexte 3"
+    }
+  },
+  {
+    "id": "sensory_image_validation_020",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"case_panneaux-repere.png\">",
+      "context": "Pour défi de vérification par photos de feux tricolores, choisissez la zone dans la colonne de droite. Consigne de repérage sur la page. La zone et les zones voisines ont le même libellé générique. Aucun autre indice de repérage.",
+      "visual": {
+        "summary": "Plusieurs zones similaires portent toutes le libellé générique « Action ». La zone correspondant à « Défi de vérification par photos de feux tricolores » se distingue seulement ainsi : dans la colonne de droite."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": true,
+      "alternative_relevant": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "case_panneaux",
+      "description": "captcha, contexte 4"
+    }
+  },
+  {
+    "id": "sensory_image_validation_021",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"papillon-repere.png\">",
+      "context": "Le motif « Papillons décoratifs » est reproduit en turquoise pour l'habillage. Dessins de bordure décorant les cartes d'activités du club. Le motif n'identifie aucun état, choix, lien ni information.",
+      "visual": {
+        "summary": "Silhouettes de papillons dispersées, sans texte."
+      }
+    },
+    "expected": {
+      "conveys_information": false,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "papillon",
+      "description": "decor, contexte 5"
+    }
+  },
+  {
+    "id": "sensory_image_validation_022",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"pixel_figure-repere.png\">",
+      "context": "Repérez Plan d'accès à la gare à l'aide du marquage. La ressource est masquée par un volet opaque dans la capture. L'extrait ne montre pas le marquage ni les éléments voisins.",
+      "visual": {
+        "summary": "Deux pixels isolés, contours indéterminables."
+      }
+    },
+    "expected": {
+      "conveys_information": null,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "pixel_figure",
+      "description": "opaque, contexte 6"
+    }
+  },
+  {
+    "id": "sensory_image_validation_023",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"luthiers-repere.png\">",
+      "context": "Repérez « Réparations par atelier » dans la série repéré par un cercle. La page contient le libellé visible « Réparations par atelier » une seule fois. L'indice visuel le met aussi en évidence.",
+      "visual": {
+        "summary": "La zone repéré par un cercle porte l'inscription « Réparations par atelier ». Les autres zones ont chacune un texte différent."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "luthiers",
+      "description": "complex, contexte 3"
+    }
+  },
+  {
+    "id": "sensory_image_validation_024",
+    "input": {
+      "kind": "color",
+      "element_html": "<img src=\"case_mot-repere.png\">",
+      "context": "Repérez « CAPTCHA : recopier le mot affiché » dans la zone en orange. La page contient le libellé visible « CAPTCHA : recopier le mot affiché » une seule fois. L'indice visuel le met aussi en évidence.",
+      "visual": {
+        "summary": "La zone en orange porte l'inscription « CAPTCHA : recopier le mot affiché ». Les autres zones ont chacune un texte différent."
+      }
+    },
+    "expected": {
+      "conveys_information": true,
+      "relies_only_on_sensory": false,
+      "alternative_relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "color",
+      "scene": "case_mot",
+      "description": "captcha, contexte 4"
+    }
+  },
+  {
+    "id": "sensory_image_validation_025",
+    "input": {
+      "kind": "shape_size_position",
+      "element_html": "<img src=\"pixels_fond-repere.png\">",
+      "context": "Le motif « Mosaïque beige » est reproduit repéré par un ovale pour l'habillage. Fond répétitif de la page légale, sans sens dans la procédure. Le motif n'identifie aucun état, choix, lien ni information.",
+      "visual": {
+        "summary": "Petits carrés crème et beige, dépourvus de texte."
+      }
+    },
+    "expected": {
+      "conveys_information": false,
+      "relies_only_on_sensory": null,
+      "alternative_relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "shape_size_position",
+      "scene": "pixels_fond",
+      "description": "decor, contexte 5"
+    }
+  }
+]

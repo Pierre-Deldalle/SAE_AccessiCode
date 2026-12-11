@@ -7,7 +7,8 @@
       "content": "Choisissez le type de consultation, puis sélectionnez une date et un horaire disponibles pour réserver votre rendez-vous au cabinet Dupont."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_service_action",
@@ -22,7 +23,8 @@
       "content": "Ce guide explique comment télécharger Docker Desktop, lancer l'installation puis vérifier que Docker fonctionne correctement sous Windows."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_rephrased",
@@ -37,7 +39,8 @@
       "content": "Retrouvez vos dernières factures, leur montant, leur date d'émission et les liens permettant de les télécharger."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_account_section",
@@ -52,7 +55,8 @@
       "content": "Cette page présente les principales obligations relatives à l'accessibilité numérique applicables aux services publics."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_article",
@@ -67,7 +71,8 @@
       "content": "Votre compte ne dispose pas des autorisations nécessaires pour consulter cette ressource."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_error_page",
@@ -82,7 +87,8 @@
       "content": "Votre commande n°78351 a quitté l'entrepôt et est actuellement prise en charge par le transporteur."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_specific_resource",
@@ -97,7 +103,8 @@
       "content": "32 résultats ont été trouvés pour la recherche « ordinateur portable »."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_search",
@@ -112,7 +119,8 @@
       "content": "Consultez les informations du profil de Marie Dupont, notamment sa biographie, ses publications et ses coordonnées professionnelles."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_specific_resource",
@@ -127,7 +135,8 @@
       "content": "Consultez vos notes et moyennes obtenues au premier semestre de votre formation en BUT Informatique."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_period",
@@ -142,14 +151,14 @@
       "content": "Choisissez les notifications que vous souhaitez recevoir par e-mail ou directement dans l'application."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_settings",
       "description": "Le titre identifie précisément la catégorie de paramètres modifiée."
     }
   },
-
   {
     "id": "title_validation_011",
     "input": {
@@ -158,7 +167,18 @@
       "content": "Cette page permet de demander la suppression définitive de votre compte et de toutes les données qui lui sont associées."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "suppression",
+            "supprimer"
+          ],
+          [
+            "compte"
+          ]
+        ]
+      }
     },
     "metadata": {
       "category": "irrelevant_wrong_page",
@@ -173,7 +193,27 @@
       "content": "Saisissez votre nouvelle adresse e-mail afin de remplacer celle actuellement associée à votre compte."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "modifier",
+            "modification",
+            "changer",
+            "changement"
+          ],
+          [
+            "adresse e mail",
+            "adresse email",
+            "adresse électronique",
+            "adresse courriel",
+            "courriel"
+          ]
+        ],
+        "forbidden": [
+          "postale"
+        ]
+      }
     },
     "metadata": {
       "category": "irrelevant_same_section",
@@ -188,7 +228,22 @@
       "content": "Consultez le statut et la date de livraison prévue de la commande n°12085."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "suivi",
+            "suivre",
+            "statut"
+          ],
+          [
+            "12085"
+          ]
+        ],
+        "forbidden": [
+          "12084"
+        ]
+      }
     },
     "metadata": {
       "category": "irrelevant_wrong_identifier",
@@ -300,7 +355,6 @@
       "description": "Le titre possède la bonne structure mais identifie un autre produit."
     }
   },
-
   {
     "id": "title_validation_021",
     "input": {
@@ -309,7 +363,8 @@
       "content": "Chargement en cours..."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_loading_state",
@@ -324,7 +379,8 @@
       "content": "Statut :"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_truncated_content",
@@ -339,7 +395,8 @@
       "content": "Accueil | Profil | Déconnexion | Paramètres | Cookies | Mentions légales"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_boilerplate_only",
@@ -354,7 +411,8 @@
       "content": "Dashboard. Tableau. Data."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_short_multilingual",
@@ -369,7 +427,8 @@
       "content": "{{ component.data }} %%REPORT_WIDGET%% section_undefined 001"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_corrupted_content",

@@ -1,0 +1,519 @@
+[
+  {
+    "id": "image_alternative_validation_001",
+    "input": {
+      "element_html": "<img src=\"niveau.png\">",
+      "context": "Tableau de consignes décrivant uniquement en image les niveaux de crue.",
+      "visual": {
+        "summary": "Le diagramme donne les seuils de 2 m (veille), 3 m (alerte) et 4 m (évacuation)."
+      },
+      "mode": "alternative",
+      "alternative": "Niveaux de crue"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "seuil_inondation"
+    }
+  },
+  {
+    "id": "image_alternative_validation_002",
+    "input": {
+      "element_html": "<img src=\"heure.png\">",
+      "context": "Illustration de l'heure du rendez-vous, indiquée uniquement ici.",
+      "visual": {
+        "summary": "Horloge sans chiffres. La petite aiguille indique trois heures et la grande aiguille indique la demi-heure."
+      },
+      "mode": "alternative",
+      "alternative": "Rendez-vous à 15 h 30"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "horloge"
+    }
+  },
+  {
+    "id": "image_alternative_validation_003",
+    "input": {
+      "element_html": "<img src=\"puzzle.png\">",
+      "context": "Le défi demande de choisir toutes les photographies contenant un vélo avant d'envoyer le formulaire.",
+      "visual": {
+        "summary": "Grille de neuf scènes de rue ; aucune inscription lisible."
+      },
+      "mode": "captcha",
+      "alternative": "Sélectionner les images de vélo pour valider la vérification humaine"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "captcha_images"
+    }
+  },
+  {
+    "id": "image_alternative_validation_004",
+    "input": {
+      "element_html": "<img src=\"coupe.png\">",
+      "context": "La photographie permet de comparer la face d'une coupe de bois à la description écrite, qui ne donne aucun détail.",
+      "visual": {
+        "summary": "Coupe de bois ronde avec deux fissures en étoile entourant un nœud sombre."
+      },
+      "mode": "alternative",
+      "alternative": "Coupe ronde avec deux fissures en étoile autour d’un nœud sombre"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "photo_produit"
+    }
+  },
+  {
+    "id": "image_alternative_validation_005",
+    "input": {
+      "element_html": "<img src=\"avertissement.png\">",
+      "context": "L'indication est uniquement fournie dans l'image, en caractères simples.",
+      "visual": {
+        "summary": "Texte « NE PAS PLIER » noir sur un fond rectangulaire blanc."
+      },
+      "mode": "alternative",
+      "alternative": "Ne pas plier"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "etiquette_lisible"
+    }
+  },
+  {
+    "id": "image_alternative_validation_006",
+    "input": {
+      "element_html": "<img src=\"extrait.png\">",
+      "context": "Extrait sans légende dont le sujet et l'usage ne sont pas établis.",
+      "mode": "alternative",
+      "alternative": "Plan de la salle d'attente"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "rectangle_recadre"
+    }
+  },
+  {
+    "id": "image_alternative_validation_007",
+    "input": {
+      "element_html": "<img src=\"vestiaires.png\">",
+      "context": "Plan d'une salle de sport. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « VESTIAIRES À GAUCHE ». Aucun pictogramme."
+      },
+      "alternative": "VESTIAIRES À GAUCHE",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "vestiaires"
+    }
+  },
+  {
+    "id": "image_alternative_validation_008",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "L'extrait du DOM contient le début d'une alternative qui se poursuit hors de la capture.",
+      "visual": {
+        "summary": "Une étiquette avec une date de fermeture et un numéro de permanence."
+      },
+      "alternative": "Permanence du guichet jusqu'au…",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "alternative coupée"
+    }
+  },
+  {
+    "id": "image_alternative_validation_009",
+    "input": {
+      "element_html": "<img src=\"bassin.png\">",
+      "context": "Panneau d'interdiction sur un plan de piscine. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « BASSIN INTERDIT ». Aucun pictogramme."
+      },
+      "alternative": "BASSIN INTERDIT. Panneau d'interdiction sur un plan de piscine. Le texte voisin ne reprend pas l'inscription. On reprend la totalité de la rubrique « Panneau d'interdiction sur un plan de piscine », y compris ses références, ses conventions typographiques, le style du fond et les détails de mise en page entourant l'élément à évaluer.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false,
+      "suggestion": {
+        "facts": [
+          [
+            "bassin interdit",
+            "accès au bassin interdit",
+            "interdiction d accéder au bassin"
+          ]
+        ]
+      }
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "bassin"
+    }
+  },
+  {
+    "id": "image_alternative_validation_010",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "L'export n'a conservé que les premiers caractères de la valeur alt. La longueur de l'original est inconnue.",
+      "visual": {
+        "summary": "Une frise représentant quatre étapes du déménagement."
+      },
+      "alternative": "Calendrier des trav…",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "copie partielle du nom"
+    }
+  },
+  {
+    "id": "image_alternative_validation_011",
+    "input": {
+      "element_html": "<button><img src=\"ordonner.png\"></button>",
+      "context": "Modifie l'ordre des résultats de recherche. L'image constitue à elle seule le contenu visible du contrôle.",
+      "alternative": "Trier les résultats par date",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "ordonner"
+    }
+  },
+  {
+    "id": "image_alternative_validation_012",
+    "input": {
+      "element_html": "<a href=\"/action/plan_marque\"><img src=\"plan_marque.png\"></a>",
+      "context": "Déplace la carte vers le jardin botanique. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une épingle de carte, sans inscription."
+      },
+      "alternative": "Imprimer la carte",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true,
+      "suggestion": {
+        "facts": [
+          [
+            "jardin botanique"
+          ]
+        ],
+        "forbidden": [
+          "imprimer"
+        ]
+      }
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "plan_marque"
+    }
+  },
+  {
+    "id": "image_alternative_validation_013",
+    "input": {
+      "element_html": "<button><img src=\"conserver.png\"></button>",
+      "context": "Déplace le fil dans les archives. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une flèche entrant dans un plateau, sans inscription."
+      },
+      "alternative": "Archiver la conversation. Déplace le fil dans les archives. L'image constitue à elle seule le contenu visible du contrôle. La description reprend l'ensemble du dossier « Déplace le fil dans les archives », puis décrit l'en-tête, les couleurs des marges et les différents niveaux de lecture en détail, sans raccourcir la présentation.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "conserver"
+    }
+  },
+  {
+    "id": "image_alternative_validation_014",
+    "input": {
+      "element_html": "<a href=\"/action/carton\"><img src=\"carton.png\"></a>",
+      "context": "Retire seulement l'article sélectionné. L'image constitue à elle seule le contenu visible du contrôle.",
+      "alternative": "Supprimer toute la commande.  On reprend la totalité de la rubrique « Retire seulement l'article sélectionné », y compris ses références, ses conventions typographiques, le style du fond et les détails de mise en page entourant l'élément à évaluer.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "carton"
+    }
+  },
+  {
+    "id": "image_alternative_validation_015",
+    "input": {
+      "element_html": "<img src=\"pistes.png\">",
+      "context": "Le graphique et sa description détaillée sont associés. Le paragraphe suivant donne toutes les données du graphique. Le graphique intitulé « Fréquentation des pistes » contient trois entrées : junior : 48 passages ; bleue : 83 passages ; rouge : 24 passages.",
+      "visual": {
+        "summary": "Le graphique intitulé « Fréquentation des pistes » contient trois entrées : junior : 48 passages ; bleue : 83 passages ; rouge : 24 passages."
+      },
+      "alternative": "Fréquentation des pistes — voir le détail sous le graphique",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "pistes"
+    }
+  },
+  {
+    "id": "image_alternative_validation_016",
+    "input": {
+      "element_html": "<img src=\"luthiers.png\">",
+      "context": "Réparations par atelier. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Réparations par atelier » contient trois entrées : lutherie : 32 ; électronique : 16 ; percussion : 7."
+      },
+      "alternative": "La percussion réalise 32 réparations.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "luthiers"
+    }
+  },
+  {
+    "id": "image_alternative_validation_017",
+    "input": {
+      "element_html": "<img src=\"transit.png\">",
+      "context": "Aires de transit au port. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Aires de transit au port » contient trois entrées : nord : 13 conteneurs ; sud : 42 conteneurs ; jetée : 27 conteneurs."
+      },
+      "alternative": "Le graphique intitulé « Aires de transit au port » contient trois entrées : nord : 13 conteneurs ; sud : 42 conteneurs ; jetée : 27 conteneurs. La description reprend l'ensemble du dossier « Aires de transit au port », puis décrit l'en-tête, les couleurs des marges et les différents niveaux de lecture en détail, sans raccourcir la présentation.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "transit"
+    }
+  },
+  {
+    "id": "image_alternative_validation_018",
+    "input": {
+      "element_html": "<img src=\"association.png\">",
+      "context": "Adhésions par formule. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Adhésions par formule » contient trois entrées : découverte : 23 ; régulière : 51 ; soutien : 14."
+      },
+      "alternative": "La formule soutien est la plus choisie. La description reprend l'ensemble du dossier « Adhésions par formule », puis décrit l'en-tête, les couleurs des marges et les différents niveaux de lecture en détail, sans raccourcir la présentation.",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "association"
+    }
+  },
+  {
+    "id": "image_alternative_validation_019",
+    "input": {
+      "element_html": "<img src=\"case_panneaux.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Sélectionner des feux tricolores avant d'envoyer un avis.",
+      "visual": {
+        "summary": "Photographies de rues sans lettres lisibles."
+      },
+      "alternative": "Défi de vérification par photos de feux tricolores",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_panneaux"
+    }
+  },
+  {
+    "id": "image_alternative_validation_020",
+    "input": {
+      "element_html": "<img src=\"case_mot.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Recopier le mot dans la vérification d'un paiement.",
+      "visual": {
+        "summary": "Mot court stylisé de travers, sur une trame grise."
+      },
+      "alternative": "Illustration de la page",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_mot"
+    }
+  },
+  {
+    "id": "image_alternative_validation_021",
+    "input": {
+      "element_html": "<img src=\"case_ordre.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Recomposer la suite de chiffres du défi anti-robot.",
+      "visual": {
+        "summary": "Quatre chiffres déformés affichés en désordre, sans autre texte."
+      },
+      "alternative": "Défi anti-robot : remettre les chiffres dans l'ordre. Étape de vérification humaine du formulaire. Recomposer la suite de chiffres du défi anti-robot. On reprend la totalité de la rubrique « Étape de vérification humaine du formulaire », y compris ses références, ses conventions typographiques, le style du fond et les détails de mise en page entourant l'élément à évaluer.",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": false
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_ordre"
+    }
+  },
+  {
+    "id": "image_alternative_validation_022",
+    "input": {
+      "element_html": "<img src=\"case_figures.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Identifier toutes les formes rondes dans le contrôle de connexion.",
+      "visual": {
+        "summary": "Planche de six figures, sans mot."
+      },
+      "alternative": "Illustration de la page.  On reprend la totalité de la rubrique « Étape de vérification humaine du formulaire », y compris ses références, ses conventions typographiques, le style du fond et les détails de mise en page entourant l'élément à évaluer.",
+      "mode": "captcha"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": false
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_figures"
+    }
+  },
+  {
+    "id": "image_alternative_validation_023",
+    "input": {
+      "element_html": "<img src=\"photo_ligne.png\">",
+      "context": "La photo est incomplète et sans légende ni indication de fonction.",
+      "visual": {
+        "summary": "On distingue un trait mince et trois zones floues."
+      },
+      "alternative": "Entrée du gymnase",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": null,
+      "concise": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "photo_ligne"
+    }
+  },
+  {
+    "id": "image_alternative_validation_024",
+    "input": {
+      "element_html": "<img src=\"consigne_froid.png\">",
+      "context": "Consigne sur une fiche de produit. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « GARDER AU FRAIS ». Aucun pictogramme."
+      },
+      "alternative": "GARDER AU FRAIS",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": true,
+      "concise": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "consigne_froid"
+    }
+  },
+  {
+    "id": "image_alternative_validation_025",
+    "input": {
+      "element_html": "<img src=\"rappel_cle.png\">",
+      "context": "Rappel à la fin de la réservation d'une salle. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « RENDEZ LA CLÉ ». Aucun pictogramme."
+      },
+      "alternative": "Emportez la clé",
+      "mode": "alternative"
+    },
+    "expected": {
+      "relevant": false,
+      "concise": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "rappel_cle"
+    }
+  }
+]

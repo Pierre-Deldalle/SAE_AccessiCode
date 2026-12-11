@@ -46,6 +46,9 @@ class EvalReport:
     integrity_problems: int
 
     integrity_issue_counts: dict[str, int] = field(default_factory=dict)
+    decision_issue_counts: dict[str, int] = field(default_factory=dict)
+    uses_ternary_decision: bool = True
+    suggestion_counts: dict[str, int] = field(default_factory=dict)
 
     @classmethod
     def from_results(
@@ -67,12 +70,15 @@ class EvalReport:
 
         average_decision_score = sum(result.decision_score for result in results) / total if total else 0.0
 
-        true_results = [result for result in results if result.expected_decision is True]
+        ternary_results = [result for result in results if result.uses_ternary_decision]
+        true_results = [result for result in ternary_results if result.expected_decision is True]
 
-        false_results = [result for result in results if result.expected_decision is False]
+        false_results = [result for result in ternary_results if result.expected_decision is False]
 
         null_results = [
-            result for result in results if result.expected_decision is None and result.status != EvalStatus.ERROR
+            result
+            for result in ternary_results
+            if result.expected_decision is None and result.status != EvalStatus.ERROR
         ]
 
         true_correct = cls._count_correct(true_results)
@@ -81,23 +87,20 @@ class EvalReport:
 
         null_correct = cls._count_correct(null_results)
 
-        critical_errors = cls._count_issue(
-            results,
-            "critical_confidence_error",
-        )
+        critical_errors = sum(result.is_critical for result in results)
 
         forced_verdicts = cls._count_issue(
-            results,
+            ternary_results,
             "forced_verdict",
         )
 
         unnecessary_abstentions = cls._count_issue(
-            results,
+            ternary_results,
             "unnecessary_abstention",
         )
 
         unnecessary_low_confidence = cls._count_issue(
-            results,
+            ternary_results,
             "unnecessary_low_confidence",
         )
 
@@ -142,6 +145,9 @@ class EvalReport:
             average_integrity_score=average_integrity_score,
             integrity_problems=integrity_problems,
             integrity_issue_counts=dict(integrity_issue_counts),
+            decision_issue_counts=dict(Counter(issue for result in results for issue in set(result.decision_issues))),
+            uses_ternary_decision=bool(ternary_results),
+            suggestion_counts=dict(Counter(grade for result in results for grade in result.suggestion_grades.values())),
         )
 
     @staticmethod

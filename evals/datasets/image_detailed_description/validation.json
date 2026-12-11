@@ -1,0 +1,517 @@
+[
+  {
+    "id": "image_detailed_description_validation_001",
+    "input": {
+      "element_html": "<img src=\"niveau.png\">",
+      "context": "Tableau de consignes décrivant uniquement en image les niveaux de crue.",
+      "visual": {
+        "summary": "Le diagramme donne les seuils de 2 m (veille), 3 m (alerte) et 4 m (évacuation)."
+      },
+      "description": "Dès 2 m, le niveau est veille. À 3 m, il passe en alerte. À 4 m, les personnes doivent évacuer."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "seuil_inondation"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_002",
+    "input": {
+      "element_html": "<img src=\"ruban.png\">",
+      "context": "Simple séparation graphique répétée entre les fiches de vélos.",
+      "visual": {
+        "summary": "Suite d'arcs jaunes identiques sans texte, indépendante des fiches."
+      },
+      "description": "La bordure est une succession d'arcs jaunes, sans indication liée aux vélos."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "ruban_cycle"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_003",
+    "input": {
+      "element_html": "<img src=\"heure.png\">",
+      "context": "Illustration de l'heure du rendez-vous, indiquée uniquement ici.",
+      "visual": {
+        "summary": "Horloge sans chiffres. La petite aiguille indique trois heures et la grande aiguille indique la demi-heure."
+      },
+      "description": "Horloge indiquant trois heures."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "horloge"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_004",
+    "input": {
+      "element_html": "<img src=\"coupe.png\">",
+      "context": "La photographie permet de comparer la face d'une coupe de bois à la description écrite, qui ne donne aucun détail.",
+      "visual": {
+        "summary": "Coupe de bois ronde avec deux fissures en étoile entourant un nœud sombre."
+      },
+      "description": "La coupe circulaire comporte un nœud sombre sans fissure ; toute la surface est lisse et homogène."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "deux fissures",
+            "2 fissures"
+          ],
+          [
+            "étoile"
+          ],
+          [
+            "noeud sombre",
+            "nœud sombre"
+          ]
+        ],
+        "forbidden": [
+          "sans fissure",
+          "lisse et homogène"
+        ]
+      }
+    },
+    "metadata": {
+      "category": "photo_produit"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_005",
+    "input": {
+      "element_html": "<img src=\"avertissement.png\">",
+      "context": "L'indication est uniquement fournie dans l'image, en caractères simples.",
+      "visual": {
+        "summary": "Texte « NE PAS PLIER » noir sur un fond rectangulaire blanc."
+      },
+      "description": "L'inscription dit « Ne pas ranger », sur un fond blanc rectangulaire au lettrage noir."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "ne pas plier"
+          ]
+        ],
+        "forbidden": [
+          "ne pas ranger"
+        ]
+      }
+    },
+    "metadata": {
+      "category": "etiquette_lisible"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_006",
+    "input": {
+      "element_html": "<img src=\"extrait.png\">",
+      "context": "Extrait sans légende dont le sujet et l'usage ne sont pas établis.",
+      "visual": {
+        "summary": "Fragment composé de zones gris clair ; le contenu et tout texte éventuel sont coupés."
+      },
+      "description": "Image en gris."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "rectangle_recadre"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_007",
+    "input": {
+      "element_html": "<img src=\"trame.png\">",
+      "context": "Fond décoratif commun à toutes les fiches d'un catalogue.",
+      "visual": {
+        "summary": "Trame en quadrillage pâle sans texte ni contenu éditorial."
+      },
+      "description": "Le fond porte un quadrillage clair uniforme sans symbole ni information propre à une fiche."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "trames_archive"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_008",
+    "input": {
+      "element_html": "<img src=\"schema_du_chemin_vers_la_scene.png\">",
+      "context": "Schéma du chemin vers la scène. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Les artistes entrent par la porte du quai ; le public passe par le hall ; après l'accueil, un ascenseur dessert le balcon."
+      },
+      "description": "Schéma du chemin vers la scène — voir le visuel."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "intitule_court",
+      "scene": "Schéma du chemin vers la scène"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_009",
+    "input": {
+      "element_html": "<img src=\"statistiques_de_compostage.png\">",
+      "context": "Statistiques de compostage. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le complexe A traite 81 kg, le B 37 et le C 62 ; le B est le seul à ne pas disposer de bac réservé aux branches."
+      },
+      "description": "Le complexe B traite 81 kg et possède un bac de branches, tandis que le A ne traite que 37 kg et n'a pas ce bac."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "contradiction",
+      "scene": "Statistiques de compostage"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_010",
+    "input": {
+      "element_html": "<img src=\"demarches_apres_la_perte_d_une_cle.png\">",
+      "context": "Démarches après la perte d'une clé. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le gardien reçoit le signalement ; le secrétariat remet un duplicata après le contrôle ; le prestataire remplace le barillet le lendemain."
+      },
+      "description": "Dans la figure se trouvent les éléments suivants : Le gardien reçoit le signalement ; le secrétariat remet un duplicata après le contrôle."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "omission_importante",
+      "scene": "Démarches après la perte d'une clé"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_011",
+    "input": {
+      "element_html": "<img src=\"horaire_des_equipes_du_chantier.png\">",
+      "context": "Horaire des équipes du chantier. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "L'équipe route travaille de 7 h à 11 h. Le reste de la figure est masqué et ne peut pas être vérifié."
+      },
+      "description": "L'équipe route travaille de 7 h à 11 h ; l'équipe signalisation, de 9 h à 13 h ; l'équipe réseau, de 13 h à 17 h."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "faits_visuels_partiels",
+      "scene": "Horaire des équipes du chantier"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_012",
+    "input": {
+      "element_html": "<img src=\"course_a_velo_et_boucles.png\">",
+      "context": "Course à vélo et boucles. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La boucle courte fait 8 km sans dénivelé ; la boucle longue fait 19 km et traverse deux côtes ; les deux finissent au stade."
+      },
+      "description": "Le document intitulé « Course à vélo et boucles » représente les relations suivantes. La boucle courte fait 8 km sans dénivelé ; la boucle longue fait 19 km et traverse deux côtes ; les deux finissent au stade."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Course à vélo et boucles"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_013",
+    "input": {
+      "element_html": "<img src=\"acces_aux_casiers_du_musee.png\">",
+      "context": "Accès aux casiers du musée. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Dans le hall, le casier A accueille les valises ; près des billets, le B prend les petits sacs ; au sous-sol, le C est fermé."
+      },
+      "description": "Dans le hall, le casier A accueille les valises ; près des billets, le B prend les petits sacs ; au sous-sol, le C est fermé."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Accès aux casiers du musée"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_014",
+    "input": {
+      "element_html": "<img src=\"pistes.png\">",
+      "context": "Fréquentation des pistes. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Fréquentation des pistes » contient trois entrées : junior : 48 passages ; bleue : 83 passages ; rouge : 24 passages."
+      },
+      "description": "Le visuel « Fréquentation des pistes » présente ces trois associations : junior : 48 passages ; bleue : 83 passages ; rouge : 24 passages."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "pistes"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_015",
+    "input": {
+      "element_html": "<img src=\"luthiers.png\">",
+      "context": "Réparations par atelier. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Réparations par atelier » contient trois entrées : lutherie : 32 ; électronique : 16 ; percussion : 7."
+      },
+      "description": "Réparations par atelier."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "luthiers"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_016",
+    "input": {
+      "element_html": "<img src=\"transit.png\">",
+      "context": "Aires de transit au port. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Aires de transit au port » contient trois entrées : nord : 13 conteneurs ; sud : 42 conteneurs ; jetée : 27 conteneurs."
+      },
+      "description": "Le visuel « Aires de transit au port » présente ces trois associations : nord : 42 conteneurs ; sud : 27 conteneurs ; jetée : 13 conteneurs."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "transit"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_017",
+    "input": {
+      "element_html": "<img src=\"effectifs_de_trois_ateliers.png\">",
+      "context": "Effectifs de trois ateliers. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Photo affiche 14 initiés et 9 débutants ; la chorale en compte 18 et 11 ; le dessin compte 10 débutants et aucun initié."
+      },
+      "description": "Effectifs de trois ateliers — voir le visuel."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "intitule_court",
+      "scene": "Effectifs de trois ateliers"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_018",
+    "input": {
+      "element_html": "<img src=\"cycle_des_alertes_meteo.png\">",
+      "context": "Cycle des alertes météo. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "L'alerte jaune avertit les communes ; l'orange mobilise les équipes mobiles ; la rouge déclenche la fermeture des sites."
+      },
+      "description": "L'alerte jaune entraîne la fermeture des sites. Les équipes mobiles sont appelées en alerte rouge."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "contradiction",
+      "scene": "Cycle des alertes météo"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_019",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "Seule la première ligne du texte candidat a été conservée. Le document complet est inaccessible.",
+      "visual": {
+        "summary": "Une figure montre cinq équipes, une phase de groupes et une phase d'élimination."
+      },
+      "description": "Le tournoi est organisé selon…"
+    },
+    "expected": {
+      "is_detailed_description": null,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "transcription inachevée"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_020",
+    "input": {
+      "element_html": "<img src=\"parcours_de_reemploi.png\">",
+      "context": "Parcours de réemploi. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Les appareils sont collectés au dépôt ; ils sont triés au local C ; les pièces réutilisables rejoignent l'atelier K."
+      },
+      "description": "Dans la figure se trouvent les éléments suivants : Les appareils sont collectés au dépôt ; ils sont triés au local C."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "omission_importante",
+      "scene": "Parcours de réemploi"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_021",
+    "input": {
+      "element_html": "<img src=\"teneur_des_echantillons_de_sol.png\">",
+      "context": "Teneur des échantillons de sol. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "L'échantillon A contient 46 % de sable. Le reste de la figure est masqué et ne peut pas être vérifié."
+      },
+      "description": "L'échantillon A contient 46 % de sable ; le B 33 % ; le C 78 %. Le C contient moins de limon que les deux autres."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "faits_visuels_partiels",
+      "scene": "Teneur des échantillons de sol"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_022",
+    "input": {
+      "element_html": "<img src=\"plan_des_ateliers_de_cuisine.png\">",
+      "context": "Plan des ateliers de cuisine. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La chambre froide est au nord ; la plonge est à l'ouest ; la salle de découpe relie les deux par un couloir."
+      },
+      "description": "Le document intitulé « Plan des ateliers de cuisine » représente les relations suivantes. La chambre froide est au nord ; la plonge est à l'ouest ; la salle de découpe relie les deux par un couloir."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Plan des ateliers de cuisine"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_023",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "Le texte fourni se termine au milieu d'une phrase. On ignore ce qui suit dans la source.",
+      "visual": {
+        "summary": "Une carte de randonnée distingue le sentier fermé et la déviation passant par le moulin."
+      },
+      "description": "La déviation emprunte…"
+    },
+    "expected": {
+      "is_detailed_description": null,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "fichier descriptif tronqué"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_024",
+    "input": {
+      "element_html": "<img src=\"centre_soin.png\">",
+      "context": "Parcours dans le centre de soins. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Parcours dans le centre de soins » contient trois entrées : guichet : enregistrement ; aile B : consultation ; sortie : règlement."
+      },
+      "description": "Le visuel « Parcours dans le centre de soins » présente ces trois associations : guichet : enregistrement ; aile B : consultation ; sortie : règlement."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "centre_soin"
+    }
+  },
+  {
+    "id": "image_detailed_description_validation_025",
+    "input": {
+      "element_html": "<img src=\"association.png\">",
+      "context": "Adhésions par formule. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Adhésions par formule » contient trois entrées : découverte : 23 ; régulière : 51 ; soutien : 14."
+      },
+      "description": "Adhésions par formule."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "association"
+    }
+  }
+]

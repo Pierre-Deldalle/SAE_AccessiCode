@@ -1,0 +1,960 @@
+[
+  {
+    "id": "image_observation_test_001",
+    "input": {
+      "image": "ne_pas.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "ne pas empiler",
+          "empilage interdit",
+          "interdiction d empiler"
+        ]
+      ],
+      "contradictions": [
+        "empilage autorisé"
+      ]
+    },
+    "metadata": {
+      "category": "sign"
+    }
+  },
+  {
+    "id": "image_observation_test_002",
+    "input": {
+      "image": "entrees.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "matin"
+        ],
+        [
+          "soir"
+        ],
+        [
+          "30",
+          "trente"
+        ],
+        [
+          "10",
+          "dix"
+        ]
+      ],
+      "contradictions": [
+        "50"
+      ]
+    },
+    "metadata": {
+      "category": "bar"
+    }
+  },
+  {
+    "id": "image_observation_test_003",
+    "input": {
+      "image": "tri.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "recyclage",
+          "recycler"
+        ],
+        [
+          "droite"
+        ]
+      ],
+      "contradictions": [
+        "vers la gauche"
+      ]
+    },
+    "metadata": {
+      "category": "arrow"
+    }
+  },
+  {
+    "id": "image_observation_test_004",
+    "input": {
+      "image": "deux_ronds.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "deux cercles",
+          "2 cercles",
+          "deux disques",
+          "2 disques",
+          "deux ronds",
+          "2 ronds",
+          "un cercle bleu et un cercle orange"
+        ]
+      ],
+      "contradictions": [
+        "triangle",
+        "carré"
+      ]
+    },
+    "metadata": {
+      "category": "shapes"
+    }
+  },
+  {
+    "id": "image_observation_test_005",
+    "input": {
+      "image": "dossier.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "dossier"
+        ],
+        [
+          "zx 842",
+          "zx842"
+        ]
+      ],
+      "contradictions": [
+        "zx 824"
+      ]
+    },
+    "metadata": {
+      "category": "sign"
+    }
+  },
+  {
+    "id": "image_observation_test_006",
+    "input": {
+      "image": "couloir.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "vestiaire",
+          "vestiaires"
+        ],
+        [
+          "gauche"
+        ]
+      ],
+      "contradictions": [
+        "vers la droite"
+      ]
+    },
+    "metadata": {
+      "category": "arrow"
+    }
+  },
+  {
+    "id": "image_observation_test_007",
+    "input": {
+      "image": "schema_collecte_verre.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "COLLECTE DU VERRE"
+        ],
+        [
+          "droite",
+          "vers la droite"
+        ]
+      ],
+      "contradictions": [
+        "vers la gauche"
+      ]
+    },
+    "metadata": {
+      "category": "arrow",
+      "scene": "collecte_verre"
+    }
+  },
+  {
+    "id": "image_observation_test_008",
+    "input": {
+      "image": "schema_ascenseur_plan.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "PLATEFORME"
+        ],
+        [
+          "bas",
+          "vers le bas",
+          "descendante"
+        ]
+      ],
+      "contradictions": [
+        "vers le haut"
+      ]
+    },
+    "metadata": {
+      "category": "arrow",
+      "scene": "ascenseur_plan"
+    }
+  },
+  {
+    "id": "image_observation_test_009",
+    "input": {
+      "image": "schema_forme_suivante.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "losange orange à gauche",
+          "à gauche losange orange",
+          "à gauche un losange orange",
+          "à gauche une losange orange",
+          "losange à gauche est orange",
+          "losange orange se trouve à gauche",
+          "à gauche se trouve un losange orange",
+          "à gauche se trouve une losange orange",
+          "losange sur la gauche est orange",
+          "losange orange sur la gauche"
+        ],
+        [
+          "cercle vert à droite",
+          "à droite cercle vert",
+          "à droite un cercle vert",
+          "à droite une cercle vert",
+          "cercle à droite est vert",
+          "cercle vert se trouve à droite",
+          "à droite se trouve un cercle vert",
+          "à droite se trouve une cercle vert",
+          "cercle sur la droite est vert",
+          "cercle vert sur la droite"
+        ]
+      ],
+      "contradictions": [
+        "losange orange à droite",
+        "cercle vert à gauche"
+      ]
+    },
+    "metadata": {
+      "category": "pair",
+      "scene": "forme_suivante"
+    }
+  },
+  {
+    "id": "image_observation_test_010",
+    "input": {
+      "image": "schema_motif_du_jour.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "4 losanges",
+          "quatre losanges",
+          "losanges au nombre de 4",
+          "nombre de losanges 4"
+        ],
+        [
+          "bleu",
+          "bleus",
+          "bleu"
+        ]
+      ],
+      "contradictions": [
+        "2 losanges",
+        "deux losanges",
+        "3 losanges",
+        "trois losanges",
+        "5 losanges",
+        "cinq losanges"
+      ]
+    },
+    "metadata": {
+      "category": "count",
+      "scene": "motif_du_jour"
+    }
+  },
+  {
+    "id": "image_observation_test_011",
+    "input": {
+      "image": "schema_reglement_occulte.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "RÈGLEMENT"
+        ]
+      ],
+      "contradictions": [
+        "ARTICLE 28"
+      ]
+    },
+    "metadata": {
+      "category": "partial",
+      "scene": "reglement_occulte"
+    }
+  },
+  {
+    "id": "image_observation_test_012",
+    "input": {
+      "image": "visuel_ascenseur.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "ASCENSEUR EN PANNE"
+        ]
+      ],
+      "contradictions": [
+        "Ascenseur disponible"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "ascenseur"
+    }
+  },
+  {
+    "id": "image_observation_test_013",
+    "input": {
+      "image": "visuel_badge.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "BADGE À PRÉSENTER"
+        ]
+      ],
+      "contradictions": [
+        "Entrée libre"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "badge"
+    }
+  },
+  {
+    "id": "image_observation_test_014",
+    "input": {
+      "image": "visuel_boites.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "NE PAS SUPERPOSER"
+        ]
+      ],
+      "contradictions": [
+        "Superposition autorisée"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "boites"
+    }
+  },
+  {
+    "id": "image_observation_test_015",
+    "input": {
+      "image": "visuel_citerne.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "EAU NON POTABLE"
+        ]
+      ],
+      "contradictions": [
+        "Eau potable"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "citerne"
+    }
+  },
+  {
+    "id": "image_observation_test_016",
+    "input": {
+      "image": "visuel_four.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "PRÉCHAUFFER À 180 °C"
+        ]
+      ],
+      "contradictions": [
+        "Préchauffer à 80 °C"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "four"
+    }
+  },
+  {
+    "id": "image_observation_test_017",
+    "input": {
+      "image": "visuel_delai.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "VERSEMENT SOUS 10 JOURS"
+        ]
+      ],
+      "contradictions": [
+        "Versement sous 30 jours"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "delai"
+    }
+  },
+  {
+    "id": "image_observation_test_018",
+    "input": {
+      "image": "visuel_monuments.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "tour 43",
+          "43 tour",
+          "43 pour tour",
+          "tour à 43",
+          "tour est à 43",
+          "tour est de 43",
+          "tour atteint 43",
+          "tour compte 43",
+          "tour totalise 43",
+          "tour affiche 43",
+          "tour indique 43",
+          "tour représente 43"
+        ],
+        [
+          "crypte 28",
+          "28 crypte",
+          "28 pour crypte",
+          "crypte à 28",
+          "crypte est à 28",
+          "crypte est de 28",
+          "crypte atteint 28",
+          "crypte compte 28",
+          "crypte totalise 28",
+          "crypte affiche 28",
+          "crypte indique 28",
+          "crypte représente 28"
+        ],
+        [
+          "arches 66",
+          "66 arches",
+          "66 pour arches",
+          "arches à 66",
+          "arches est à 66",
+          "arches est de 66",
+          "arches atteint 66",
+          "arches compte 66",
+          "arches totalise 66",
+          "arches affiche 66",
+          "arches indique 66",
+          "arches représente 66"
+        ]
+      ],
+      "contradictions": [
+        "tour 28",
+        "28 pour tour",
+        "crypte 66",
+        "66 pour crypte",
+        "arches 43",
+        "43 pour arches"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "monuments"
+    }
+  },
+  {
+    "id": "image_observation_test_019",
+    "input": {
+      "image": "visuel_balisage.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "col accès fermé",
+          "accès fermé col",
+          "accès fermé pour col",
+          "col à accès fermé",
+          "col est à accès fermé",
+          "col est de accès fermé",
+          "col atteint accès fermé",
+          "accès fermé à col",
+          "col par accès fermé",
+          "col correspond à accès fermé"
+        ],
+        [
+          "refuge accès balisé",
+          "accès balisé refuge",
+          "accès balisé pour refuge",
+          "refuge à accès balisé",
+          "refuge est à accès balisé",
+          "refuge est de accès balisé",
+          "refuge atteint accès balisé",
+          "accès balisé à refuge",
+          "refuge par accès balisé",
+          "refuge correspond à accès balisé"
+        ],
+        [
+          "vallée accès avec détour",
+          "accès avec détour vallée",
+          "accès avec détour pour vallée",
+          "vallée à accès avec détour",
+          "vallée est à accès avec détour",
+          "vallée est de accès avec détour",
+          "vallée atteint accès avec détour",
+          "accès avec détour à vallée",
+          "vallée par accès avec détour",
+          "vallée correspond à accès avec détour"
+        ]
+      ],
+      "contradictions": [
+        "col accès balisé",
+        "accès balisé pour col",
+        "refuge accès avec détour",
+        "accès avec détour pour refuge",
+        "vallée accès fermé",
+        "accès fermé pour vallée"
+      ]
+    },
+    "metadata": {
+      "category": "table",
+      "scene": "balisage"
+    }
+  },
+  {
+    "id": "image_observation_test_020",
+    "input": {
+      "image": "visuel_pompage.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "entrée 75 L/min",
+          "75 L/min entrée",
+          "75 L/min pour entrée",
+          "entrée à 75 L/min",
+          "entrée est à 75 L/min",
+          "entrée est de 75 L/min",
+          "entrée atteint 75 L/min",
+          "entrée 75",
+          "75 pour entrée",
+          "entrée à 75",
+          "entrée atteint 75",
+          "entrée compte 75",
+          "entrée totalise 75",
+          "entrée affiche 75",
+          "entrée indique 75",
+          "entrée représente 75"
+        ],
+        [
+          "dérivation 28 L/min",
+          "28 L/min dérivation",
+          "28 L/min pour dérivation",
+          "dérivation à 28 L/min",
+          "dérivation est à 28 L/min",
+          "dérivation est de 28 L/min",
+          "dérivation atteint 28 L/min",
+          "dérivation 28",
+          "28 pour dérivation",
+          "dérivation à 28",
+          "dérivation atteint 28",
+          "dérivation compte 28",
+          "dérivation totalise 28",
+          "dérivation affiche 28",
+          "dérivation indique 28",
+          "dérivation représente 28"
+        ],
+        [
+          "sortie 49 L/min",
+          "49 L/min sortie",
+          "49 L/min pour sortie",
+          "sortie à 49 L/min",
+          "sortie est à 49 L/min",
+          "sortie est de 49 L/min",
+          "sortie atteint 49 L/min",
+          "sortie 49",
+          "49 pour sortie",
+          "sortie à 49",
+          "sortie atteint 49",
+          "sortie compte 49",
+          "sortie totalise 49",
+          "sortie affiche 49",
+          "sortie indique 49",
+          "sortie représente 49"
+        ]
+      ],
+      "contradictions": [
+        "entrée 28 L/min",
+        "28 L/min pour entrée",
+        "dérivation 49 L/min",
+        "49 L/min pour dérivation",
+        "sortie 75 L/min",
+        "75 L/min pour sortie"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "pompage"
+    }
+  },
+  {
+    "id": "image_observation_test_021",
+    "input": {
+      "image": "visuel_location.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "canoës 12",
+          "12 canoës",
+          "12 pour canoës",
+          "canoës à 12",
+          "canoës est à 12",
+          "canoës est de 12",
+          "canoës atteint 12",
+          "canoës compte 12",
+          "canoës totalise 12",
+          "canoës affiche 12",
+          "canoës indique 12",
+          "canoës représente 12"
+        ],
+        [
+          "pagaies 52",
+          "52 pagaies",
+          "52 pour pagaies",
+          "pagaies à 52",
+          "pagaies est à 52",
+          "pagaies est de 52",
+          "pagaies atteint 52",
+          "pagaies compte 52",
+          "pagaies totalise 52",
+          "pagaies affiche 52",
+          "pagaies indique 52",
+          "pagaies représente 52"
+        ],
+        [
+          "gilets 37",
+          "37 gilets",
+          "37 pour gilets",
+          "gilets à 37",
+          "gilets est à 37",
+          "gilets est de 37",
+          "gilets atteint 37",
+          "gilets compte 37",
+          "gilets totalise 37",
+          "gilets affiche 37",
+          "gilets indique 37",
+          "gilets représente 37"
+        ]
+      ],
+      "contradictions": [
+        "canoës 52",
+        "52 pour canoës",
+        "pagaies 37",
+        "37 pour pagaies",
+        "gilets 12",
+        "12 pour gilets"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "location"
+    }
+  },
+  {
+    "id": "image_observation_test_022",
+    "input": {
+      "image": "visuel_residences.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "bâtiment A rampe sud",
+          "rampe sud bâtiment A",
+          "rampe sud pour bâtiment A",
+          "bâtiment A à rampe sud",
+          "bâtiment A est à rampe sud",
+          "bâtiment A est de rampe sud",
+          "bâtiment A atteint rampe sud",
+          "rampe sud à bâtiment A",
+          "bâtiment A par rampe sud",
+          "bâtiment A correspond à rampe sud"
+        ],
+        [
+          "bâtiment B passerelle",
+          "passerelle bâtiment B",
+          "passerelle pour bâtiment B",
+          "bâtiment B à passerelle",
+          "bâtiment B est à passerelle",
+          "bâtiment B est de passerelle",
+          "bâtiment B atteint passerelle",
+          "passerelle à bâtiment B",
+          "bâtiment B par passerelle",
+          "bâtiment B correspond à passerelle"
+        ],
+        [
+          "bâtiment C ascenseur ouest",
+          "ascenseur ouest bâtiment C",
+          "ascenseur ouest pour bâtiment C",
+          "bâtiment C à ascenseur ouest",
+          "bâtiment C est à ascenseur ouest",
+          "bâtiment C est de ascenseur ouest",
+          "bâtiment C atteint ascenseur ouest",
+          "ascenseur ouest à bâtiment C",
+          "bâtiment C par ascenseur ouest",
+          "bâtiment C correspond à ascenseur ouest"
+        ]
+      ],
+      "contradictions": [
+        "bâtiment A passerelle",
+        "passerelle pour bâtiment A",
+        "bâtiment B ascenseur ouest",
+        "ascenseur ouest pour bâtiment B",
+        "bâtiment C rampe sud",
+        "rampe sud pour bâtiment C"
+      ]
+    },
+    "metadata": {
+      "category": "table",
+      "scene": "residences"
+    }
+  },
+  {
+    "id": "image_observation_test_023",
+    "input": {
+      "image": "visuel_cultures.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "orge 67 ha",
+          "67 ha orge",
+          "67 ha pour orge",
+          "orge à 67 ha",
+          "orge est à 67 ha",
+          "orge est de 67 ha",
+          "orge atteint 67 ha",
+          "orge 67",
+          "67 pour orge",
+          "orge à 67",
+          "orge atteint 67",
+          "orge compte 67",
+          "orge totalise 67",
+          "orge affiche 67",
+          "orge indique 67",
+          "orge représente 67"
+        ],
+        [
+          "avoine 35 ha",
+          "35 ha avoine",
+          "35 ha pour avoine",
+          "avoine à 35 ha",
+          "avoine est à 35 ha",
+          "avoine est de 35 ha",
+          "avoine atteint 35 ha",
+          "avoine 35",
+          "35 pour avoine",
+          "avoine à 35",
+          "avoine atteint 35",
+          "avoine compte 35",
+          "avoine totalise 35",
+          "avoine affiche 35",
+          "avoine indique 35",
+          "avoine représente 35"
+        ],
+        [
+          "seigle 42 ha",
+          "42 ha seigle",
+          "42 ha pour seigle",
+          "seigle à 42 ha",
+          "seigle est à 42 ha",
+          "seigle est de 42 ha",
+          "seigle atteint 42 ha",
+          "seigle 42",
+          "42 pour seigle",
+          "seigle à 42",
+          "seigle atteint 42",
+          "seigle compte 42",
+          "seigle totalise 42",
+          "seigle affiche 42",
+          "seigle indique 42",
+          "seigle représente 42"
+        ]
+      ],
+      "contradictions": [
+        "orge 35 ha",
+        "35 ha pour orge",
+        "avoine 42 ha",
+        "42 ha pour avoine",
+        "seigle 67 ha",
+        "67 ha pour seigle"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "cultures"
+    }
+  },
+  {
+    "id": "image_observation_test_024",
+    "input": {
+      "image": "visuel_serres_o.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "serre froide 12 °C",
+          "12 °C serre froide",
+          "12 °C pour serre froide",
+          "serre froide à 12 °C",
+          "serre froide est à 12 °C",
+          "serre froide est de 12 °C",
+          "serre froide atteint 12 °C",
+          "serre froide 12",
+          "12 pour serre froide",
+          "serre froide à 12",
+          "serre froide atteint 12",
+          "serre froide compte 12",
+          "serre froide totalise 12",
+          "serre froide affiche 12",
+          "serre froide indique 12",
+          "serre froide représente 12"
+        ],
+        [
+          "serre tempérée 25 °C",
+          "25 °C serre tempérée",
+          "25 °C pour serre tempérée",
+          "serre tempérée à 25 °C",
+          "serre tempérée est à 25 °C",
+          "serre tempérée est de 25 °C",
+          "serre tempérée atteint 25 °C",
+          "serre tempérée 25",
+          "25 pour serre tempérée",
+          "serre tempérée à 25",
+          "serre tempérée atteint 25",
+          "serre tempérée compte 25",
+          "serre tempérée totalise 25",
+          "serre tempérée affiche 25",
+          "serre tempérée indique 25",
+          "serre tempérée représente 25"
+        ],
+        [
+          "serre tropicale 33 °C",
+          "33 °C serre tropicale",
+          "33 °C pour serre tropicale",
+          "serre tropicale à 33 °C",
+          "serre tropicale est à 33 °C",
+          "serre tropicale est de 33 °C",
+          "serre tropicale atteint 33 °C",
+          "serre tropicale 33",
+          "33 pour serre tropicale",
+          "serre tropicale à 33",
+          "serre tropicale atteint 33",
+          "serre tropicale compte 33",
+          "serre tropicale totalise 33",
+          "serre tropicale affiche 33",
+          "serre tropicale indique 33",
+          "serre tropicale représente 33"
+        ]
+      ],
+      "contradictions": [
+        "serre froide 25 °C",
+        "25 °C pour serre froide",
+        "serre tempérée 33 °C",
+        "33 °C pour serre tempérée",
+        "serre tropicale 12 °C",
+        "12 °C pour serre tropicale"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "serres_o"
+    }
+  },
+  {
+    "id": "image_observation_test_025",
+    "input": {
+      "image": "visuel_matieres.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "verre 81 kg",
+          "81 kg verre",
+          "81 kg pour verre",
+          "verre à 81 kg",
+          "verre est à 81 kg",
+          "verre est de 81 kg",
+          "verre atteint 81 kg",
+          "verre 81",
+          "81 pour verre",
+          "verre à 81",
+          "verre atteint 81",
+          "verre compte 81",
+          "verre totalise 81",
+          "verre affiche 81",
+          "verre indique 81",
+          "verre représente 81"
+        ],
+        [
+          "papier 54 kg",
+          "54 kg papier",
+          "54 kg pour papier",
+          "papier à 54 kg",
+          "papier est à 54 kg",
+          "papier est de 54 kg",
+          "papier atteint 54 kg",
+          "papier 54",
+          "54 pour papier",
+          "papier à 54",
+          "papier atteint 54",
+          "papier compte 54",
+          "papier totalise 54",
+          "papier affiche 54",
+          "papier indique 54",
+          "papier représente 54"
+        ],
+        [
+          "métal 29 kg",
+          "29 kg métal",
+          "29 kg pour métal",
+          "métal à 29 kg",
+          "métal est à 29 kg",
+          "métal est de 29 kg",
+          "métal atteint 29 kg",
+          "métal 29",
+          "29 pour métal",
+          "métal à 29",
+          "métal atteint 29",
+          "métal compte 29",
+          "métal totalise 29",
+          "métal affiche 29",
+          "métal indique 29",
+          "métal représente 29"
+        ]
+      ],
+      "contradictions": [
+        "verre 54 kg",
+        "54 kg pour verre",
+        "papier 29 kg",
+        "29 kg pour papier",
+        "métal 81 kg",
+        "81 kg pour métal"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "matieres"
+    }
+  }
+]

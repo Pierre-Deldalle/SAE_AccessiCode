@@ -72,6 +72,8 @@ class OllamaSensoryAnalyzer(JsonAnalyzer):
         self,
         kind: str,
         candidates: list[SensoryCandidate],
+        *,
+        prompt_template: str | None = None,
     ) -> list[SensoryAnalysis]:
         """Un résultat par candidat, dans l'ordre fourni."""
         rule = _rule(kind)
@@ -87,10 +89,11 @@ class OllamaSensoryAnalyzer(JsonAnalyzer):
             for candidate in candidates
         ]
 
+        template = SENSORY_BATCH_PROMPT if prompt_template is None else prompt_template
         return await self._run_batched(
-            keys=[make_key("sensory", kind, payload) for payload in payloads],
+            keys=[make_key("sensory", kind, prompt_template, payload) for payload in payloads],
             payloads=payloads,
-            build_prompt=lambda items_json: SENSORY_BATCH_PROMPT.format(
+            build_prompt=lambda items_json: template.format(
                 rule=rule, items=items_json, **sensory_suggestion_parts(kind)
             ),
             parse_item=lambda entry: _parse_sensory(entry, asks=kind in SENSORY_SUGGESTION_KINDS),
@@ -104,6 +107,8 @@ class OllamaSensoryAnalyzer(JsonAnalyzer):
         self,
         kind: str,
         image: ImageInfo,
+        *,
+        prompt_template: str | None = None,
     ) -> SensoryAnalysis:
         """
         Analyse une image à partir de son observation visuelle.
@@ -115,15 +120,23 @@ class OllamaSensoryAnalyzer(JsonAnalyzer):
         if self.image_analyzer is None:
             raise RuntimeError("L'analyse sensorielle d'une image nécessite l'analyseur d'images.")
 
-        key = make_key("sensory_image", kind, image.image_path or image.src, image.element_html, image.context_text)
+        key = make_key(
+            "sensory_image",
+            kind,
+            prompt_template,
+            image.image_path or image.src,
+            image.element_html,
+            image.context_text,
+        )
         cached = self.cache.get(key)
         if cached is not None:
             return cached
 
         visual = await self.image_analyzer.observe(image)
 
+        template = SENSORY_IMAGE_PROMPT if prompt_template is None else prompt_template
         data = await self._generate_json(
-            SENSORY_IMAGE_PROMPT.format(
+            template.format(
                 rule=rule,
                 element_html=truncate(image.element_html, HTML_LIMIT),
                 context=truncate(image.context_text, CONTEXT_LIMIT),

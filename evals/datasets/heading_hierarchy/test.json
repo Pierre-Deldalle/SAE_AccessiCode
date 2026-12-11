@@ -1,0 +1,890 @@
+[
+  {
+    "id": "heading_hierarchy_test_001",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Vacances à la ferme"
+        ],
+        [
+          2,
+          "Réservation"
+        ],
+        [
+          3,
+          "Pièces demandées"
+        ],
+        [
+          2,
+          "Activités"
+        ],
+        [
+          3,
+          "Visites guidées"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_controle"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_002",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Catalogue des plantes"
+        ],
+        [
+          2,
+          "Plantes d'intérieur"
+        ],
+        [
+          3,
+          "Plantes de balcon"
+        ],
+        [
+          4,
+          "Plantes aquatiques"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "plan_controle",
+      "description": "Trois familles distinctes sont imbriquées"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_003",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Page provisoire"
+        ],
+        [
+          4,
+          "À renseigner"
+        ],
+        [
+          3,
+          "Brouillon"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Page provisoire »",
+        "h2 → h4 : « À renseigner »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "plan_avec_indice",
+      "description": "Les textes ne décrivent pas les sections finales"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_004",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Nettoyage des berges"
+        ],
+        [
+          3,
+          "Sécurité"
+        ],
+        [
+          4,
+          "Équipement"
+        ],
+        [
+          3,
+          "Inscription"
+        ],
+        [
+          4,
+          "Contact"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Nettoyage des berges »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_avec_indice"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_005",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Service d'impression"
+        ],
+        [
+          2,
+          "Imprimer en noir et blanc"
+        ],
+        [
+          4,
+          "Imprimer en couleur"
+        ],
+        [
+          3,
+          "Imprimer en recto verso"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Imprimer en couleur »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "plan_avec_indice",
+      "description": "Le noir et blanc et la couleur sont des options indépendantes"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_006",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Championnat d'échecs"
+        ],
+        [
+          2,
+          "Panorama"
+        ],
+        [
+          4,
+          "Complément"
+        ],
+        [
+          3,
+          "Cas général"
+        ],
+        [
+          3,
+          "Cas particulier"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Complément »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Championnat d'échecs"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_007",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Déclarations de travaux"
+        ],
+        [
+          2,
+          "Dossier déposé"
+        ],
+        [
+          4,
+          "Vérifier les plans"
+        ],
+        [
+          2,
+          "Permis accordé"
+        ],
+        [
+          3,
+          "Afficher sur place"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Vérifier les plans »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "saut_de_niveau_avec_parent_logique",
+      "scene": "Déclarations de travaux"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_008",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Guide des trains de nuit"
+        ],
+        [
+          2,
+          "Réserver une couchette"
+        ],
+        [
+          3,
+          "Contrôle du billet"
+        ],
+        [
+          2,
+          "Préparer le départ"
+        ],
+        [
+          3,
+          "Compartiment quatre places"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "sous_sections_inversees",
+      "scene": "Guide des trains de nuit"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_009",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Sécuriser le tunnel"
+        ],
+        [
+          2,
+          "Portes d'accès"
+        ],
+        [
+          3,
+          "Badge de maintenance"
+        ],
+        [
+          2,
+          "Ventilation"
+        ],
+        [
+          3,
+          "Contrôler les conduits"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_regular",
+      "scene": "Sécuriser le tunnel"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_010",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Pièces de collection"
+        ],
+        [
+          3,
+          "Deniers du nord"
+        ],
+        [
+          2,
+          "Jetons modernes"
+        ],
+        [
+          3,
+          "Jetons de transport"
+        ],
+        [
+          2,
+          "Monnaies médiévales"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « Deniers du nord »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "detail_avant_son_parent",
+      "scene": "Pièces de collection"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_011",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Retrouver un objet perdu"
+        ],
+        [
+          3,
+          "Déclarer la perte"
+        ],
+        [
+          4,
+          "Indiquer le lieu"
+        ],
+        [
+          3,
+          "Récupérer l'objet"
+        ],
+        [
+          4,
+          "Présenter le justificatif"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Retrouver un objet perdu »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "extrait_hierarchiquement_coherent",
+      "scene": "Retrouver un objet perdu"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_012",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Déversement accidentel"
+        ],
+        [
+          2,
+          "Limiter la fuite"
+        ],
+        [
+          3,
+          "Barrer l'accès au fossé"
+        ],
+        [
+          4,
+          "Signaler l'incident"
+        ],
+        [
+          5,
+          "Joindre des photos"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "section_soeur_sous_un_detail",
+      "scene": "Déversement accidentel"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_013",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Livraison en montagne"
+        ],
+        [
+          2,
+          "Contexte 2"
+        ],
+        [
+          4,
+          "Volet B"
+        ],
+        [
+          3,
+          "Synthèse (partielle)"
+        ],
+        [
+          3,
+          "Annexe 1"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Volet B »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Livraison en montagne"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_014",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Rénovation d'un quai"
+        ],
+        [
+          2,
+          "Travaux du sol"
+        ],
+        [
+          4,
+          "Poser les dalles"
+        ],
+        [
+          2,
+          "Travaux d'éclairage"
+        ],
+        [
+          3,
+          "Équiper les lampadaires"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Poser les dalles »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "saut_de_niveau_avec_parent_logique",
+      "scene": "Rénovation d'un quai"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_015",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Cartothèque"
+        ],
+        [
+          2,
+          "Plans papier"
+        ],
+        [
+          3,
+          "Fonds géologiques"
+        ],
+        [
+          2,
+          "Cartes numériques"
+        ],
+        [
+          3,
+          "Plans cadastraux"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "sous_sections_inversees",
+      "scene": "Cartothèque"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_016",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Réception d'une facture"
+        ],
+        [
+          2,
+          "Contrôler les montants"
+        ],
+        [
+          3,
+          "Total hors taxes"
+        ],
+        [
+          2,
+          "Enregistrer le paiement"
+        ],
+        [
+          3,
+          "Code du versement"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_regular",
+      "scene": "Réception d'une facture"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_017",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Construire un abri"
+        ],
+        [
+          3,
+          "Longueur des chevrons"
+        ],
+        [
+          2,
+          "Assembler le toit"
+        ],
+        [
+          3,
+          "Fixer les tuiles"
+        ],
+        [
+          2,
+          "Couper les montants"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « Longueur des chevrons »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "detail_avant_son_parent",
+      "scene": "Construire un abri"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_018",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Participer au jury"
+        ],
+        [
+          3,
+          "Avant la session"
+        ],
+        [
+          4,
+          "Lire les dossiers"
+        ],
+        [
+          3,
+          "Après la session"
+        ],
+        [
+          4,
+          "Signer le relevé"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Participer au jury »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "extrait_hierarchiquement_coherent",
+      "scene": "Participer au jury"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_019",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Accès à la cantine"
+        ],
+        [
+          2,
+          "Choisir un repas"
+        ],
+        [
+          3,
+          "Option végétarienne"
+        ],
+        [
+          4,
+          "Payer les repas"
+        ],
+        [
+          5,
+          "Recharger le compte"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "section_soeur_sous_un_detail",
+      "scene": "Accès à la cantine"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_020",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Inscrire un enfant à l'étude"
+        ],
+        [
+          2,
+          "Autres sujets"
+        ],
+        [
+          4,
+          "Mise en attente"
+        ],
+        [
+          3,
+          "Point de passage"
+        ],
+        [
+          3,
+          "Rappel"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Mise en attente »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Inscrire un enfant à l'étude"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_021",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Carnet du cartographe"
+        ],
+        [
+          2,
+          "Préparer le relevé"
+        ],
+        [
+          4,
+          "Définir l'échelle"
+        ],
+        [
+          2,
+          "Tracer la carte"
+        ],
+        [
+          3,
+          "Signes conventionnels"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Définir l'échelle »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "saut_de_niveau_avec_parent_logique",
+      "scene": "Carnet du cartographe"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_022",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Entretien des pontons"
+        ],
+        [
+          2,
+          "Vérifier l'ancrage"
+        ],
+        [
+          3,
+          "Produits de décapage"
+        ],
+        [
+          2,
+          "Nettoyer le sol"
+        ],
+        [
+          3,
+          "Bouées du ponton nord"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "sous_sections_inversees",
+      "scene": "Entretien des pontons"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_023",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Application de partage"
+        ],
+        [
+          2,
+          "Inviter une personne"
+        ],
+        [
+          3,
+          "Lien d'invitation"
+        ],
+        [
+          2,
+          "Retirer un accès"
+        ],
+        [
+          3,
+          "Effets de la suspension"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_regular",
+      "scene": "Application de partage"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_024",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Développer une photo"
+        ],
+        [
+          3,
+          "Ranger les pinces"
+        ],
+        [
+          2,
+          "Fixer l'image"
+        ],
+        [
+          3,
+          "Rincer le papier"
+        ],
+        [
+          2,
+          "Préparer la chambre noire"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « Ranger les pinces »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "detail_avant_son_parent",
+      "scene": "Développer une photo"
+    }
+  },
+  {
+    "id": "heading_hierarchy_test_025",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Observer les étoiles"
+        ],
+        [
+          2,
+          "Vue générale"
+        ],
+        [
+          4,
+          "Liaison 17"
+        ],
+        [
+          3,
+          "Entrées (suite)"
+        ],
+        [
+          3,
+          "Repère bleu"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Liaison 17 »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Observer les étoiles"
+    }
+  }
+]

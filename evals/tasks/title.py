@@ -8,10 +8,81 @@ from accessi_code.ai.analyzers.page_analyzer import (
 )
 from accessi_code.ai.prompts.page import TITLE_PROMPT
 from evals.models.case import EvalCase
-from evals.tasks.base import EvalTask
+from evals.tasks.base import TernaryEvalTask
+from evals.tasks.spec import PromptOptimizationSpec
+
+CANDIDATE_STRATEGIES = (
+    """
+Adopte une stratégie équilibrée.
+
+Cherche à améliorer globalement :
+- l'exactitude de relevant ;
+- la distinction entre true, false et null ;
+- la conservation des comportements déjà corrects.
+
+Évite de surcorriger une catégorie d'erreurs au détriment des autres.
+""".strip(),
+    """
+Concentre particulièrement ce candidat sur la gestion des preuves
+insuffisantes.
+
+Le prompt doit aider le modèle à distinguer :
+- une contradiction réelle, qui peut justifier false ;
+- une correspondance claire, qui peut justifier true ;
+- une absence réelle d'informations suffisantes, qui doit conduire à null.
+
+Évite les verdicts forcés lorsque le contenu est incomplet, ambigu,
+corrompu, principalement constitué de navigation ou encore en chargement,
+sans pour autant utiliser null lorsqu'une conclusion est clairement possible.
+""".strip(),
+    """
+Concentre particulièrement ce candidat sur la calibration de confidence
+et la prévention des erreurs critiques.
+
+Le prompt doit :
+- encourager high uniquement lorsque les preuves sont réellement fortes ;
+- éviter une confiance élevée lorsqu'il existe une contradiction,
+  une ambiguïté ou une information insuffisante ;
+- conserver une confiance élevée sur les cas clairement déterminables ;
+- ne pas confondre incertitude sur relevant et manque total de confiance
+  dans le verdict choisi.
+""".strip(),
+)
 
 
-class TitleEvalTask(EvalTask):
+TITLE_OPTIMIZATION_SPEC = PromptOptimizationSpec(
+    description="Déterminer si le titre HTML d'une page permet d'identifier correctement son contenu.",
+    required_variables=("title", "heading", "content"),
+    output_contract="""
+Demande uniquement un objet JSON contenant exactement ces champs :
+- relevant : true si le titre est pertinent, false si une inadéquation est claire,
+  null si les informations ne permettent réellement pas de conclure ;
+- explanation : une chaîne courte ;
+- contradictions et uncertainties : deux listes ;
+- confidence : "low", "medium" ou "high" ;
+- suggestion : le texte exact du titre corrigé si relevant est false, la confiance
+  est medium ou high et les informations le permettent ; sinon null.
+""".strip(),
+    rules="""
+Un titre doit identifier le contenu spécifique de la page. Un thème commun ou le seul
+nom du site peut être insuffisant. Détecte les différences importantes portant sur une
+action, une étape, un état, un identifiant, une date, une pagination ou une ressource.
+Évalue la correspondance avec le contenu, y compris lorsqu'un titre décrit l'état
+réel de la page (par exemple une page d'erreur).
+
+Ne force pas de verdict si les éléments sont trop incomplets, ambigus, corrompus,
+principalement constitués de navigation ou encore en cours de chargement.
+Utilise un verdict lorsque les preuves permettent de conclure.
+
+La confiance porte sur la valeur choisie pour relevant. Un verdict null peut avoir
+une confiance élevée lorsque l'insuffisance des informations est claire.
+Évite surtout les verdicts incorrects avec une confiance élevée.
+""".strip(),
+    candidate_strategies=CANDIDATE_STRATEGIES,
+)
+
+
+class TitleEvalTask(TernaryEvalTask):
     """
     Évalue la qualité de
     OllamaPageAnalyzer.analyze_title().
@@ -20,12 +91,16 @@ class TitleEvalTask(EvalTask):
     name = "title"
     decision_key = "relevant"
     production_prompt_template = TITLE_PROMPT
+    optimization_spec = TITLE_OPTIMIZATION_SPEC
 
     def __init__(
         self,
         page_analyzer: OllamaPageAnalyzer,
     ):
         self.page_analyzer = page_analyzer
+
+    def format_case_for_optimization(self, case: EvalCase) -> dict[str, Any]:
+        return {name: case.input_data[name] for name in self.optimization_spec.required_variables}
 
     async def execute(
         self,
@@ -56,60 +131,3 @@ class TitleEvalTask(EvalTask):
         )
 
         return asdict(analysis)
-
-    @staticmethod
-    def _get_string(
-        case: EvalCase,
-        key: str,
-    ) -> str:
-        if key not in case.input_data:
-            raise ValueError(f"Le cas {case.id!r} ne possède pas le champ d'entrée {key!r}.")
-
-        value = case.input_data[key]
-
-        if not isinstance(
-            value,
-            str,
-        ):
-            raise ValueError(f"Le champ {key!r} du cas {case.id!r} doit être une chaîne.")
-
-        return value
-
-    def validate_prompt_template(
-        self,
-        prompt_template: str,
-    ) -> None:
-        super().validate_prompt_template(prompt_template)
-
-        try:
-            formatted = prompt_template.format(
-                title="__TITLE_VALUE__",
-                heading="__HEADING_VALUE__",
-                content="__CONTENT_VALUE__",
-            )
-
-        except (
-            KeyError,
-            IndexError,
-            ValueError,
-        ) as error:
-            raise ValueError(
-                "Le prompt title est invalide. "
-                "Il doit utiliser uniquement les variables "
-                "{title}, {heading} et {content}, "
-                "et les accolades JSON littérales doivent "
-                "être échappées avec {{ et }}."
-            ) from error
-
-        required_values = {
-            "title": "__TITLE_VALUE__",
-            "heading": "__HEADING_VALUE__",
-            "content": "__CONTENT_VALUE__",
-        }
-
-        missing = [name for name, value in required_values.items() if value not in formatted]
-
-        if missing:
-            missing_text = ", ".join(f"{{{name}}}" for name in missing)
-
-            raise ValueError(f"Le prompt title n'utilise pas correctement les variables obligatoires : {missing_text}.")

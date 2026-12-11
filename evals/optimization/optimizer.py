@@ -55,6 +55,7 @@ class PromptOptimizer:
         candidate_count: int = 3,
     ) -> PromptOptimizationResult:
         production_prompt = task.get_production_prompt_template()
+        spec = task.get_optimization_spec()
 
         #
         # 1. Baseline TRAIN
@@ -81,10 +82,12 @@ class PromptOptimizer:
             cases=train_cases,
             results=baseline_train_results,
             report=baseline_train_report,
+            format_case_input=task.format_case_for_optimization,
+            balance_case_categories=spec.balance_case_categories,
         )
 
         #
-        # 3. Gemma génère les candidats
+        # 3. Générer les candidats avec le modèle d'optimisation
         #
         run_id, output_directory = self.store.create_run_directory(task_name=task.name)
 
@@ -97,6 +100,7 @@ class PromptOptimizer:
 
         try:
             generated_candidates = await self.generator.generate(
+                spec=spec,
                 optimization_context=(optimization_context),
                 candidate_count=(candidate_count),
             )
