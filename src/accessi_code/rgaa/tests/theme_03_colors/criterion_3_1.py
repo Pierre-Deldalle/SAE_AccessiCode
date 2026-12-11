@@ -11,13 +11,18 @@ la couleur porte une information et si un autre moyen la transmet aussi :
 - 3.1.4 : propriétés CSS de couleur (liens non soulignés dans un texte, états
   signalés par une couleur, styles en ligne) ;
 - 3.1.5 : médias temporels vidéo (le son n'a pas de couleur) ;
-- 3.1.6 : médias non temporels (objets embarqués).
+- 3.1.6 : médias non temporels (objets embarqués) ;
+- 3.1.visuel : capture d'écran de la page observée par le VLM (audit avec un
+  lien) ; complète les tests précédents par des points à vérifier.
 """
 
 from __future__ import annotations
 
-from bs4 import BeautifulSoup
+import re
 
+from bs4 import BeautifulSoup, Tag
+
+from accessi_code.analysis.location import opening_tag
 from accessi_code.analysis.sensory import (
     COLOR_INDICATION,
     Candidate,
@@ -26,7 +31,12 @@ from accessi_code.analysis.sensory import (
     text_candidates,
 )
 from accessi_code.models.audit_context import AuditContext
-from accessi_code.rgaa.sensory_tests import SensoryImageTest, SensoryMediaTest, SensoryTextTest
+from accessi_code.rgaa.sensory_tests import (
+    SensoryImageTest,
+    SensoryMediaTest,
+    SensoryScreenshotTest,
+    SensoryTextTest,
+)
 
 RECOMMENDATION = (
     "Transmettre aussi l'information par un autre moyen que la couleur : texte explicite, "
@@ -34,10 +44,28 @@ RECOMMENDATION = (
 )
 
 
+_NO_UNDERLINE = re.compile(r"(text-decoration(?:-line)?\s*:\s*)none", re.IGNORECASE)
+
+
+def _underlined(css: str) -> str:
+    return _NO_UNDERLINE.sub(lambda match: match.group(1) + "underline", css)
+
+
+def underline_example(link: Tag, removed: str | None) -> str:
+    """Exemple qui rétablit le soulignement, dans le style en ligne ou dans la règle CSS qui l'a retiré."""
+    if not removed:
+        return ""
+    if removed.startswith("style en ligne"):
+        after = opening_tag(link, style=_underlined(str(link.get("style") or "")))
+        return f" Exemple : {opening_tag(link)} → {after}"
+    return f" Exemple : {removed} → {_underlined(removed)}"
+
+
 class ColorTest:
     kind = "color"
     criterion_id = "3.1"
     recommendation = RECOMMENDATION
+    detailed_results = True
 
 
 class Test311(ColorTest, SensoryTextTest):
@@ -91,6 +119,10 @@ class Test314(ColorTest, SensoryTextTest):
     def candidates(self, context: AuditContext, soup: BeautifulSoup) -> list[Candidate]:
         return color_property_candidates(context)
 
+    def example(self, candidate: Candidate) -> str:
+        """Lien distingué du texte par sa seule couleur : le soulignement retiré est rétabli."""
+        return underline_example(candidate.tag, candidate.evidence.get("underline_removed"))
+
 
 class Test315(ColorTest, SensoryMediaTest):
     """3.1.5 : médias temporels (vidéo)."""
@@ -103,6 +135,12 @@ class Test315(ColorTest, SensoryMediaTest):
         "Le contenu de la vidéo ne peut pas être analysé automatiquement : vérifier qu'aucune information "
         "n'y est donnée uniquement par la couleur."
     )
+
+
+class Test31Visual(ColorTest, SensoryScreenshotTest):
+    """Vérification visuelle : informations données uniquement par la couleur sur la capture d'écran."""
+
+    test_id = "3.1.visuel"
 
 
 class Test316(ColorTest, SensoryMediaTest):

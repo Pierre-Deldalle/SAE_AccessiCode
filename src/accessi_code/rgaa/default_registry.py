@@ -83,6 +83,7 @@ from accessi_code.rgaa.tests.theme_01_images.criterion_1_9 import (
 from accessi_code.rgaa.tests.theme_02_frames.criterion_2_1 import Test211
 from accessi_code.rgaa.tests.theme_02_frames.criterion_2_2 import Test221
 from accessi_code.rgaa.tests.theme_03_colors.criterion_3_1 import (
+    Test31Visual,
     Test311,
     Test312,
     Test313,
@@ -246,6 +247,7 @@ from accessi_code.rgaa.tests.theme_10_presentation_information.criterion_10_6 im
 from accessi_code.rgaa.tests.theme_10_presentation_information.criterion_10_7 import Test1071
 from accessi_code.rgaa.tests.theme_10_presentation_information.criterion_10_8 import Test1081
 from accessi_code.rgaa.tests.theme_10_presentation_information.criterion_10_9 import (
+    Test109Visual,
     Test1091,
     Test1092,
     Test1093,
@@ -474,6 +476,7 @@ def build_default_registry() -> TestRegistry:
             Test314(),
             Test315(),
             Test316(),
+            Test31Visual(),
             Test321(),
             Test322(),
             Test323(),
@@ -586,6 +589,7 @@ def build_default_registry() -> TestRegistry:
             Test1092(),
             Test1093(),
             Test1094(),
+            Test109Visual(),
             Test10101(),
             Test10102(),
             Test10103(),

@@ -5,13 +5,15 @@ Accueil -> Préparation -> Chargement -> Résultats
                   |
                   -> Explications -> Préparation
 
-La sortie de l'accueil utilise un fondu de 350 ms.
+Le menu « Audits enregistrés » de la préparation rouvre un audit enregistré
+directement sur la page de résultats (voir ui/saved_audits_view.py).
+
+L'accueil laisse automatiquement place à la préparation après un fondu.
 « Lancer l'audit » exécute le moteur RGAA via ui/audit_bridge.py, avec
 une progression réelle sur la page de chargement ;
 la page de résultats affiche les synthèses par thématique.
 """
 
-import asyncio
 from pathlib import Path
 
 import gradio as gr
@@ -32,12 +34,36 @@ from accessi_code.ui.pages.resultats_page import (
     reset_updates,
     results_updates,
 )
+from accessi_code.ui.results_view import audit_stats
+from accessi_code.ui.saved_audits_view import get_store
 
 UI_DIR = Path(__file__).parent
 STYLES_DIR = UI_DIR / "styles"
 
-ACCUEIL_CLASSES = ["page-container"]
-ACCUEIL_FADE_CLASSES = ["page-container", "accueil-fade-out"]
+ACCUEIL_TRANSITION_JS = """async () => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // Attend le rendu initial de l'accueil ou son remontage après les résultats.
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+        const app = document.querySelector("gradio-app");
+        const accueil = (app?.shadowRoot ?? document).querySelector("#accueil-page");
+        const progress = accueil?.querySelector(".accueil-progress-fill");
+
+        await progress?.animate(
+            [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+            { duration: 3500, easing: "ease-out", fill: "forwards" }
+        ).finished;
+        await accueil?.animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: 350, easing: "ease-in-out", fill: "forwards" }
+        ).finished;
+    }
+
+    return [
+        { __type__: "update", visible: false },
+        { __type__: "update", visible: true },
+    ];
+}"""
 
 
 # Appelé après chaque changement de page, une fois les composants mis à jour.
@@ -82,25 +108,11 @@ CSS = (
         "explications.css",
         "chargement.css",
         "resultats.css",
+        "audits_enregistres.css",
     )
     + "\n"
     + SCORE_CSS
 )
-
-
-def start_accueil_transition():
-    """Déclenche le fondu avant de quitter l'accueil."""
-    return gr.update(elem_classes=ACCUEIL_FADE_CLASSES)
-
-
-async def finish_accueil_transition():
-    """Laisse le fondu se terminer avant de changer de page (350 ms)."""
-    await asyncio.sleep(0.35)
-
-    return (
-        gr.update(visible=False),
-        gr.update(visible=True),
-    )
 
 
 def open_explications():
@@ -169,7 +181,7 @@ async def run_audit(url, files, themes):
             gr.update(visible=True),
             gr.update(visible=False),
             gr.update(value="", visible=False),
-            *results_updates(item.summaries, item.notices),
+            *results_updates(item.summaries, item.notices, audit_stats(item.duration_seconds, item.tokens_used)),
         ]
 
 
@@ -183,6 +195,37 @@ def cancel_audit():
             visible=True,
         ),
     )
+
+
+def open_saved_audit(audit_id):
+    """
+    Affiche les résultats d'un audit enregistré.
+
+    Ordre des sorties : préparation, résultats, menu, message du menu,
+    puis celles de results_updates().
+    """
+    try:
+        saved = get_store().load(audit_id) if audit_id else None
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        saved, problem = None, f"L'audit n'a pas pu être ouvert : {error}"
+    else:
+        problem = "Choisissez d'abord un audit." if saved is None else ""
+
+    if saved is None:
+        return [
+            gr.skip(),
+            gr.skip(),
+            gr.skip(),
+            gr.update(value=problem, visible=True),
+            *[gr.skip() for _ in reset_updates()],
+        ]
+    return [
+        gr.update(visible=False),
+        gr.update(visible=True),
+        gr.update(visible=False),
+        gr.update(value="", visible=False),
+        *results_updates(saved.summaries, saved.notices, saved.stats),
+    ]
 
 
 def show_return_confirmation():
@@ -199,28 +242,43 @@ def confirm_return_home():
     """Réinitialise l'interface et retourne à l'accueil."""
     return (
         gr.update(visible=False),  # Résultats
-        gr.update(
-            visible=True,
-            elem_classes=ACCUEIL_CLASSES,
-        ),  # Accueil
+        gr.update(visible=True),  # Accueil
         gr.update(visible=False),  # Confirmation
         gr.update(value=""),  # URL
         gr.update(value=None),  # Fichiers
         gr.update(value=list(RGAA_THEMES)),  # Sélection RGAA
-        *reset_updates(),  # État, avertissements, détail, cartes
+        *reset_updates(),  # États, message d'enregistrement, avertissements, détail, cartes
     )
 
 
+# L'interface est conçue en clair. Gradio passe en mode sombre quand le système l'est
+# (classe « dark ») : les composants natifs (liste des fichiers déposés, cases…)
+# deviendraient noirs avec un texte foncé illisible. On garde donc le thème clair.
+FORCE_LIGHT_THEME_JS = """() => {
+    const keepLight = () => {
+        for (const element of document.querySelectorAll(".dark")) {
+            element.classList.remove("dark");
+        }
+    };
+    keepLight();
+    new MutationObserver(keepLight).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+        subtree: true,
+    });
+}"""
+
+
 def launch_options() -> dict:
-    """Styles et thème de l'application, à passer à app.launch() (Gradio 6)."""
-    return {"css": CSS, "theme": gr.themes.Base()}
+    """Styles, thème et script de l'application, à passer à app.launch() (Gradio 6)."""
+    return {"css": CSS, "theme": gr.themes.Base(), "js": FORCE_LIGHT_THEME_JS}
 
 
 def create_app():
     """Crée l'application Gradio principale (à lancer avec launch_options())."""
 
     with gr.Blocks(title="AccessiCode") as app:
-        accueil_page, start_button = build_accueil_page()
+        accueil_page = build_accueil_page()
 
         (
             preparation_audit_page,
@@ -230,6 +288,10 @@ def create_app():
             help_button,
             selected_themes,
             audit_error,
+            saved_menu,
+            saved_list,
+            open_saved_button,
+            saved_message,
         ) = build_preparation_audit_page()
 
         explications_page, back_button = build_explications_page()
@@ -244,23 +306,21 @@ def create_app():
             cancel_button,
             confirm_button,
             results_state,
+            record_state,
+            save_status,
             audit_notices,
         ) = build_resultats_page()
 
         # Sorties communes à l'affichage et à la remise à zéro des résultats.
-        results_outputs = [results_state, audit_notices, theme_detail, *theme_buttons]
+        results_outputs = [results_state, record_state, save_status, audit_notices, theme_detail, *theme_buttons]
 
-        start_button.click(
-            fn=start_accueil_transition,
-            inputs=[],
-            outputs=[accueil_page],
-            show_progress="hidden",
-        ).then(
-            fn=finish_accueil_transition,
-            inputs=[],
-            outputs=[accueil_page, preparation_audit_page],
-            show_progress="hidden",
-        ).then(fn=None, js=SCROLL_TO_TOP_JS, inputs=[], outputs=[], queue=False)
+        accueil_transition = {
+            "fn": None,
+            "js": ACCUEIL_TRANSITION_JS,
+            "outputs": [accueil_page, preparation_audit_page],
+            "queue": False,
+        }
+        app.load(**accueil_transition)
 
         help_button.click(
             fn=open_explications,
@@ -312,6 +372,13 @@ def create_app():
             show_progress="hidden",
         ).then(fn=None, js=SCROLL_TO_TOP_JS, inputs=[], outputs=[], queue=False)
 
+        open_saved_button.click(
+            fn=open_saved_audit,
+            inputs=[saved_list],
+            outputs=[preparation_audit_page, resultats_page, saved_menu, saved_message, *results_outputs],
+            show_progress="hidden",
+        ).then(fn=None, js=SCROLL_TO_TOP_JS, inputs=[], outputs=[], queue=False)
+
         home_button.click(
             fn=show_return_confirmation,
             inputs=[],
@@ -339,7 +406,7 @@ def create_app():
                 *results_outputs,
             ],
             show_progress="hidden",
-        ).then(fn=None, js=SCROLL_TO_TOP_JS, inputs=[], outputs=[], queue=False)
+        ).then(**accueil_transition).then(fn=None, js=SCROLL_TO_TOP_JS, inputs=[], outputs=[], queue=False)
 
     return app
 

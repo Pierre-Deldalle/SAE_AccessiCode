@@ -33,6 +33,7 @@ class AuditContextBuilder:
         self,
         input_files: list[Path],
         site_root: Path | None = None,
+        main_html: Path | None = None,
     ) -> AuditContext:
         """
         Construit un contexte d'audit à partir des fichiers reçus.
@@ -44,6 +45,8 @@ class AuditContextBuilder:
         Args:
             input_files: Fichiers source à copier et analyser.
             site_root: Répertoire racine du site, facultatif.
+            main_html: Fichier source de la page principale, facultatif
+                (par défaut : index.html, sinon le premier document HTML).
 
         Returns:
             Le contexte contenant les fichiers copiés, les images détectées,
@@ -66,19 +69,34 @@ class AuditContextBuilder:
             files=files,
         )
 
-        self._extract_files(context)
+        # Copie, dans l'audit, du fichier désigné comme page principale.
+        main_copy = None
+        if main_html is not None:
+            wanted = Path(main_html).resolve()
+            main_copy = next(
+                (
+                    copied.path
+                    for source, copied in zip(input_files, files, strict=True)
+                    if Path(source).resolve() == wanted
+                ),
+                None,
+            )
+
+        self._extract_files(context, main_copy)
 
         return context
 
     def _extract_files(
         self,
         context: AuditContext,
+        main_html: Path | None = None,
     ) -> None:
         """
         Extrait les informations utiles de chaque fichier du contexte.
 
-        La page principale est index.html (ou index.htm) si elle est fournie,
-        sinon le premier document HTML. Le DOM de chaque page est aussi
+        La page principale est ``main_html`` si elle est donnée, sinon
+        index.html (ou index.htm) si elle est fournie, sinon le premier
+        document HTML. Le DOM de chaque page est aussi
         conservé dans ``page_doms``.
         Tous les fichiers image sont conservés dans ``image_files``.
         Toutes les feuilles CSS fournies sont extraites.
@@ -93,10 +111,11 @@ class AuditContextBuilder:
         context.image_files = [file.path for file in image_files]
 
         if html_files:
-            main_index = pick_main_html([file.path for file in html_files])
+            html_paths = [file.path for file in html_files]
+            main_path = main_html if main_html in html_paths else html_paths[pick_main_html(html_paths)]
             self._extract_main_html(
                 context,
-                html_files[main_index].path,
+                main_path,
             )
             self._extract_page_doms(context, [file.path for file in html_files])
             # Ensemble de pages complet : toutes les pages internes liées ont été importées.
