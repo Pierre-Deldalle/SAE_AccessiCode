@@ -214,6 +214,18 @@ python -m ruff check .          # lint
 python -m ruff format .         # formatage
 ```
 
+### Évaluer les prompts IA
+
+Le dossier [`evals/`](evals/) mesure la qualité des réponses de l'IA sur des jeux de données annotés (titre de page, langue, alternatives d'images, structure…), découpés en `train`, `validation` et `test`. Ces commandes nécessitent Ollama :
+
+```powershell
+python -m evals.run_evals title --dataset validation   # évaluer le prompt d'une tâche
+python -m evals.compare_prompts title                 # comparer plusieurs prompts candidats
+python -m evals.optimize_prompt title                 # générer et tester de meilleurs prompts
+```
+
+### Intégration continue
+
 À chaque push ou pull request sur `main`, GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) vérifie le formatage et le lint, puis lance les tests.
 
 Le projet a été mené en **sprints** (suivi sur Trello, comptes rendus dans [`src/accessi_code/docs/monitoring/`](src/accessi_code/docs/monitoring/)), avec **une branche par user story** fusionnée dans `main` par pull request.
