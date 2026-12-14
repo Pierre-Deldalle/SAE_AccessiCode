@@ -67,11 +67,17 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#la-fenetre-ne-souvre-pas-ou-reste-vide">La fenêtre ne s’ouvre pas ou reste vide</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#une-bibliotheque-est-introuvable-apres-une-mise-a-jour">Une bibliothèque est introuvable après une mise à jour</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#laudit-ne-demarre-pas">L’audit ne démarre pas</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#le-lien-ne-peut-pas-etre-capture">Le lien ne peut pas être capturé</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#lanalyse-du-rendu-est-incomplete">L’analyse du rendu est incomplète</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#lia-est-indisponible-ou-laudit-dure-longtemps">L’IA est indisponible ou l’audit dure longtemps</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#un-audit-enregistre-napparait-pas">Un audit enregistré n’apparaît pas</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#un-test-affiche-une-erreur-ou-un-resultat-inattendu">Un test affiche une erreur ou un résultat inattendu</a>
     </li>
@@ -112,19 +118,32 @@
                 <h1 id="depannage">Dépannage<a class="headerlink" href="#depannage" title="Permanent link">&para;</a></h1>
 <h2 id="la-fenetre-ne-souvre-pas-ou-reste-vide">La fenêtre ne s’ouvre pas ou reste vide<a class="headerlink" href="#la-fenetre-ne-souvre-pas-ou-reste-vide" title="Permanent link">&para;</a></h2>
 <p>Lancez AccessiCode depuis la racine du dépôt, avec le Python de l’environnement où vous avez installé <code>requirements.txt</code>. Si le terminal signale que le port <code>7860</code> est déjà utilisé, fermez l’autre instance d’AccessiCode ou le processus qui occupe ce port. Pour isoler un problème de fenêtre de bureau, essayez le <a href="../installation/#ouvrir-accessicode">lancement dans le navigateur</a>.</p>
+<h2 id="une-bibliotheque-est-introuvable-apres-une-mise-a-jour">Une bibliothèque est introuvable après une mise à jour<a class="headerlink" href="#une-bibliotheque-est-introuvable-apres-une-mise-a-jour" title="Permanent link">&para;</a></h2>
+<p>Avec l’environnement de l’application créé dans le dossier <code>.venv</code>, relancez ces commandes depuis la racine du dépôt.</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+</code></pre>
 <h2 id="laudit-ne-demarre-pas">L’audit ne démarre pas<a class="headerlink" href="#laudit-ne-demarre-pas" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Aucun document HTML.</strong> Ajoutez un fichier <code>.html</code> ou <code>.htm</code> lisible dans <strong>Insérer vos documents</strong>. Une URL seule ne suffit pas.</li>
+<li><strong>Aucune page à auditer.</strong> Renseignez une URL dans <strong>Lien du site web</strong> ou ajoutez un fichier <code>.html</code> ou <code>.htm</code> lisible dans <strong>Insérer vos documents</strong>.</li>
 <li><strong>Aucun thème sélectionné.</strong> Cochez au moins une thématique. Le bouton <strong>Lancer l’audit</strong> est désactivé quand la sélection est vide.</li>
 <li><strong>Fichier introuvable ou fichier d’une précédente sélection.</strong> Retirez l’entrée, puis ajoutez à nouveau le fichier depuis son emplacement actuel.</li>
 <li><strong>Page principale inattendue.</strong> Lors d’un import multiple, <code>index.html</code> ou <code>index.htm</code> est prioritaire. Vérifiez le nom indiqué dans les avertissements ou relancez avec le seul fichier HTML que vous souhaitez auditer.</li>
 </ul>
+<h2 id="le-lien-ne-peut-pas-etre-capture">Le lien ne peut pas être capturé<a class="headerlink" href="#le-lien-ne-peut-pas-etre-capture" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Ouvrez l’adresse dans votre navigateur habituel pour vérifier qu’elle est joignable. Utilisez une adresse <code>https://</code> ou <code>http://</code> et, pour un site local, vérifiez que le serveur est démarré.</li>
+<li>Vérifiez si la page exige une connexion, affiche une redirection ou bloque l’accès. AccessiCode ouvre une session indépendante de la vôtre. Choisissez une page accessible directement ou importez son HTML et ses ressources.</li>
+<li>Si le message signale <strong>Aucun navigateur compatible accessible</strong>, réinstallez Chromium en suivant les commandes ci-dessus. Si l’audit démarre mais signale des pages internes ou des ressources manquantes, examinez les avertissements sur l’écran de résultats puis vérifiez les contrôles concernés dans la page réelle.</li>
+</ol>
 <h2 id="lanalyse-du-rendu-est-incomplete">L’analyse du rendu est incomplète<a class="headerlink" href="#lanalyse-du-rendu-est-incomplete" title="Permanent link">&para;</a></h2>
 <p>Vérifiez que la page et ses fichiers CSS ou images s’ouvrent bien localement. Les dépendances qui pointent vers un sous-dossier ou un serveur peuvent manquer après l’import. Consultez <a href="../prise-en-main/#1-preparer-la-page-et-ses-ressources">comment préparer les ressources</a>.</p>
-<p>Si le navigateur Playwright est absent, installez Chromium dans l’environnement de l’application avec <code>python -m playwright install chromium</code>, puis relancez. En attendant, vérifiez dans le navigateur habituel les contrastes, l’ordre du focus ou la disposition des étiquettes qui n’ont pu être évalués automatiquement.</p>
+<p>Si le navigateur Playwright est absent, installez Chromium avec le Python qui lance AccessiCode, puis relancez l’audit. Pour les contrôles visuels qui demandent une capture, utilisez l’URL de la page, éventuellement en complément des fichiers HTML correspondants. Vérifiez dans le navigateur habituel les contrastes, l’ordre du focus ou la disposition des étiquettes que l’application n’a pas pu évaluer.</p>
 <h2 id="lia-est-indisponible-ou-laudit-dure-longtemps">L’IA est indisponible ou l’audit dure longtemps<a class="headerlink" href="#lia-est-indisponible-ou-laudit-dure-longtemps" title="Permanent link">&para;</a></h2>
 <p>Vérifiez l’adresse <code>OLLAMA_HOST</code> et les noms <code>LLM_MODEL</code> et <code>VLM_MODEL</code> dans le fichier <code>.env</code>. Le serveur doit être joignable et disposer des modèles correspondants. Si Ollama est local, assurez-vous qu’il est démarré. Vérifiez les modèles installés avec <code>ollama list</code> sur la machine qui héberge le service. <a href="../installation/#configurer-ollama-pour-les-analyses-ia">Configuration d’Ollama</a>.</p>
 <p>Quand le service est indisponible, l’application peut poursuivre les contrôles déterministes et indiquer les contrôles à reprendre manuellement. Quand il répond lentement, laissez le test en cours se terminer ou utilisez <strong>Annuler l’audit</strong> et relancez avec les seules thématiques utiles.</p>
+<h2 id="un-audit-enregistre-napparait-pas">Un audit enregistré n’apparaît pas<a class="headerlink" href="#un-audit-enregistre-napparait-pas" title="Permanent link">&para;</a></h2>
+<p>Dans <strong>Audits enregistrés</strong>, vérifiez le dossier affiché et le compte utilisé pour lancer l’application. Les audits sont enregistrés sur le poste, dans ce dossier. Si deux audits portent le même nom, distinguez-les par leur date. Si <strong>Enregistrer l’audit</strong> affiche une erreur, vérifiez que le dossier n’est pas protégé en écriture et que le disque dispose de place.</p>
 <h2 id="un-test-affiche-une-erreur-ou-un-resultat-inattendu">Un test affiche une erreur ou un résultat inattendu<a class="headerlink" href="#un-test-affiche-une-erreur-ou-un-resultat-inattendu" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

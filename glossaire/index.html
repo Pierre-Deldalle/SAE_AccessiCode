@@ -75,6 +75,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#audit">Audit</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#capture-de-page">Capture de page</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#critere">Critère</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#test-rgaa">Test RGAA</a>
@@ -87,7 +89,11 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#ollama">Ollama</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#playwright">Playwright</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#rendu-local">Rendu local</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#token">Token</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#lecteur-decran">Lecteur d'écran</a>
     </li>
@@ -146,6 +152,8 @@
 <p>Information textuelle permettant de transmettre le contenu ou la fonction d'un élément non textuel, notamment une image, lorsque cela est nécessaire.</p>
 <h2 id="audit">Audit<a class="headerlink" href="#audit" title="Permanent link">&para;</a></h2>
 <p>Examen structuré d'un site, d'une page ou d'un contenu permettant d'identifier des écarts par rapport à des règles ou à un référentiel.</p>
+<h2 id="capture-de-page">Capture de page<a class="headerlink" href="#capture-de-page" title="Permanent link">&para;</a></h2>
+<p>Copie de l’état d’une page après son chargement dans le navigateur. Lors d’un audit par URL, AccessiCode récupère le HTML rendu et prend séparément des captures d’écran pour les contrôles visuels.</p>
 <h2 id="critere">Critère<a class="headerlink" href="#critere" title="Permanent link">&para;</a></h2>
 <p>Règle du RGAA utilisée pour déterminer si un aspect donné de l'accessibilité est respecté.</p>
 <p>Un critère peut être associé à plusieurs tests.</p>
@@ -160,9 +168,13 @@
 <p><strong>Intelligence artificielle</strong>.</p>
 <p>Dans AccessiCode, certaines analyses utilisent un modèle d'intelligence artificielle lorsqu'une simple règle automatique ne suffit pas à interpréter le contenu.</p>
 <h2 id="ollama">Ollama<a class="headerlink" href="#ollama" title="Permanent link">&para;</a></h2>
-<p>Service qui exécute les modèles d’intelligence artificielle configurés pour AccessiCode. Un modèle textuel (LLM) interprète du texte. Un modèle de vision (VLM) aide à interpréter les images.</p>
+<p>Service qui exécute les modèles d’intelligence artificielle configurés pour AccessiCode. Un modèle textuel (LLM) interprète du texte. Un modèle de vision (VLM) aide à interpréter les images et les captures d’écran.</p>
+<h2 id="playwright">Playwright<a class="headerlink" href="#playwright" title="Permanent link">&para;</a></h2>
+<p>Outil qui pilote le navigateur pour ouvrir une URL, prendre des captures ou mesurer le rendu d’une page. AccessiCode utilise Chromium pour ces opérations.</p>
 <h2 id="rendu-local">Rendu local<a class="headerlink" href="#rendu-local" title="Permanent link">&para;</a></h2>
-<p>Affichage d’une page importée dans un navigateur piloté par Playwright. AccessiCode peut y relever des styles calculés ou observer certaines interactions.</p>
+<p>Affichage dans un navigateur de la copie d’une page récupérée par URL ou importée depuis des fichiers. AccessiCode peut y relever, par exemple, les couleurs réellement appliquées aux textes.</p>
+<h2 id="token">Token<a class="headerlink" href="#token" title="Permanent link">&para;</a></h2>
+<p>Unité utilisée par un modèle d’IA pour traiter une requête et produire sa réponse. Le compteur de tokens donne une indication de l’utilisation de l’IA pendant l’audit.</p>
 <h2 id="lecteur-decran">Lecteur d'écran<a class="headerlink" href="#lecteur-decran" title="Permanent link">&para;</a></h2>
 <p>Logiciel permettant notamment de restituer vocalement ou sous une autre forme accessible les informations affichées à l'écran.</p>
 <p>Il est utilisé par certaines personnes aveugles ou malvoyantes.</p>

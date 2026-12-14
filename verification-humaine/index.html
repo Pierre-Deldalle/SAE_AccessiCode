@@ -107,11 +107,12 @@
 <p>Les résultats <strong>À vérifier manuellement</strong> indiquent les contrôles que l’application ne peut pas trancher. Examinez aussi les non-conformités remontées, les contrôles non testés ou en erreur, et les résultats assistés par IA qui semblent incohérents avec la page réelle.</p>
 <h2 id="confirmer-un-constat">Confirmer un constat<a class="headerlink" href="#confirmer-un-constat" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Notez le numéro du test, la page, l’élément concerné et l’état de l’interface. Par exemple, précisez si le menu est ouvert ou si le formulaire affiche une erreur.</li>
+<li>Notez le numéro du test, la page, l’élément concerné et l’état de l’interface. Par exemple, précisez si le menu est ouvert ou si le formulaire affiche une erreur. Dans un audit par URL, le numéro de ligne correspond à la page capturée. Utilisez l’extrait ou le texte de l’élément pour retrouver l’endroit à corriger dans votre projet.</li>
 <li>Lisez le <a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/">test officiel correspondant</a> et reproduisez le parcours dans le navigateur.</li>
 <li>Relevez une preuve vérifiable, par exemple un extrait de code, une capture annotée ou les étapes nécessaires pour reproduire le problème.</li>
-<li>Si le défaut est confirmé, appliquez la correction adaptée, puis relancez l’audit et reproduisez la vérification. Vérifiez également les comportements voisins qui ont pu changer.</li>
+<li>Si le défaut est confirmé, relisez la proposition ou l’exemple de correction, lorsqu’il y en a un. Vérifiez qu’il transmet la bonne information ou conserve la fonction de l’élément. Après modification, relancez l’audit et reproduisez la vérification.</li>
 </ol>
+<p>Pour retrouver l’état initial, <a href="../prise-en-main/#5-enregistrer-et-retrouver-un-audit">enregistrez l’audit avant correction</a>. Vous pourrez consulter les deux résultats avec des titres distincts dans <strong>Audits enregistrés</strong>.</p>
 <h2 id="verifier-selon-le-type-de-probleme">Vérifier selon le type de problème<a class="headerlink" href="#verifier-selon-le-type-de-probleme" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -144,7 +145,7 @@
 </tbody>
 </table>
 <h2 id="conserver-des-decisions-dans-un-rapport-json-existant">Conserver des décisions dans un rapport JSON existant<a class="headerlink" href="#conserver-des-decisions-dans-un-rapport-json-existant" title="Permanent link">&para;</a></h2>
-<p>Ce parcours en ligne de commande s’applique si vous disposez déjà d’un rapport JSON structuré d’AccessiCode, par exemple produit via le moteur dans une intégration. L’interface ne génère pas ce fichier.</p>
+<p>Ce parcours s’adresse aux développeurs qui disposent déjà d’un rapport JSON produit par le moteur, par exemple dans une intégration. Le bouton <strong>Enregistrer l’audit</strong> crée un fichier de sauvegarde destiné à la réouverture dans l’application. Les commandes ci-dessous attendent le format du rapport du moteur.</p>
 <p>Depuis le dépôt installé, préparez la liste des tests dont le statut est <code>needs_review</code>.</p>
 <pre><code class="language-powershell">$env:PYTHONPATH = &quot;src&quot;
 python -m accessi_code.review.template audit.json -o decisions_a_completer.json

@@ -51,7 +51,13 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#1-preparer-la-page-et-ses-ressources">1. Préparer la page et ses ressources</a>
         <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#auditer-une-adresse-web">Auditer une adresse web</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#auditer-des-fichiers">Auditer des fichiers</a>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#si-vous-importez-plusieurs-pages">Si vous importez plusieurs pages</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#utiliser-une-adresse-et-des-fichiers-ensemble">Utiliser une adresse et des fichiers ensemble</a>
     </li>
         </ul>
     </li>
@@ -60,6 +66,8 @@
     <li class="toctree-l2"><a class="reference internal" href="#3-lancer-et-suivre-laudit">3. Lancer et suivre l’audit</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#4-lire-les-resultats-et-refaire-un-audit">4. Lire les résultats et refaire un audit</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-enregistrer-et-retrouver-un-audit">5. Enregistrer et retrouver un audit</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#essayer-avec-les-exemples-du-depot">Essayer avec les exemples du dépôt</a>
     </li>
@@ -112,25 +120,35 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="prise-en-main">Prise en main<a class="headerlink" href="#prise-en-main" title="Permanent link">&para;</a></h1>
-<p>Cette page explique comment passer des fichiers d’une page web à un premier rapport d’accessibilité. Si AccessiCode n’est pas installé, commencez par <a href="../installation/">l’installation</a>.</p>
+<p>Vous pouvez auditer une page accessible dans un navigateur ou importer une copie de ses fichiers. Si AccessiCode n’est pas installé, commencez par <a href="../installation/">l’installation</a>.</p>
 <h2 id="1-preparer-la-page-et-ses-ressources">1. Préparer la page et ses ressources<a class="headerlink" href="#1-preparer-la-page-et-ses-ressources" title="Permanent link">&para;</a></h2>
-<p>Prévoyez un fichier <code>.html</code> ou <code>.htm</code> lisible, puis ajoutez les ressources locales nécessaires au contrôle. Une feuille CSS référencée, une image ou un fichier de sous-titres peut modifier les conclusions. Utilisez autant que possible le HTML et les ressources correspondant à la page affichée aux utilisateurs.</p>
+<h3 id="auditer-une-adresse-web">Auditer une adresse web<a class="headerlink" href="#auditer-une-adresse-web" title="Permanent link">&para;</a></h3>
+<p>Dans <strong>Lien du site web</strong>, collez l’adresse exacte de la page, par exemple <code>https://www.exemple.com/contact</code>. Pour un site que vous développez sur votre poste, vous pouvez aussi utiliser une adresse comme <code>http://localhost:3000/contact</code> si votre serveur de développement est démarré.</p>
+<p>AccessiCode ouvre la page dans un navigateur, récupère le HTML après son chargement et prend des captures d’écran. Il essaie aussi de récupérer les ressources utiles et jusqu’à trois pages internes liées. La page saisie reste celle qui est auditée en détail. Les pages internes servent à certains contrôles de cohérence. Pour les auditer en détail, lancez un audit avec l’adresse de chacune.</p>
+<h3 id="auditer-des-fichiers">Auditer des fichiers<a class="headerlink" href="#auditer-des-fichiers" title="Permanent link">&para;</a></h3>
+<p>Dans <strong>Insérer vos documents</strong>, déposez un fichier <code>.html</code> ou <code>.htm</code>, puis ajoutez ses ressources utiles, comme les feuilles CSS, les images ou les sous-titres. Utilisez de préférence les fichiers correspondant à la page affichée aux utilisateurs.</p>
 <p>La zone d’import accepte plusieurs fichiers individuels. Ceux-ci sont copiés dans un dossier de travail. Si la page référence une ressource via un sous-dossier, cet import peut rompre le lien relatif. Pour un essai, préparez une copie avec des ressources dans le même dossier et adaptez les références dans cette copie.</p>
 <h3 id="si-vous-importez-plusieurs-pages">Si vous importez plusieurs pages<a class="headerlink" href="#si-vous-importez-plusieurs-pages" title="Permanent link">&para;</a></h3>
 <p>AccessiCode privilégie <code>index.html</code> ou <code>index.htm</code>. En leur absence, le premier fichier HTML devient la page principale. Les autres pages servent à certaines comparaisons entre pages, par exemple la cohérence des formulaires et de la navigation. Pour obtenir une analyse détaillée d’une autre page, lancez un audit en la fournissant comme page principale.</p>
+<h3 id="utiliser-une-adresse-et-des-fichiers-ensemble">Utiliser une adresse et des fichiers ensemble<a class="headerlink" href="#utiliser-une-adresse-et-des-fichiers-ensemble" title="Permanent link">&para;</a></h3>
+<p>Avec un fichier HTML et une URL, AccessiCode analyse les fichiers importés et utilise l’URL uniquement pour prendre des captures d’écran. Utilisez une URL qui correspond au HTML fourni pour éviter que le code et l’image décrivent deux versions différentes de la page.</p>
+<p>Vous pouvez aussi joindre des documents complémentaires à un audit par URL, par exemple un fichier mentionné sur la page, sans importer de fichier HTML.</p>
 <h2 id="2-preparer-laudit">2. Préparer l’audit<a class="headerlink" href="#2-preparer-laudit" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Cliquez sur <strong>Accéder à l’application</strong>.</li>
-<li>Dans <strong>Insérer vos documents</strong>, déposez vos fichiers ou sélectionnez-les. Laissez le champ <strong>Lien du site web</strong> vide. L’audit utilise les fichiers importés, même si une URL est renseignée.</li>
-<li>Sélectionnez au moins une <strong>thématique RGAA à auditer</strong>. Les 13 thèmes sont cochés par défaut. Les boutons <strong>Tout sélectionner</strong> et <strong>Tout désélectionner</strong> permettent de repartir d’une sélection complète ou vide.</li>
-</ol>
+<p>La préparation s’affiche automatiquement au démarrage. Après avoir renseigné l’adresse ou ajouté vos fichiers, sélectionnez au moins une <strong>thématique RGAA à auditer</strong>. Les 13 thèmes sont cochés par défaut. Pour vérifier une correction ciblée, utilisez <strong>Tout désélectionner</strong> puis cochez le thème concerné.</p>
 <p>Le bouton <strong>?</strong> ouvre l’aide intégrée à la page de préparation.</p>
 <h2 id="3-lancer-et-suivre-laudit">3. Lancer et suivre l’audit<a class="headerlink" href="#3-lancer-et-suivre-laudit" title="Permanent link">&para;</a></h2>
-<p>Cliquez sur <strong>Lancer l’audit</strong>. Selon les thèmes choisis, AccessiCode prépare les fichiers, analyse le rendu, exécute les contrôles puis prépare la synthèse. L’écran de chargement affiche le nombre de tests terminés ainsi qu’une estimation du temps restant. Les estimations se précisent à partir des audits précédents et varient notamment selon le serveur IA.</p>
-<p><strong>Annuler l’audit</strong> interrompt l’exécution et revient à la préparation.</p>
+<p>Cliquez sur <strong>Lancer l’audit</strong>. AccessiCode commence par préparer les fichiers ou capturer la page, puis exécute les contrôles. L’écran indique l’étape en cours, le nombre de tests terminés pendant les contrôles et, lorsqu’il peut être estimé, le temps restant. Une page lente à charger ou un serveur d’IA peu réactif peut allonger l’audit.</p>
+<p><strong>Annuler l’audit</strong> interrompt l’exécution et revient à la préparation en conservant vos saisies.</p>
 <h2 id="4-lire-les-resultats-et-refaire-un-audit">4. Lire les résultats et refaire un audit<a class="headerlink" href="#4-lire-les-resultats-et-refaire-un-audit" title="Permanent link">&para;</a></h2>
-<p>Sur <strong>Votre audit d’accessibilité</strong>, commencez par lire les avertissements, puis ouvrez une carte pour voir les critères, les tests et les observations du thème. Consultez <a href="../comprendre-resultats/">Comprendre les résultats</a> pour interpréter le pourcentage et savoir quoi vérifier en priorité.</p>
-<p>Le bouton <strong>Nouvel audit</strong> vous ramène à l’accueil après confirmation. Relevez les observations que vous souhaitez conserver avant de confirmer.</p>
+<p>Sur <strong>Votre audit d’accessibilité</strong>, commencez par lire les avertissements, puis ouvrez une carte et dépliez un critère pour voir les tests et leurs observations. Consultez <a href="../comprendre-resultats/">Comprendre les résultats</a> pour interpréter le pourcentage et savoir quoi vérifier en priorité.</p>
+<p>Le bouton <strong>Nouvel audit</strong> revient à l’accueil après confirmation. Enregistrez d’abord les résultats si vous souhaitez les retrouver.</p>
+<h2 id="5-enregistrer-et-retrouver-un-audit">5. Enregistrer et retrouver un audit<a class="headerlink" href="#5-enregistrer-et-retrouver-un-audit" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Sur la page de résultats, cliquez sur <strong>Enregistrer l’audit</strong>. Donnez-lui un titre, par exemple « Contact avant correction », puis cliquez sur <strong>Enregistrer</strong>. La date est ajoutée automatiquement. Deux audits portant le même titre sont conservés.</li>
+<li>Depuis la préparation, cliquez sur <strong>Audits enregistrés</strong>. Sélectionnez un audit, puis cliquez sur <strong>Ouvrir l’audit</strong> pour réafficher ses résultats sans relancer les contrôles.</li>
+<li>Dans ce même menu, vous pouvez modifier le titre avec <strong>Renommer</strong> ou supprimer une entrée avec <strong>Supprimer</strong>. La suppression demande une confirmation et est définitive.</li>
+</ol>
+<p>Le dossier de sauvegarde est affiché dans le menu. Par défaut, il se trouve dans <code>Documents/AccessiCode/audits</code> pour votre compte. La sauvegarde contient les résultats, les observations et les avertissements. Gardez séparément les fichiers ou l’adresse qui vous permettront de refaire l’audit après correction.</p>
 <h2 id="essayer-avec-les-exemples-du-depot">Essayer avec les exemples du dépôt<a class="headerlink" href="#essayer-avec-les-exemples-du-depot" title="Permanent link">&para;</a></h2>
 <p>Importez les fichiers de <code>test_files/site_demo_rgaa</code> pour voir des situations conformes, des anomalies et des contrôles à vérifier manuellement. Le dossier <code>test_files</code> propose aussi <code>site_conforme</code> et <code>site_non_conforme</code> pour comparer deux ensembles d’exemples. Les résultats dépendent des thèmes sélectionnés, du navigateur et de la disponibilité d’Ollama.</p>
               

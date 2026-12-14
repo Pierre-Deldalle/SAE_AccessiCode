@@ -57,6 +57,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#exploiter-le-detail-dun-theme">Exploiter le détail d’un thème</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#utiliser-les-aides-a-la-correction">Utiliser les aides à la correction</a>
+    </li>
     </ul>
                   </li>
               </ul>
@@ -104,7 +106,7 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="comprendre-les-resultats">Comprendre les résultats<a class="headerlink" href="#comprendre-les-resultats" title="Permanent link">&para;</a></h1>
-<p>La page <strong>Votre audit d’accessibilité</strong> présente une carte par thématique RGAA. Une carte indique un pourcentage quand au moins un critère a pu être tranché, ou un état qui explique l’absence de score. Ouvrez une carte pour consulter les critères, les tests et leurs observations.</p>
+<p>La page <strong>Votre audit d’accessibilité</strong> présente une carte par thématique RGAA. Commencez par lire les avertissements au-dessus des cartes. Ils peuvent indiquer la page capturée, des ressources manquantes ou l’indisponibilité de l’IA. La synthèse affiche aussi la durée de l’audit et l’utilisation de l’IA.</p>
 <h2 id="comment-le-pourcentage-est-calcule">Comment le pourcentage est calculé<a class="headerlink" href="#comment-le-pourcentage-est-calcule" title="Permanent link">&para;</a></h2>
 <p>AccessiCode divise le nombre de critères <strong>conformes</strong> par le nombre total de critères <strong>conformes ou non conformes</strong>. Le calcul se fait au niveau des critères. Si un critère regroupe quatre tests, il compte une seule fois.</p>
 <p>Par exemple, quatre critères conformes et un non conforme donnent <strong>80 %</strong>. Si deux autres critères sont à vérifier manuellement, le score reste à 80 %. Le détail de la carte indique le nombre de critères tranchés et ceux qui concernent la page. Un score de 100 % peut donc coexister avec des contrôles à reprendre. Le pourcentage sert à orienter la lecture du rapport AccessiCode. Le calcul officiel d’une conformité RGAA relève d’un audit complet.</p>
@@ -187,12 +189,18 @@
 <p>La carte <strong>Non sélectionnée</strong> correspond à un thème laissé hors du périmètre de cet audit. Pour un critère composé de plusieurs tests, une non-conformité l’emporte sur les autres statuts.</p>
 <h2 id="exploiter-le-detail-dun-theme">Exploiter le détail d’un thème<a class="headerlink" href="#exploiter-le-detail-dun-theme" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Repérez le numéro de critère et le numéro de test. Le test <code>8.6.1</code>, par exemple, porte sur la pertinence du titre.</li>
-<li>Lisez le résumé, le nombre d’éléments analysés, puis l’identifiant de l’élément, le constat et la recommandation, si elle est disponible. Pour les longues listes, l’interface affiche jusqu’à 15 observations par test et indique combien d’autres existent.</li>
-<li>Consultez <strong>Contrôles à vérifier manuellement</strong> pour préparer la suite de l’audit. Les résultats non testés ou en erreur peuvent indiquer une donnée manquante ou la cause du problème.</li>
-<li>Confirmez les constats dans la page réellement utilisée, corrigez puis relancez l’audit. <a href="../verification-humaine/">Vérification humaine</a>.</li>
+<li>Ouvrez une carte et dépliez un critère. Le détail regroupe d’abord les <strong>Critères non conformes</strong>, puis les <strong>Critères à vérifier manuellement</strong> et les <strong>Critères non évalués</strong>. Le critère présente son intitulé, son impact pour les utilisateurs et un lien vers la fiche RGAA lorsque ces informations sont disponibles.</li>
+<li>Repérez le numéro de test, son résumé et le nombre d’éléments analysés. Le test <code>8.6.1</code>, par exemple, porte sur la pertinence du titre de la page.</li>
+<li>Lisez les observations. Lorsqu’ils sont disponibles, le fichier, le numéro de ligne et le bloc <strong>Code concerné</strong> aident à retrouver le problème. Pour un audit par URL, la ligne renvoie au HTML capturé après chargement. Pour retrouver le code dans votre projet, cherchez le texte, l’identifiant ou la balise de l’élément.</li>
+<li>Pour un test <strong>Non testé</strong> ou en <strong>Erreur d’exécution</strong>, consultez les données manquantes ou le détail de l’erreur. L’interface montre jusqu’à 15 observations par test et indique combien d’autres existent.</li>
 </ol>
-<p>Le moteur peut associer à une observation un nom de fichier, une ligne ou un extrait HTML. Ces détails sont accessibles lorsqu’ils sont disponibles via le script de diagnostic par thème. <a href="../depannage/#essayer-un-controle-en-ligne-de-commande">Dépannage en ligne de commande</a>.</p>
+<h2 id="utiliser-les-aides-a-la-correction">Utiliser les aides à la correction<a class="headerlink" href="#utiliser-les-aides-a-la-correction" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Comment corriger</strong> explique la modification à envisager.</li>
+<li><strong>Proposition de l’IA (à relire)</strong> peut donner un titre de remplacement, une alternative textuelle ou un autre texte adapté à l’élément. Vérifiez que la proposition reprend les informations de votre page et préserve le sens ou la fonction de l’élément.</li>
+<li><strong>Exemple de correction</strong> ou <strong>Code corrigé (exemple)</strong> montre une modification possible du code. Adaptez-la à votre page. Les changements s’appliquent dans le site ou dans le fichier source que vous maintenez.</li>
+</ul>
+<p>Après correction, relancez l’audit avec la même page et les mêmes thèmes. Reproduisez aussi le parcours réel lorsque le contrôle dépend d’une interaction. <a href="../verification-humaine/">Vérification humaine</a> · <a href="../prise-en-main/#5-enregistrer-et-retrouver-un-audit">Enregistrer et retrouver un audit</a>.</p>
               
             </div>
           </div><footer>
