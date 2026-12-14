@@ -19,6 +19,11 @@ from scripts.debug_context import build_debug_context
 def print_separator(
     title: str,
 ) -> None:
+    """Affiche un titre de section dans le diagnostic.
+
+    Args:
+        title: Texte associé à « title ».
+    """
     print()
     print("=" * 70)
     print(title)
@@ -28,6 +33,11 @@ def print_separator(
 def print_finding(
     finding: Finding,
 ) -> None:
+    """Affiche l’élément, ses preuves et la recommandation disponible.
+
+    Args:
+        finding: Observation décrivant un élément et le problème repéré.
+    """
     print(f"      Élément : {finding.element}")
 
     if finding.line is not None:
@@ -48,6 +58,11 @@ def print_finding(
 def print_test_result(
     result: TestResult,
 ) -> None:
+    """Affiche le statut, le résumé et les observations d’un test RGAA.
+
+    Args:
+        result: Résultat de l’exécution à présenter ou à exploiter.
+    """
     print(f"  {result.test_id:<8} {result.status.value:<16} {result.summary}")
 
     if result.tested_elements:
@@ -90,6 +105,13 @@ async def run_debug(
     # US 0.0.1 : construction du vrai AuditContext
     # ---------------------------------------------------------
 
+    """Construit le contexte du site d’exemple et lance le diagnostic sur les thèmes demandés.
+
+    Args:
+        use_ai: Active les services Ollama pour le diagnostic.
+        site_name: Nom du dossier du site d’exemple dans test_files.
+        themes: Numéros des thèmes inclus dans le diagnostic.
+    """
     context = build_debug_context(site_name)
 
     print_separator("AUDIT CONTEXT")
@@ -207,6 +229,11 @@ async def run_debug(
 
 
 def parse_arguments() -> Any:
+    """Déclare les options de la commande et lit les arguments fournis.
+
+    Returns:
+        Arguments lus pour la commande.
+    """
     parser = argparse.ArgumentParser(
         description=("Exécute les vrais tests RGAA AccessiCode sur un site présent dans test_files.")
     )
@@ -234,6 +261,7 @@ def parse_arguments() -> Any:
 
 
 def main() -> None:
+    """Lit la sélection de l’utilisateur et lance le diagnostic RGAA."""
     arguments = parse_arguments()
 
     asyncio.run(

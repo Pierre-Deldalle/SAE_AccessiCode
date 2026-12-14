@@ -29,6 +29,11 @@ class OllamaPageAnalyzer:
         self,
         llm: OllamaLLM,
     ):
+        """Initialise les données et dépendances de OllamaPageAnalyzer.
+
+        Args:
+            llm: Client du modèle de langage.
+        """
         self.llm = llm
 
     async def analyze_language(
@@ -175,6 +180,17 @@ class OllamaPageAnalyzer:
     def _get_relevant(
         data: dict[str, Any],
     ) -> bool | None:
+        """Lit le verdict ternaire de pertinence dans la réponse.
+
+        Args:
+            data: Données structurées lues ou produites par l’opération.
+
+        Returns:
+            Booléen, ou None si elle n’est pas disponible.
+
+        Raises:
+            ValueError: Le champ relevant doit être true, false ou null.
+        """
         relevant = data.get("relevant")
 
         if relevant not in {
@@ -190,6 +206,14 @@ class OllamaPageAnalyzer:
     def _get_strings(
         value: Any,
     ) -> list[str]:
+        """Extrait les chaînes exploitables d’une valeur produite par le modèle.
+
+        Args:
+            value: Valeur à normaliser, valider ou convertir.
+
+        Returns:
+            Liste des chaînes qui correspondent aux données soumises.
+        """
         if not isinstance(value, list):
             return []
 
@@ -201,6 +225,12 @@ class OllamaPageAnalyzer:
         *,
         fallback: str,
     ) -> str:
+        """Lit l’explication textuelle disponible ou utilise le texte de repli.
+
+        Args:
+            value: Valeur à normaliser, valider ou convertir.
+            fallback: Texte associé à « fallback ».
+        """
         if not isinstance(value, str):
             return fallback
 
@@ -223,6 +253,14 @@ class OllamaPageAnalyzer:
     def _get_confidence(
         value: Any,
     ) -> AIConfidence:
+        """Normalise le niveau de confiance retourné par le modèle.
+
+        Args:
+            value: Valeur à normaliser, valider ou convertir.
+
+        Returns:
+            Valeur trouvée à partir des paramètres fournis.
+        """
         if value in {
             "low",
             "medium",

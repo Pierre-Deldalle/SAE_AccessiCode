@@ -16,6 +16,8 @@ from accessi_code.rgaa.registry import (
 
 
 class FakeTest(RGAATest):
+    """Simulate check fake.1 in tests of the audit machinery."""
+
     test_id = "fake.1"
     criterion_id = "fake"
 
@@ -24,6 +26,15 @@ class FakeTest(RGAATest):
         context: AuditContext,
         services=None,
     ) -> Result:
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return Result(
             test_id=self.test_id,
             criterion_id=self.criterion_id,
@@ -33,6 +44,8 @@ class FakeTest(RGAATest):
 
 
 class OtherFakeTest(RGAATest):
+    """Simulate check fake.2 in tests of the audit machinery."""
+
     test_id = "fake.2"
     criterion_id = "fake"
 
@@ -41,6 +54,15 @@ class OtherFakeTest(RGAATest):
         context: AuditContext,
         services=None,
     ) -> Result:
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return Result(
             test_id=self.test_id,
             criterion_id=self.criterion_id,
@@ -50,6 +72,7 @@ class OtherFakeTest(RGAATest):
 
 
 def test_register_test():
+    """Verify the register test scenario."""
     registry = Registry()
 
     test = FakeTest()
@@ -61,6 +84,7 @@ def test_register_test():
 
 
 def test_register_many_preserves_order():
+    """Verify that register many preserves order."""
     first = FakeTest()
     second = OtherFakeTest()
 
@@ -78,6 +102,7 @@ def test_register_many_preserves_order():
 
 
 def test_duplicate_test_id_is_rejected():
+    """Verify that duplicate test ID is rejected."""
     registry = Registry(
         [
             FakeTest(),
@@ -89,6 +114,7 @@ def test_duplicate_test_id_is_rejected():
 
 
 def test_register_many_is_atomic():
+    """Verify that register many is atomic."""
     registry = Registry()
 
     tests = [
@@ -103,6 +129,7 @@ def test_register_many_is_atomic():
 
 
 def test_invalid_object_is_rejected():
+    """Verify that invalid object is rejected."""
     registry = Registry()
 
     with pytest.raises(TypeError):
@@ -112,6 +139,7 @@ def test_invalid_object_is_rejected():
 
 
 def test_contains_test_id():
+    """Verify the contains test ID scenario."""
     registry = Registry(
         [
             FakeTest(),

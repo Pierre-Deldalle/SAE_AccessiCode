@@ -5,11 +5,25 @@ from accessi_code.ai.clients.vlm import OllamaVLM
 
 
 def test_llm_caps_generation_without_changing_requested_format(monkeypatch):
+    """Verify the LLM caps generation without changing requested format scenario.
+
+    Args:
+        monkeypatch: Fixture that replaces dependencies for the duration of the test.
+    """
     monkeypatch.setenv("ACCESSICODE_AI_TOKEN_CAP", "120")
     client = OllamaLLM("test-model")
     observed = {}
 
     async def fake_post(endpoint, payload):
+        """Prepare the post used by the scenario.
+
+        Args:
+            endpoint: Scenario value for endpoint.
+            payload: Scenario value for payload.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         observed.update(payload)
         return {"response": '{"ok": true}'}
 
@@ -20,11 +34,25 @@ def test_llm_caps_generation_without_changing_requested_format(monkeypatch):
 
 
 def test_vlm_caps_generation(monkeypatch):
+    """Verify the VLM caps generation scenario.
+
+    Args:
+        monkeypatch: Fixture that replaces dependencies for the duration of the test.
+    """
     monkeypatch.setenv("ACCESSICODE_AI_TOKEN_CAP", "100")
     client = OllamaVLM("vision")
     observed = {}
 
     async def fake_post(endpoint, payload):
+        """Prepare the post used by the scenario.
+
+        Args:
+            endpoint: Scenario value for endpoint.
+            payload: Scenario value for payload.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         observed.update(payload)
         return {"response": '{"ok": true}'}
 

@@ -117,6 +117,15 @@ def _deduced_purpose(field: Tag, raw: str, expected: str | None) -> str | None:
 
 
 def _autocomplete_example(field: Tag, purpose: str | None) -> str:
+    """Prépare un exemple où la valeur autocomplete correspond à la donnée du champ.
+
+    Args:
+        field: Champ de formulaire concerné par le contrôle.
+        purpose: Donnée « purpose » utilisée par ce traitement.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return example(opening_tag(field), opening_tag(field, autocomplete=purpose)) if purpose else ""
 
 
@@ -128,6 +137,19 @@ class Test11131(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.13.1. Chaque champ concernant l'utilisateur a-t-il un autocomplete valide et
+        pertinent ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 11.13.1 nécessite un DOM.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le test 11.13.1 nécessite un DOM.")
@@ -228,6 +250,15 @@ class Test11131(RGAATest):
 
     @staticmethod
     def _item(field: Tag, soup: BeautifulSoup) -> RelevanceItem:
+        """Prépare le contexte du champ pour juger la pertinence de l’autocomplétion.
+
+        Args:
+            field: Champ de formulaire concerné par le contrôle.
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         return RelevanceItem(
             text=label_text(field, soup) or clean(field.get("name")) or "(sans étiquette)",
             element_html=str(field)[:300],

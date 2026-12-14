@@ -6,6 +6,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test1221(RGAATest):
+    """Contrôle 12.2.1, rattaché à ce critère du RGAA. Dans chaque ensemble de pages, le menu et les barres de
+    navigation sont-ils toujours à la même place (hors cas particuliers) ?
+    """
+
     test_id = "12.2.1"
     criterion_id = "12.2"
     required_capabilities = frozenset({Capability.DOM})
@@ -13,6 +17,15 @@ class Test1221(RGAATest):
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
 
     async def run(self, context, services=None):
+        """Exécute le contrôle 12.2.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         all_pages = pages(context)
         if len(all_pages) < 2 or evidence(context, self.test_id).get("home_or_process_or_user_change") is True:
             return result(self, 0, empty="Page unique, accueil ou exception documentée.")

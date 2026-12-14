@@ -8,12 +8,28 @@ from bs4 import BeautifulSoup, Tag
 def find_tables(
     soup: BeautifulSoup,
 ) -> list[Tag]:
+    """Recense les tableaux présents dans le document.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     return list(soup.select("table, [role='table']"))
 
 
 def get_table_rows(
     table: Tag,
 ) -> list[Tag]:
+    """Récupère les lignes qui appartiennent au tableau.
+
+    Args:
+        table: Balise html associé à « table ».
+
+    Returns:
+        Lignes rattachées à ce tableau dans l’ordre du document.
+    """
     rows: list[Tag] = []
 
     for element in table.find_all(
@@ -34,6 +50,14 @@ def get_table_rows(
 def get_row_cells(
     row: Tag,
 ) -> list[Tag]:
+    """Récupère les cellules qui appartiennent directement à la ligne.
+
+    Args:
+        row: Balise html associé à « row ».
+
+    Returns:
+        Cellules directement rattachées à la ligne.
+    """
     cells: list[Tag] = []
 
     for element in row.find_all(recursive=False):
@@ -63,6 +87,12 @@ def get_int_attribute(
     element: Tag,
     attribute_name: str,
 ) -> int:
+    """Lit un attribut numérique de la balise sous forme d’entier.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        attribute_name: Nom de l’attribut HTML à consulter.
+    """
     value = element.get(attribute_name)
 
     try:
@@ -80,6 +110,14 @@ def get_int_attribute(
 def is_header_cell(
     cell: Tag,
 ) -> bool:
+    """Détermine si la cellule correspond à un en-tête de tableau.
+
+    Args:
+        cell: Balise html associé à « cell ».
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return cell.name == "th" or cell.get("role") in {
         "columnheader",
         "rowheader",
@@ -168,6 +206,16 @@ def get_referenced_text(
     soup: BeautifulSoup,
     attribute_name: str = "aria-describedby",
 ) -> tuple[bool, str]:
+    """Lit les textes des éléments référencés par l’attribut fourni.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        soup: Document HTML analysé avec Beautiful Soup.
+        attribute_name: Nom de l’attribut HTML à consulter.
+
+    Returns:
+        Tuple des valeurs produites par le traitement.
+    """
     value = element.get(attribute_name)
 
     if not isinstance(value, str) or not value.strip():
@@ -263,6 +311,11 @@ class TableSlot:
 
     @property
     def selector(self) -> str:
+        """Construit un sélecteur permettant de retrouver le tableau.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         item_id = self.item.get("id")
         if isinstance(item_id, str) and item_id.strip():
             return f"#{item_id.strip()}"
@@ -273,14 +326,38 @@ class TableSlot:
 
 
 def cell_role(item: Tag) -> str:
+    """Détermine le rôle utilisé pour classer la cellule.
+
+    Args:
+        item: Élément individuel à traiter.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return str(item.get("role", "")).strip().lower()
 
 
 def is_header_like(item: Tag) -> bool:
+    """Indique si la cellule est interprétée comme un en-tête.
+
+    Args:
+        item: Élément individuel à traiter.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return item.name == "th" or cell_role(item) in _HEADER_ROLES
 
 
 def is_data_like(item: Tag) -> bool:
+    """Indique si la cellule est interprétée comme une cellule de données.
+
+    Args:
+        item: Élément individuel à traiter.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return not is_header_like(item) and (item.name == "td" or cell_role(item) == "cell")
 
 
@@ -294,6 +371,15 @@ def get_row_items(row: Tag) -> list[Tag]:
 
 
 def is_in_thead(row: Tag, table: Tag) -> bool:
+    """Vérifie si la ligne se trouve dans l’en-tête du tableau considéré.
+
+    Args:
+        row: Balise html associé à « row ».
+        table: Balise html associé à « table ».
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     parent = row.parent
     while isinstance(parent, Tag) and parent is not table:
         if parent.name == "thead":
@@ -420,6 +506,11 @@ def has_header_cells(table: Tag) -> bool:
 
 
 def _text(element: Tag) -> str:
+    """Extrait le texte de la balise en uniformisant ses espaces.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+    """
     return " ".join(element.get_text(" ", strip=True).split())
 
 

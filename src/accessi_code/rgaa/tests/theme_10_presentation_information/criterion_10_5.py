@@ -89,6 +89,14 @@ def _has_rendered_text(element: Tag) -> bool:
 
 
 def _inline_style(element: Tag) -> str:
+    """Interprète les déclarations CSS locales contenues dans l’attribut style.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     value = element.get("style", "")
     return value if isinstance(value, str) else ""
 
@@ -559,6 +567,16 @@ class Test1051(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.5.1. Test 10.5.1 : Chaque déclaration CSS de couleur de police est accompagnée
+        d'une déclaration de couleur de fond.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
         html_source = getattr(context, "html_source", None)
 
@@ -667,6 +685,16 @@ class Test1052(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.5.2. Test 10.5.2 : Chaque déclaration CSS de couleur de fond est accompagnée
+        d'une déclaration de couleur de police.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
         html_source = getattr(context, "html_source", None)
 
@@ -775,6 +803,16 @@ class Test1053(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.5.3. Test 10.5.3 : Chaque utilisation d'image pour créer une couleur de fond est
+        accompagnée d'une déclaration de couleur de fond de secours.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
         html_source = getattr(context, "html_source", None)
 

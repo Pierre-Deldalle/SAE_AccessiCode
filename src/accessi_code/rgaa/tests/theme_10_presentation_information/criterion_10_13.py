@@ -451,6 +451,17 @@ class Test10131(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.13.1. Test 10.13.1 : Chaque contenu additionnel devenant visible à la prise de
+        focus ou au survol d'un composant d'interface peut-il être masqué par une action de l'utilisateur sans
+        déplacer le focus ou le pointeur de la souris (hors cas particuliers) ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
         html_source = getattr(context, "html_source", None)
 
@@ -639,6 +650,17 @@ class Test10132(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.13.2. Test 10.13.2 : Chaque contenu additionnel qui apparait au survol d'un
+        composant d'interface peut-il être survolé par le pointeur de la souris sans disparaître (hors cas
+        particuliers) ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
         html_source = getattr(context, "html_source", None)
 
@@ -835,6 +857,16 @@ class Test10133(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.13.3. Test 10.13.3 : Chaque contenu additionnel qui apparaît à la prise de focus
+        ou au survol d'un composant d'interface vérifie-t-il une de ces conditions (hors cas particuliers) ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
         html_source = getattr(context, "html_source", None)
 

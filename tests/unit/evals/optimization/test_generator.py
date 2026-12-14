@@ -12,10 +12,17 @@ from evals.tasks.title import TITLE_OPTIMIZATION_SPEC
 
 
 class FakeLLM:
+    """Model the LLM dependency used by these scenarios."""
+
     def __init__(
         self,
         responses: str | list[str],
     ):
+        """Initialize the fake LLM test double with the supplied state.
+
+        Args:
+            responses: Scenario value for responses.
+        """
         if isinstance(responses, str):
             self.responses = [responses]
         else:
@@ -30,6 +37,15 @@ class FakeLLM:
         prompt: str,
         **kwargs,
     ) -> str:
+        """Simulate model generation for the scenario.
+
+        Args:
+            prompt: Scenario value for prompt.
+            **kwargs: Scenario value for kwargs.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         if self.calls >= len(self.responses):
             raise AssertionError("FakeLLM : aucun résultat prévu pour cet appel.")
 
@@ -46,6 +62,7 @@ class FakeLLM:
 
 @pytest.mark.asyncio
 async def test_generator_creates_candidates():
+    """Verify that generator creates candidates."""
     llm = FakeLLM(
         [
             json.dumps({"prompt": ("Prompt candidat 1 {title} {heading} {content}")}),
@@ -83,6 +100,7 @@ async def test_generator_creates_candidates():
 
 @pytest.mark.asyncio
 async def test_generator_removes_duplicate_prompts():
+    """Verify that generator removes duplicate prompts."""
     llm = FakeLLM(
         [
             json.dumps({"prompt": "Même prompt"}),
@@ -116,6 +134,7 @@ async def test_generator_removes_duplicate_prompts():
 
 @pytest.mark.asyncio
 async def test_generator_respects_candidate_count():
+    """Verify the generator respects candidate count scenario."""
     llm = FakeLLM(
         [
             json.dumps({"prompt": "Prompt A"}),
@@ -147,6 +166,7 @@ async def test_generator_respects_candidate_count():
 
 @pytest.mark.asyncio
 async def test_generator_rejects_invalid_candidate_count():
+    """Verify that generator rejects invalid candidate count."""
     generator = PromptCandidateGenerator(llm=FakeLLM("{}"))
 
     with pytest.raises(
@@ -162,6 +182,7 @@ async def test_generator_rejects_invalid_candidate_count():
 
 @pytest.mark.asyncio
 async def test_generator_rejects_missing_prompt_field():
+    """Verify that generator rejects missing prompt field."""
     generator = PromptCandidateGenerator(
         llm=FakeLLM(
             [
@@ -184,6 +205,7 @@ async def test_generator_rejects_missing_prompt_field():
 
 @pytest.mark.asyncio
 async def test_generator_rejects_empty_prompt():
+    """Verify that generator rejects empty prompt."""
     generator = PromptCandidateGenerator(
         llm=FakeLLM(
             [
@@ -205,6 +227,7 @@ async def test_generator_rejects_empty_prompt():
 
 
 def test_normalize_prompt_template_escapes_literal_json_braces():
+    """Verify the normalize prompt template escapes literal JSON braces scenario."""
     prompt = """
 Réponds avec :
 {
@@ -222,6 +245,7 @@ Titre :
 
 
 def test_normalize_prompt_template_preserves_already_escaped_braces():
+    """Verify that normalize prompt template preserves already escaped braces."""
     prompt = """
 Réponds avec :
 {{
@@ -238,6 +262,7 @@ Titre :
 
 
 def test_normalize_prompt_template_fixes_overescaped_placeholders():
+    """Verify the normalize prompt template fixes overescaped placeholders scenario."""
     prompt = """
 Titre :
 {{title}}
@@ -261,6 +286,7 @@ Contenu :
 
 
 def test_normalized_prompt_can_be_formatted():
+    """Verify the normalized prompt can be formatted scenario."""
     prompt = """
 Réponds :
 {
@@ -293,6 +319,7 @@ Contenu :
 
 @pytest.mark.asyncio
 async def test_generator_rejects_duplicate_after_retry():
+    """Verify that generator rejects duplicate after retry."""
     generator = PromptCandidateGenerator(
         llm=FakeLLM(
             [
@@ -318,6 +345,7 @@ async def test_generator_rejects_duplicate_after_retry():
 
 @pytest.mark.asyncio
 async def test_generator_generates_one_candidate_per_call():
+    """Verify the generator generates one candidate per call scenario."""
     llm = FakeLLM(
         [
             json.dumps({"prompt": ("Prompt A {title} {heading} {content}")}),
@@ -347,6 +375,7 @@ async def test_generator_generates_one_candidate_per_call():
 
 @pytest.mark.asyncio
 async def test_generator_uses_task_contract_and_formats_nested_json():
+    """Verify that generator uses task contract and formats nested JSON."""
     spec = PromptOptimizationSpec(
         description="Classer une liste.",
         required_variables=("items", "rule"),
@@ -369,5 +398,10 @@ async def test_generator_uses_task_contract_and_formats_nested_json():
 
 @pytest.mark.parametrize("field", ["{unknown}", "{items[0]}", "{items!r}", "{items:>20}", "{{items}}"])
 def test_validation_rejects_fields_outside_the_declared_contract(field):
+    """Verify that validation rejects fields outside the declared contract.
+
+    Args:
+        field: Scenario value for field.
+    """
     with pytest.raises(ValueError):
         validate_prompt_template(field, ("items",), task_name="fake")

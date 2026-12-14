@@ -23,6 +23,14 @@ from tests.unit.ai.fakes import FakeModel
     ],
 )
 async def test_page_suggestion_is_optional(method, args, payload, expected):
+    """Verify that page suggestion is optional.
+
+    Args:
+        method: Scenario value for method.
+        args: Scenario value for args.
+        payload: Scenario value for payload.
+        expected: Expected output or verdict for this scenario.
+    """
     reply = {"relevant": False, "explanation": "Le texte indiqué est inexact.", "confidence": "high"} | payload
     llm = FakeModel(reply)
     analyzer = OllamaPageAnalyzer(llm)

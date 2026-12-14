@@ -16,12 +16,14 @@ from accessi_code.ui.results_view import SCORE_CSS, build_theme_detail, card_cla
 
 
 def test_uploaded_paths_accepts_gradio_formats():
+    """Verify that uploaded paths accepts gradio formats."""
     assert uploaded_paths(None) == ()
     assert uploaded_paths("a.html") == (Path("a.html"),)
     assert uploaded_paths(["a.html", None, SimpleNamespace(name="b.css")]) == (Path("a.html"), Path("b.css"))
 
 
 def test_build_audit_request_parses_labels_and_url():
+    """Verify the build audit request parses labels and URL scenario."""
     request = build_audit_request("  ", ["a.html"], ["1. Images", "6. Liens", "inconnu"])
     assert request.themes == {1, 6}
     assert request.url is None
@@ -29,15 +31,30 @@ def test_build_audit_request_parses_labels_and_url():
 
 
 class FakeOrchestrator:
+    """Model the orchestrator dependency used by these scenarios."""
+
     def __init__(self, error: Exception):
+        """Initialize the fake orchestrator test double with the supplied state.
+
+        Args:
+            error: Exception used to exercise the failure path.
+        """
         self.error = error
 
     async def run(self, request, on_progress=None, **_options):
+        """Simulate check execution for the scenario.
+
+        Args:
+            request: Scenario value for request.
+            on_progress: Scenario value for on progress.
+            **_options: Scenario value for options.
+        """
         raise self.error
 
 
 @pytest.mark.asyncio
 async def test_request_error_is_returned_as_message():
+    """Verify that request error is returned as message."""
     outcome = await run_audit_from_ui(None, [], ["1. Images"], FakeOrchestrator(AuditRequestError("Importez un HTML")))
     assert outcome.error == "Importez un HTML"
     assert outcome.summaries == ()
@@ -45,11 +62,13 @@ async def test_request_error_is_returned_as_message():
 
 @pytest.mark.asyncio
 async def test_unexpected_error_does_not_crash_ui():
+    """Verify that unexpected error does not crash ui."""
     outcome = await run_audit_from_ui(None, [], ["1. Images"], FakeOrchestrator(OSError("disque plein")))
     assert "disque plein" in outcome.error
 
 
 def test_card_classes_score_and_states():
+    """Verify the card classes score and states scenario."""
     theme = THEMES_BY_NUMBER[6]
     scored = ThemeSummary(theme, ThemeState.SCORED, score=81)
     assert "theme-score-81" in card_classes(scored)
@@ -67,6 +86,7 @@ def test_card_classes_score_and_states():
 
 
 def test_detail_lists_tests_findings_and_escapes_html():
+    """Verify that detail lists tests findings and escapes HTML."""
     finding = Finding(
         element='<a href="/x">*clic*</a>',
         message="Lien sans intitulé $x$",
@@ -96,12 +116,21 @@ def test_detail_lists_tests_findings_and_escapes_html():
 
 
 def test_detail_for_not_implemented_theme_says_not_audited():
+    """Verify the detail for not implemented theme says not audited scenario."""
     detail = build_theme_detail(ThemeSummary(THEMES_BY_NUMBER[2], ThemeState.NOT_IMPLEMENTED))
     assert "pas encore de test automatisé" in detail
     assert "%" not in detail
 
 
 def _summary_with(statuses):
+    """Provide the summary with fixture or helper used by this scenario.
+
+    Args:
+        statuses: Scenario value for statuses.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     criteria = tuple(
         CriterionResult(criterion_id=f"8.{index}", status=status, summary="", tests=[])
         for index, status in enumerate(statuses, start=1)
@@ -120,6 +149,7 @@ def _summary_with(statuses):
 
 
 def test_card_shows_the_basis_of_the_score():
+    """Verify the card shows the basis of the score scenario."""
     summary = _summary_with(
         [TestStatus.PASS, TestStatus.PASS, TestStatus.FAIL, TestStatus.NEEDS_REVIEW, TestStatus.NOT_APPLICABLE]
     )
@@ -132,6 +162,7 @@ def test_card_shows_the_basis_of_the_score():
 
 def test_card_flags_incomplete_results():
     # 3 critères conformes, 7 non évalués (IA indisponible) : 100 % mais incomplet.
+    """Verify that card flags incomplete results."""
     summary = _summary_with([TestStatus.PASS] * 3 + [TestStatus.ERROR] * 4 + [TestStatus.NOT_TESTED] * 3)
 
     assert summary.score == 100

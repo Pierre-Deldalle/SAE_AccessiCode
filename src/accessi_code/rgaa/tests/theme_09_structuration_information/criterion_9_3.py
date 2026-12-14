@@ -84,6 +84,14 @@ class _ListTest(RGAATest):
     with_aria_lists: ClassVar[bool] = False
 
     def lists(self, soup: BeautifulSoup) -> list[Tag]:
+        """Recense les listes et les structures équivalentes qui relèvent du contrôle.
+
+        Args:
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Liste des balises HTML qui correspondent aux données soumises.
+        """
         found = [tag for tag in soup.find_all(self.list_tag) if not is_hidden(tag)]
         if self.with_aria_lists:
             found += [
@@ -97,9 +105,26 @@ class _ListTest(RGAATest):
         return found
 
     def _aria_list_matches(self, tag: Tag) -> bool:
+        """Vérifie si la structure ARIA correspond au type de liste examiné.
+
+        Args:
+            tag: Balise HTML à examiner.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return True
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 9.3. Structure des listes d'un type donné.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
         soup = context.dom
@@ -156,6 +181,15 @@ class _ListTest(RGAATest):
 
 
 def _previous_text(tag: Tag, limit: int = 200) -> str:
+    """Récupère le texte précédent pour interpréter le contexte de la liste.
+
+    Args:
+        tag: Balise HTML à examiner.
+        limit: Nombre maximal d’éléments ou de caractères à conserver.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     sibling = tag.find_previous_sibling()
     return sibling.get_text(" ", strip=True)[:limit] if isinstance(sibling, Tag) else ""
 
@@ -172,6 +206,14 @@ class Test931(_ListTest):
 
     def _aria_list_matches(self, tag: Tag) -> bool:
         # Une liste ARIA dont les items sont numérotés relève de 9.3.2.
+        """Vérifie si la structure ARIA correspond au type de liste examiné.
+
+        Args:
+            tag: Balise HTML à examiner.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return not _numbered(tag)
 
 
@@ -186,6 +228,14 @@ class Test932(_ListTest):
     with_aria_lists = True
 
     def _aria_list_matches(self, tag: Tag) -> bool:
+        """Vérifie si la structure ARIA correspond au type de liste examiné.
+
+        Args:
+            tag: Balise HTML à examiner.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return _numbered(tag)
 
 
@@ -199,5 +249,13 @@ class Test933(_ListTest):
 
 
 def _numbered(tag: Tag) -> bool:
+    """Reconnaît la numérotation textuelle susceptible de signaler une liste ordonnée.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     items = tag.find_all(attrs={"role": "listitem"}, recursive=False)
     return bool(items) and all(re.match(r"^\s*\d+[.)]\s", item.get_text(" ", strip=True)) for item in items)

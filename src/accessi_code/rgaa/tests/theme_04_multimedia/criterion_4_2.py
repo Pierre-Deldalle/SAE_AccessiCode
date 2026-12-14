@@ -19,6 +19,8 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class _Criterion42Test(RGAATest):
+    """Mutualise les vérifications de pertinence des alternatives aux médias temporels."""
+
     required_capabilities = frozenset({Capability.DOM})
     media_kind: str
     media_description: str
@@ -28,6 +30,15 @@ class _Criterion42Test(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 
@@ -80,6 +91,11 @@ class _Criterion42Test(RGAATest):
 
 
 class Test421(_Criterion42Test):
+    """Contrôle 4.2.1, rattaché à ce critère du RGAA. Pour chaque média temporel pré-enregistré ayant une
+    transcription textuelle ou une audiodescription synchronisée, celles-ci sont-elles pertinentes (hors cas
+    particuliers) ?
+    """
+
     test_id = "4.2.1"
     criterion_id = "4.2"
     media_kind = "audio"
@@ -87,6 +103,11 @@ class Test421(_Criterion42Test):
 
 
 class Test422(_Criterion42Test):
+    """Contrôle 4.2.2, rattaché à ce critère du RGAA. Pour chaque média temporel pré-enregistré ayant une
+    transcription textuelle ou une audiodescription synchronisée, celles-ci sont-elles pertinentes (hors cas
+    particuliers) ?
+    """
+
     test_id = "4.2.2"
     criterion_id = "4.2"
     media_kind = "video"
@@ -94,6 +115,11 @@ class Test422(_Criterion42Test):
 
 
 class Test423(_Criterion42Test):
+    """Contrôle 4.2.3, rattaché à ce critère du RGAA. Pour chaque média temporel pré-enregistré ayant une
+    transcription textuelle ou une audiodescription synchronisée, celles-ci sont-elles pertinentes (hors cas
+    particuliers) ?
+    """
+
     test_id = "4.2.3"
     criterion_id = "4.2"
     media_kind = "video"
@@ -101,6 +127,14 @@ class Test423(_Criterion42Test):
 
 
 def _has_alternative_candidate(item: TemporalMedia) -> bool:
+    """Vérifie si le média possède une piste d’alternative textuelle exploitable.
+
+    Args:
+        item: Élément individuel à traiter.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     alternatives = find_adjacent_media_alternatives(item.tag)
     has_track = bool(
         item.tag.find(
@@ -114,6 +148,14 @@ def _has_alternative_candidate(item: TemporalMedia) -> bool:
 
 
 def _alternative_evidence(item: TemporalMedia) -> dict[str, Any]:
+    """Réunit les indices attestant la présence ou la nature de l’alternative.
+
+    Args:
+        item: Élément individuel à traiter.
+
+    Returns:
+        Dictionnaire contenant les données préparées.
+    """
     alternatives = find_adjacent_media_alternatives(item.tag)
     has_track = bool(
         item.tag.find(

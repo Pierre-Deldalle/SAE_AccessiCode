@@ -26,11 +26,24 @@ EMPTY_SUMMARY = "Aucun document bureautique en téléchargement."
 
 
 class Test1331(RGAATest):
+    """Contrôle 13.3.1, rattaché à ce critère du RGAA. Dans chaque page web, chaque document bureautique en
+    téléchargement possède-t-il, si nécessaire, une version accessible (hors cas particuliers) ?
+    """
+
     test_id = "13.3.1"
     criterion_id = "13.3"
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.3.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")

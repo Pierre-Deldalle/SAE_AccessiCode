@@ -53,6 +53,15 @@ REVIEW_RECOMMENDATION = (
 
 @dataclass
 class MetaRefresh:
+    """Représente un rafraîchissement ou une redirection HTML avec son délai.
+
+    Attributes:
+        element: Élément du document concerné par l’opération.
+        index: Position de l’élément dans la collection.
+        delay: Nombre associé à « delay ».
+        url: Adresse de la page ou de la ressource.
+    """
+
     element: Tag
     index: int
     delay: float
@@ -60,6 +69,14 @@ class MetaRefresh:
 
 
 def meta_refreshes(soup: BeautifulSoup) -> list[MetaRefresh]:
+    """Extrait les directives de rafraîchissement automatique du document.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Liste des éléments qui correspondent aux données soumises.
+    """
     refreshes: list[MetaRefresh] = []
     metas = soup.find_all("meta")
     for index, meta in enumerate(metas):
@@ -73,14 +90,39 @@ def meta_refreshes(soup: BeautifulSoup) -> list[MetaRefresh]:
 
 
 def _meta_identifier(meta: MetaRefresh) -> str:
+    """Identifie dans le résultat la directive de rafraîchissement examinée.
+
+    Args:
+        meta: Donnée « meta » utilisée par ce traitement.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return f"meta[http-equiv=refresh][index={meta.index}]"
 
 
 def _timer_identifier(call: TimerCall) -> str:
+    """Identifie le minuteur JavaScript dans les observations du contrôle.
+
+    Args:
+        call: Donnée « call » utilisée par ce traitement.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return f"{call.source.label} ({call.kind})"
 
 
 def _timer_outcome(call: TimerCall, what: str) -> Outcome:
+    """Interprète le délai et produit le constat sur la limite de temps.
+
+    Args:
+        call: Donnée « call » utilisée par ce traitement.
+        what: Texte associé à « what ».
+
+    Returns:
+        Statut de l’élément et preuves associées.
+    """
     evidence = {"delay_ms": call.delay_ms, "code": call.source.snippet(call.position)}
     if call.kind == "setTimeout" and call.delay_ms is not None and call.delay_ms / 1000 >= LIMIT_SECONDS:
         return make_outcome(TestStatus.PASS)
@@ -102,10 +144,22 @@ def _timer_outcome(call: TimerCall, what: str) -> Outcome:
 
 
 class TimeLimitTest(RGAATest):
+    """Contrôle 13.1, rattaché à ce critère du RGAA. Pour chaque page web, l’utilisateur a-t-il le contrôle de
+    chaque limite de temps modifiant le contenu (hors cas particuliers) ?
+    """
+
     criterion_id = "13.1"
     required_capabilities = frozenset({Capability.DOM})
 
     def _soup(self, context: AuditContext) -> BeautifulSoup:
+        """Récupère le document HTML du contexte utilisé par le contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+
+        Returns:
+            Document HTML mis à disposition du contrôle.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
         return context.dom
@@ -118,6 +172,15 @@ class Test1311(TimeLimitTest):
     empty = "Aucun rafraîchissement automatique de la page."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.1.1. Rafraîchissements (meta sans URL, rechargement par script).
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._soup(context)
         outcomes: list[Outcome] = []
         for meta in meta_refreshes(soup):
@@ -151,6 +214,15 @@ class Test1312(TimeLimitTest):
     empty = "Aucune redirection par balise meta."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.1.2. Redirections par balise meta (doivent être immédiates).
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         outcomes: list[Outcome] = []
         for meta in meta_refreshes(self._soup(context)):
             if not meta.url:
@@ -182,6 +254,15 @@ class Test1313(TimeLimitTest):
     empty = "Aucune redirection différée par script."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.1.3. Redirections par script après un délai.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         self._soup(context)
         outcomes = [
             _timer_outcome(call, "redirige l'utilisateur")
@@ -201,6 +282,15 @@ class Test1314(TimeLimitTest):
     empty = "Aucune limite de temps de session repérée."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.1.4. Limites de temps de session.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._soup(context)
         outcomes: list[Outcome] = []
         for meta in meta_refreshes(soup):

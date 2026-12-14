@@ -99,12 +99,24 @@ _CONTROL_WORDING = re.compile(
 
 @dataclass
 class Keyframes:
+    """Décrit une animation CSS par son nom, ses étapes et les propriétés qu’elles modifient.
+
+    Attributes:
+        name: Texte associé à « name ».
+        values: Donnée « values » utilisée par ce traitement.
+    """
+
     name: str
     # (position en %, valeur) de chaque propriété animée, dans l'ordre des étapes.
     values: dict[str, list[tuple[float, str]]] = field(default_factory=dict)
 
     @property
     def properties(self) -> set[str]:
+        """Réunit les propriétés modifiées par les étapes de l’animation.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         return set(self.values)
 
     def changes(self, properties: frozenset[str], cyclic: bool = False) -> int:
@@ -151,9 +163,18 @@ class CSSAnimation:
 
     @property
     def total_s(self) -> float:
+        """Calcule la durée de l’animation en tenant compte des répétitions."""
         return self.delay_s + self.duration_s * self.iterations
 
     def animates(self, properties: frozenset[str]) -> bool:
+        """Indique si l’animation modifie au moins une des propriétés recherchées.
+
+        Args:
+            properties: Ensemble des propriétés CSS à examiner.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return bool(self.keyframes.properties & properties)
 
 
@@ -179,6 +200,14 @@ class StyleSource:
 
 
 def _blank_comments(text: str) -> str:
+    """Remplace les commentaires CSS par des espaces en conservant les positions.
+
+    Args:
+        text: Texte sur lequel porte la vérification.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return re.sub(r"/\*.*?\*/", lambda match: re.sub(r"[^\n]", " ", match.group()), text, flags=re.DOTALL)
 
 
@@ -208,6 +237,14 @@ def block_end(text: str, opening: int) -> int:
 
 
 def _offset(selector: str) -> float:
+    """Convertit un sélecteur d’étape CSS en pourcentage, avec 0 pour from et 100 pour to.
+
+    Args:
+        selector: Sélecteur CSS indiquant les éléments visés.
+
+    Returns:
+        Valeur numérique calculée.
+    """
     selector = selector.strip().lower()
     if selector == "from":
         return 0.0
@@ -245,6 +282,14 @@ def page_keyframes(context: AuditContext) -> dict[str, Keyframes]:
 
 
 def _seconds(value: str) -> float | None:
+    """Convertit une durée CSS exprimée en secondes ou millisecondes.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Nombre, ou None si elle n’est pas disponible.
+    """
     match = _TIME.match(value.strip())
     if not match:
         return None
@@ -253,6 +298,15 @@ def _seconds(value: str) -> float | None:
 
 
 def _split_top_level(value: str, separator: str = ",") -> list[str]:
+    """Sépare une valeur CSS en ignorant les séparateurs à l’intérieur des parenthèses.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+        separator: Texte associé à « separator ».
+
+    Returns:
+        Liste des chaînes qui correspondent aux données soumises.
+    """
     parts, depth, current = [], 0, ""
     for char in value:
         depth += char == "("
@@ -309,6 +363,15 @@ def parse_animations(properties: dict[str, str]) -> list[dict[str, object]]:
 
 
 def _matching(soup: BeautifulSoup, selector: str) -> list[Tag]:
+    """Sélectionne les noeuds visés par une règle CSS exploitable.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+        selector: Sélecteur CSS indiquant les éléments visés.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     cleaned = _PSEUDO.sub("", selector).strip()
     if not cleaned:
         return []
@@ -388,6 +451,15 @@ def _located_rules(text: str) -> list[tuple[str, dict[str, str], int]]:
 
 
 def _total_area(elements: list[Tag], properties: dict[str, str]) -> float | None:
+    """Estime la surface des éléments visés à partir des dimensions déclarées.
+
+    Args:
+        elements: Donnée « elements » utilisée par ce traitement.
+        properties: Ensemble des propriétés CSS à examiner.
+
+    Returns:
+        Nombre, ou None si elle n’est pas disponible.
+    """
     areas = [element_area(element, properties) for element in elements]
     return None if not areas or None in areas else sum(area for area in areas if area is not None)
 
@@ -398,6 +470,15 @@ def _total_area(elements: list[Tag], properties: dict[str, str]) -> float | None
 
 
 def local_file(context: AuditContext, src: str) -> Path | None:
+    """Résout une source vers un fichier accessible dans le contexte d’audit.
+
+    Args:
+        context: Contexte d’audit contenant la page et les ressources disponibles.
+        src: Source déclarée pour la ressource.
+
+    Returns:
+        Chemin local, ou None si elle n’est pas disponible.
+    """
     parsed = urlparse(src)
     if parsed.scheme or parsed.netloc or src.startswith("data:"):
         return None

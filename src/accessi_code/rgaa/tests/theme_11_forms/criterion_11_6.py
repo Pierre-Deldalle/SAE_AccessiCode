@@ -56,6 +56,18 @@ class Test1161(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.6.1. Chaque regroupement de champs a-t-il une légende ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 11.6.1 nécessite un DOM.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le test 11.6.1 nécessite un DOM.")

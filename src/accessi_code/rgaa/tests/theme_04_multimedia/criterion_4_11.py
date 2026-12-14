@@ -43,6 +43,8 @@ _ACTION_PATTERNS = {
 
 
 class _Criterion411Test(RGAATest):
+    """Mutualise les vérifications des commandes des médias temporels."""
+
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(
@@ -50,6 +52,15 @@ class _Criterion411Test(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 
@@ -118,6 +129,15 @@ class _Criterion411Test(RGAATest):
         media: TemporalMedia,
         dom: BeautifulSoup,
     ) -> tuple[TestStatus, Finding]:
+        """Évalue l’élément selon les conditions du contrôle.
+
+        Args:
+            media: Média dont les caractéristiques ou alternatives sont contrôlées.
+            dom: Arbre HTML de la page étudiée.
+
+        Returns:
+            Tuple des valeurs produites par le traitement.
+        """
         raise NotImplementedError
 
 
@@ -132,6 +152,15 @@ class Test4111(_Criterion411Test):
         media: TemporalMedia,
         dom: BeautifulSoup,
     ) -> tuple[TestStatus, Finding]:
+        """Évalue l’élément au regard du contrôle 4.11.1 et produit son constat.
+
+        Args:
+            media: Média dont les caractéristiques ou alternatives sont contrôlées.
+            dom: Arbre HTML de la page étudiée.
+
+        Returns:
+            Tuple des valeurs produites par le traitement.
+        """
         element = media_identifier(media.tag, media.index)
         controls = _associated_controls(media, dom)
 
@@ -229,6 +258,15 @@ class Test4112(_Criterion411Test):
         media: TemporalMedia,
         dom: BeautifulSoup,
     ) -> tuple[TestStatus, Finding]:
+        """Évalue l’élément au regard du contrôle 4.11.2 et produit son constat.
+
+        Args:
+            media: Média dont les caractéristiques ou alternatives sont contrôlées.
+            dom: Arbre HTML de la page étudiée.
+
+        Returns:
+            Tuple des valeurs produites par le traitement.
+        """
         controls = _associated_controls(media, dom)
 
         native_controls = media.tag.has_attr("controls") and media.tag.name in {"audio", "video"}
@@ -289,6 +327,15 @@ class Test4113(_Criterion411Test):
         media: TemporalMedia,
         dom: BeautifulSoup,
     ) -> tuple[TestStatus, Finding]:
+        """Évalue l’élément au regard du contrôle 4.11.3 et produit son constat.
+
+        Args:
+            media: Média dont les caractéristiques ou alternatives sont contrôlées.
+            dom: Arbre HTML de la page étudiée.
+
+        Returns:
+            Tuple des valeurs produites par le traitement.
+        """
         controls = _associated_controls(media, dom)
 
         native_controls = media.tag.has_attr("controls") and media.tag.name in {"audio", "video"}

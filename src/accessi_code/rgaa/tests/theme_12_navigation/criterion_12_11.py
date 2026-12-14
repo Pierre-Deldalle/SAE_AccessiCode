@@ -6,6 +6,11 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test12111(RGAATest):
+    """Contrôle 12.11.1, rattaché à ce critère du RGAA. Dans chaque page web, les contenus additionnels
+    apparaissant au survol, à la prise de focus ou à l’activation d’un composant d’interface sont-ils si
+    nécessaire atteignables au clavier ?
+    """
+
     test_id = "12.11.1"
     criterion_id = "12.11"
     required_capabilities = frozenset({Capability.DOM})
@@ -13,6 +18,15 @@ class Test12111(RGAATest):
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
 
     async def run(self, context, services=None):
+        """Exécute le contrôle 12.11.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         soup = context.dom
         proof = evidence(context, self.test_id)
         panels = proof.get("interactive_additional_contents")

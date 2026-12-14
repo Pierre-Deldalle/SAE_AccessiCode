@@ -56,27 +56,62 @@ class DocumentLink:
 
     @property
     def format(self) -> str:
+        """Donne le format du document à partir de son extension."""
         return OFFICE_FORMATS[self.extension]
 
     @property
     def identifier(self) -> str:
+        """Construit le libellé qui identifie le document dans les observations.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         return link_identifier(self.link, self.index)
 
 
 def _extension(href: str) -> str:
+    """Extrait l’extension du chemin de la cible d’un lien.
+
+    Args:
+        href: Adresse déclarée dans l’attribut href.
+    """
     return PurePosixPath(unquote(urlparse(href).path)).suffix.lower()
 
 
 def _stem(href: str) -> str:
+    """Extrait le nom du document sans son extension pour comparer les liens associés.
+
+    Args:
+        href: Adresse déclarée dans l’attribut href.
+    """
     return PurePosixPath(unquote(urlparse(href).path)).stem.lower()
 
 
 def _block(link: Tag) -> Tag | None:
+    """Retrouve le bloc de contenu qui contient le lien vers le document.
+
+    Args:
+        link: Balise du lien à examiner dans son contexte.
+
+    Returns:
+        Balise html, ou None si elle n’est pas disponible.
+    """
     parent = link.find_parent(_BLOCKS)
     return parent if isinstance(parent, Tag) else (link.parent if isinstance(link.parent, Tag) else None)
 
 
 def _is_alternative(document: DocumentLink, candidate: Tag, soup: BeautifulSoup, same_block: bool) -> bool:
+    """Évalue si un lien voisin peut fournir une version accessible du document.
+
+    Args:
+        document: Document ou représentation HTML utilisée par le contrôle.
+        candidate: Balise html associé à « candidate ».
+        soup: Document HTML analysé avec Beautiful Soup.
+        same_block: Booléen associé à « same block ».
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     href = link_href(candidate)
     if not href or href == document.href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
         return False

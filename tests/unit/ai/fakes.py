@@ -15,11 +15,25 @@ class FakeModel:
     """
 
     def __init__(self, *responses: Any) -> None:
+        """Initialize the fake model test double with the supplied state.
+
+        Args:
+            *responses: Scenario value for responses.
+        """
         self.responses = list(responses)
         self.prompts: list[str] = []
         self.calls: list[dict[str, Any]] = []
 
     async def generate(self, prompt: str, **kwargs: Any) -> str:
+        """Simulate model generation for the scenario.
+
+        Args:
+            prompt: Scenario value for prompt.
+            **kwargs: Scenario value for kwargs.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         self.prompts.append(prompt)
         self.calls.append(kwargs)
         if not self.responses:
@@ -33,6 +47,11 @@ class FakeModel:
 
     @property
     def call_count(self) -> int:
+        """Provide the call count fixture or helper used by this scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return len(self.prompts)
 
 

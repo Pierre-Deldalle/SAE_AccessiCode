@@ -21,6 +21,13 @@ from scripts.debug_rgaa import build_services
 
 
 async def run(theme: str, site: str, use_ai: bool) -> None:
+    """Exécute les tests d’un thème sur le site d’exemple et affiche les observations.
+
+    Args:
+        theme: Numéro de la thématique à examiner.
+        site: Nom du site d’exemple dans test_files.
+        use_ai: Active les services Ollama pour le diagnostic.
+    """
     context = build_debug_context(site)
     services = build_services(use_ai=use_ai)
     tests = [test for test in build_default_registry() if test.criterion_id.split(".")[0] == theme]
@@ -43,6 +50,7 @@ async def run(theme: str, site: str, use_ai: bool) -> None:
 
 
 def main() -> None:
+    """Lit le thème demandé et lance le diagnostic correspondant."""
     parser = argparse.ArgumentParser(description="Exécute les tests RGAA d'un thème sur un site de test_files.")
     parser.add_argument("--theme", required=True, help="Numéro du thème (par exemple 2).")
     parser.add_argument("--site", default="site_demo_rgaa", help="Dossier de test_files (défaut : site_demo_rgaa).")

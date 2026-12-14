@@ -91,6 +91,14 @@ def _has_rendered_text(element: Tag) -> bool:
 
 
 def _inline_style(element: Tag) -> str:
+    """Interprète les déclarations CSS locales contenues dans l’attribut style.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     value = element.get("style", "")
     return value if isinstance(value, str) else ""
 
@@ -322,6 +330,15 @@ class Test1041(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.4.1. Test 10.4.1 : Aucune perte d'information à 200 %.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
         html_source = getattr(context, "html_source", None)
 
@@ -432,6 +449,15 @@ class Test1042(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.4.2. Test 10.4.2 : L'ensemble du texte peut être agrandi à 200 %.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
         html_source = getattr(context, "html_source", None)
 

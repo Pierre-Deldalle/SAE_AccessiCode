@@ -12,6 +12,14 @@ from typing import Any
 
 
 def review_template(report: dict[str, Any]) -> list[dict[str, Any]]:
+    """Prépare les entrées de décision pour les contrôles en attente de revue humaine.
+
+    Args:
+        report: Rapport contenant la synthèse des résultats.
+
+    Returns:
+        Liste des éléments qui correspondent aux données soumises.
+    """
     return [
         {
             "test_id": test["test_id"],
@@ -30,6 +38,7 @@ def review_template(report: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def main() -> None:
+    """Lit un rapport d’audit et écrit le formulaire JSON de revue."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
     parser.add_argument("-o", "--output", type=Path, required=True)

@@ -15,24 +15,69 @@ from accessi_code.models.result import Finding, TestResult, TestStatus
 
 
 def clean(value: Any) -> str:
+    """Transforme la valeur en texte nettoyé pour l’analyse du formulaire.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join(str(value or "").split())
 
 
 def normalize(value: Any) -> str:
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     value = unicodedata.normalize("NFKD", clean(value).casefold())
     value = "".join(c for c in value if not unicodedata.combining(c))
     return " ".join(re.sub(r"[^\w]+", " ", value).split())
 
 
 def fields(soup: BeautifulSoup) -> list[Tag]:
+    """Recense les champs de formulaire concernés dans le document.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     return find_form_fields(soup)
 
 
 def identifier(tag: Tag, soup: BeautifulSoup) -> str:
+    """Identifie le contrôle de formulaire dans le contexte du document.
+
+    Args:
+        tag: Balise HTML à examiner.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return get_element_identifier(tag, list(soup.find_all(True)).index(tag))
 
 
 def finding(tag: Tag, soup: BeautifulSoup, message: str, recommendation: str, **evidence: Any) -> Finding:
+    """Construit une observation de formulaire avec son emplacement et sa recommandation.
+
+    Args:
+        tag: Balise HTML à examiner.
+        soup: Document HTML analysé avec Beautiful Soup.
+        message: Message explicatif à associer à l’observation ou à l’état affiché.
+        recommendation: Recommandation destinée à la personne qui corrige le problème.
+        **evidence: Éléments complémentaires permettant de justifier le résultat.
+
+    Returns:
+        Observation prête à être affichée dans le résultat détaillé.
+    """
     return Finding(identifier(tag, soup), message, recommendation, evidence)
 
 
@@ -45,6 +90,19 @@ def result(
     empty: str = "Aucun élément concerné.",
     metadata: dict[str, Any] | None = None,
 ) -> TestResult:
+    """Construit le résultat du test de formulaire à partir des anomalies et des vérifications restantes.
+
+    Args:
+        test: Contrôle qui produit le résultat ou instance utilisée dans le scénario.
+        checked: Nombre d’éléments analysés par le contrôle.
+        failures: Observations des non-conformités détectées.
+        reviews: Observations qui nécessitent une vérification humaine.
+        empty: Texte à afficher quand aucun élément ne relève du contrôle.
+        metadata: Données complémentaires à recopier dans le résultat.
+
+    Returns:
+        Statut du contrôle, résumé et observations utiles pour le rapport.
+    """
     failures, reviews = failures or [], reviews or []
     status = (
         TestStatus.FAIL
@@ -73,6 +131,16 @@ def result(
 
 
 def referenced_text(tag: Tag, soup: BeautifulSoup, attribute: str) -> str:
+    """Rassemble le texte des éléments référencés par un attribut d’identifiants.
+
+    Args:
+        tag: Balise HTML à examiner.
+        soup: Document HTML analysé avec Beautiful Soup.
+        attribute: Nom de l’attribut HTML à consulter.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     ids = clean(tag.get(attribute)).split()
     if not ids:
         return ""
@@ -86,6 +154,12 @@ def referenced_text(tag: Tag, soup: BeautifulSoup, attribute: str) -> str:
 
 
 def label_text(field: Tag, soup: BeautifulSoup) -> str:
+    """Lit le texte du libellé associé au champ.
+
+    Args:
+        field: Champ de formulaire concerné par le contrôle.
+        soup: Document HTML analysé avec Beautiful Soup.
+    """
     if field.has_attr("aria-labelledby"):
         return referenced_text(field, soup, "aria-labelledby")
     if field.has_attr("aria-label"):
@@ -123,6 +197,14 @@ def group_candidates(soup: BeautifulSoup) -> list[list[Tag]]:
 
 
 def common_group(fields_in_group: list[Tag]) -> Tag | None:
+    """Recherche un regroupement partagé par les champs fournis.
+
+    Args:
+        fields_in_group: Donnée « fields in group » utilisée par ce traitement.
+
+    Returns:
+        Balise html, ou None si elle n’est pas disponible.
+    """
     if not fields_in_group:
         return None
     ancestors = [
@@ -142,10 +224,24 @@ def common_group(fields_in_group: list[Tag]) -> Tag | None:
 
 
 def group_tags(soup: BeautifulSoup) -> list[Tag]:
+    """Recense les éléments qui regroupent des champs dans le document.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     return [tag for tag in soup.find_all(True) if tag.name == "fieldset" or tag.get("role") in {"group", "radiogroup"}]
 
 
 def group_legend(tag: Tag, soup: BeautifulSoup) -> str:
+    """Extrait la légende ou le nom accessible du groupe.
+
+    Args:
+        tag: Balise HTML à examiner.
+        soup: Document HTML analysé avec Beautiful Soup.
+    """
     if tag.name == "fieldset":
         legend = tag.find("legend", recursive=False)
         return legend.get_text(" ", strip=True) if legend else ""
@@ -155,6 +251,14 @@ def group_legend(tag: Tag, soup: BeautifulSoup) -> str:
 
 
 def buttons(soup: BeautifulSoup) -> list[Tag]:
+    """Recense les commandes de formulaire qui agissent comme des boutons.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     return [
         tag
         for tag in soup.find_all(["button", "input"])
@@ -164,6 +268,11 @@ def buttons(soup: BeautifulSoup) -> list[Tag]:
 
 
 def button_visible(tag: Tag) -> str:
+    """Extrait l’intitulé visible d’une commande de formulaire.
+
+    Args:
+        tag: Balise HTML à examiner.
+    """
     if tag.name == "button":
         return tag.get_text(" ", strip=True)
     if tag.get("type") == "image":
@@ -172,6 +281,15 @@ def button_visible(tag: Tag) -> str:
 
 
 def button_name(tag: Tag, soup: BeautifulSoup) -> str:
+    """Détermine le nom accessible d’une commande de formulaire.
+
+    Args:
+        tag: Balise HTML à examiner.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     if tag.has_attr("aria-labelledby"):
         return referenced_text(tag, soup, "aria-labelledby")
     if tag.has_attr("aria-label"):
@@ -185,14 +303,38 @@ def button_name(tag: Tag, soup: BeautifulSoup) -> str:
 
 
 def required(tag: Tag) -> bool:
+    """Détermine si le champ est déclaré obligatoire.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return tag.has_attr("required") or clean(tag.get("aria-required")).lower() == "true"
 
 
 def invalid(tag: Tag) -> bool:
+    """Repère si le champ signale un état de saisie invalide.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return clean(tag.get("aria-invalid")).lower() == "true"
 
 
 def has_format(tag: Tag) -> bool:
+    """Recherche des indications de format dans les attributs du champ.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return tag.has_attr("pattern") or clean(tag.get("type")).lower() in {
         "email",
         "url",
@@ -204,6 +346,14 @@ def has_format(tag: Tag) -> bool:
 
 
 def hint(text: str) -> bool:
+    """Repère une indication de saisie dans le texte fourni.
+
+    Args:
+        text: Texte sur lequel porte la vérification.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     text = normalize(text)
     return bool(
         re.search(r"\b(format|exemple|ex|caracteres|chiffres|jj|mm|aaaa|@|date|type|saisir|renseigner)\b", text)
@@ -251,6 +401,14 @@ def mandatory_text(text: str) -> bool:
 
 
 def optional_text(text: str) -> bool:
+    """Détecte une mention textuelle indiquant qu’une saisie est facultative.
+
+    Args:
+        text: Texte sur lequel porte la vérification.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return bool(_OPTIONAL_TEXT.search(text or ""))
 
 
@@ -286,6 +444,14 @@ def field_error_message(tag: Tag, soup: BeautifulSoup) -> str:
 
 
 def _is_error_node(node: Tag) -> bool:
+    """Détermine si le nœud peut porter un message d’erreur de formulaire.
+
+    Args:
+        node: Nœud de l’arbre HTML à traiter.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     role = clean(node.get("role")).lower()
     markers = " ".join([clean(node.get("id")), " ".join(node.get("class") or [])])
     return role in {"alert", "status"} or bool(_ERROR_CLASS.search(markers))

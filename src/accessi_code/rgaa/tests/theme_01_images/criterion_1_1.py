@@ -36,10 +36,27 @@ ALLOWED = {
 
 
 def allowed_alternatives(element: ImageElement) -> list[str]:
+    """Liste les sources d’alternative autorisées pour ce type d’image et présentes sur l’élément.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Liste des chaînes qui correspondent aux données soumises.
+    """
     return [source for source in ALLOWED[element.kind] if source in element.alternatives]
 
 
 def _role_recommendation(element: ImageElement, fallback: str) -> str:
+    """Propose d’ajouter le rôle image quand une alternative exploitable existe déjà.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        fallback: Texte associé à « fallback ».
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     if (
         element.kind in {"svg", "object", "embed", "canvas"}
         and not element.has_role_img
@@ -75,6 +92,15 @@ class _AlternativeTest(ImageTest):
         return bool(allowed_alternatives(element))
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.1 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         if self.satisfied(element):
             return outcome(TestStatus.PASS)
 
@@ -113,6 +139,14 @@ class Test112(_AlternativeTest):
     recommendation = "Ajouter un attribut alt ou aria-label décrivant la destination de la zone."
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.1.2.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return element.functional
 
 
@@ -142,9 +176,26 @@ class Test114(ImageTest):
     empty_summary = "Aucune image réactive côté serveur (ismap)."
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.1.4.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return element.tag.has_attr("ismap")
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.1.4 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         verified = evaluation.evidence(element, "equivalent_destinations")
         if verified is True:
             return outcome(TestStatus.PASS)
@@ -186,9 +237,26 @@ class Test115(_AlternativeTest):
     empty_summary = "Aucune image vectorielle (svg)."
 
     def satisfied(self, element: ImageElement) -> bool:
+        """Indique si l’élément remplit les conditions que le contrôle peut vérifier.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return element.has_role_img and bool(allowed_alternatives(element))
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.1.5 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         if self.satisfied(element):
             return outcome(TestStatus.PASS)
         if element.aria_hidden:
@@ -229,6 +297,14 @@ class _ObjectLikeTest(_AlternativeTest):
     )
 
     def satisfied(self, element: ImageElement) -> bool:
+        """Indique si l’élément remplit les conditions que le contrôle peut vérifier.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         if element.has_role_img and allowed_alternatives(element):
             return True
         return has_adjacent_alternative(element)
@@ -262,6 +338,14 @@ class Test118(_ObjectLikeTest):
     )
 
     def satisfied(self, element: ImageElement) -> bool:
+        """Indique si l’élément remplit les conditions que le contrôle peut vérifier.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         if element.has_role_img:
             # Avec role="img", seules aria-label / aria-labelledby comptent.
             return bool(allowed_alternatives(element)) or has_adjacent_alternative(element)

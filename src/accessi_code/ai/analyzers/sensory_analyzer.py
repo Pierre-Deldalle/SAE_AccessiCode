@@ -60,6 +60,14 @@ class OllamaSensoryAnalyzer(JsonAnalyzer):
         vlm: Any | None = None,
         batch_size: int = DEFAULT_BATCH_SIZE,
     ) -> None:
+        """Initialise les données et dépendances de OllamaSensoryAnalyzer.
+
+        Args:
+            llm: Client du modèle de langage.
+            image_analyzer: Analyseur d’images utilisé pour obtenir les faits visuels.
+            vlm: Client du modèle capable d’observer des images.
+            batch_size: Nombre maximal d’éléments traités dans un lot.
+        """
         super().__init__(llm)
         self.image_analyzer = image_analyzer
         # Modèle de vision, pour observer la capture d'écran de la page.
@@ -223,6 +231,14 @@ def _parse_screenshot(data: dict[str, Any]) -> list[ScreenshotObservation]:
 
 
 def _rule(kind: str) -> str:
+    """Retrouve la consigne correspondant au type d’information sensorielle.
+
+    Args:
+        kind: Mode d’analyse qui détermine les règles à appliquer.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     rule = SENSORY_RULES.get(kind)
     if rule is None:
         raise ValueError(f"Type d'analyse sensorielle inconnu : {kind}")
@@ -257,6 +273,14 @@ def _parse_sensory(entry: dict[str, Any], *, asks: bool = False) -> SensoryAnaly
 
 
 def _unknown(reason: str) -> SensoryAnalysis:
+    """Produit un résultat de repli à faible confiance avec le motif indiqué.
+
+    Args:
+        reason: Motif utilisé pour expliquer une absence de verdict ou une action.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return SensoryAnalysis(
         conveys_information=None,
         relies_only_on_sensory=None,

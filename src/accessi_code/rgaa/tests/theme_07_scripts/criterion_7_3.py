@@ -64,10 +64,22 @@ BLUR_RECOMMENDATION = "Ne pas retirer le focus d'un élément qui le reçoit (su
 
 
 class KeyboardTest(RGAATest):
+    """Contrôle 7.3, rattaché à ce critère du RGAA. Chaque script est-il contrôlable par le clavier et par tout
+    dispositif de pointage (hors cas particuliers) ?
+    """
+
     criterion_id = "7.3"
     required_capabilities = frozenset({Capability.DOM})
 
     def _soup(self, context: AuditContext) -> BeautifulSoup:
+        """Récupère le document HTML du contexte utilisé par le contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+
+        Returns:
+            Document HTML mis à disposition du contrôle.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
         return context.dom
@@ -93,6 +105,16 @@ class Test731(KeyboardTest):
     test_id = "7.3.1"
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 7.3.1. Éléments avec un gestionnaire d'événement utilisables au clavier (ou
+        équivalent).
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._soup(context)
         sources = page_scripts(context)
         grouped, global_listeners, _unresolved = handlers_by_element(sources, soup)
@@ -215,6 +237,15 @@ class Test732(KeyboardTest):
     test_id = "7.3.2"
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 7.3.2. Un script ne retire pas le focus d'un élément qui le reçoit.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._soup(context)
         sources = page_scripts(context)
         handlers = inline_handlers(soup)

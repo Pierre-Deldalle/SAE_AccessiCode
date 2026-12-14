@@ -42,6 +42,11 @@ EVALS_ROOT = Path(__file__).resolve().parent
 
 
 def parse_args() -> argparse.Namespace:
+    """Déclare les options de la commande et lit les arguments fournis.
+
+    Returns:
+        Arguments lus pour la commande.
+    """
     parser = argparse.ArgumentParser(description=("Génère et évalue automatiquement des prompts candidats."))
 
     parser.add_argument(
@@ -87,6 +92,11 @@ def parse_args() -> argparse.Namespace:
 
 
 def print_result(result) -> None:
+    """Affiche les performances du prompt de production et de chaque candidat.
+
+    Args:
+        result: Résultat de l’exécution à présenter ou à exploiter.
+    """
     print()
     print("=" * 70)
     print("ACCESSICODE PROMPT OPTIMIZATION")
@@ -184,6 +194,11 @@ def print_result(result) -> None:
 def print_selection(
     selection: PromptSelectionResult,
 ) -> None:
+    """Affiche le classement et la recommandation de l’optimiseur.
+
+    Args:
+        selection: Recommandation et classement des candidats associé à « selection ».
+    """
     print()
     print("=" * 70)
     print("PROMPT SELECTION")
@@ -244,6 +259,11 @@ def print_selection(
 
 
 async def main() -> None:
+    """Lance une campagne de génération, d’évaluation et de sélection de prompts.
+
+    Raises:
+        SystemExit: --candidates doit être supérieur ou égal à 1.
+    """
     args = parse_args()
 
     evaluation_model = args.evaluation_model if args.evaluation_model is not None else settings.LLM_MODEL

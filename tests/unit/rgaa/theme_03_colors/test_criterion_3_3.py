@@ -74,6 +74,12 @@ def test_331_component_with_sufficient_contrast_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that component with sufficient contrast passes for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<button>Envoyer</button>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -96,6 +102,12 @@ def test_331_component_with_insufficient_contrast_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that component with insufficient contrast fails for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<button>Envoyer</button>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -119,6 +131,12 @@ def test_331_unparseable_component_color_requires_review(
     context_factory,
     run_rgaa,
 ):
+    """Verify that unparseable component color requires review for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<button>Envoyer</button>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -137,6 +155,12 @@ def test_331_graphic_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that graphic is not applicable for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<svg></svg>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -154,6 +178,12 @@ def test_331_exempt_component_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that exempt component is not applicable for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<button>Envoyer</button>")
     context.non_text_contrast_samples = [non_text_sample(exempt=True)]
 
@@ -171,6 +201,12 @@ def test_332_graphic_against_background_with_sufficient_contrast_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that graphic against background with sufficient contrast passes for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<svg></svg>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -192,6 +228,12 @@ def test_332_graphic_against_background_with_insufficient_contrast_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that graphic against background with insufficient contrast fails for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<svg></svg>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -213,6 +255,12 @@ def test_332_component_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that component is not applicable for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<button>Envoyer</button>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -235,6 +283,12 @@ def test_333_adjacent_graphic_colors_with_sufficient_contrast_pass(
     context_factory,
     run_rgaa,
 ):
+    """Verify the adjacent graphic colors with sufficient contrast pass scenario for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<svg></svg>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -256,6 +310,12 @@ def test_333_adjacent_graphic_colors_with_insufficient_contrast_fail(
     context_factory,
     run_rgaa,
 ):
+    """Verify the adjacent graphic colors with insufficient contrast fail scenario for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<svg></svg>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -277,6 +337,12 @@ def test_333_background_comparison_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that background comparison is not applicable for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<svg></svg>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -299,6 +365,12 @@ def test_334_mechanism_with_sufficient_contrast_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that mechanism with sufficient contrast passes for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<button>Contraste élevé</button>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -320,6 +392,12 @@ def test_334_mechanism_with_insufficient_contrast_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that mechanism with insufficient contrast fails for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<button>Contraste élevé</button>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -341,6 +419,12 @@ def test_334_without_mechanism_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that without mechanism is not applicable for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<button>Envoyer</button>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -359,6 +443,12 @@ def test_334_unparseable_mechanism_color_requires_review(
     context_factory,
     run_rgaa,
 ):
+    """Verify that unparseable mechanism color requires review for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<button>Contraste élevé</button>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -384,6 +474,12 @@ def test_331_failure_has_priority_over_unknown_contrast(
     context_factory,
     run_rgaa,
 ):
+    """Verify that failure has priority over unknown contrast for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main></main>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -409,6 +505,12 @@ def test_332_multiple_valid_graphics_all_pass(
     context_factory,
     run_rgaa,
 ):
+    """Verify the multiple valid graphics all pass scenario for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<svg></svg>")
     context.non_text_contrast_samples = [
         non_text_sample(
@@ -625,6 +727,12 @@ def test_other_33_tests_require_review_when_coverage_is_uncertain(
 
 
 def test_fail_shows_the_nearest_sufficient_color(context_factory, run_rgaa):
+    """Verify the fail shows the nearest sufficient color scenario for criterion 3.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<button>OK</button>")
     context.non_text_contrast_samples = [non_text_sample(foreground_color="#cccccc")]
     result = run_rgaa(RGAA331(), context)

@@ -40,6 +40,15 @@ class PromptOptimizer:
         generator: PromptCandidateGenerator,
         store: PromptCandidateStore,
     ):
+        """Initialise les données et dépendances de PromptOptimizer.
+
+        Args:
+            runner: Exécuteur des cas d’évaluation.
+            comparator: Comparateur des rapports et des verdicts par cas.
+            context_builder: Composant qui prépare les exemples fournis au générateur.
+            generator: Générateur des variantes du prompt.
+            store: Stockage des candidats et des résultats de la campagne.
+        """
         self.runner = runner
         self.comparator = comparator
         self.context_builder = context_builder
@@ -54,6 +63,17 @@ class PromptOptimizer:
         validation_cases: list[EvalCase],
         candidate_count: int = 3,
     ) -> PromptOptimizationResult:
+        """Évalue la référence, génère les candidats sur TRAIN et les compare sur les deux jeux.
+
+        Args:
+            task: Tâche d’évaluation qui définit l’exécution et la notation des cas.
+            train_cases: Cas annotés de TRAIN utilisés pour construire le contexte.
+            validation_cases: Cas annotés de VALIDATION utilisés pour comparer les candidats.
+            candidate_count: Nombre de variantes à demander au générateur.
+
+        Returns:
+            Rapports de la référence et des candidats, avec le chemin des résultats.
+        """
         production_prompt = task.get_production_prompt_template()
         spec = task.get_optimization_spec()
 
@@ -271,6 +291,17 @@ class PromptOptimizer:
         list[GeneratedPromptCandidate],
         list[CandidateRejection],
     ]:
+        """Sépare les gabarits exploitables des candidats rejetés pour invalidité ou reprise d’un identifiant
+        TRAIN.
+
+        Args:
+            task: Tâche d’évaluation qui définit l’exécution et la notation des cas.
+            candidates: Variantes de prompt à tester ou éléments susceptibles de relever du contrôle.
+            train_cases: Cas annotés de TRAIN utilisés pour construire le contexte.
+
+        Returns:
+            Candidats acceptés et motifs des rejets, dans deux listes.
+        """
         valid: list[GeneratedPromptCandidate] = []
 
         rejected: list[CandidateRejection] = []

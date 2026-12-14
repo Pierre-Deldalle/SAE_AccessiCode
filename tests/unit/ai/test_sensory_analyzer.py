@@ -28,6 +28,7 @@ WITH_TEXT = {
 
 @pytest.mark.asyncio
 async def test_analyze_texts_reads_each_result() -> None:
+    """Verify the analyze texts reads each result scenario."""
     llm = FakeModel(batch(ONLY_COLOR | {"suggestion": "Préciser quels champs sont obligatoires."}, WITH_TEXT))
     analyzer = OllamaSensoryAnalyzer(llm)
 
@@ -48,6 +49,7 @@ async def test_analyze_texts_reads_each_result() -> None:
 
 @pytest.mark.asyncio
 async def test_shape_size_position_uses_rule_10_9() -> None:
+    """Verify that shape size position uses rule 10 9."""
     llm = FakeModel(batch(WITH_TEXT))
     analyzer = OllamaSensoryAnalyzer(llm)
 
@@ -73,6 +75,12 @@ async def test_shape_size_position_uses_rule_10_9() -> None:
     ],
 )
 async def test_shape_suggestion_depends_on_findings_and_confidence(overrides, expected) -> None:
+    """Verify the shape suggestion depends on findings and confidence scenario.
+
+    Args:
+        overrides: Scenario value for overrides.
+        expected: Expected output or verdict for this scenario.
+    """
     reply = WITH_TEXT | {"alternative_relevant": False, "suggestion": " Sélectionnez Payer pour valider. "} | overrides
     llm = FakeModel(batch(reply))
     analyzer = OllamaSensoryAnalyzer(llm)
@@ -88,6 +96,7 @@ async def test_shape_suggestion_depends_on_findings_and_confidence(overrides, ex
 
 @pytest.mark.asyncio
 async def test_shape_without_suggestion_keeps_analysis() -> None:
+    """Verify that shape without suggestion keeps analysis."""
     llm = FakeModel(batch(WITH_TEXT | {"alternative_relevant": False}))
     analyzer = OllamaSensoryAnalyzer(llm)
     [result] = await analyzer.analyze_texts("shape_size_position", [SensoryCandidate("Voir la colonne à gauche.")])
@@ -97,12 +106,14 @@ async def test_shape_without_suggestion_keeps_analysis() -> None:
 
 @pytest.mark.asyncio
 async def test_unknown_kind_raises() -> None:
+    """Verify that unknown kind raises."""
     with pytest.raises(ValueError):
         await OllamaSensoryAnalyzer(FakeModel()).analyze_texts("son", [SensoryCandidate("x")])
 
 
 @pytest.mark.asyncio
 async def test_analyze_image_reuses_image_analyzer_observation() -> None:
+    """Verify the analyze image reuses image analyzer observation scenario."""
     image_analyzer = AsyncMock()
     image_analyzer.observe.return_value = VisualObservation(summary="Légende de graphique en couleurs")
     llm = FakeModel(ONLY_COLOR)
@@ -121,6 +132,7 @@ async def test_analyze_image_reuses_image_analyzer_observation() -> None:
 
 @pytest.mark.asyncio
 async def test_shape_image_parses_suggestion() -> None:
+    """Verify the shape image parses suggestion scenario."""
     image_analyzer = AsyncMock()
     image_analyzer.observe.return_value = VisualObservation(summary="Le guichet se trouve à l’entrée nord.")
     suggestion = "Guichet des inscriptions à l’entrée nord."
@@ -136,6 +148,7 @@ async def test_shape_image_parses_suggestion() -> None:
 
 @pytest.mark.asyncio
 async def test_analyze_image_without_image_analyzer_raises() -> None:
+    """Verify that analyze image without image analyzer raises."""
     analyzer = OllamaSensoryAnalyzer(FakeModel())
     image = ImageInfo(src="a.png", alt=None, element_html="<img>")
 
@@ -145,6 +158,7 @@ async def test_analyze_image_without_image_analyzer_raises() -> None:
 
 @pytest.mark.asyncio
 async def test_color_prompt_asks_for_a_suggestion_but_not_shape_size_position() -> None:
+    """Verify the color prompt asks for a suggestion but not shape size position scenario."""
     llm = FakeModel(batch(ONLY_COLOR), batch(WITH_TEXT))
     analyzer = OllamaSensoryAnalyzer(llm)
 
@@ -165,6 +179,12 @@ async def test_color_prompt_asks_for_a_suggestion_but_not_shape_size_position() 
     ids=["texte", "vide", "nombre", "null"],
 )
 async def test_suggestion_is_read_or_ignored(value, expected) -> None:
+    """Verify that suggestion is read or ignored.
+
+    Args:
+        value: Input value selected for this scenario.
+        expected: Expected output or verdict for this scenario.
+    """
     llm = FakeModel(batch({**ONLY_COLOR, "suggestion": value}))
     [result] = await OllamaSensoryAnalyzer(llm).analyze_texts("color", [SensoryCandidate("Dossier B")])
     assert result.suggestion == expected
@@ -172,6 +192,7 @@ async def test_suggestion_is_read_or_ignored(value, expected) -> None:
 
 @pytest.mark.asyncio
 async def test_missing_suggestion_does_not_break_analysis() -> None:
+    """Verify that missing suggestion does not break analysis."""
     llm = FakeModel(batch(ONLY_COLOR))
     [result] = await OllamaSensoryAnalyzer(llm).analyze_texts("color", [SensoryCandidate("Dossier B")])
     assert (result.relies_only_on_sensory, result.confidence, result.suggestion) == (True, "high", None)
@@ -179,6 +200,7 @@ async def test_missing_suggestion_does_not_break_analysis() -> None:
 
 @pytest.mark.asyncio
 async def test_image_prompt_asks_for_a_suggestion_for_color() -> None:
+    """Verify the image prompt asks for a suggestion for color scenario."""
     image_analyzer = AsyncMock()
     image_analyzer.observe.return_value = VisualObservation(summary="Graphique")
     llm = FakeModel({**ONLY_COLOR, "suggestion": "Rouge : en retard ; vert : à l'heure"})
@@ -197,6 +219,14 @@ async def test_image_prompt_asks_for_a_suggestion_for_color() -> None:
 
 
 def _screenshot(tmp_path):
+    """Provide the screenshot fixture or helper used by this scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     path = tmp_path / "page-entiere-01.png"
     path.write_bytes(b"png")
     return path
@@ -204,6 +234,11 @@ def _screenshot(tmp_path):
 
 @pytest.mark.asyncio
 async def test_analyze_screenshot_reads_issues(tmp_path) -> None:
+    """Verify the analyze screenshot reads issues scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     vlm = FakeModel(
         {
             "issues": [
@@ -233,6 +268,11 @@ async def test_analyze_screenshot_reads_issues(tmp_path) -> None:
 
 @pytest.mark.asyncio
 async def test_analyze_screenshot_retries_then_fails_on_bad_json(tmp_path) -> None:
+    """Verify that analyze screenshot retries then fails on bad JSON.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     vlm = FakeModel({"autre": 1}, {"issues": "non"})
     analyzer = OllamaSensoryAnalyzer(FakeModel(), vlm=vlm)
 
@@ -244,5 +284,10 @@ async def test_analyze_screenshot_retries_then_fails_on_bad_json(tmp_path) -> No
 
 @pytest.mark.asyncio
 async def test_analyze_screenshot_requires_vlm(tmp_path) -> None:
+    """Verify that analyze screenshot requires VLM.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     with pytest.raises(RuntimeError, match="modèle de vision"):
         await OllamaSensoryAnalyzer(FakeModel()).analyze_screenshot("color", _screenshot(tmp_path))

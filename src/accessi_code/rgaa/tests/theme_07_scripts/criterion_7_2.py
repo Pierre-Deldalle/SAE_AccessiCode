@@ -33,10 +33,26 @@ RECOMMENDATION = (
 
 
 def normalize(value: str) -> str:
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join(value.split())
 
 
 def _is_tracking_pixel(tag: Tag) -> bool:
+    """Repère une image de suivi qui ne constitue pas un contenu de remplacement.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     width = str(tag.get("width") or "").strip()
     height = str(tag.get("height") or "").strip()
     style = str(tag.get("style") or "").replace(" ", "").lower()
@@ -72,6 +88,15 @@ def script_context(noscript: Tag) -> str:
 
 
 def noscript_identifier(noscript: Tag, index: int) -> str:
+    """Identifie le bloc noscript dans les observations du résultat.
+
+    Args:
+        noscript: Balise html associé à « noscript ».
+        index: Position de l’élément dans la collection.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     element_id = noscript.get("id")
     if isinstance(element_id, str) and element_id.strip():
         return f"noscript#{element_id.strip()}"
@@ -86,6 +111,18 @@ class Test721(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 7.2.1. Pertinence de l'alternative à un script.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 7.2.1 nécessite un DOM.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError("Le test 7.2.1 nécessite un DOM.")
 
@@ -142,6 +179,10 @@ class Test721(RGAATest):
 
 
 class Test722(RGAATest):
+    """Contrôle 7.2.2, rattaché à ce critère du RGAA. Pour chaque script ayant une alternative, cette alternative
+    est-elle pertinente ?
+    """
+
     test_id = "7.2.2"
     criterion_id = "7.2"
 
@@ -156,6 +197,18 @@ class Test722(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 7.2.2 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 7.2.2 nécessite un DOM.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError("Le test 7.2.2 nécessite un DOM.")
 

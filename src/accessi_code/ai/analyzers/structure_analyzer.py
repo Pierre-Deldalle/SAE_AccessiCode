@@ -33,6 +33,12 @@ class OllamaStructureAnalyzer(JsonAnalyzer):
     """Qualifie des passages de texte et juge la hiérarchie des titres."""
 
     def __init__(self, llm: Any, *, batch_size: int = DEFAULT_BATCH_SIZE) -> None:
+        """Initialise les données et dépendances de OllamaStructureAnalyzer.
+
+        Args:
+            llm: Client du modèle de langage.
+            batch_size: Nombre maximal d’éléments traités dans un lot.
+        """
         super().__init__(llm)
         self.batch_size = batch_size
         self.cache: AnalysisCache[StructureCandidateAnalysis] = AnalysisCache()
@@ -126,6 +132,15 @@ class OllamaStructureAnalyzer(JsonAnalyzer):
 
 
 def _parse_candidate(entry: dict[str, Any], *, suggest: bool) -> StructureCandidateAnalysis:
+    """Interprète le verdict de structure et conserve la suggestion lorsque le mode l’autorise.
+
+    Args:
+        entry: Objet représentant une entrée de la réponse ou du rapport.
+        suggest: Booléen associé à « suggest ».
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     should_be_marked = read_tristate(entry, "should_be_marked")
     explanation, corrupted = read_explanation(entry)
     confidence = "low" if corrupted else read_confidence(entry.get("confidence"))
@@ -141,4 +156,12 @@ def _parse_candidate(entry: dict[str, Any], *, suggest: bool) -> StructureCandid
 
 
 def _unknown_candidate(reason: str) -> StructureCandidateAnalysis:
+    """Produit le résultat indéterminé d’un élément structurel dont l’analyse a échoué.
+
+    Args:
+        reason: Motif utilisé pour expliquer une absence de verdict ou une action.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return StructureCandidateAnalysis(should_be_marked=None, explanation=reason, confidence="low")

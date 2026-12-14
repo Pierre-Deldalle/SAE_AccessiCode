@@ -13,15 +13,43 @@ _MARKED_TAG = re.compile(
 
 
 def _words(text: str) -> str:
+    """Normalise casse, accents et ponctuation pour comparer des expressions complètes.
+
+    Args:
+        text: Texte sur lequel porte la vérification.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     folded = unicodedata.normalize("NFKD", text.casefold())
     return " " + " ".join(re.findall(r"\w+", "".join(ch for ch in folded if not unicodedata.combining(ch)))) + " "
 
 
 def _terms(value: Any) -> bool:
+    """Vérifie que la valeur est une liste d’expressions textuelles exploitables.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return isinstance(value, list) and all(isinstance(term, str) and _words(term).strip() for term in value)
 
 
 def _grade(expected: Any, actual: Any) -> str:
+    """Qualifie la suggestion selon l’abstention attendue, les faits annotés ou le code de langue.
+
+    Args:
+        expected: Référence annotée ou résultat que le scénario doit obtenir.
+        actual: Réponse effectivement obtenue après l’appel à l’analyseur.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+
+    Raises:
+        ValueError: Annotation suggestion invalide.
+    """
     if expected is not None:
         if not isinstance(expected, dict) or set(expected) - {"facts", "forbidden", "code"}:
             raise ValueError("Annotation suggestion invalide.")

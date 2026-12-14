@@ -9,11 +9,25 @@ LANDMARKS = {"header": "banner", "nav": "navigation", "main": "main", "footer": 
 
 
 class Test1261(RGAATest):
+    """Contrôle 12.6.1, rattaché à ce critère du RGAA. Les zones de regroupement de contenus présentes dans
+    plusieurs pages web (zones d’en-tête, de navigation principale, de contenu principal, de pied de page et de
+    moteur de recherche) peuvent-elles être atteintes ou évitées ?
+    """
+
     test_id = "12.6.1"
     criterion_id = "12.6"
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context, services=None):
+        """Exécute le contrôle 12.6.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         soup = context.dom
         zones = [
             tag

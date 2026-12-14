@@ -133,6 +133,12 @@ def test_541_no_table_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that no table is not applicable for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main><p>Pas de tableau.</p></main>")
     result = run_rgaa(RGAA541(), context)
     assert result.status == Status.NOT_APPLICABLE
@@ -143,6 +149,12 @@ def test_541_layout_table_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table is not applicable for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_NO_TITLE_NEEDED)
     result = run_rgaa(RGAA541(), context)
     assert result.status == Status.NOT_APPLICABLE
@@ -153,6 +165,12 @@ def test_541_simple_table_without_title_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that simple table without title fails for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_TABLE_NO_TITLE)
     result = run_rgaa(RGAA541(), context)
     assert result.status == Status.FAIL
@@ -164,6 +182,12 @@ def test_541_simple_table_with_caption_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that simple table with caption passes for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_TABLE_WITH_CAPTION)
     result = run_rgaa(RGAA541(), context)
     assert result.status == Status.PASS
@@ -175,6 +199,12 @@ def test_541_simple_table_with_title_attr_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that simple table with title attr passes for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_TABLE_WITH_TITLE_ATTR)
     result = run_rgaa(RGAA541(), context)
     assert result.status == Status.PASS
@@ -186,6 +216,12 @@ def test_541_simple_table_with_aria_label_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that simple table with ARIA label passes for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_TABLE_WITH_ARIA_LABEL)
     result = run_rgaa(RGAA541(), context)
     assert result.status == Status.PASS
@@ -197,6 +233,12 @@ def test_541_simple_table_with_aria_labelledby_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that simple table with ARIA labelledby passes for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_TABLE_WITH_ARIA_LABELLEDBY)
     result = run_rgaa(RGAA541(), context)
     assert result.status == Status.PASS
@@ -208,6 +250,12 @@ def test_541_complex_table_without_title_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that complex table without title fails for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(DATA_TABLE_COMPLEX_NO_TITLE)
     result = run_rgaa(RGAA541(), context)
     assert result.status == Status.FAIL
@@ -219,6 +267,12 @@ def test_541_complex_table_with_caption_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that complex table with caption passes for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(DATA_TABLE_COMPLEX_WITH_CAPTION)
     result = run_rgaa(RGAA541(), context)
     assert result.status == Status.PASS
@@ -230,6 +284,12 @@ def test_541_mixed_tables_evaluates_correctly(
     context_factory,
     run_rgaa,
 ):
+    """Verify the mixed tables evaluates correctly scenario for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = SIMPLE_TABLE_NO_TITLE + SIMPLE_TABLE_WITH_CAPTION + LAYOUT_TABLE_NO_TITLE_NEEDED
     context = context_factory(html)
     result = run_rgaa(RGAA541(), context)
@@ -242,6 +302,12 @@ def test_541_all_good_tables_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that all good tables passes for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = (
         SIMPLE_TABLE_WITH_CAPTION
         + """
@@ -265,6 +331,12 @@ def test_541_all_good_tables_passes(
 
 
 def test_541_finding_locates_the_table(context_factory, run_rgaa):
+    """Verify the finding locates the table scenario for criterion 5.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<p>Liste</p>\n<table id="noms"><tr><th>Nom</th></tr><tr><td>Alice</td></tr></table>'
     result = run_rgaa(RGAA541(), context_factory(html))
     assert result.status == Status.FAIL

@@ -15,6 +15,11 @@ from accessi_code.service.audit_timing import (
 
 
 def test_unmeasured_tests_use_starting_values(tmp_path: Path):
+    """Verify the unmeasured tests use starting values scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = AuditTimingStore(tmp_path / "t.json", defaults={"8.7.1": 10.0})
 
     estimate = store.estimate(["1.1.1", "8.7.1"], with_enrichment=False)
@@ -26,6 +31,11 @@ def test_unmeasured_tests_use_starting_values(tmp_path: Path):
 
 
 def test_enrichment_is_added_only_when_needed(tmp_path: Path):
+    """Verify that enrichment is added only when needed.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = AuditTimingStore(tmp_path / "t.json", defaults={})
     store.record_enrichment(3.0)
 
@@ -36,6 +46,11 @@ def test_enrichment_is_added_only_when_needed(tmp_path: Path):
 
 
 def test_measures_are_smoothed_between_audits(tmp_path: Path):
+    """Verify that measures are smoothed between audits.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = AuditTimingStore(tmp_path / "t.json", defaults={})
     store.record_test("8.7.1", 10.0)
     store.record_test("8.7.1", 20.0)
@@ -45,6 +60,11 @@ def test_measures_are_smoothed_between_audits(tmp_path: Path):
 
 
 def test_measures_survive_a_restart(tmp_path: Path):
+    """Verify the measures survive a restart scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     path = tmp_path / "workspace" / "timings.json"
     store = AuditTimingStore(path, defaults={})
     store.record_test("1.1.1", 0.4)
@@ -62,6 +82,12 @@ def test_measures_survive_a_restart(tmp_path: Path):
 
 @pytest.mark.parametrize("content", ["pas du json", json.dumps({"version": 99, "tests": {"1.1.1": 5}})])
 def test_unreadable_file_is_ignored(tmp_path: Path, content: str):
+    """Verify that unreadable file is ignored.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        content: Content supplied to the function under test.
+    """
     path = tmp_path / "timings.json"
     path.write_text(content, encoding="utf-8")
 
@@ -71,6 +97,11 @@ def test_unreadable_file_is_ignored(tmp_path: Path, content: str):
 
 
 def test_invalid_durations_are_ignored(tmp_path: Path):
+    """Verify that invalid durations are ignored.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     path = tmp_path / "timings.json"
     path.write_text(json.dumps({"version": 1, "tests": {"1.1.1": -3, "1.1.2": "lent", "1.1.3": 0.5}}), encoding="utf-8")
 
@@ -82,6 +113,11 @@ def test_invalid_durations_are_ignored(tmp_path: Path):
 
 
 def test_remaining_time_follows_observed_pace_progressively(tmp_path: Path):
+    """Verify the remaining time follows observed pace progressively scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = AuditTimingStore(tmp_path / "t.json", defaults={test_id: 20.0 for test_id in "abcd"})
     tracker = RemainingTimeTracker(store, list("abcd"))
     assert tracker.remaining_seconds(0) == pytest.approx(80.0)
@@ -96,6 +132,11 @@ def test_remaining_time_follows_observed_pace_progressively(tmp_path: Path):
 
 
 def test_tiny_samples_barely_change_the_pace(tmp_path: Path):
+    """Verify the tiny samples barely change the pace scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = AuditTimingStore(tmp_path / "t.json", defaults={"a": 0.01, "b": 5.0})
     tracker = RemainingTimeTracker(store, ["a", "b"])
 
@@ -105,6 +146,11 @@ def test_tiny_samples_barely_change_the_pace(tmp_path: Path):
 
 
 def test_remaining_after_current_excludes_the_running_test(tmp_path: Path):
+    """Verify the remaining after current excludes the running test scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = AuditTimingStore(tmp_path / "t.json", defaults={"a": 30.0, "b": 10.0, "c": 5.0})
     tracker = RemainingTimeTracker(store, ["a", "b", "c"])
 
@@ -114,6 +160,11 @@ def test_remaining_after_current_excludes_the_running_test(tmp_path: Path):
 
 
 def test_unmeasured_test_uses_the_median_of_its_theme(tmp_path: Path):
+    """Verify that unmeasured test uses the median of its theme.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = AuditTimingStore(tmp_path / "t.json", defaults={})
     for test_id, seconds in (("11.1.1", 1.0), ("11.2.1", 12.0), ("11.3.1", 20.0), ("3.1.1", 50.0)):
         store.record_test(test_id, seconds)
@@ -128,10 +179,21 @@ def test_unmeasured_test_uses_the_median_of_its_theme(tmp_path: Path):
     [(0.2, "1 s"), (45, "45 s"), (60, "1 min"), (130, "2 min 10 s"), (3900, "1 h 5 min")],
 )
 def test_format_duration(seconds, expected):
+    """Verify the format duration scenario.
+
+    Args:
+        seconds: Scenario value for seconds.
+        expected: Expected output or verdict for this scenario.
+    """
     assert format_duration(seconds) == expected
 
 
 def test_audits_without_ai_use_their_own_durations(tmp_path: Path):
+    """Verify the audits without AI use their own durations scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     from accessi_code.service.audit_timing import NO_AI_MAX_SECONDS
 
     path = tmp_path / "timings.json"

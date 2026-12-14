@@ -19,11 +19,23 @@ DESCRIBED = (
 
 
 def test_simple_table_is_not_applicable(context_factory, run_rgaa):
+    """Verify that simple table is not applicable for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<table><caption>Liste</caption><tr><th>Nom</th></tr><tr><td>A</td></tr></table>"
     assert run_rgaa(Test521(), context_factory(html), text_services()).status == Status.NOT_APPLICABLE
 
 
 def test_complex_table_without_summary_is_not_applicable(context_factory, run_rgaa):
+    """Verify that complex table without summary is not applicable for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     result = run_rgaa(Test521(), context_factory(f"<table>{HEADERS}</table>"), ai)
     assert result.status == Status.NOT_APPLICABLE
@@ -31,6 +43,12 @@ def test_complex_table_without_summary_is_not_applicable(context_factory, run_rg
 
 
 def test_relevant_summary_passes(context_factory, run_rgaa):
+    """Verify that relevant summary passes for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(True))
     result = run_rgaa(Test521(), context_factory(COMPLEX), ai)
     assert result.status == Status.PASS
@@ -41,6 +59,12 @@ def test_relevant_summary_passes(context_factory, run_rgaa):
 
 
 def test_described_summary_is_submitted(context_factory, run_rgaa):
+    """Verify that described summary is submitted for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     run_rgaa(Test521(), context_factory(DESCRIBED), ai)
     _, items = ai.text_relevance_analyzer.analyze_relevance.call_args.args
@@ -48,6 +72,12 @@ def test_described_summary_is_submitted(context_factory, run_rgaa):
 
 
 def test_legacy_summary_attribute_only_outside_html5(context_factory, run_rgaa):
+    """Verify the legacy summary attribute only outside html5 scenario for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = f'<table summary="Produits en lignes, semestres en colonnes">{HEADERS}</table>'
     html5 = run_rgaa(Test521(), context_factory("<!DOCTYPE html>" + html), text_services())
     assert html5.status == Status.NOT_APPLICABLE
@@ -56,6 +86,12 @@ def test_legacy_summary_attribute_only_outside_html5(context_factory, run_rgaa):
 
 
 def test_irrelevant_summary_fails(context_factory, run_rgaa):
+    """Verify that irrelevant summary fails for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False))
     result = run_rgaa(Test521(), context_factory("<p>Ventes</p>\n\n" + COMPLEX), ai)
     assert result.status == Status.FAIL
@@ -71,6 +107,12 @@ PROPOSAL = "Chaque ligne est un produit ; les colonnes donnent les ventes du pre
 
 
 def test_irrelevant_summary_shows_ai_proposal(context_factory, run_rgaa):
+    """Verify the irrelevant summary shows AI proposal scenario for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False, suggestion=PROPOSAL))
     result = run_rgaa(Test521(), context_factory(COMPLEX), ai)
     assert result.status == Status.FAIL
@@ -78,6 +120,12 @@ def test_irrelevant_summary_shows_ai_proposal(context_factory, run_rgaa):
 
 
 def test_irrelevant_summary_without_proposal(context_factory, run_rgaa):
+    """Verify the irrelevant summary without proposal scenario for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False))
     result = run_rgaa(Test521(), context_factory(COMPLEX), ai)
     assert result.status == Status.FAIL
@@ -85,6 +133,12 @@ def test_irrelevant_summary_without_proposal(context_factory, run_rgaa):
 
 
 def test_proposal_is_ignored_when_ai_is_unsure(context_factory, run_rgaa):
+    """Verify that proposal is ignored when AI is unsure for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False, confidence="low", suggestion=PROPOSAL))
     result = run_rgaa(Test521(), context_factory(COMPLEX), ai)
     assert result.status == Status.NEEDS_REVIEW
@@ -92,6 +146,12 @@ def test_proposal_is_ignored_when_ai_is_unsure(context_factory, run_rgaa):
 
 
 def test_proposal_is_ignored_on_pass(context_factory, run_rgaa):
+    """Verify that proposal is ignored on pass for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(True, suggestion=PROPOSAL))
     result = run_rgaa(Test521(), context_factory(COMPLEX), ai)
     assert result.status == Status.PASS
@@ -99,27 +159,57 @@ def test_proposal_is_ignored_on_pass(context_factory, run_rgaa):
 
 
 def test_low_confidence_needs_review(context_factory, run_rgaa):
+    """Verify that a low-confidence model response requires manual review for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False, confidence="low"))
     assert run_rgaa(Test521(), context_factory(COMPLEX), ai).status == Status.NEEDS_REVIEW
 
 
 def test_unknown_relevance_needs_review(context_factory, run_rgaa):
+    """Verify the unknown relevance needs review scenario for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(None))
     assert run_rgaa(Test521(), context_factory(COMPLEX), ai).status == Status.NEEDS_REVIEW
 
 
 def test_without_ai_needs_review(context_factory, run_rgaa):
+    """Verify that the absence of an AI service requires manual review for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test521(), context_factory(COMPLEX))
     assert result.status == Status.NEEDS_REVIEW
     assert "IA n'est pas disponible" in result.findings[0].message
 
 
 def test_ai_exception_gives_error(context_factory, run_rgaa):
+    """Verify that an exception from the AI service yields an execution error for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=RuntimeError("panne"))
     assert run_rgaa(Test521(), context_factory(COMPLEX), ai).status == Status.ERROR
 
 
 def test_mixed_results(context_factory, run_rgaa):
+    """Verify the mixed results scenario for criterion 5.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=[relevance(True), relevance(False)])
     result = run_rgaa(Test521(), context_factory(COMPLEX + DESCRIBED), ai)
     assert result.status == Status.FAIL

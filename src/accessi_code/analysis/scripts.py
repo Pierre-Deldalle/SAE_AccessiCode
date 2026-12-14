@@ -95,11 +95,22 @@ class ScriptSource:
     file: str | None = None
 
     def __post_init__(self) -> None:
+        """Implémente l’opération Python __post_init__ pour cette instance."""
         self.masked = mask_code(self.code)
         self.bare = mask_code(self.code, blank_strings=True)
         self.pairs = _brace_pairs(self.masked)
 
     def snippet(self, position: int, before: int = 120, after: int = 220) -> str:
+        """Prélève un extrait de code autour de la position indiquée.
+
+        Args:
+            position: Position dans le texte source.
+            before: Entier associé à « before ».
+            after: Entier associé à « after ».
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         return " ".join(self.code[max(0, position - before) : position + after].split())
 
     def location(self, position: int) -> dict[str, int | str | None]:
@@ -117,6 +128,14 @@ class ScriptSource:
 
 @dataclass
 class TriggerInfo:
+    """Décrit le déclencheur identifié pour un fragment de script.
+
+    Attributes:
+        trigger: Donnée « trigger » utilisée par ce traitement.
+        detail: Texte associé à « detail ».
+        conditional: Booléen associé à « conditional ».
+    """
+
     trigger: Trigger
     detail: str = ""
     # Vrai si l'appel est dans un bloc conditionnel (if, boucle, try…).
@@ -176,6 +195,14 @@ def mask_code(code: str, blank_strings: bool = False) -> str:
 
 
 def _brace_pairs(masked: str) -> list[tuple[int, int]]:
+    """Associe les accolades ouvrantes et fermantes dans le code masqué.
+
+    Args:
+        masked: Texte associé à « masked ».
+
+    Returns:
+        Liste des éléments qui correspondent aux données soumises.
+    """
     pairs: list[tuple[int, int]] = []
     stack: list[int] = []
     for index, char in enumerate(masked):
@@ -189,6 +216,14 @@ def _brace_pairs(masked: str) -> list[tuple[int, int]]:
 
 
 def _is_javascript(script: Tag) -> bool:
+    """Indique si la balise script contient un type traité comme JavaScript.
+
+    Args:
+        script: Balise html associé à « script ».
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     kind = str(script.get("type") or "").strip().lower()
     return kind in _JS_TYPES
 
@@ -230,10 +265,24 @@ def page_scripts(context: AuditContext) -> list[ScriptSource]:
 
 
 def _file_source(context: AuditContext, path: Path) -> ScriptSource:
+    """Construit les informations d’un script présent dans un fichier de l’audit.
+
+    Args:
+        context: Contexte d’audit contenant la page et les ressources disponibles.
+        path: Chemin du fichier ou dossier concerné.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return ScriptSource(path.name, _read(path), file=source_file_name(context, path))
 
 
 def _read(path: Path) -> str:
+    """Lit le texte d’un fichier de script local.
+
+    Args:
+        path: Chemin du fichier ou dossier concerné.
+    """
     try:
         return path.read_text(encoding="utf-8", errors="replace")
     except OSError:
@@ -242,6 +291,14 @@ def _read(path: Path) -> str:
 
 @dataclass
 class InlineHandler:
+    """Représente un gestionnaire d’événement déclaré directement dans le HTML.
+
+    Attributes:
+        element: Élément du document concerné par l’opération.
+        event: Texte associé à « event ».
+        code: Fragment du code à examiner.
+    """
+
     element: Tag
     event: str
     code: str
@@ -264,11 +321,25 @@ def inline_handlers(soup: BeautifulSoup) -> list[InlineHandler]:
 
 
 def _header(masked: str, brace: int) -> str:
+    """Extrait l’en-tête de code situé avant une accolade ouvrante.
+
+    Args:
+        masked: Texte associé à « masked ».
+        brace: Entier associé à « brace ».
+    """
     start = max(masked.rfind(";", 0, brace), masked.rfind("{", 0, brace), masked.rfind("}", 0, brace))
     return masked[start + 1 : brace][-300:]
 
 
 def event_trigger(event: str) -> Trigger:
+    """Classe le déclencheur en fonction du nom de l’événement.
+
+    Args:
+        event: Texte associé à « event ».
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     event = event.lower()
     if event in USER_EVENTS:
         return Trigger.USER
@@ -278,6 +349,14 @@ def event_trigger(event: str) -> Trigger:
 
 
 def _header_event(header: str) -> str | None:
+    """Extrait le nom d’événement repérable dans l’en-tête du gestionnaire.
+
+    Args:
+        header: Texte associé à « header ».
+
+    Returns:
+        Texte, ou None si elle n’est pas disponible.
+    """
     for pattern in (_LISTENER, _ON_PROPERTY, _JQUERY_ON, _JQUERY_SHORTCUT):
         matches = list(pattern.finditer(header))
         if matches:
@@ -288,6 +367,14 @@ def _header_event(header: str) -> str | None:
 
 
 def _function_name(header: str) -> str | None:
+    """Extrait le nom de fonction reconnu dans un en-tête de script.
+
+    Args:
+        header: Texte associé à « header ».
+
+    Returns:
+        Texte, ou None si elle n’est pas disponible.
+    """
     for pattern in (_DECLARATION, _ASSIGNED_FUNCTION):
         matches = list(pattern.finditer(header))
         if matches:
@@ -384,6 +471,16 @@ def function_trigger(
 
 
 def _inside_function(source: ScriptSource, position: int, name: str) -> bool:
+    """Vérifie si la position appartient au corps de la fonction nommée.
+
+    Args:
+        source: Donnée « source » utilisée par ce traitement.
+        position: Position dans le texte source.
+        name: Texte associé à « name ».
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return any(
         brace < position < end and _function_name(_header(source.masked, brace)) == name for brace, end in source.pairs
     )
@@ -484,6 +581,17 @@ def numeric_value(expression: str) -> float | None:
 
 
 def _evaluate(node: ast.AST) -> float:
+    """Évalue les nœuds reconnus pour reconstituer une expression statique.
+
+    Args:
+        node: Nœud de l’arbre HTML à traiter.
+
+    Returns:
+        Valeur numérique calculée.
+
+    Raises:
+        ValueError: expression non numérique
+    """
     if isinstance(node, ast.Constant) and isinstance(node.value, int | float):
         return float(node.value)
     if isinstance(node, ast.BinOp) and type(node.op) in _OPERATORS:
@@ -567,6 +675,16 @@ GLOBAL_TARGETS = frozenset({"document", "window", "body"})
 
 
 def _select(soup: BeautifulSoup, element_id: str | None, selector: str | None) -> list[Tag]:
+    """Résout dans le document une cible décrite par un identifiant ou un sélecteur.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+        element_id: Donnée « element ID » utilisée par ce traitement.
+        selector: Sélecteur CSS indiquant les éléments visés.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     if element_id:
         found = soup.find(id=element_id)
         return [found] if isinstance(found, Tag) else []

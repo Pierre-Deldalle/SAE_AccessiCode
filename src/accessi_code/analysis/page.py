@@ -280,6 +280,14 @@ def get_main_content(
 def extract_page_information(
     soup: BeautifulSoup,
 ) -> PageInformation:
+    """Extrait les informations globales de la page à partir du document HTML.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Valeur trouvée à partir des paramètres fournis.
+    """
     return PageInformation(
         lang=get_page_language(soup),
         title=get_page_title(soup),

@@ -6,6 +6,11 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test12101(RGAATest):
+    """Contrôle 12.10.1, rattaché à ce critère du RGAA. Dans chaque page web, les raccourcis clavier n’utilisant
+    qu’une seule touche (lettre minuscule ou majuscule, ponctuation, chiffre ou symbole) sont-ils contrôlables
+    par l’utilisateur ?
+    """
+
     test_id = "12.10.1"
     criterion_id = "12.10"
     required_capabilities = frozenset({Capability.DOM})
@@ -13,6 +18,15 @@ class Test12101(RGAATest):
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
 
     async def run(self, context, services=None):
+        """Exécute le contrôle 12.10.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         soup = context.dom
         proof = evidence(context, self.test_id)
         shortcuts = proof.get("single_key_shortcuts")

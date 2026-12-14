@@ -13,6 +13,13 @@ def test_criterion_48_without_non_temporal_media_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 48 without non temporal media is not applicable for criterion 4.8.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <p>Un contenu classique.</p>
@@ -45,6 +52,14 @@ def test_criterion_48_media_without_adjacent_control_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 48 media without adjacent control fails for criterion 4.8.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        media: Scenario value for media.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(
         test_class(),
         context_factory(f"<div>{media}</div>"),
@@ -76,6 +91,14 @@ def test_criterion_48_identifiable_control_without_destination_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 48 identifiable control without destination fails for criterion 4.8.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        control: Scenario value for control.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = f'<div><object id="document" data="document.pdf"></object>{control}</div>'
 
     result = run_rgaa(
@@ -107,6 +130,14 @@ def test_criterion_48_adjacent_control_with_destination_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 48 adjacent control with destination passes for criterion 4.8.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        control: Scenario value for control.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = f'<div><object id="document" data="document.pdf"></object>{control}</div>'
 
     result = run_rgaa(
@@ -129,6 +160,13 @@ def test_criterion_48_ignores_whitespace_between_media_and_control(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 48 ignores whitespace between media and control for criterion 4.8.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <a href="document.html">Lire l'alternative</a>
@@ -169,6 +207,14 @@ def test_criterion_48_ignores_decorative_media(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 48 ignores decorative media for criterion 4.8.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        media: Scenario value for media.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(
         test_class(),
         context_factory(media),
@@ -185,6 +231,13 @@ def test_criterion_48_control_before_media_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 48 control before media passes for criterion 4.8.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <a href="alternative.html">
@@ -213,6 +266,13 @@ def test_criterion_48_control_after_media_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 48 control after media passes for criterion 4.8.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <object
@@ -241,6 +301,13 @@ def test_criterion_48_non_identifiable_control_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 48 non identifiable control fails for criterion 4.8.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <object
@@ -273,6 +340,13 @@ def test_criterion_48_multiple_media_all_valid_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 48 multiple media all valid passes for criterion 4.8.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <a href="alternative-1.html">
@@ -309,6 +383,13 @@ def test_criterion_48_multiple_media_one_invalid_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 48 multiple media one invalid fails for criterion 4.8.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <a href="alternative-1.html">
@@ -337,6 +418,12 @@ def test_criterion_48_multiple_media_one_invalid_fails(
 
 
 def test_failure_indicates_media_line_and_snippet(context_factory, run_rgaa):
+    """Verify the failure indicates media line and snippet scenario for criterion 4.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<p>Catalogue</p>\n<object data='catalogue.pdf' type='application/pdf'></object>"
 
     result = run_rgaa(Test481(), context_factory(html))

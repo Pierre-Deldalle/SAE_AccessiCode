@@ -9,6 +9,7 @@ from accessi_code.input.extractors.computed_styles import (
 
 
 async def main() -> None:
+    """Construit le contexte d’exemple et affiche les styles calculés."""
     html_path = Path("test_files/site_demo_rgaa/index.html")
 
     observations = await extract_text_styles(html_path)

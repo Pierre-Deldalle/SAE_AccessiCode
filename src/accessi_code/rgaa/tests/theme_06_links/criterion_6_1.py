@@ -86,6 +86,15 @@ class ExplicitLinkTest(RGAATest):
         return {}
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 6.1. Base des tests 6.1.1 à 6.1.4 : un type de lien, jugé par l'IA.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM HTML.")
 
@@ -148,6 +157,15 @@ class ExplicitLinkTest(RGAATest):
 
 
 def _image_details(link: Tag, soup: BeautifulSoup) -> dict[str, Any]:
+    """Rassemble les informations d’image qui précisent la fonction du lien.
+
+    Args:
+        link: Balise du lien à examiner dans son contexte.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Dictionnaire contenant les données préparées.
+    """
     images = [link] if link.name == "area" else link_images(link)
     described = [f"{image.name} : « {image_alternative(image, soup)} »" for image in images]
     return {"images": " / ".join(described)}
@@ -177,6 +195,15 @@ class Test612(ExplicitLinkTest):
     empty_summary = "Aucun lien image."
 
     def details(self, link: Tag, soup: BeautifulSoup) -> dict[str, Any]:
+        """Prépare les caractéristiques graphiques à transmettre à l’analyse de pertinence du lien.
+
+        Args:
+            link: Balise du lien à examiner dans son contexte.
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         return _image_details(link, soup)
 
 
@@ -189,6 +216,15 @@ class Test613(ExplicitLinkTest):
     empty_summary = "Aucun lien composite."
 
     def details(self, link: Tag, soup: BeautifulSoup) -> dict[str, Any]:
+        """Prépare les caractéristiques graphiques à transmettre à l’analyse de pertinence du lien.
+
+        Args:
+            link: Balise du lien à examiner dans son contexte.
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         return _image_details(link, soup)
 
 
@@ -201,6 +237,15 @@ class Test614(ExplicitLinkTest):
     empty_summary = "Aucun lien SVG."
 
     def details(self, link: Tag, soup: BeautifulSoup) -> dict[str, Any]:
+        """Prépare les caractéristiques graphiques à transmettre à l’analyse de pertinence du lien.
+
+        Args:
+            link: Balise du lien à examiner dans son contexte.
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         root = link.find_parent("svg")
         description = root.find("desc", recursive=False) if isinstance(root, Tag) else None
         if isinstance(description, Tag) and description.get_text(strip=True):
@@ -226,6 +271,14 @@ class Test615(RGAATest):
 
     @staticmethod
     def _normalize(value: str) -> str:
+        """Uniformise le texte pour permettre la comparaison des valeurs.
+
+        Args:
+            value: Valeur à normaliser, valider ou convertir.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         return " ".join(value.split())
 
     @classmethod
@@ -242,10 +295,26 @@ class Test615(RGAATest):
 
     @staticmethod
     def _is_svg_link(element: Tag) -> bool:
+        """Indique si le lien relève du cas des liens SVG.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return is_svg_link(element)
 
     @classmethod
     def _is_link(cls, element: Tag) -> bool:
+        """Vérifie si la balise représente un lien à examiner.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         if cls._is_svg_link(element):
             return True
 

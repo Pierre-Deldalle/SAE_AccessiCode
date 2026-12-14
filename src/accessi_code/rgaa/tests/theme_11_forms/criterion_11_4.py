@@ -36,6 +36,14 @@ _EXCEPTIONS = frozenset(
 
 
 def _is_choice(field: Tag) -> bool:
+    """Vérifie si le champ appartient aux commandes de choix.
+
+    Args:
+        field: Champ de formulaire concerné par le contrôle.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     role = str(field.get("role", "")).strip().lower()
     if role in _CHOICE_ROLES:
         return True
@@ -97,6 +105,19 @@ def _result(
     findings: list[Finding],
     metadata: dict[str, Any],
 ) -> TestResult:
+    """Regroupe les constats et les preuves dans le résultat du contrôle.
+
+    Args:
+        test: Contrôle qui produit le résultat ou instance utilisée dans le scénario.
+        status: Statut du résultat concerné.
+        summary: Résumé destiné à la synthèse ou au détail de l’audit.
+        count: Nombre d’éléments retenus dans le calcul.
+        findings: Donnée « findings » utilisée par ce traitement.
+        metadata: Données complémentaires à recopier dans le résultat.
+
+    Returns:
+        Statut du contrôle, résumé et observations utiles pour le rapport.
+    """
     return TestResult(
         test_id=test.test_id,
         criterion_id=test.criterion_id,
@@ -109,12 +130,23 @@ def _result(
 
 
 class _LabelPositionTest(RGAATest):
+    """Définit les vérifications communes de position des libellés de formulaire."""
+
     required_capabilities = frozenset({Capability.DOM})
     # Preuves collectées dans le navigateur (ContextEnricher).
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
     mode: str
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if soup is None or not hasattr(soup, "select"):
             return _result(

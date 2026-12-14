@@ -16,6 +16,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test1011(RGAATest):
+    """Contrôle 10.1.1, rattaché à ce critère du RGAA. Dans le site web, des feuilles de styles sont-elles
+    utilisées pour contrôler la présentation de l’information ?
+    """
+
     test_id = "10.1.1"
     criterion_id = "10.1"
 
@@ -30,6 +34,18 @@ class Test1011(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.1.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 10.1.1 nécessite un DOM.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,
@@ -130,6 +146,10 @@ class Test1011(RGAATest):
 
 
 class Test1012(RGAATest):
+    """Contrôle 10.1.2, rattaché à ce critère du RGAA. Dans le site web, des feuilles de styles sont-elles
+    utilisées pour contrôler la présentation de l’information ?
+    """
+
     test_id = "10.1.2"
     criterion_id = "10.1"
 
@@ -144,6 +164,18 @@ class Test1012(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.1.2 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 10.1.2 nécessite un DOM.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,
@@ -297,6 +329,10 @@ class Test1012(RGAATest):
 
 
 class Test1013(RGAATest):
+    """Contrôle 10.1.3, rattaché à ce critère du RGAA. Dans le site web, des feuilles de styles sont-elles
+    utilisées pour contrôler la présentation de l’information ?
+    """
+
     test_id = "10.1.3"
     criterion_id = "10.1"
 
@@ -315,6 +351,15 @@ class Test1013(RGAATest):
         # Since we can't actually disable CSS in the analysis, we'll check for
         # patterns of spaces that are used for presentation purposes
 
+        """Exécute le contrôle 10.1.3 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not hasattr(context, "html_source") or not context.html_source:
             return TestResult(
                 test_id=self.test_id,
@@ -458,6 +503,14 @@ DIMENSION_ELEMENTS = frozenset({"img", "object", "embed", "canvas", "svg", "ifra
 
 
 def _has_dimension_attributes(element) -> bool:
+    """Vérifie si l’élément comporte des attributs HTML de dimension.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if element.name in DIMENSION_ELEMENTS:
         return True
     return element.name == "input" and str(element.get("type", "")).lower() == "image"

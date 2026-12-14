@@ -35,6 +35,12 @@ class TestRunner:
         registry: TestRegistry,
         services: Any | None = None,
     ):
+        """Initialise les données et dépendances de TestRunner.
+
+        Args:
+            registry: Registre des contrôles disponibles pour l’exécution.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+        """
         self.registry = registry
         self.services = services
 

@@ -45,6 +45,11 @@ class JsonAnalyzer:
     max_tokens: int = 800
 
     def __init__(self, llm: Any) -> None:
+        """Initialise les données et dépendances de JsonAnalyzer.
+
+        Args:
+            llm: Client du modèle de langage.
+        """
         self.llm = llm
 
     async def _generate_json(
@@ -72,6 +77,15 @@ class JsonAnalyzer:
         raise ValueError(f"Réponse JSON inexploitable : {last_error}")
 
     async def _generate_with_retry(self, prompt: str, max_tokens: int) -> str:
+        """Interroge le modèle et réessaie la génération lorsque l’erreur est récupérable.
+
+        Args:
+            prompt: Texte de la consigne adressée au modèle.
+            max_tokens: Budget maximal de tokens pour la réponse.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         last_error: Exception | None = None
 
         for attempt in range(2):

@@ -7,19 +7,45 @@ from accessi_code.service.theme_summary import ThemeState, compute_score, summar
 
 
 def criterion(cid: str, status: TestStatus) -> CriterionResult:
+    """Provide the criterion fixture or helper used by this scenario.
+
+    Args:
+        cid: Scenario value for cid.
+        status: Status supplied to or expected from the check.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     test = Result(test_id=f"{cid}.1", criterion_id=cid, status=status, summary="")
     return CriterionResult(criterion_id=cid, status=status, summary="", tests=[test])
 
 
 def result(*criteria: CriterionResult) -> AuditResult:
+    """Provide the result fixture or helper used by this scenario.
+
+    Args:
+        *criteria: Scenario value for criteria.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return AuditResult(audit_id="a", status=TestStatus.FAIL, criteria=list(criteria))
 
 
 def by_number(summaries):
+    """Provide the by number fixture or helper used by this scenario.
+
+    Args:
+        summaries: Scenario value for summaries.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return {s.theme.number: s for s in summaries}
 
 
 def test_score_uses_only_decided_criteria():
+    """Verify that score uses only decided criteria."""
     criteria = [
         criterion("1.1", TestStatus.PASS),
         criterion("1.2", TestStatus.FAIL),
@@ -31,17 +57,20 @@ def test_score_uses_only_decided_criteria():
 
 
 def test_no_decided_criterion_means_no_score():
+    """Verify the no decided criterion means no score scenario."""
     assert compute_score([criterion("6.1", TestStatus.NEEDS_REVIEW)]) is None
     assert compute_score([]) is None
 
 
 def test_always_thirteen_themes_in_order():
+    """Verify the always thirteen themes in order scenario."""
     summaries = summarize_themes(None, selected=set(), implemented=set())
     assert [s.theme.number for s in summaries] == list(range(1, 14))
     assert all(s.state == ThemeState.NOT_SELECTED for s in summaries)
 
 
 def test_states_are_distinguished():
+    """Verify that states are distinguished."""
     audit = result(
         criterion("1.1", TestStatus.PASS),
         criterion("6.1", TestStatus.NEEDS_REVIEW),
@@ -61,6 +90,7 @@ def test_states_are_distinguished():
 
 
 def test_pending_review_counts_review_and_errors():
+    """Verify that pending review counts review and errors."""
     audit = result(
         criterion("1.1", TestStatus.PASS),
         criterion("1.2", TestStatus.NEEDS_REVIEW),

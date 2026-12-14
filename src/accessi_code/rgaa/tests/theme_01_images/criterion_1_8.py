@@ -49,9 +49,26 @@ class _TextImageTest(ImageTest):
     empty_summary = "Aucune image concernée par ce test."
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.8.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return not element.marked_decorative
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.8 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         if element.logo_marker:
             return outcome(TestStatus.NOT_APPLICABLE)
         captcha = await evaluation.captcha(element)
@@ -105,6 +122,16 @@ class _TextImageTest(ImageTest):
 
     @staticmethod
     def _flag(evaluation: Evaluation, element: ImageElement, key: str) -> Judgement | None:
+        """Lit dans le profil l’indicateur de présence de texte pertinent pour le contrôle.
+
+        Args:
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+            element: Élément du document concerné par l’opération.
+            key: Clé qui identifie l’entrée.
+
+        Returns:
+            Valeur recherchée, ou None si elle n’est pas disponible.
+        """
         verified = evaluation.evidence(element, key)
         return None if verified is None else Judgement(verified, "evidence")
 
@@ -152,4 +179,12 @@ class Test186(_TextImageTest):
 
     def in_scope(self, element: ImageElement) -> bool:
         # Le texte réel d'un svg (<text>) n'est pas une image texte.
+        """Détermine si l’élément est concerné par le contrôle 1.8.6.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return super().in_scope(element) and not svg_has_only_real_text(element.tag)

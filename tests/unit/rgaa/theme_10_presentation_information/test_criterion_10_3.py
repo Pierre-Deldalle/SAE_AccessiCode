@@ -10,6 +10,12 @@ from accessi_code.rgaa.tests.theme_10_presentation_information.criterion_10_3 im
 
 
 def test_no_css_passes(context_factory, run_rgaa):
+    """Verify that no CSS passes for criterion 10.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test1031(), context_factory("<main><h1>Titre</h1><p>Texte</p></main>"))
     assert result.status == Status.PASS
 
@@ -28,6 +34,13 @@ def test_no_css_passes(context_factory, run_rgaa):
     ],
 )
 def test_reordering_rule_needs_review(rule, context_factory, run_rgaa):
+    """Verify the reordering rule needs review scenario for criterion 10.3.
+
+    Args:
+        rule: Scenario value for rule.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test1031(), context_factory(f'<style>{rule}</style><div class="a">Bloc</div>'))
     assert result.status == Status.NEEDS_REVIEW
     assert result.findings[0].element == ".a"
@@ -44,11 +57,24 @@ def test_reordering_rule_needs_review(rule, context_factory, run_rgaa):
     ],
 )
 def test_non_reordering_rules_pass(rule, context_factory, run_rgaa):
+    """Verify the non reordering rules pass scenario for criterion 10.3.
+
+    Args:
+        rule: Scenario value for rule.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = f'<style>{rule}</style><div class="a sr-only">Bloc</div>'
     assert run_rgaa(Test1031(), context_factory(html)).status == Status.PASS
 
 
 def test_inline_style_needs_review(context_factory, run_rgaa):
+    """Verify the inline style needs review scenario for criterion 10.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     tag = '<div id="pub" style="position: fixed; bottom: 0">Pub</div>'
     result = run_rgaa(Test1031(), context_factory(f"<main>\n{tag}\n</main>"))
     assert result.status == Status.NEEDS_REVIEW
@@ -58,6 +84,12 @@ def test_inline_style_needs_review(context_factory, run_rgaa):
 
 
 def test_style_tag_reports_the_line_of_the_rule(context_factory, run_rgaa):
+    """Verify that style tag reports the line of the rule for criterion 10.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     rule = ".a { order: 2 }"
     html = f"""<!doctype html>
 <style
@@ -77,6 +109,11 @@ def test_style_tag_reports_the_line_of_the_rule(context_factory, run_rgaa):
 
 @pytest.mark.asyncio
 async def test_external_stylesheet_keeps_its_original_path_and_lines(context_factory):
+    """Verify that external stylesheet keeps its original path and lines for criterion 10.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+    """
     css = """/* Commentaire
    sur deux lignes */
 @media (max-width: 600px) {
@@ -103,5 +140,11 @@ async def test_external_stylesheet_keeps_its_original_path_and_lines(context_fac
 
 
 def test_hover_rule_matches_element(context_factory, run_rgaa):
+    """Verify that hover rule matches element for criterion 10.3.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<style>.menu:hover .sous { position: absolute }</style><ul class="menu"><li class="sous">x</li></ul>'
     assert run_rgaa(Test1031(), context_factory(html)).status == Status.NEEDS_REVIEW

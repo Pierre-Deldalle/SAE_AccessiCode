@@ -49,6 +49,11 @@ def create_builder(tmp_path: Path) -> AuditContextBuilder:
 
 
 def test_build_context_with_html(tmp_path: Path):
+    """Verify the build context with HTML scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     html = create_text_file(
         tmp_path / "inputs",
         "index.html",
@@ -82,6 +87,11 @@ def test_build_context_with_html(tmp_path: Path):
 
 
 def test_context_contains_all_input_files(tmp_path: Path):
+    """Verify the context contains all input files scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     input_directory = tmp_path / "inputs"
 
     html = create_text_file(
@@ -131,6 +141,11 @@ def test_context_contains_all_input_files(tmp_path: Path):
 
 
 def test_image_files_are_detected(tmp_path: Path):
+    """Verify that image files are detected.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     input_directory = tmp_path / "inputs"
 
     html = create_text_file(
@@ -172,6 +187,11 @@ def test_image_files_are_detected(tmp_path: Path):
 
 
 def test_no_images_means_no_image_capability(tmp_path: Path):
+    """Verify the no images means no image capability scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     html = create_text_file(
         tmp_path / "inputs",
         "index.html",
@@ -188,6 +208,11 @@ def test_no_images_means_no_image_capability(tmp_path: Path):
 
 
 def test_context_without_html_is_still_created(tmp_path: Path):
+    """Verify that context without HTML is still created.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     image = create_binary_file(
         tmp_path / "inputs",
         "logo.png",
@@ -212,6 +237,11 @@ def test_context_without_html_is_still_created(tmp_path: Path):
 
 
 def test_empty_input_creates_empty_context(tmp_path: Path):
+    """Verify that empty input creates empty context.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     builder = create_builder(tmp_path)
 
     context = builder.build([])
@@ -228,6 +258,11 @@ def test_empty_input_creates_empty_context(tmp_path: Path):
 
 
 def test_non_html_files_are_preserved(tmp_path: Path):
+    """Verify that non HTML files are preserved.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     css = create_text_file(
         tmp_path / "inputs",
         "style.css",
@@ -248,6 +283,11 @@ def test_non_html_files_are_preserved(tmp_path: Path):
 
 
 def test_multiple_html_files_use_first_one(tmp_path: Path):
+    """Verify the multiple HTML files use first one scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     input_directory = tmp_path / "inputs"
 
     first_html = create_text_file(
@@ -295,6 +335,11 @@ def test_multiple_html_files_use_first_one(tmp_path: Path):
 
 
 def test_has_multiple_required_capabilities(tmp_path: Path):
+    """Verify that has multiple required capabilities.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     input_directory = tmp_path / "inputs"
 
     html = create_text_file(
@@ -328,6 +373,11 @@ def test_has_multiple_required_capabilities(tmp_path: Path):
 
 
 def test_missing_required_capability_returns_false(tmp_path: Path):
+    """Verify that missing required capability returns False.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     html = create_text_file(
         tmp_path / "inputs",
         "index.html",

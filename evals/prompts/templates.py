@@ -39,6 +39,16 @@ def normalize_prompt_template(template: str, required_variables: tuple[str, ...]
 
 
 def validate_prompt_template(template: str, required_variables: tuple[str, ...], *, task_name: str) -> None:
+    """Vérifie les champs de formatage du gabarit et les variables requises par la tâche.
+
+    Args:
+        template: Gabarit contenant les variables remplacées lors de l’appel.
+        required_variables: Noms des variables qui doivent figurer dans le gabarit.
+        task_name: Nom de la tâche dans le registre d’évaluation.
+
+    Raises:
+        ValueError: Un prompt candidat ne peut pas être vide.
+    """
     if not template.strip():
         raise ValueError("Un prompt candidat ne peut pas être vide.")
 

@@ -30,6 +30,11 @@ SIMPLE_TABLE = """
 
 
 def table_with_th_column_headers() -> str:
+    """Provide the table with th column headers fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return """
     <table>
         <thead>
@@ -51,6 +56,11 @@ def table_with_th_column_headers() -> str:
 
 
 def table_with_th_row_headers() -> str:
+    """Provide the table with th row headers fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return """
     <table>
         <tbody>
@@ -70,6 +80,11 @@ def table_with_th_row_headers() -> str:
 
 
 def table_with_id_headers() -> str:
+    """Provide the table with ID headers fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return """
     <table>
         <thead>
@@ -91,6 +106,11 @@ def table_with_id_headers() -> str:
 
 
 def table_with_improper_headers_attribute() -> str:
+    """Provide the table with improper headers attribute fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return """
     <table>
         <thead>
@@ -112,6 +132,11 @@ def table_with_improper_headers_attribute() -> str:
 
 
 def table_with_scope_column_headers() -> str:
+    """Provide the table with scope column headers fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return """
     <table>
         <thead>
@@ -133,6 +158,11 @@ def table_with_scope_column_headers() -> str:
 
 
 def table_with_scope_row_headers() -> str:
+    """Provide the table with scope row headers fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return """
     <table>
         <tbody>
@@ -152,6 +182,11 @@ def table_with_scope_row_headers() -> str:
 
 
 def table_with_wrong_scope() -> str:
+    """Provide the table with wrong scope fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return """
     <table>
         <thead>
@@ -173,6 +208,11 @@ def table_with_wrong_scope() -> str:
 
 
 def table_with_role_columnheader() -> str:
+    """Provide the table with role columnheader fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return """
     <table>
         <thead>
@@ -194,6 +234,11 @@ def table_with_role_columnheader() -> str:
 
 
 def table_with_role_rowheader() -> str:
+    """Provide the table with role rowheader fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return """
     <table>
         <tbody>
@@ -213,6 +258,11 @@ def table_with_role_rowheader() -> str:
 
 
 def table_with_wrong_role() -> str:
+    """Provide the table with wrong role fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return """
     <table>
         <thead>
@@ -262,10 +312,20 @@ def table_with_group_header(group_header: str) -> str:
 
 
 def table_with_unique_id_headers_no_scope_no_role() -> str:
+    """Provide the table with unique ID headers no scope no role fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return table_with_group_header('<th id="identite" colspan="2">Identité</th>')
 
 
 def table_with_header_that_is_not_entire_row_or_col() -> str:
+    """Provide the table with header that is not entire row or col fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return """
     <table>
         <thead>
@@ -297,6 +357,12 @@ def test_571_no_table_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that no table is not applicable for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main><p>Pas de tableau.</p></main>")
 
     result = run_rgaa(RGAA571(), context)
@@ -309,6 +375,12 @@ def test_571_table_without_header_cells_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table without header cells is not applicable for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_TABLE.replace("<th>", "<td>").replace("</th>", "</td>"))
 
     result = run_rgaa(RGAA571(), context)
@@ -321,6 +393,12 @@ def test_571_table_with_id_header_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with ID header passes for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
     <table>
         <thead>
@@ -350,6 +428,12 @@ def test_571_table_with_scope_header_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with scope header passes for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
     <table>
         <thead>
@@ -379,6 +463,12 @@ def test_571_table_with_role_header_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with role header passes for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
     <table>
         <thead>
@@ -435,6 +525,12 @@ def test_571_single_header_column_without_scope_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that single header column without scope passes for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<table><tr><th>Nom</th><td>Dupont</td></tr><tr><th>Prénom</th><td>Jean</td></tr></table>"
     assert run_rgaa(RGAA571(), context_factory(html)).status == Status.PASS
 
@@ -443,6 +539,12 @@ def test_571_table_with_missing_identification_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with missing identification fails for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
     <table>
         <tr><td></td><th>2023</th><th>2024</th></tr>
@@ -464,6 +566,12 @@ def test_572_no_table_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that no table is not applicable for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main><p>Pas de tableau.</p></main>")
 
     result = run_rgaa(RGAA572(), context)
@@ -476,6 +584,12 @@ def test_572_table_without_header_cells_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table without header cells is not applicable for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_TABLE.replace("<th>", "<td>").replace("</th>", "</td>"))
 
     result = run_rgaa(RGAA572(), context)
@@ -488,6 +602,12 @@ def test_572_table_with_scope_column_headers_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with scope column headers passes for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(table_with_scope_column_headers())
 
     result = run_rgaa(RGAA572(), context)
@@ -501,6 +621,12 @@ def test_572_table_with_scope_row_headers_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with scope row headers passes for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(table_with_scope_row_headers())
 
     result = run_rgaa(RGAA572(), context)
@@ -514,6 +640,12 @@ def test_572_table_with_wrong_scope_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with wrong scope fails for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(table_with_wrong_scope())
 
     result = run_rgaa(RGAA572(), context)
@@ -531,6 +663,12 @@ def test_573_no_table_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that no table is not applicable for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main><p>Pas de tableau.</p></main>")
 
     result = run_rgaa(RGAA573(), context)
@@ -543,6 +681,12 @@ def test_573_table_without_header_cells_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table without header cells is not applicable for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_TABLE.replace("<th>", "<td>").replace("</th>", "</td>"))
 
     result = run_rgaa(RGAA573(), context)
@@ -555,6 +699,12 @@ def test_573_table_with_unique_id_no_scope_no_role_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with unique ID no scope no role passes for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(table_with_unique_id_headers_no_scope_no_role())
 
     result = run_rgaa(RGAA573(), context)
@@ -568,6 +718,12 @@ def test_573_table_with_header_missing_id_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with header missing ID fails for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = table_with_group_header('<th colspan="2">Identité</th>')
     context = context_factory(html)
 
@@ -587,6 +743,12 @@ def test_573_table_with_header_with_scope_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with header with scope fails for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = table_with_group_header('<th id="identite" colspan="2" scope="colgroup">Identité</th>')
     context = context_factory(html)
 
@@ -606,6 +768,12 @@ def test_573_table_with_header_with_role_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with header with role fails for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = table_with_group_header('<th id="identite" colspan="2" role="columnheader">Identité</th>')
     context = context_factory(html)
 
@@ -625,6 +793,12 @@ def test_574_no_table_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that no table is not applicable for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main><p>Pas de tableau.</p></main>")
 
     result = run_rgaa(RGAA574(), context)
@@ -637,6 +811,12 @@ def test_574_table_without_header_cells_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table without header cells is not applicable for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_TABLE.replace("<th>", "<td>").replace("</th>", "</td>"))
 
     result = run_rgaa(RGAA574(), context)
@@ -649,6 +829,12 @@ def test_574_table_with_proper_headers_attribute_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with proper headers attribute passes for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(table_with_id_headers())
 
     result = run_rgaa(RGAA574(), context)
@@ -662,6 +848,12 @@ def test_574_table_with_improper_headers_attribute_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with improper headers attribute fails for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(table_with_improper_headers_attribute())
 
     result = run_rgaa(RGAA574(), context)
@@ -680,6 +872,12 @@ def test_575_no_table_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that no table is not applicable for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main><p>Pas de tableau.</p></main>")
 
     result = run_rgaa(RGAA575(), context)
@@ -692,6 +890,12 @@ def test_575_table_without_header_cells_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table without header cells is not applicable for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_TABLE.replace("<th>", "<td>").replace("</th>", "</td>"))
 
     result = run_rgaa(RGAA575(), context)
@@ -704,6 +908,12 @@ def test_575_table_with_correct_role_columnheader_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with correct role columnheader passes for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(table_with_role_columnheader())
 
     result = run_rgaa(RGAA575(), context)
@@ -717,6 +927,12 @@ def test_575_table_with_correct_role_rowheader_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with correct role rowheader passes for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(table_with_role_rowheader())
 
     result = run_rgaa(RGAA575(), context)
@@ -730,6 +946,12 @@ def test_575_table_with_wrong_role_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that table with wrong role fails for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(table_with_wrong_role())
 
     result = run_rgaa(RGAA575(), context)
@@ -745,6 +967,12 @@ def test_575_table_with_wrong_role_fails(
 
 
 def test_571_finding_locates_the_header_cell(context_factory, run_rgaa):
+    """Verify the finding locates the header cell scenario for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = (
         "<table>\n<tr><td></td><th>2023</th><th>2024</th></tr>\n<tr><th>Nord</th><td>10</td><td>12</td></tr>\n</table>"
     )
@@ -758,6 +986,12 @@ def test_571_finding_locates_the_header_cell(context_factory, run_rgaa):
 
 
 def test_573_finding_locates_the_partial_header(context_factory, run_rgaa):
+    """Verify the finding locates the partial header scenario for criterion 5.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = (
         '<table>\n<tr><th rowspan="2">Région</th><th colspan="2" scope="colgroup">Années</th></tr>\n'
         "<tr><th>2023</th><th>2024</th></tr>\n<tr><th>Nord</th><td>10</td><td>12</td></tr>\n</table>"

@@ -7,6 +7,7 @@ from tests.unit.ai.fakes import FakeModel, batch
 
 @pytest.mark.asyncio
 async def test_classify_candidates() -> None:
+    """Verify the classify candidates scenario."""
     llm = FakeModel(
         batch(
             {"should_be_marked": True, "explanation": "Titre de section.", "confidence": "high"},
@@ -26,6 +27,7 @@ async def test_classify_candidates() -> None:
 
 @pytest.mark.asyncio
 async def test_list_and_quote_use_their_own_rules() -> None:
+    """Verify the list and quote use their own rules scenario."""
     llm = FakeModel(
         batch({"should_be_marked": None, "explanation": "?", "confidence": "low"}),
         batch({"should_be_marked": None, "explanation": "?", "confidence": "low"}),
@@ -41,6 +43,7 @@ async def test_list_and_quote_use_their_own_rules() -> None:
 
 @pytest.mark.asyncio
 async def test_presentation_quote_suggestion_is_optional() -> None:
+    """Verify that presentation quote suggestion is optional."""
     failure = {"should_be_marked": False, "explanation": "Texte courant.", "confidence": "high"}
     proposal = {"suggestion": " Remplacer blockquote par div. "}
     llm = FakeModel(
@@ -66,12 +69,14 @@ async def test_presentation_quote_suggestion_is_optional() -> None:
 
 @pytest.mark.asyncio
 async def test_unknown_kind_raises() -> None:
+    """Verify that unknown kind raises."""
     with pytest.raises(ValueError):
         await OllamaStructureAnalyzer(FakeModel()).classify_candidates("table", [StructureCandidate("x")])
 
 
 @pytest.mark.asyncio
 async def test_heading_hierarchy_analysis() -> None:
+    """Verify the heading hierarchy analysis scenario."""
     llm = FakeModel(
         {
             "relevant": False,
@@ -95,6 +100,7 @@ async def test_heading_hierarchy_analysis() -> None:
 
 @pytest.mark.asyncio
 async def test_heading_hierarchy_is_cached() -> None:
+    """Verify that heading hierarchy is cached."""
     llm = FakeModel({"relevant": True, "explanation": "Cohérente.", "confidence": "high"})
     analyzer = OllamaStructureAnalyzer(llm)
     outline = [(1, "Accueil"), (2, "Offres")]

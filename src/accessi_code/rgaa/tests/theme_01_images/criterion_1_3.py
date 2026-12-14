@@ -37,9 +37,26 @@ class _AlternativeRelevanceTest(ImageTest):
     recommendation = "Rédiger une alternative qui transmet la même information que l'image (ou sa fonction)."
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.3.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return bool(element.alternatives) and not element.marked_decorative
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.3 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         captcha = await evaluation.captcha(element)
         if captcha.value is True:
             return outcome(TestStatus.NOT_APPLICABLE)
@@ -149,9 +166,26 @@ class Test138(ImageTest):
     empty_summary = "Aucun canvas avec contenu alternatif."
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.3.8.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return "content" in element.alternatives and not element.marked_decorative
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.3.8 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         verified = evaluation.evidence(element, "correctly_exposed")
         if verified is True:
             return outcome(TestStatus.PASS)

@@ -16,6 +16,11 @@ from evals.tasks.default_registry import build_default_eval_registry
 
 
 def parse_args() -> argparse.Namespace:
+    """Déclare les options de la commande et lit les arguments fournis.
+
+    Returns:
+        Arguments lus pour la commande.
+    """
     parser = argparse.ArgumentParser(
         description=("Teste uniquement la génération de prompts à partir d'un contexte d'optimisation déjà calculé.")
     )
@@ -37,6 +42,11 @@ def parse_args() -> argparse.Namespace:
 
 
 async def main() -> None:
+    """Génère des candidats à titre de diagnostic à partir du contexte d’optimisation.
+
+    Raises:
+        SystemExit: --candidates doit être supérieur ou égal à 1.
+    """
     args = parse_args()
 
     if args.candidates < 1:

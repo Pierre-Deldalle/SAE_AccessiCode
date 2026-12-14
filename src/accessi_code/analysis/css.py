@@ -585,6 +585,15 @@ def _parse_stylesheet(css_text: str, source: str, with_location: bool, base_line
         breaks = [match.start() for match in re.finditer("\n", css_text)]
 
         def locate_rule(start: int, end: int) -> tuple[int | None, str]:
+            """Retrouve le fichier et la ligne correspondant à une plage dans le CSS assemblé.
+
+            Args:
+                start: Entier associé à « start ».
+                end: Entier associé à « end ».
+
+            Returns:
+                Tuple des valeurs produites par le traitement.
+            """
             start = original_offset(uncommented_offset(start))
             end = original_offset(uncommented_offset(end)) + 1
             line = base_line + bisect_right(breaks, start - 1) if base_line is not None else None

@@ -17,6 +17,14 @@ from accessi_code.rgaa.base import RGAATest
 
 
 def sitemap_page(context):
+    """Recherche la page de plan du site parmi les documents disponibles.
+
+    Args:
+        context: Contexte d’audit contenant la page et les ressources disponibles.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     for key, soup in pages(context).items():
         if is_sitemap(soup, key):
             return key, soup
@@ -24,11 +32,22 @@ def sitemap_page(context):
 
 
 class _SitemapTest(RGAATest):
+    """Fournit les données communes aux vérifications du plan du site."""
+
     required_capabilities = frozenset({Capability.DOM})
     # Preuves collectées dans le navigateur (ContextEnricher).
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
 
     async def run(self, context, services=None):
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         key, soup = sitemap_page(context)
         if soup is None:
             if context.site_inventory_complete:
@@ -163,15 +182,21 @@ class _SitemapTest(RGAATest):
 
 
 class Test1231(_SitemapTest):
+    """Contrôle 12.3.1, rattaché à ce critère du RGAA. La page « plan du site » est-elle pertinente ?"""
+
     test_id = "12.3.1"
     criterion_id = "12.3"
 
 
 class Test1232(_SitemapTest):
+    """Contrôle 12.3.2, rattaché à ce critère du RGAA. La page « plan du site » est-elle pertinente ?"""
+
     test_id = "12.3.2"
     criterion_id = "12.3"
 
 
 class Test1233(_SitemapTest):
+    """Contrôle 12.3.3, rattaché à ce critère du RGAA. La page « plan du site » est-elle pertinente ?"""
+
     test_id = "12.3.3"
     criterion_id = "12.3"

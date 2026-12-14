@@ -15,11 +15,23 @@ ORDER_CONFIRMED = (
 
 @pytest.mark.parametrize("cls", [Test11121, Test11122])
 def test_no_form_is_not_applicable(cls, context_factory, run_rgaa):
+    """Verify that no form is not applicable for criterion 11.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     assert run_rgaa(cls(), context_factory("<p>Texte</p>"), text_services()).status == Status.NOT_APPLICABLE
 
 
 @pytest.mark.parametrize("cls", [Test11121, Test11122])
 def test_search_form_is_excluded_without_ai(cls, context_factory, run_rgaa):
+    """Verify that search form is excluded without AI for criterion 11.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     html = "<form role='search'><input type='search' aria-label='Rechercher'><button>OK</button></form>"
     assert run_rgaa(cls(), context_factory(html), ai).status == Status.NOT_APPLICABLE
@@ -27,6 +39,12 @@ def test_search_form_is_excluded_without_ai(cls, context_factory, run_rgaa):
 
 
 def test_out_of_scope_form_is_not_applicable(context_factory, run_rgaa):
+    """Verify that out of scope form is not applicable for criterion 11.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False))
     html = (
         "<h2>Contact</h2><form><label for='m'>Message</label><textarea id='m'></textarea>"
@@ -39,11 +57,23 @@ def test_out_of_scope_form_is_not_applicable(context_factory, run_rgaa):
 
 
 def test_in_scope_form_with_confirmation_passes(context_factory, run_rgaa):
+    """Verify that in scope form with confirmation passes for criterion 11.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(True))
     assert run_rgaa(Test11121(), context_factory(ORDER_CONFIRMED), ai).status == Status.PASS
 
 
 def test_in_scope_form_without_visible_mechanism_needs_review(context_factory, run_rgaa):
+    """Verify the in scope form without visible mechanism needs review scenario for criterion 11.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(True))
     result = run_rgaa(Test11121(), context_factory(ORDER), ai)
     assert result.status == Status.NEEDS_REVIEW
@@ -51,12 +81,24 @@ def test_in_scope_form_without_visible_mechanism_needs_review(context_factory, r
 
 
 def test_11122_uses_its_own_scope_question(context_factory, run_rgaa):
+    """Verify that uses its own scope question for criterion 11.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(True))
     run_rgaa(Test11122(), context_factory(ORDER_CONFIRMED), ai)
     assert ai.text_relevance_analyzer.analyze_relevance.call_args.args[0] == "sensitive_data_modification"
 
 
 def test_unknown_scope_no_ai_and_error(context_factory, run_rgaa):
+    """Verify the unknown scope no AI and error scenario for criterion 11.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     low = text_services(relevance_answer=relevance(True, confidence="low"))
     assert run_rgaa(Test11121(), context_factory(ORDER), low).status == Status.NEEDS_REVIEW
     assert run_rgaa(Test11121(), context_factory(ORDER)).status == Status.NEEDS_REVIEW
@@ -76,6 +118,14 @@ def test_unknown_scope_no_ai_and_error(context_factory, run_rgaa):
     ],
 )  # fmt: skip
 def test_documented_evidence_has_priority(cls, proof, expected, context_factory, run_rgaa):
+    """Verify that documented evidence has priority for criterion 11.12.
+
+    Args:
+        proof: Scenario value for proof.
+        expected: Expected output or verdict for this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     context = context_factory(ORDER)
     context.form_transaction_evidence = {0: proof}
@@ -84,6 +134,12 @@ def test_documented_evidence_has_priority(cls, proof, expected, context_factory,
 
 
 def test_fail_gives_line_and_snippet(context_factory, run_rgaa):
+    """Verify that a failing check includes the source line and code excerpt for criterion 11.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(ORDER.replace("<form>", '\n<form id="paiement">'))
     context.form_transaction_evidence = {
         0: {"in_scope": True, "reversible": False, "review_and_correct": False, "explicit_confirmation": False}

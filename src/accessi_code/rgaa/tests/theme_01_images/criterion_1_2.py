@@ -30,6 +30,14 @@ _TEXT_ATTRIBUTES = ("title", "aria-label", "aria-labelledby")
 
 
 def _has_text_attribute(tag: Tag) -> bool:
+    """Vérifie si l’un des attributs indiqués fournit du texte.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return any(str(tag.get(name) or "").strip() for name in _TEXT_ATTRIBUTES)
 
 
@@ -42,6 +50,14 @@ class _DecorativeTest(ImageTest):
 
     def in_scope(self, element: ImageElement) -> bool:
         # Une image légendée relève du critère 1.9, pas du 1.2.
+        """Détermine si l’élément est concerné par le contrôle 1.2.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return not element.has_caption
 
     def problems(self, element: ImageElement) -> list[str]:
@@ -53,6 +69,14 @@ class _DecorativeTest(ImageTest):
         raise NotImplementedError
 
     def recommendation_for(self, element: ImageElement) -> str:
+        """Choisit la correction adaptée au balisage de cette image décorative.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         before = element.tag
         after = copy(before)
         for attribute in _TEXT_ATTRIBUTES:
@@ -66,6 +90,15 @@ class _DecorativeTest(ImageTest):
         return html_example(self.recommendation, before_html, after_html)
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.2 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         decorative = await evaluation.decorative(element)
         if decorative.value is False:
             return outcome(TestStatus.NOT_APPLICABLE)
@@ -95,10 +128,27 @@ class _AltDecorativeTest(_DecorativeTest):
     recommendation = 'Utiliser alt="" sans title ni aria-label, ou ajouter aria-hidden="true".'
 
     def correct_markup(self, element: ImageElement, tag: Tag) -> bool:
+        """Vérifie que le balisage du type d’image permet d’ignorer sa décoration.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            tag: Balise HTML à examiner.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         tag["alt"] = ""
         return True
 
     def problems(self, element: ImageElement) -> list[str]:
+        """Recense les défauts constatés sur l’élément examiné.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Liste des chaînes qui correspondent aux données soumises.
+        """
         if element.aria_hidden or element.presentation_role:
             return []
         if element.has_empty_alt and not _has_text_attribute(element.tag):
@@ -125,6 +175,14 @@ class Test122(_AltDecorativeTest):
     empty_summary = "Aucune zone non cliquable d'image réactive."
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.2.2.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return not element.functional
 
 
@@ -132,6 +190,15 @@ class _HiddenDecorativeTest(_DecorativeTest):
     """object, svg, canvas, embed : aria-hidden="true" et aucune alternative."""
 
     def correct_markup(self, element: ImageElement, tag: Tag) -> bool:
+        """Vérifie que le balisage du type d’image permet d’ignorer sa décoration.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            tag: Balise HTML à examiner.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         tag["aria-hidden"] = "true"
         if element.kind in {"object", "canvas"} and "content" in element.alternatives:
             if tag.find(True) is not None:
@@ -147,6 +214,14 @@ class _HiddenDecorativeTest(_DecorativeTest):
         return True
 
     def problems(self, element: ImageElement) -> list[str]:
+        """Recense les défauts constatés sur l’élément examiné.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Liste des chaînes qui correspondent aux données soumises.
+        """
         problems = []
         if not element.aria_hidden:
             problems.append('aria-hidden="true" est absent')
@@ -162,6 +237,14 @@ class Test123(_HiddenDecorativeTest):
     kinds = ("object",)
 
     def problems(self, element: ImageElement) -> list[str]:
+        """Recense les défauts constatés sur l’élément examiné.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Liste des chaînes qui correspondent aux données soumises.
+        """
         problems = super().problems(element)
         if "content" in element.alternatives:
             problems.append("un texte entre <object> et </object> fait office d'alternative")
@@ -175,6 +258,14 @@ class Test124(_HiddenDecorativeTest):
     kinds = ("svg",)
 
     def problems(self, element: ImageElement) -> list[str]:
+        """Recense les défauts constatés sur l’élément examiné.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Liste des chaînes qui correspondent aux données soumises.
+        """
         problems = super().problems(element)
         descendants = element.tag.find_all(True)
         if any(_has_text_attribute(node) for node in descendants):
@@ -191,6 +282,14 @@ class Test125(_HiddenDecorativeTest):
     kinds = ("canvas",)
 
     def problems(self, element: ImageElement) -> list[str]:
+        """Recense les défauts constatés sur l’élément examiné.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Liste des chaînes qui correspondent aux données soumises.
+        """
         problems = super().problems(element)
         if "content" in element.alternatives:
             problems.append("un texte entre <canvas> et </canvas> fait office d'alternative")

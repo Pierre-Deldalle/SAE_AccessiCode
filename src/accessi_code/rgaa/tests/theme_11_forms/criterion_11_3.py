@@ -36,6 +36,18 @@ from accessi_code.rgaa.outcomes import build_result, make_outcome, not_applicabl
 
 @dataclass(frozen=True)
 class _FieldLabel:
+    """Associe un champ à son libellé et aux éléments utilisés pour comparer les libellés.
+
+    Attributes:
+        page: Texte associé à « page ».
+        identifier: Texte associé à « identifier ».
+        function: Texte associé à « function ».
+        mechanism: Texte associé à « mechanism ».
+        label: Libellé associé à l’élément.
+        node: Nœud de l’arbre HTML à traiter.
+        file: Donnée « file » utilisée par ce traitement.
+    """
+
     page: str
     identifier: str
     function: str
@@ -47,10 +59,26 @@ class _FieldLabel:
 
 
 def _clean(value: Any) -> str:
+    """Normalise le texte des libellés avant leur comparaison.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join(str(value or "").split())
 
 
 def _normalize(value: str) -> str:
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     decomposed = unicodedata.normalize("NFKD", value.casefold())
     without_accents = "".join(char for char in decomposed if not unicodedata.combining(char))
     return " ".join(re.sub(r"[^\w]+", " ", without_accents).split())
@@ -104,6 +132,16 @@ def _label_text(field: Tag, soup: BeautifulSoup) -> tuple[str, str]:
 
 
 def _extract(page: str, soup: BeautifulSoup, file: str | None = None) -> list[_FieldLabel]:
+    """Extrait les champs et leurs libellés pour comparer des fonctions identiques.
+
+    Args:
+        page: Texte associé à « page ».
+        soup: Document HTML analysé avec Beautiful Soup.
+        file: Donnée « file » utilisée par ce traitement.
+
+    Returns:
+        Liste des éléments qui correspondent aux données soumises.
+    """
     result = []
     for index, tag in enumerate(find_form_fields(soup)):
         key = _function_key(tag)
@@ -139,6 +177,18 @@ async def _compare(
     cross_page: bool,
     pages_count: int,
 ) -> TestResult:
+    """Compare les libellés des champs de même fonction et prépare les anomalies.
+
+    Args:
+        test: Contrôle qui produit le résultat ou instance utilisée dans le scénario.
+        entries: Donnée « entries » utilisée par ce traitement.
+        services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+        cross_page: Booléen associé à « cross page ».
+        pages_count: Entier associé à « pages count ».
+
+    Returns:
+        Statut du contrôle, résumé et observations utiles pour le rapport.
+    """
     groups: dict[str, list[_FieldLabel]] = defaultdict(list)
     for entry in entries:
         # Une étiquette absente relève du critère 11.1, pas de la cohérence.
@@ -215,6 +265,18 @@ class Test1131(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.3.1. Cohérence des étiquettes pour une même fonction sur la page.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 11.3.1 nécessite un DOM BeautifulSoup.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le test 11.3.1 nécessite un DOM BeautifulSoup.")
@@ -234,6 +296,18 @@ class Test1132(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.3.2. Cohérence entre les pages d'un même ensemble.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 11.3.2 nécessite un DOM BeautifulSoup.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le test 11.3.2 nécessite un DOM BeautifulSoup.")

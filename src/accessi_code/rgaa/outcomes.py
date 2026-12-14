@@ -101,4 +101,13 @@ def build_result(
 
 
 def not_applicable(test: Any, summary: str) -> TestResult:
+    """Construit un résultat non applicable avec le motif fourni.
+
+    Args:
+        test: Contrôle qui produit le résultat ou instance utilisée dans le scénario.
+        summary: Résumé destiné à la synthèse ou au détail de l’audit.
+
+    Returns:
+        Statut du contrôle, résumé et observations utiles pour le rapport.
+    """
     return TestResult(test.test_id, test.criterion_id, TestStatus.NOT_APPLICABLE, summary)

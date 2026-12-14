@@ -60,6 +60,14 @@ TOWARDS = "un mouvement vers l'appareil"
 
 @dataclass
 class MotionFeature:
+    """Représente une action pilotée par le mouvement et les paramètres utiles à son contrôle.
+
+    Attributes:
+        source: Donnée « source » utilisée par ce traitement.
+        position: Position dans le texte source.
+        motion: Texte associé à « motion ».
+    """
+
     source: ScriptSource
     position: int
     motion: str
@@ -77,12 +85,25 @@ def motion_features(sources: list[ScriptSource]) -> list[MotionFeature]:
 
 
 class MotionSensorTest(RGAATest):
+    """Contrôle 13.12, rattaché à ce critère du RGAA. Dans chaque page web, les fonctionnalités qui impliquent un
+    mouvement de l’appareil ou vers l’appareil peuvent-elles être satisfaites de manière alternative (hors cas
+    particuliers) ?
+    """
+
     criterion_id = "13.12"
     required_capabilities = frozenset({Capability.DOM})
     ai_kind = "motion_alternative"
     motions: tuple[str, ...] = (MOTION, TOWARDS)
 
     def _messages(self, motion: str) -> tuple[str, str, str]:
+        """Fournit les messages à afficher pour les constats sur les commandes par mouvement.
+
+        Args:
+            motion: Texte associé à « motion ».
+
+        Returns:
+            Tuple des valeurs produites par le traitement.
+        """
         return (
             f"La fonctionnalité déclenchée par {motion} ne peut pas être accomplie avec un composant d'interface.",
             f"L'existence d'un composant d'interface qui remplace {motion} reste à vérifier.",
@@ -91,6 +112,15 @@ class MotionSensorTest(RGAATest):
         )
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.12 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
@@ -152,6 +182,14 @@ class Test13123(MotionSensorTest):
     ai_kind = "motion_disable"
 
     def _messages(self, motion: str) -> tuple[str, str, str]:
+        """Fournit les messages à afficher pour les constats sur les commandes par mouvement.
+
+        Args:
+            motion: Texte associé à « motion ».
+
+        Returns:
+            Tuple des valeurs produites par le traitement.
+        """
         return (
             f"La détection du mouvement ({motion}) ne peut pas être désactivée par l'utilisateur.",
             f"La possibilité de désactiver la détection du mouvement ({motion}) reste à vérifier.",

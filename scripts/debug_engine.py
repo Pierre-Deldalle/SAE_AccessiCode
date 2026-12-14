@@ -34,6 +34,15 @@ class FakeHtmlTest(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Simule l’exécution du contrôle de démonstration FakeHtmlTest.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         images = context.dom.find_all("img")
         forms = context.dom.find_all("form")
         inputs = context.dom.find_all("input")
@@ -69,6 +78,18 @@ class FakeMissingCapabilityTest(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Simule l’exécution du contrôle de démonstration FakeMissingCapabilityTest.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            AssertionError: Ce test ne devrait jamais être exécuté.
+        """
         raise AssertionError("Ce test ne devrait jamais être exécuté.")
 
 
@@ -86,6 +107,18 @@ class FakeCrashingTest(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Simule l’exécution du contrôle de démonstration FakeCrashingTest.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            RuntimeError: Erreur volontaire pour tester le moteur.
+        """
         raise RuntimeError("Erreur volontaire pour tester le moteur.")
 
 
@@ -102,6 +135,15 @@ class FakeSecondPassingTest(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Simule l’exécution du contrôle de démonstration FakeSecondPassingTest.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         return TestResult(
             test_id=self.test_id,
             criterion_id=self.criterion_id,
@@ -115,6 +157,7 @@ async def main() -> None:
     # US 0.0.1 : vrai AuditContext
     # -------------------------------------------------
 
+    """Lance les contrôles de démonstration et affiche les résultats du moteur."""
     context = build_debug_context()
 
     # -------------------------------------------------

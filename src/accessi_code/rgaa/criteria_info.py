@@ -26,6 +26,11 @@ class CriterionInfo:
 
     @property
     def url(self) -> str:
+        """Compose l’adresse de la fiche du critère dans le référentiel.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         return f"{RGAA_METHOD_URL}#{self.criterion_id}"
 
 

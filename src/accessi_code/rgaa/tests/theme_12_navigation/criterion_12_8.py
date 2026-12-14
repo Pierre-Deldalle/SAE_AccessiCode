@@ -7,6 +7,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test1281(RGAATest):
+    """Contrôle 12.8.1, rattaché à ce critère du RGAA. Dans chaque page web, l’ordre de tabulation est-il cohérent
+    ?
+    """
+
     test_id = "12.8.1"
     criterion_id = "12.8"
     required_capabilities = frozenset({Capability.DOM})
@@ -14,6 +18,15 @@ class Test1281(RGAATest):
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
 
     async def run(self, context, services=None):
+        """Exécute le contrôle 12.8.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         soup = context.dom
         focusable = soup.select(
             "a[href], button, input:not([type=hidden]), select, textarea, [tabindex], [contenteditable]"
@@ -40,6 +53,10 @@ class Test1281(RGAATest):
 
 
 class Test1282(RGAATest):
+    """Contrôle 12.8.2, rattaché à ce critère du RGAA. Dans chaque page web, l’ordre de tabulation est-il cohérent
+    ?
+    """
+
     test_id = "12.8.2"
     criterion_id = "12.8"
     required_capabilities = frozenset({Capability.DOM})
@@ -47,6 +64,15 @@ class Test1282(RGAATest):
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
 
     async def run(self, context, services=None):
+        """Exécute le contrôle 12.8.2 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         soup = context.dom
         scripts = soup.find_all("script")
         triggers = soup.select("[aria-expanded], [aria-controls], [onclick], [popover], dialog")

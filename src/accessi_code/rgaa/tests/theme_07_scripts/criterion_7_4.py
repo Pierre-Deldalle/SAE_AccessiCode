@@ -134,11 +134,24 @@ def _example(element: Tag, event: str, code: str) -> str:
 
 
 class Test741(RGAATest):
+    """Contrôle 7.4.1, rattaché à ce critère du RGAA. Pour chaque script qui initie un changement de contexte,
+    l'utilisateur est-il averti ou en a-t-il le contrôle ?
+    """
+
     test_id = "7.4.1"
     criterion_id = "7.4"
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 7.4.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")

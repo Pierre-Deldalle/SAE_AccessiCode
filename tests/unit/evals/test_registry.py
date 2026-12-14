@@ -8,12 +8,22 @@ from evals.tasks.registry import EvalTaskRegistry
 
 
 class FakeEvalTask(TernaryEvalTask):
+    """Model the eval task dependency used by these scenarios."""
+
     name = "fake"
 
     async def execute(
         self,
         case: EvalCase,
     ) -> dict[str, Any]:
+        """Simulate task execution for the scenario.
+
+        Args:
+            case: Input and expected data for this evaluation case.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return {
             "relevant": True,
             "confidence": "high",
@@ -21,6 +31,7 @@ class FakeEvalTask(TernaryEvalTask):
 
 
 def test_registry_can_register_and_get_task():
+    """Verify the registry can register and get task scenario."""
     task = FakeEvalTask()
 
     registry = EvalTaskRegistry()
@@ -32,6 +43,7 @@ def test_registry_can_register_and_get_task():
 
 
 def test_registry_accepts_tasks_during_initialization():
+    """Verify that registry accepts tasks during initialization."""
     task = FakeEvalTask()
 
     registry = EvalTaskRegistry(
@@ -44,6 +56,7 @@ def test_registry_accepts_tasks_during_initialization():
 
 
 def test_registry_rejects_duplicate_task():
+    """Verify that registry rejects duplicate task."""
     registry = EvalTaskRegistry(
         [
             FakeEvalTask(),
@@ -60,6 +73,7 @@ def test_registry_rejects_duplicate_task():
 
 
 def test_registry_rejects_unknown_task():
+    """Verify that registry rejects unknown task."""
     registry = EvalTaskRegistry(
         [
             FakeEvalTask(),
@@ -74,6 +88,7 @@ def test_registry_rejects_unknown_task():
 
 
 def test_registry_lists_available_task_in_unknown_task_error():
+    """Verify that registry lists available task in unknown task error."""
     registry = EvalTaskRegistry(
         [
             FakeEvalTask(),
@@ -87,6 +102,7 @@ def test_registry_lists_available_task_in_unknown_task_error():
 
 
 def test_registry_rejects_object_that_is_not_eval_task():
+    """Verify that registry rejects object that is not eval task."""
     registry = EvalTaskRegistry()
 
     with pytest.raises(TypeError):

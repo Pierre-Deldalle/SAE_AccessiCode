@@ -54,6 +54,15 @@ def alternative_access_candidates(element: ImageElement, soup: BeautifulSoup) ->
 
 
 def _item(tag: Tag, element: ImageElement) -> RelevanceItem:
+    """Prépare l’alternative d’une image CAPTCHA pour le jugement de pertinence.
+
+    Args:
+        tag: Balise HTML à examiner.
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     text = tag.get_text(" ", strip=True) or str(tag.get("aria-label") or tag.get("title") or "")
     if tag.name == "audio":
         text = text or "Lecteur audio"
@@ -76,6 +85,18 @@ class _CaptchaAccessTest(ImageTest):
     )
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.5 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+
+        Raises:
+            TypeError: Une RelevanceAnalysis par candidat est attendue.
+        """
         captcha = await evaluation.captcha(element)
         if captcha.value is not True:
             return outcome(TestStatus.NOT_APPLICABLE)

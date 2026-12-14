@@ -65,6 +65,11 @@ class Judgement:
 
     @property
     def evidence(self) -> dict[str, Any]:
+        """Rassemble les informations qui justifient le constat pour le résultat détaillé.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         data: dict[str, Any] = {"source": self.source}
         if self.explanation:
             data["explanation"] = self.explanation
@@ -82,6 +87,11 @@ class AIBudget:
     remaining: int
 
     def take(self) -> bool:
+        """Consomme une unité du budget d’analyse IA si une unité reste disponible.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         if self.remaining <= 0:
             return False
         self.remaining -= 1
@@ -178,6 +188,11 @@ class Evaluation:
 
     @property
     def image_analyzer(self) -> Any | None:
+        """Expose l’analyseur d’images disponible pour le contrôle courant.
+
+        Returns:
+            Valeur recherchée, ou None si elle n’est pas disponible.
+        """
         return get_analyzer(self.services, "image_analyzer")
 
     def evidence(self, element: ImageElement, key: str) -> bool | None:
@@ -278,6 +293,15 @@ class Evaluation:
         return analysis, Judgement(None, "ai", analysis.explanation, analysis.confidence)
 
     async def _request_profile(self, analyzer: Any, element: ImageElement) -> ImageProfile:
+        """Demande le profil d’image au service d’analyse lorsque les données et le budget le permettent.
+
+        Args:
+            analyzer: Donnée « analyzer » utilisée par ce traitement.
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         if has_image_file(element):
             try:
                 return await analyzer.profile(element.image_info)
@@ -312,6 +336,15 @@ class ImageTest(RGAATest):
         raise NotImplementedError
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 
@@ -334,6 +367,16 @@ class ImageTest(RGAATest):
 
 
 def build_result(test: ImageTest, outcomes: list[Outcome], evaluation: Evaluation) -> TestResult:
+    """Regroupe les résultats individuels dans le verdict global du contrôle.
+
+    Args:
+        test: Contrôle qui produit le résultat ou instance utilisée dans le scénario.
+        outcomes: Résultats individuels des éléments examinés.
+        evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+    Returns:
+        Statut du contrôle, résumé et observations utiles pour le rapport.
+    """
     statuses = [item.status for item in outcomes]
     counts = count_statuses(statuses)
     status = worst_status(statuses)

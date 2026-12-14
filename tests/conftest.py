@@ -33,6 +33,17 @@ def context_factory(tmp_path: Path):
     ) -> AuditContext:
         # image_evidence : vérifications manuelles du thème 1, par élément
         # (ex. {"img#logo": {"verified": True, ...}}).
+        """Construit un contexte d’audit minimal avec du HTML et des fichiers temporaires.
+
+        Args:
+            html: Code HTML de la page ou du fragment à traiter.
+            resources: Fichiers additionnels à rendre disponibles dans le contexte de test.
+            doctype: Type de document à utiliser ou à déduire du HTML.
+            image_evidence: Preuves enregistrées pour les images du scénario.
+
+        Returns:
+            Contexte d’audit disponible pour la suite du traitement.
+        """
         html_path = tmp_path / "index.html"
         html_path.write_text(html, encoding="utf-8")
 
@@ -98,6 +109,16 @@ def run_rgaa():
     """
 
     def run(test: Any, context: AuditContext, services: Any | None = None):
+        """Exécute le contrôle asynchrone avec le contexte et les services de test fournis.
+
+        Args:
+            test: Contrôle qui produit le résultat ou instance utilisée dans le scénario.
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         return asyncio.run(test.run(context, services))
 
     return run

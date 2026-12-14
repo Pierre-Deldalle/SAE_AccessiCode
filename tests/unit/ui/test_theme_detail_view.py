@@ -11,6 +11,14 @@ from accessi_code.ui.theme_detail_view import build_theme_detail, location_text,
 
 
 def _summary(*criteria: CriterionResult) -> ThemeSummary:
+    """Provide the summary fixture or helper used by this scenario.
+
+    Args:
+        *criteria: Scenario value for criteria.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     counts: dict[TestStatus, int] = {}
     for criterion in criteria:
         counts[criterion.status] = counts.get(criterion.status, 0) + 1
@@ -18,6 +26,16 @@ def _summary(*criteria: CriterionResult) -> ThemeSummary:
 
 
 def _criterion(criterion_id: str, status: TestStatus, *findings: Finding) -> CriterionResult:
+    """Provide the criterion fixture or helper used by this scenario.
+
+    Args:
+        criterion_id: Scenario value for criterion ID.
+        status: Status supplied to or expected from the check.
+        *findings: Scenario value for findings.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     test = Result(f"{criterion_id}.1", criterion_id, status, "Résumé du test", findings=list(findings))
     return CriterionResult(criterion_id, status, "", [test])
 
@@ -58,6 +76,15 @@ def _criterion(criterion_id: str, status: TestStatus, *findings: Finding) -> Cri
     ids=["exemple", "proposition et exemple", "avant / après sur deux lignes", "proposition seule", "texte seul"],
 )
 def test_split_recommendation(recommendation, text, proposal, before, after):
+    """Verify the split recommendation scenario.
+
+    Args:
+        recommendation: Scenario value for recommendation.
+        text: Scenario value for text.
+        proposal: Scenario value for proposal.
+        before: Scenario value for before.
+        after: Expected code after the correction.
+    """
     parts = split_recommendation(recommendation)
     assert (parts.text, parts.proposal, parts.before, parts.after) == (text, proposal, before, after)
 
@@ -71,10 +98,18 @@ def test_split_recommendation(recommendation, text, proposal, before, after):
     ],
 )
 def test_location_text(file, line, expected):
+    """Verify the location text scenario.
+
+    Args:
+        file: Scenario value for file.
+        line: Scenario value for line.
+        expected: Expected output or verdict for this scenario.
+    """
     assert location_text(Finding("x", "m", file=file, line=line)) == expected
 
 
 def test_finding_shows_location_code_and_correction():
+    """Verify the finding shows location code and correction scenario."""
     finding = Finding(
         element="iframe[index=0]",
         message="Le cadre n'a pas de titre.",
@@ -95,6 +130,7 @@ def test_finding_shows_location_code_and_correction():
 
 
 def test_criterion_shows_official_title_impact_and_link():
+    """Verify the criterion shows official title impact and link scenario."""
     detail = build_theme_detail(_summary(_criterion("2.1", TestStatus.FAIL)))
     assert "Chaque cadre a-t-il un titre de cadre ?" in detail
     assert "Pourquoi c'est important" in detail
@@ -103,6 +139,7 @@ def test_criterion_shows_official_title_impact_and_link():
 
 
 def test_criteria_are_grouped_by_severity():
+    """Verify that criteria are grouped by severity."""
     detail = build_theme_detail(
         _summary(
             _criterion("2.2", TestStatus.PASS),
@@ -117,6 +154,7 @@ def test_criteria_are_grouped_by_severity():
 
 
 def test_shared_instruction_is_shown_once_per_test():
+    """Verify that shared instruction is shown once per test."""
     findings = [
         Finding(f"input[index={n}]", "Champ sans étiquette.", recommendation="Associer une étiquette.")
         for n in range(3)
@@ -126,6 +164,7 @@ def test_shared_instruction_is_shown_once_per_test():
 
 
 def test_example_does_not_repeat_the_code_already_shown():
+    """Verify that example does not repeat the code already shown."""
     finding = Finding(
         "iframe[index=0]",
         "Le cadre n'a pas de titre.",
@@ -139,6 +178,7 @@ def test_example_does_not_repeat_the_code_already_shown():
 
 
 def test_long_finding_lists_are_truncated():
+    """Verify that long finding lists are truncated."""
     findings = [Finding(f"a[index={n}]", "Lien vide.") for n in range(20)]
     detail = build_theme_detail(_summary(_criterion("2.1", TestStatus.FAIL, *findings)))
     assert detail.count('<li class="ac-finding">') == 15

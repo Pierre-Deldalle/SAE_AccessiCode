@@ -316,6 +316,14 @@ def _luminance(r: int, g: int, b: int) -> float:
     """Calcule la luminance relative selon WCAG."""
 
     def channel(c: int) -> float:
+        """Convertit une composante de couleur pour évaluer la visibilité du focus.
+
+        Args:
+            c: Entier associé à « c ».
+
+        Returns:
+            Valeur numérique calculée.
+        """
         c = c / 255.0
         return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
 
@@ -467,6 +475,16 @@ class Test1071(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.7.1. Test 10.7.1 : Pour chaque élément recevant le focus, la prise de focus est
+        visible.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
         html_source = getattr(context, "html_source", None)
 

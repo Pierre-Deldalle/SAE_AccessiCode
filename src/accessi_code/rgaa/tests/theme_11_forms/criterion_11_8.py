@@ -31,6 +31,14 @@ MAX_OPTIONS_SENT = 40
 
 
 def _options_text(tag: Tag) -> str:
+    """Rassemble les libellés des choix pour juger la pertinence de leur groupe.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     names = [
         option.get_text(" ", strip=True) for option in tag.find_all(["option", lambda n: n.get("role") == "option"])
     ]
@@ -47,6 +55,19 @@ class Test1181(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.8.1. Les items de même nature d'une liste de choix sont-ils regroupés, si
+        nécessaire ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 11.8.1 nécessite un DOM.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le test 11.8.1 nécessite un DOM.")
@@ -116,6 +137,18 @@ class Test1182(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.8.2. Chaque optgroup a-t-il un attribut label ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 11.8.2 nécessite un DOM.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le test 11.8.2 nécessite un DOM.")
@@ -145,6 +178,18 @@ class Test1183(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.8.3. Le label de chaque optgroup est-il pertinent ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 11.8.3 nécessite un DOM.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le test 11.8.3 nécessite un DOM.")

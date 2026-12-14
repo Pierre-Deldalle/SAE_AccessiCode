@@ -7,6 +7,11 @@ from evals.prompts.loader import (
 
 
 def test_load_prompt_variant(tmp_path):
+    """Verify the load prompt variant scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     prompt_path = tmp_path / "candidate_001.txt"
 
     prompt_path.write_text(
@@ -22,6 +27,11 @@ def test_load_prompt_variant(tmp_path):
 
 
 def test_load_prompt_variant_strips_whitespace(tmp_path):
+    """Verify the load prompt variant strips whitespace scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     prompt_path = tmp_path / "candidate_001.txt"
 
     prompt_path.write_text(
@@ -35,6 +45,11 @@ def test_load_prompt_variant_strips_whitespace(tmp_path):
 
 
 def test_load_prompt_variant_rejects_missing_file(tmp_path):
+    """Verify that load prompt variant rejects missing file.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     prompt_path = tmp_path / "missing.txt"
 
     with pytest.raises(
@@ -45,6 +60,11 @@ def test_load_prompt_variant_rejects_missing_file(tmp_path):
 
 
 def test_load_prompt_variant_rejects_directory(tmp_path):
+    """Verify that load prompt variant rejects directory.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     directory = tmp_path / "candidate"
 
     directory.mkdir()
@@ -57,6 +77,11 @@ def test_load_prompt_variant_rejects_directory(tmp_path):
 
 
 def test_load_prompt_variant_rejects_empty_prompt(tmp_path):
+    """Verify that load prompt variant rejects empty prompt.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     prompt_path = tmp_path / "candidate_001.txt"
 
     prompt_path.write_text(
@@ -74,6 +99,11 @@ def test_load_prompt_variant_rejects_empty_prompt(tmp_path):
 def test_load_prompt_variants_loads_txt_files_in_sorted_order(
     tmp_path,
 ):
+    """Verify that load prompt variants loads txt files in sorted order.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     (tmp_path / "candidate_002.txt").write_text(
         "Prompt 2",
         encoding="utf-8",
@@ -101,6 +131,11 @@ def test_load_prompt_variants_loads_txt_files_in_sorted_order(
 def test_load_prompt_variants_rejects_missing_directory(
     tmp_path,
 ):
+    """Verify that load prompt variants rejects missing directory.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     directory = tmp_path / "missing"
 
     with pytest.raises(
@@ -113,6 +148,11 @@ def test_load_prompt_variants_rejects_missing_directory(
 def test_load_prompt_variants_rejects_directory_without_txt(
     tmp_path,
 ):
+    """Verify that load prompt variants rejects directory without txt.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     (tmp_path / "README.md").write_text(
         "Aucun candidat.",
         encoding="utf-8",

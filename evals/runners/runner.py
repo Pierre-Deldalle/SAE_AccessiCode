@@ -21,6 +21,14 @@ class EvalRunner:
         *,
         max_concurrency: int = 1,
     ):
+        """Initialise les données et dépendances de EvalRunner.
+
+        Args:
+            max_concurrency: Nombre maximal de cas exécutés simultanément.
+
+        Raises:
+            ValueError: max_concurrency doit être supérieur ou égal à 1.
+        """
         if max_concurrency < 1:
             raise ValueError("max_concurrency doit être supérieur ou égal à 1.")
 
@@ -33,11 +41,29 @@ class EvalRunner:
         *,
         prompt_template: str | None = None,
     ) -> list[EvalResult]:
+        """Lance les cas avec une concurrence bornée et conserve l’ordre des entrées.
+
+        Args:
+            task: Tâche d’évaluation qui définit l’exécution et la notation des cas.
+            cases: Cas d’évaluation à traiter dans l’ordre fourni.
+            prompt_template: Gabarit de remplacement pour cet appel, ou None pour le prompt de production.
+
+        Returns:
+            Liste des résultats d’évaluation qui correspondent aux données soumises.
+        """
         semaphore = asyncio.Semaphore(self.max_concurrency)
 
         async def run_limited(
             case: EvalCase,
         ) -> EvalResult:
+            """Évalue un cas après avoir obtenu un créneau de concurrence.
+
+            Args:
+                case: Cas contenant les entrées et le résultat attendu.
+
+            Returns:
+                Résultat d’évaluation du cas.
+            """
             async with semaphore:
                 return await self.run_one(
                     task=task,
@@ -56,6 +82,16 @@ class EvalRunner:
         *,
         prompt_template: str | None = None,
     ) -> EvalResult:
+        """Exécute un cas et renvoie ses notes, ou un résultat d’erreur si l’exécution échoue.
+
+        Args:
+            task: Tâche d’évaluation qui définit l’exécution et la notation des cas.
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt_template: Gabarit de remplacement pour cet appel, ou None pour le prompt de production.
+
+        Returns:
+            Résultat de l’exécution du cas avec son verdict, ses notes ou son erreur.
+        """
         expected_decision = None
 
         try:

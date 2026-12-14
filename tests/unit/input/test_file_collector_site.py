@@ -6,6 +6,11 @@ from accessi_code.input.file_collector import FileCollector
 
 
 def test_individual_files_are_flattened(tmp_path: Path):
+    """Verify that individual files are flattened.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     source = tmp_path / "inputs"
     source.mkdir()
 
@@ -25,6 +30,11 @@ def test_individual_files_are_flattened(tmp_path: Path):
 
 
 def test_site_import_preserves_directory_structure(tmp_path: Path):
+    """Verify that site import preserves directory structure.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     site = tmp_path / "site"
     css_directory = site / "css"
     css_directory.mkdir(parents=True)
@@ -62,6 +72,11 @@ def test_site_import_preserves_directory_structure(tmp_path: Path):
 
 
 def test_site_import_rejects_files_outside_root(tmp_path: Path):
+    """Verify that site import rejects files outside root.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     site = tmp_path / "site"
     site.mkdir()
 
@@ -78,6 +93,11 @@ def test_site_import_rejects_files_outside_root(tmp_path: Path):
 
 
 def test_site_import_rejects_duplicate_files(tmp_path: Path):
+    """Verify that site import rejects duplicate files.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     site = tmp_path / "site"
     site.mkdir()
 

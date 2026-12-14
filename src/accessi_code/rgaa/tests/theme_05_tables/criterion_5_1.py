@@ -22,6 +22,8 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test511(RGAATest):
+    """Contrôle 5.1.1, rattaché à ce critère du RGAA. Chaque tableau de données complexe a-t-il un résumé ?"""
+
     test_id = "5.1.1"
     criterion_id = "5.1"
 
@@ -36,6 +38,18 @@ class Test511(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 5.1.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 5.1.1 nécessite un DOM.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,

@@ -113,6 +113,11 @@ class SiteCapture:
 
     @property
     def page_urls(self) -> dict[str, str]:
+        """Associe chaque clé de page enregistrée à son adresse d’origine.
+
+        Returns:
+            Dictionnaire associant les clés des pages aux URL d’origine.
+        """
         return {page.key: page.url for page in self.pages}
 
 
@@ -150,11 +155,24 @@ def normalize_url(raw: str) -> str:
 
 
 def origin_of(url: str) -> str:
+    """Extrait le protocole et l’hôte utilisés pour comparer les origines.
+
+    Args:
+        url: Adresse de la page ou de la ressource.
+    """
     parts = urlsplit(url)
     return f"{parts.scheme.lower()}://{parts.netloc.lower()}"
 
 
 def without_fragment(url: str) -> str:
+    """Retire l’ancre d’une URL en conservant le reste de l’adresse.
+
+    Args:
+        url: Adresse de la page ou de la ressource.
+
+    Returns:
+        Adresse d’origine sans son fragment.
+    """
     return urldefrag(url)[0]
 
 
@@ -167,6 +185,14 @@ def is_page_url(url: str) -> bool:
 
 
 def _safe_segments(path: str) -> list[str]:
+    """Transforme les segments d’un chemin URL en noms utilisables localement.
+
+    Args:
+        path: Chemin du fichier ou dossier concerné.
+
+    Returns:
+        Liste des chaînes qui correspondent aux données soumises.
+    """
     segments = []
     for segment in path.split("/"):
         if segment in {"", ".", ".."}:
@@ -177,6 +203,15 @@ def _safe_segments(path: str) -> list[str]:
 
 
 def _with_query_hash(key: str, query: str) -> str:
+    """Distingue les variantes d’un même chemin à l’aide d’une empreinte de la requête.
+
+    Args:
+        key: Clé qui identifie l’entrée.
+        query: Texte associé à « query ».
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     if not query:
         return key
     digest = hashlib.sha1(query.encode("utf-8")).hexdigest()[:8]
@@ -246,12 +281,29 @@ def document_base(soup: BeautifulSoup, page_url: str) -> str:
 
 
 def _is_stylesheet(tag: Tag) -> bool:
+    """Vérifie si la balise déclare une feuille de style.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     rel = tag.get("rel") or []
     values = rel if isinstance(rel, list) else str(rel).split()
     return "stylesheet" in {value.lower() for value in values}
 
 
 def _downloadable(tag: Tag, attribute: str) -> bool:
+    """Vérifie si la ressource déclarée par l’attribut peut être téléchargée.
+
+    Args:
+        tag: Balise HTML à examiner.
+        attribute: Nom de l’attribut HTML à consulter.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if tag.name == "link":
         return _is_stylesheet(tag)
     if tag.name == "input":
@@ -284,6 +336,14 @@ def internal_page_links(soup: BeautifulSoup, page_url: str) -> list[str]:
     current = without_fragment(page_url)
 
     def ranked(tag: Tag) -> int:
+        """Attribue une priorité aux liens internes pour choisir les pages à capturer.
+
+        Args:
+            tag: Balise HTML à examiner.
+
+        Returns:
+            Valeur entière calculée.
+        """
         if tag.find_parent(["nav"]) or tag.find_parent(attrs={"role": "navigation"}):
             return 0
         if tag.find_parent(["header", "footer"]):
@@ -310,6 +370,15 @@ def internal_page_links(soup: BeautifulSoup, page_url: str) -> list[str]:
 
 
 def _absolute_srcset(value: str, base: str) -> str:
+    """Résout les URL d’une liste srcset par rapport à la page d’origine.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+        base: Texte associé à « base ».
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     candidates = []
     for candidate in value.split(","):
         parts = candidate.strip().split()
@@ -445,12 +514,27 @@ async () => {
 
 
 class _Budget:
+    """Suit les plafonds de nombre de ressources et de volume pendant la capture."""
+
     def __init__(self, limits: CaptureLimits):
+        """Initialise les données et dépendances de _Budget.
+
+        Args:
+            limits: Donnée « limits » utilisée par ce traitement.
+        """
         self.limits = limits
         self.count = 0
         self.bytes = 0
 
     def allows(self, size: int) -> bool:
+        """Vérifie si une ressource supplémentaire respecte les limites de téléchargement.
+
+        Args:
+            size: Taille de la ressource en octets.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return (
             self.count < self.limits.max_resources
             and size <= self.limits.max_resource_bytes
@@ -458,6 +542,11 @@ class _Budget:
         )
 
     def take(self, size: int) -> None:
+        """Ajoute la ressource téléchargée au décompte et au volume utilisés.
+
+        Args:
+            size: Taille de la ressource en octets.
+        """
         self.count += 1
         self.bytes += size
 
@@ -526,6 +615,17 @@ async def _download(request, url: str, origin: str, budget: _Budget, limits: Cap
 
 
 async def _with_browser(callback):
+    """Ouvre un navigateur pour la capture et garantit sa fermeture après le traitement.
+
+    Args:
+        callback: Fonction appelée pendant que le navigateur est disponible.
+
+    Returns:
+        Résultat produit pour les données fournies.
+
+    Raises:
+        SiteCaptureError: Aucun navigateur compatible (Edge ou Chrome) n'est disponible pour ouvrir le lien.
+    """
     from playwright.async_api import async_playwright
 
     from accessi_code.analysis.browser import launch_local_browser
@@ -559,6 +659,14 @@ async def capture_site(url: str, destination: Path, limits: CaptureLimits | None
     site_root.mkdir(parents=True, exist_ok=True)
 
     async def run(browser) -> SiteCapture:
+        """Construit la copie de la page, des ressources et des pages internes dans le navigateur ouvert.
+
+        Args:
+            browser: Instance de navigateur ouverte pour le traitement.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         context = await browser.new_context(
             viewport={"width": limits.viewport_width, "height": limits.viewport_height},
             locale="fr-FR",
@@ -665,6 +773,14 @@ async def capture_screenshots(url: str, destination: Path, limits: CaptureLimits
     start_url = normalize_url(url)
 
     async def run(browser) -> list[Path]:
+        """Ouvre la page et crée les captures dans le navigateur ouvert.
+
+        Args:
+            browser: Instance de navigateur ouverte pour le traitement.
+
+        Returns:
+            Liste des chemin locals qui correspondent aux données soumises.
+        """
         context = await browser.new_context(
             viewport={"width": limits.viewport_width, "height": limits.viewport_height},
             locale="fr-FR",
@@ -683,10 +799,33 @@ class UrlCapturer:
     """Point d'injection de la capture dans l'orchestrateur (remplacé par un double dans les tests)."""
 
     def __init__(self, limits: CaptureLimits | None = None):
+        """Initialise les données et dépendances de UrlCapturer.
+
+        Args:
+            limits: Donnée « limits » utilisée par ce traitement.
+        """
         self.limits = limits or CaptureLimits()
 
     async def site(self, url: str, destination: Path) -> SiteCapture:
+        """Capture le contenu et les ressources utiles d’un site à l’adresse fournie.
+
+        Args:
+            url: Adresse de la page ou de la ressource.
+            destination: Dossier ou chemin de destination des fichiers produits.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         return await capture_site(url, destination, self.limits)
 
     async def screenshots(self, url: str, destination: Path) -> list[Path]:
+        """Prend les captures d’écran de la page sans constituer une copie de ses fichiers.
+
+        Args:
+            url: Adresse de la page ou de la ressource.
+            destination: Dossier ou chemin de destination des fichiers produits.
+
+        Returns:
+            Liste des chemin locals qui correspondent aux données soumises.
+        """
         return await capture_screenshots(url, destination, self.limits)

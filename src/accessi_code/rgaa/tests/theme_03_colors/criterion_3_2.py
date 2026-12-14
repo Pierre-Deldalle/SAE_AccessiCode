@@ -361,6 +361,15 @@ class Test321(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 3.2.1. Test 3.2.1 : contraste des textes non gras de moins de 24 px.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         return _evaluate_samples(
             self,
             context.text_contrast_samples,
@@ -386,6 +395,15 @@ class Test322(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 3.2.2. Test 3.2.2 : contraste des textes gras de moins de 18,5 px.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         return _evaluate_samples(
             self,
             context.text_contrast_samples,
@@ -411,6 +429,15 @@ class Test323(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 3.2.3. Test 3.2.3 : contraste des textes non gras d'au moins 24 px.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         return _evaluate_samples(
             self,
             context.text_contrast_samples,
@@ -436,6 +463,15 @@ class Test324(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 3.2.4. Test 3.2.4 : contraste des textes gras d'au moins 18,5 px.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         return _evaluate_samples(
             self,
             context.text_contrast_samples,
@@ -461,6 +497,15 @@ class Test325(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 3.2.5. Test 3.2.5 : contraste d'un mécanisme explicitement identifié.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         mechanisms = [
             sample for sample in context.text_contrast_samples if sample.is_contrast_mechanism and not sample.exempt
         ]

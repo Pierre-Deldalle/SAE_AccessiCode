@@ -4,6 +4,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     # Pydantic va chercher automatiquement la variable OLLAMA_HOST
     # Si elle n'est pas dans le .env ou l'environnement, une erreur sera levée au démarrage.
+    """Charge l’adresse d’Ollama et les modèles textuel et visuel depuis l’environnement ou le fichier .env."""
+
     OLLAMA_HOST: str
     LLM_MODEL: str
     VLM_MODEL: str

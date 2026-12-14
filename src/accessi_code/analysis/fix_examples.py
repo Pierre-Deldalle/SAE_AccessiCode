@@ -104,6 +104,16 @@ def _content(tag: Tag, limit: int = CONTENT_LIMIT) -> str:
 
 
 def _renamed(opening: str, old: str, new: str) -> str:
+    """Remplace le nom de la balise dans son extrait d’ouverture.
+
+    Args:
+        opening: Texte associé à « opening ».
+        old: Texte associé à « old ».
+        new: Texte associé à « new ».
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return f"<{new}{opening[len(old) + 1 :]}"
 
 

@@ -18,6 +18,8 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class _Criterion45Test(RGAATest):
+    """Mutualise les vérifications de présence d’audiodescription des médias temporels."""
+
     required_capabilities = frozenset({Capability.DOM})
     media_description: str
 
@@ -26,6 +28,15 @@ class _Criterion45Test(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 
@@ -119,12 +130,20 @@ class _Criterion45Test(RGAATest):
 
 
 class Test451(_Criterion45Test):
+    """Contrôle 4.5.1, rattaché à ce critère du RGAA. Chaque média temporel pré-enregistré a-t-il, si nécessaire,
+    une audiodescription synchronisée (hors cas particuliers) ?
+    """
+
     test_id = "4.5.1"
     criterion_id = "4.5"
     media_description = "seulement vidéo"
 
 
 class Test452(_Criterion45Test):
+    """Contrôle 4.5.2, rattaché à ce critère du RGAA. Chaque média temporel pré-enregistré a-t-il, si nécessaire,
+    une audiodescription synchronisée (hors cas particuliers) ?
+    """
+
     test_id = "4.5.2"
     criterion_id = "4.5"
     media_description = "vidéo synchronisée"

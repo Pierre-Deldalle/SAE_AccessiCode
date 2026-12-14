@@ -17,6 +17,14 @@ from accessi_code.rgaa.aggregation import (
 def create_context(
     tmp_path: Path,
 ) -> AuditContext:
+    """Prepare the context used by the scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return AuditContext(
         audit_id="audit-123",
         workspace_path=tmp_path,
@@ -28,6 +36,16 @@ def create_result(
     criterion_id: str,
     status: Status,
 ) -> Result:
+    """Prepare the result used by the scenario.
+
+    Args:
+        test_id: Identifier of the check exercised by the scenario.
+        criterion_id: Scenario value for criterion ID.
+        status: Status supplied to or expected from the check.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return Result(
         test_id=test_id,
         criterion_id=criterion_id,
@@ -39,6 +57,11 @@ def create_result(
 def test_results_are_grouped_by_criterion(
     tmp_path,
 ):
+    """Verify that results are grouped by criterion.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     aggregator = ResultAggregator()
 
     results = [
@@ -74,6 +97,11 @@ def test_results_are_grouped_by_criterion(
 def test_fail_has_priority(
     tmp_path,
 ):
+    """Verify that fail has priority.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     aggregator = ResultAggregator()
 
     results = [
@@ -107,6 +135,11 @@ def test_fail_has_priority(
 def test_pass_and_not_applicable_gives_pass(
     tmp_path,
 ):
+    """Verify the pass and not applicable gives pass scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     aggregator = ResultAggregator()
 
     results = [
@@ -133,6 +166,11 @@ def test_pass_and_not_applicable_gives_pass(
 def test_pass_and_not_tested_gives_not_tested(
     tmp_path,
 ):
+    """Verify the pass and not tested gives not tested scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     aggregator = ResultAggregator()
 
     results = [
@@ -159,6 +197,11 @@ def test_pass_and_not_tested_gives_not_tested(
 def test_all_not_applicable_gives_not_applicable(
     tmp_path,
 ):
+    """Verify the all not applicable gives not applicable scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     aggregator = ResultAggregator()
 
     results = [
@@ -185,6 +228,11 @@ def test_all_not_applicable_gives_not_applicable(
 def test_empty_audit_is_not_tested(
     tmp_path,
 ):
+    """Verify that empty audit is not tested.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     aggregator = ResultAggregator()
 
     audit = aggregator.aggregate(
@@ -200,6 +248,11 @@ def test_empty_audit_is_not_tested(
 def test_statistics_are_correct(
     tmp_path,
 ):
+    """Verify that statistics are correct.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     aggregator = ResultAggregator()
 
     results = [

@@ -407,6 +407,18 @@ class Test10111(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.11.1. Test 10.11.1 : Pour chaque page web, lorsque le contenu dont le sens de
+        lecture est horizontal est affiché dans une fenêtre réduite à une largeur de 320px, l'ensemble des
+        informations et des fonctionnalités sont-elles disponibles sans aucun défilement horizontal (hors cas
+        particuliers) ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
 
         if not isinstance(soup, BeautifulSoup):
@@ -509,6 +521,18 @@ class Test10112(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.11.2. Test 10.11.2 : Pour chaque page web, lorsque le contenu dont le sens de
+        lecture est vertical est affiché dans une fenêtre réduite à une hauteur de 256px, l'ensemble des
+        informations et des fonctionnalités sont-elles disponibles sans aucun défilement vertical (hors cas
+        particuliers) ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
 
         if not isinstance(soup, BeautifulSoup):

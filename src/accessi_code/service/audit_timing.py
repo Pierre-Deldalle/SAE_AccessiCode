@@ -67,6 +67,11 @@ class AuditEstimate:
 
     @property
     def fully_measured(self) -> bool:
+        """Indique si chaque test de l’estimation possède une mesure enregistrée.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return self.total_tests > 0 and self.measured_tests == self.total_tests
 
 
@@ -74,6 +79,12 @@ class AuditTimingStore:
     """Durées mesurées des tests RGAA, conservées entre deux audits."""
 
     def __init__(self, path: Path | None = None, defaults: Mapping[str, float] | None = None):
+        """Initialise les données et dépendances de AuditTimingStore.
+
+        Args:
+            path: Chemin du fichier ou dossier concerné.
+            defaults: Donnée « defaults » utilisée par ce traitement.
+        """
         self.path = Path(path) if path is not None else None
         self.defaults = dict(DEFAULT_SECONDS_BY_TEST if defaults is None else defaults)
         self.tests: dict[str, float] = {}
@@ -108,15 +119,34 @@ class AuditTimingStore:
         return DEFAULT_TEST_SECONDS
 
     def is_measured(self, test_id: str) -> bool:
+        """Indique si le test possède une mesure de durée.
+
+        Args:
+            test_id: Identifiant complet du contrôle RGAA.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return test_id in self.tests
 
     def enrichment_seconds(self) -> float:
+        """Fournit l’estimation de la durée d’analyse du rendu."""
         return self.enrichment if self.enrichment is not None else DEFAULT_ENRICHMENT_SECONDS
 
     def preparation_seconds(self) -> float:
+        """Fournit l’estimation du temps de préparation des documents."""
         return self.preparation if self.preparation is not None else DEFAULT_PREPARATION_SECONDS
 
     def estimate(self, test_ids: Iterable[str], *, with_enrichment: bool) -> AuditEstimate:
+        """Estime la durée de l’audit à partir des tests sélectionnés et des étapes de préparation.
+
+        Args:
+            test_ids: Donnée « test ids » utilisée par ce traitement.
+            with_enrichment: Indique si la durée prévue doit inclure l’analyse du rendu.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         ids = list(test_ids)
         seconds = self.preparation_seconds() + sum(self.test_seconds(test_id) for test_id in ids)
         if with_enrichment:
@@ -131,13 +161,30 @@ class AuditTimingStore:
     # Enregistrement des mesures
 
     def record_test(self, test_id: str, seconds: float, *, with_ai: bool = True) -> None:
+        """Enregistre la durée mesurée d’un test en distinguant l’exécution avec ou sans IA.
+
+        Args:
+            test_id: Identifiant complet du contrôle RGAA.
+            seconds: Durée mesurée, en secondes.
+            with_ai: Indique si la mesure a été réalisée avec l’IA disponible.
+        """
         measures = self.tests if with_ai else self.tests_without_ai
         measures[test_id] = _smooth(measures.get(test_id), seconds)
 
     def record_enrichment(self, seconds: float) -> None:
+        """Met à jour la mesure de durée de l’analyse du rendu.
+
+        Args:
+            seconds: Durée mesurée, en secondes.
+        """
         self.enrichment = _smooth(self.enrichment, seconds)
 
     def record_preparation(self, seconds: float) -> None:
+        """Met à jour la mesure de durée de préparation des fichiers.
+
+        Args:
+            seconds: Durée mesurée, en secondes.
+        """
         self.preparation = _smooth(self.preparation, seconds)
 
     def save(self) -> None:
@@ -161,6 +208,7 @@ class AuditTimingStore:
             logger.warning("Impossible d'enregistrer les durées d'audit dans %s.", self.path, exc_info=True)
 
     def _load(self) -> None:
+        """Charge les durées mémorisées pour estimer les prochains audits."""
         if self.path is None or not self.path.is_file():
             return
         try:
@@ -192,6 +240,13 @@ class RemainingTimeTracker:
     """
 
     def __init__(self, store: AuditTimingStore, test_ids: Iterable[str], *, with_ai: bool = True):
+        """Initialise les données et dépendances de RemainingTimeTracker.
+
+        Args:
+            store: Stockage des candidats et des résultats de la campagne.
+            test_ids: Donnée « test ids » utilisée par ce traitement.
+            with_ai: Indique si la mesure a été réalisée avec l’IA disponible.
+        """
         self.store = store
         self.test_ids = list(test_ids)
         self.with_ai = with_ai
@@ -238,6 +293,15 @@ def format_duration(seconds: float) -> str:
 
 
 def _smooth(previous: float | None, measure: float) -> float:
+    """Lisse une nouvelle mesure de durée avec l’estimation précédente.
+
+    Args:
+        previous: Donnée « previous » utilisée par ce traitement.
+        measure: Nombre associé à « measure ».
+
+    Returns:
+        Valeur numérique calculée.
+    """
     measure = max(0.0, float(measure))
     if previous is None:
         return measure
@@ -245,8 +309,21 @@ def _smooth(previous: float | None, measure: float) -> float:
 
 
 def _theme(test_id: str) -> str:
+    """Extrait le thème à partir de l’identifiant du test.
+
+    Args:
+        test_id: Identifiant complet du contrôle RGAA.
+    """
     return test_id.split(".", 1)[0]
 
 
 def _is_duration(value: object) -> bool:
+    """Vérifie si la valeur constitue une mesure de durée exploitable.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0

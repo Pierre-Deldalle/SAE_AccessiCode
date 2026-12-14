@@ -22,6 +22,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test541(RGAATest):
+    """Contrôle 5.4.1, rattaché à ce critère du RGAA. Pour chaque tableau de données ayant un titre, le titre est-
+    il correctement associé au tableau de données ?
+    """
+
     test_id = "5.4.1"
     criterion_id = "5.4"
 
@@ -36,6 +40,18 @@ class Test541(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 5.4.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 5.4.1 nécessite un DOM.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,

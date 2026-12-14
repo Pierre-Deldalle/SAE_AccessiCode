@@ -63,12 +63,26 @@ def gesture_candidates(sources: list[ScriptSource], pattern: re.Pattern[str]) ->
 
 
 class GestureTest(RGAATest):
+    """Contrôle 13.10, rattaché à ce critère du RGAA. Dans chaque page web, les fonctionnalités utilisables ou
+    disponibles au moyen d’un geste complexe peuvent-elles être également disponibles au moyen d’un geste simple
+    (hors cas particuliers) ?
+    """
+
     criterion_id = "13.10"
     required_capabilities = frozenset({Capability.DOM})
     pattern: re.Pattern[str]
     gesture: str
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.10 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
@@ -107,6 +121,11 @@ class GestureTest(RGAATest):
 
     @property
     def empty(self) -> str:
+        """Construit le résultat lorsque le contrôle ne trouve aucun geste concerné.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         return f"Aucune fonctionnalité utilisable par {self.gesture} dans les scripts de la page."
 
 

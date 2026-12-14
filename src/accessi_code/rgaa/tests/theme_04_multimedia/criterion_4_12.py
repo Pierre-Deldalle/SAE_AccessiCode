@@ -79,6 +79,14 @@ _CONTROL_KEYWORDS = re.compile(
 def _find_non_temporal_media(
     soup: BeautifulSoup,
 ) -> list[Tag]:
+    """Recense les médias non temporels qui peuvent nécessiter des commandes accessibles.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     media: list[Tag] = []
 
     for tag in soup.find_all(list(_NON_TEMPORAL_TAGS)):
@@ -94,6 +102,11 @@ def _find_non_temporal_media(
 
 
 def _control_label(tag: Tag) -> str:
+    """Extrait l’intitulé exploitable de la commande multimédia.
+
+    Args:
+        tag: Balise HTML à examiner.
+    """
     values: list[str] = []
 
     for attribute in (
@@ -126,6 +139,14 @@ def _control_label(tag: Tag) -> str:
 
 
 def _is_native_control(tag: Tag) -> bool:
+    """Indique si la balise possède une sémantique de commande HTML native.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if tag.name not in _CONTROL_TAGS:
         return False
 
@@ -138,6 +159,14 @@ def _is_native_control(tag: Tag) -> bool:
 
 
 def _is_custom_control(tag: Tag) -> bool:
+    """Repère une commande multimédia créée à partir d’un élément non natif.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     role = str(tag.get("role", "")).lower()
 
     if role in _CONTROL_ROLES:
@@ -158,10 +187,26 @@ def _is_custom_control(tag: Tag) -> bool:
 
 
 def _is_control(tag: Tag) -> bool:
+    """Vérifie si l’élément peut commander le média.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return _is_native_control(tag) or _is_custom_control(tag)
 
 
 def _has_control_semantics(tag: Tag) -> bool:
+    """Indique si le rôle ou la balise donne une sémantique de commande exploitable.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if not _is_control(tag):
         return False
 
@@ -198,6 +243,14 @@ def _has_control_semantics(tag: Tag) -> bool:
 
 
 def _direct_controls(media: Tag) -> list[Tag]:
+    """Recense les commandes contenues dans le bloc du média.
+
+    Args:
+        media: Média dont les caractéristiques ou alternatives sont contrôlées.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     controls: list[Tag] = []
 
     for descendant in media.find_all(True):
@@ -214,6 +267,15 @@ def _aria_controlled_controls(
     media: Tag,
     soup: BeautifulSoup,
 ) -> list[Tag]:
+    """Retrouve les commandes qui ciblent le média par une relation ARIA.
+
+    Args:
+        media: Média dont les caractéristiques ou alternatives sont contrôlées.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     controls: list[Tag] = []
 
     media_id = media.get("id")
@@ -239,6 +301,14 @@ def _aria_controlled_controls(
 
 
 def _nearby_controls(media: Tag) -> list[Tag]:
+    """Recherche les commandes voisines susceptibles de piloter le média.
+
+    Args:
+        media: Média dont les caractéristiques ou alternatives sont contrôlées.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     controls: list[Tag] = []
 
     previous = media.find_previous_sibling()
@@ -262,6 +332,15 @@ def _associated_controls(
     media: Tag,
     soup: BeautifulSoup,
 ) -> list[Tag]:
+    """Recense les commandes rattachées au média à partir des relations disponibles.
+
+    Args:
+        media: Média dont les caractéristiques ou alternatives sont contrôlées.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     controls: list[Tag] = []
 
     controls.extend(_direct_controls(media))
@@ -284,6 +363,14 @@ def _associated_controls(
 
 
 def _is_keyboard_reachable(control: Tag) -> bool:
+    """Vérifie si le clavier peut atteindre la commande.
+
+    Args:
+        control: Balise html associé à « control ».
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if "disabled" in control.attrs:
         return False
 
@@ -308,6 +395,14 @@ def _is_keyboard_reachable(control: Tag) -> bool:
 
 
 def _is_keyboard_activatable(control: Tag) -> bool:
+    """Vérifie si le clavier peut actionner la commande.
+
+    Args:
+        control: Balise html associé à « control ».
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if "disabled" in control.attrs:
         return False
 
@@ -342,6 +437,14 @@ def _is_keyboard_activatable(control: Tag) -> bool:
 def _aggregate_statuses(
     statuses: list[TestStatus],
 ) -> TestStatus:
+    """Combine les statuts des éléments pour déterminer le verdict global du contrôle.
+
+    Args:
+        statuses: Statuts individuels à agréger.
+
+    Returns:
+        Statut du contrôle disponible pour la suite du traitement.
+    """
     if not statuses:
         return TestStatus.NOT_APPLICABLE
 
@@ -361,6 +464,10 @@ def _aggregate_statuses(
 
 
 class Test4121(RGAATest):
+    """Contrôle 4.12.1, rattaché à ce critère du RGAA. La consultation de chaque média non temporel est-elle
+    contrôlable par le clavier et tout dispositif de pointage ?
+    """
+
     test_id = "4.12.1"
     criterion_id = "4.12"
 
@@ -375,6 +482,15 @@ class Test4121(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 4.12.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._get_dom(context)
         media = _find_non_temporal_media(soup)
 
@@ -509,6 +625,17 @@ class Test4121(RGAATest):
 
     @staticmethod
     def _get_dom(context: AuditContext) -> BeautifulSoup:
+        """Récupère le document HTML nécessaire au contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+
+        Returns:
+            Document HTML mis à disposition du contrôle.
+
+        Raises:
+            ValueError: Le test 4.12.1 nécessite un DOM.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError("Le test 4.12.1 nécessite un DOM.")
 
@@ -516,6 +643,10 @@ class Test4121(RGAATest):
 
 
 class Test4122(RGAATest):
+    """Contrôle 4.12.2, rattaché à ce critère du RGAA. La consultation de chaque média non temporel est-elle
+    contrôlable par le clavier et tout dispositif de pointage ?
+    """
+
     test_id = "4.12.2"
     criterion_id = "4.12"
 
@@ -530,6 +661,15 @@ class Test4122(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 4.12.2 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._get_dom(context)
         media = _find_non_temporal_media(soup)
 
@@ -657,6 +797,17 @@ class Test4122(RGAATest):
 
     @staticmethod
     def _get_dom(context: AuditContext) -> BeautifulSoup:
+        """Récupère le document HTML nécessaire au contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+
+        Returns:
+            Document HTML mis à disposition du contrôle.
+
+        Raises:
+            ValueError: Le test 4.12.2 nécessite un DOM.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError("Le test 4.12.2 nécessite un DOM.")
 

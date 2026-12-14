@@ -29,9 +29,26 @@ class _CaptchaAlternativeTest(ImageTest):
     recommendation = "Indiquer dans l'alternative la nature et la fonction de l'image (par ex. « Code de sécurité »)."
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.4.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return bool(element.alternatives)
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.4 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         captcha = await evaluation.captcha(element)
         if captcha.value is not True:
             return outcome(TestStatus.NOT_APPLICABLE)

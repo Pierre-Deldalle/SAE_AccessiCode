@@ -59,6 +59,14 @@ BLINK_SCRIPT = re.compile(
 
 
 def _recommendation(kind: str) -> str:
+    """Prépare la correction permettant de maîtriser une animation.
+
+    Args:
+        kind: Mode d’analyse qui détermine les règles à appliquer.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return (
         f"Limiter le {kind} à 5 secondes, ou proposer un bouton pour l'arrêter et le relancer "
         "(ou pour masquer le contenu)."
@@ -99,6 +107,20 @@ def _review(
     example: str = "",
     **evidence: Any,
 ) -> Outcome:
+    """Prépare une demande de vérification humaine pour un mouvement non tranché.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        message: Message explicatif à associer à l’observation ou à l’état affiché.
+        controls: Donnée « controls » utilisée par ce traitement.
+        kind: Mode d’analyse qui détermine les règles à appliquer.
+        location: Donnée « location » utilisée par ce traitement.
+        example: Texte associé à « example ».
+        **evidence: Éléments complémentaires permettant de justifier le résultat.
+
+    Returns:
+        Statut de l’élément et preuves associées.
+    """
     found = (
         f" Bouton(s) trouvé(s) : {', '.join(controls[:5])} — vérifier qu'ils arrêtent ce contenu."
         if controls
@@ -116,6 +138,16 @@ def _review(
 
 
 def _animation_outcome(animation: CSSAnimation, controls: list[str], kind: str) -> Outcome:
+    """Évalue l’animation et construit le résultat sur sa durée ou sa maîtrise.
+
+    Args:
+        animation: Donnée « animation » utilisée par ce traitement.
+        controls: Donnée « controls » utilisée par ce traitement.
+        kind: Mode d’analyse qui détermine les règles à appliquer.
+
+    Returns:
+        Statut de l’élément et preuves associées.
+    """
     if animation.total_s <= MOTION_DURATION_LIMIT:
         return make_outcome(TestStatus.PASS)
     duration = "en continu" if math.isinf(animation.total_s) else f"pendant {animation.total_s:g} secondes"
@@ -132,10 +164,22 @@ def _animation_outcome(animation: CSSAnimation, controls: list[str], kind: str) 
 
 
 class MotionTest(RGAATest):
+    """Contrôle 13.8, rattaché à ce critère du RGAA. Dans chaque page web, chaque contenu en mouvement ou
+    clignotant est-il contrôlable par l’utilisateur ?
+    """
+
     criterion_id = "13.8"
     required_capabilities = frozenset({Capability.DOM})
 
     def _soup(self, context: AuditContext) -> BeautifulSoup:
+        """Récupère le document HTML du contexte utilisé par le contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+
+        Returns:
+            Document HTML mis à disposition du contrôle.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
         return context.dom
@@ -148,6 +192,15 @@ class Test1381(MotionTest):
     empty = "Aucun contenu en mouvement déclenché automatiquement."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.8.1. Contenus en mouvement déclenchés automatiquement.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._soup(context)
         controls = pause_controls(soup)
         outcomes: list[Outcome] = []
@@ -243,6 +296,15 @@ class Test1382(MotionTest):
     empty = "Aucun contenu clignotant déclenché automatiquement."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.8.2. Contenus clignotants déclenchés automatiquement.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._soup(context)
         controls = pause_controls(soup)
         outcomes: list[Outcome] = []

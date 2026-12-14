@@ -91,6 +91,11 @@ class ThemeSummary:
 
     @property
     def incomplete(self) -> bool:
+        """Indique si certains critères ont été non testés ou ont rencontré une erreur.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return self.not_evaluated > 0
 
 
@@ -105,6 +110,14 @@ def compute_score(criteria: list[CriterionResult] | tuple[CriterionResult, ...])
 
 
 def _state_without_score(counts: Counter) -> ThemeState:
+    """Choisit l’état à afficher quand aucun critère de la thématique n’a été tranché.
+
+    Args:
+        counts: Comptage par catégorie associé à « counts ».
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     if counts[TestStatus.NEEDS_REVIEW]:
         return ThemeState.NEEDS_REVIEW
     if counts[TestStatus.ERROR]:

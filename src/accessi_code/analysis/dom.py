@@ -59,6 +59,15 @@ def get_element_identifier(
     element: Tag,
     index: int,
 ) -> str:
+    """Identifie l’élément dans les observations à partir de ses attributs ou de sa position.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        index: Position de l’élément dans la collection.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     element_id = element.get("id")
 
     if isinstance(element_id, str) and element_id.strip():
@@ -81,6 +90,15 @@ def get_non_empty_attribute(
     element: Tag,
     attribute_name: str,
 ) -> str | None:
+    """Lit un attribut HTML textuel et renvoie une absence si sa valeur est vide.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        attribute_name: Nom de l’attribut HTML à consulter.
+
+    Returns:
+        Texte non vide, ou None si l’attribut ne fournit pas de texte.
+    """
     value = element.get(attribute_name)
 
     if isinstance(value, str) and value.strip():
@@ -139,6 +157,14 @@ def get_labelledby_text(
 def has_aria_label(
     element: Tag,
 ) -> bool:
+    """Vérifie si l’attribut aria-label contient une valeur non vide.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return (
         get_non_empty_attribute(
             element,
@@ -151,6 +177,14 @@ def has_aria_label(
 def has_title(
     element: Tag,
 ) -> bool:
+    """Vérifie si l’attribut title contient un texte.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return (
         get_non_empty_attribute(
             element,
@@ -197,6 +231,15 @@ def has_matching_label(
     element: Tag,
     soup: BeautifulSoup,
 ) -> bool:
+    """Recherche un libellé dont l’attribut for correspond à l’identifiant du champ.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     label = get_matching_label(
         element,
         soup,
@@ -216,6 +259,14 @@ def has_matching_label(
 def get_wrapping_label(
     element: Tag,
 ) -> Tag | None:
+    """Retrouve le libellé ancêtre qui englobe l’élément.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Balise html, ou None si elle n’est pas disponible.
+    """
     label = element.find_parent("label")
 
     return label if isinstance(label, Tag) else None
@@ -224,6 +275,14 @@ def get_wrapping_label(
 def has_wrapping_label(
     element: Tag,
 ) -> bool:
+    """Vérifie si l’élément est englobé par un libellé.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     label = get_wrapping_label(element)
 
     if label is None:

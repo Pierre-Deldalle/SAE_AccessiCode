@@ -10,6 +10,7 @@ from accessi_code.ui.loading_view import render_progress
 
 
 def test_initial_state_is_indeterminate_without_percent():
+    """Verify that initial state is indeterminate without percent."""
     html = render_progress(None)
     assert "accessicode-progress-indeterminate" in html
     assert "aria-valuenow" not in html
@@ -17,6 +18,7 @@ def test_initial_state_is_indeterminate_without_percent():
 
 
 def test_running_state_shows_real_counts():
+    """Verify that running state shows real counts."""
     html = render_progress(AuditProgress(AuditStep.TESTS, done_tests=3, total_tests=12, last_test_id="8.1.2"))
     assert 'aria-valuenow="3"' in html and 'aria-valuemax="12"' in html
     assert "width: 25%" in html
@@ -27,19 +29,30 @@ def test_running_state_shows_real_counts():
 
 
 def test_done_state_marks_all_steps_done():
+    """Verify that done state marks all steps done."""
     html = render_progress(AuditProgress(AuditStep.DONE, done_tests=2, total_tests=2))
     assert "accessicode-step-current" not in html and "accessicode-step-todo" not in html
     assert "width: 100%" in html
 
 
 def test_errors_are_listed_and_escaped():
+    """Verify that errors are listed and escaped."""
     html = render_progress(AuditProgress(AuditStep.TESTS, 1, 2, error_test_ids=("<b>x</b>",)))
     assert "1 test(s) en erreur" in html
     assert "<b>x</b>" not in html
 
 
 class FakeOrchestrator:
+    """Model the orchestrator dependency used by these scenarios."""
+
     async def run(self, request, on_progress=None, **_options):
+        """Simulate check execution for the scenario.
+
+        Args:
+            request: Scenario value for request.
+            on_progress: Scenario value for on progress.
+            **_options: Scenario value for options.
+        """
         on_progress(AuditProgress(AuditStep.PREPARATION, total_tests=1))
         on_progress(AuditProgress(AuditStep.DONE, done_tests=1, total_tests=1))
         raise RuntimeError("fin simulée")
@@ -47,6 +60,7 @@ class FakeOrchestrator:
 
 @pytest.mark.asyncio
 async def test_stream_yields_progress_then_final_result():
+    """Verify that stream yields progress then final result."""
     items = [item async for item in stream_audit(None, [], ["1. Images"], FakeOrchestrator())]
 
     assert isinstance(items[-1], UIAuditResult)
@@ -59,9 +73,17 @@ class SlowOrchestrator:
     """Émet une progression puis attend indéfiniment, comme un long test IA."""
 
     def __init__(self):
+        """Initialize the slow orchestrator test double with the supplied state."""
         self.cancelled = asyncio.Event()
 
     async def run(self, request, on_progress=None, **_options):
+        """Simulate check execution for the scenario.
+
+        Args:
+            request: Scenario value for request.
+            on_progress: Scenario value for on progress.
+            **_options: Scenario value for options.
+        """
         on_progress(AuditProgress(AuditStep.TESTS, done_tests=0, total_tests=5))
         try:
             await asyncio.sleep(3600)
@@ -72,6 +94,7 @@ class SlowOrchestrator:
 
 @pytest.mark.asyncio
 async def test_closing_stream_cancels_audit():
+    """Verify the closing stream cancels audit scenario."""
     orchestrator = SlowOrchestrator()
     stream = stream_audit(None, [], ["1. Images"], orchestrator)
 
@@ -89,6 +112,7 @@ async def test_cancelling_consumer_task_cancels_audit():
     received = asyncio.Event()
 
     async def consume():
+        """Provide the consume fixture or helper used by this scenario."""
         async for _ in stream_audit(None, [], ["1. Images"], orchestrator):
             received.set()
 
@@ -102,6 +126,7 @@ async def test_cancelling_consumer_task_cancels_audit():
 
 
 def test_timing_is_displayed_during_the_audit():
+    """Verify that timing is displayed during the audit."""
     html = render_progress(AuditProgress(AuditStep.TESTS, 3, 10, elapsed_seconds=12, remaining_seconds=75))
 
     assert "Temps écoulé : 12 s" in html
@@ -109,12 +134,14 @@ def test_timing_is_displayed_during_the_audit():
 
 
 def test_timing_is_hidden_once_done():
+    """Verify that timing is hidden once done."""
     html = render_progress(AuditProgress(AuditStep.DONE, 2, 2, elapsed_seconds=5, remaining_seconds=0))
 
     assert "Temps restant" not in html
 
 
 def test_rendering_step_is_shown_only_when_performed():
+    """Verify that rendering step is shown only when performed."""
     with_rendering = render_progress(AuditProgress(AuditStep.ENRICHMENT, total_tests=4))
     without = render_progress(AuditProgress(AuditStep.TESTS, 0, 4, enrichment_needed=False))
 
@@ -123,6 +150,7 @@ def test_rendering_step_is_shown_only_when_performed():
 
 
 def test_advance_clock_keeps_progress_and_moves_time():
+    """Verify that advance clock keeps progress and moves time."""
     progress = AuditProgress(AuditStep.TESTS, 2, 5, elapsed_seconds=10, remaining_seconds=4)
 
     later = advance_clock(progress, 6)
@@ -136,6 +164,13 @@ class LongTestOrchestrator:
     """Un seul état de progression, puis un long « test IA »."""
 
     async def run(self, request, on_progress=None, **_options):
+        """Simulate check execution for the scenario.
+
+        Args:
+            request: Scenario value for request.
+            on_progress: Scenario value for on progress.
+            **_options: Scenario value for options.
+        """
         on_progress(AuditProgress(AuditStep.TESTS, 0, 1, elapsed_seconds=1.0, remaining_seconds=30.0))
         await asyncio.sleep(2.5)
         raise RuntimeError("fin simulée")
@@ -143,6 +178,7 @@ class LongTestOrchestrator:
 
 @pytest.mark.asyncio
 async def test_long_test_still_updates_the_clock():
+    """Verify the long test still updates the clock scenario."""
     items = [item async for item in stream_audit(None, [], ["1. Images"], LongTestOrchestrator())]
     progress = [item for item in items if isinstance(item, AuditProgress)]
 
@@ -152,6 +188,7 @@ async def test_long_test_still_updates_the_clock():
 
 
 def test_ai_warning_shown_only_when_ai_is_unavailable():
+    """Verify that AI warning shown only when AI is unavailable."""
     unavailable = render_progress(AuditProgress(AuditStep.TESTS, 1, 4, ai_available=False))
     available = render_progress(AuditProgress(AuditStep.TESTS, 1, 4, ai_available=True))
     unknown = render_progress(AuditProgress(AuditStep.PREPARATION, total_tests=4))
@@ -162,6 +199,7 @@ def test_ai_warning_shown_only_when_ai_is_unavailable():
 
 
 def test_tokens_are_shown_under_the_time():
+    """Verify that tokens are shown under the time."""
     html = render_progress(
         AuditProgress(AuditStep.TESTS, 3, 10, elapsed_seconds=12, remaining_seconds=75, tokens_used=12345)
     )
@@ -172,12 +210,14 @@ def test_tokens_are_shown_under_the_time():
 
 
 def test_tokens_without_ai_say_so():
+    """Verify the tokens without AI say so scenario."""
     html = render_progress(AuditProgress(AuditStep.TESTS, 1, 4, elapsed_seconds=2, ai_available=False))
     assert "aucun (IA indisponible)" in html
 
 
 def test_advance_clock_never_goes_below_the_tests_not_started():
     # Test long en cours : 40 s restants au total, dont 30 s pour les tests suivants.
+    """Verify the advance clock never goes below the tests not started scenario."""
     progress = AuditProgress(
         AuditStep.TESTS, 2, 5, elapsed_seconds=10, remaining_seconds=40, remaining_floor_seconds=30, tokens_used=50
     )
@@ -190,6 +230,7 @@ def test_advance_clock_never_goes_below_the_tests_not_started():
 
 
 def test_site_capture_is_announced_during_preparation():
+    """Verify that site capture is announced during preparation."""
     html = render_progress(AuditProgress(AuditStep.PREPARATION, total_tests=4, site_url="https://exemple.fr/"))
     assert "Capture du site" in html
     assert "Capture du site en cours : ouverture de https://exemple.fr/" in html

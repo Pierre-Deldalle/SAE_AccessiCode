@@ -16,6 +16,19 @@ HTML_CHOICE = '<label for="agree">Accepter</label><input id="agree" type="checkb
 
 
 def run_with_layout(context_factory, run_rgaa, test, html, record, identifier="input#email"):
+    """Provide the run with layout fixture or helper used by this scenario.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        test: Check instance exercised by the scenario.
+        html: HTML input for this scenario.
+        record: Scenario value for record.
+        identifier: Scenario value for identifier.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     context = context_factory(html)
     if record is not None:
         context.form_label_layout = {identifier: record}
@@ -23,6 +36,18 @@ def run_with_layout(context_factory, run_rgaa, test, html, record, identifier="i
 
 
 def proof(*, adjacent=True, position="above", direction="ltr", label_text=None, **extra):
+    """Provide the proof fixture or helper used by this scenario.
+
+    Args:
+        adjacent: Scenario value for adjacent.
+        position: Scenario value for position.
+        direction: Scenario value for direction.
+        label_text: Scenario value for label text.
+        **extra: Scenario value for extra.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     result = {
         "verified": True,
         "source": "browser",
@@ -38,17 +63,36 @@ def proof(*, adjacent=True, position="above", direction="ltr", label_text=None, 
 
 @pytest.mark.parametrize("test", [Test1141(), Test1142()])
 def test_no_fields_not_applicable(context_factory, run_rgaa, test):
+    """Verify the no fields not applicable scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        test: Check instance exercised by the scenario.
+    """
     result = run_rgaa(test, context_factory("<p>Bonjour</p>"))
     assert result.status == Status.NOT_APPLICABLE
     assert result.tested_elements == 0
 
 
 def test_1143_no_choice_not_applicable(context_factory, run_rgaa):
+    """Verify the no choice not applicable scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test1143(), context_factory(HTML_TEXT))
     assert result.status == Status.NOT_APPLICABLE
 
 
 def test_1142_only_choices_not_applicable(context_factory, run_rgaa):
+    """Verify the only choices not applicable scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test1142(), context_factory(HTML_CHOICE))
     assert result.status == Status.NOT_APPLICABLE
 
@@ -62,6 +106,15 @@ def test_1142_only_choices_not_applicable(context_factory, run_rgaa):
     ],
 )
 def test_without_visual_evidence_needs_review(context_factory, run_rgaa, test, html, key):
+    """Verify the without visual evidence needs review scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        test: Check instance exercised by the scenario.
+        html: HTML input for this scenario.
+        key: Scenario value for key.
+    """
     result = run_with_layout(context_factory, run_rgaa, test, html, None, key)
     assert result.status == Status.NEEDS_REVIEW
     assert result.findings[0].element == key
@@ -78,6 +131,15 @@ def test_without_visual_evidence_needs_review(context_factory, run_rgaa, test, h
     ],
 )
 def test_confirmed_non_adjacent_fail(context_factory, run_rgaa, test, html, key):
+    """Verify the confirmed non adjacent fail scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        test: Check instance exercised by the scenario.
+        html: HTML input for this scenario.
+        key: Scenario value for key.
+    """
     result = run_with_layout(
         context_factory,
         run_rgaa,
@@ -92,6 +154,12 @@ def test_confirmed_non_adjacent_fail(context_factory, run_rgaa, test, html, key)
 
 
 def test_1141_verified_adjacency_pass(context_factory, run_rgaa):
+    """Verify the verified adjacency pass scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_with_layout(context_factory, run_rgaa, Test1141(), HTML_TEXT, proof())
     assert result.status == Status.PASS
     assert result.tested_elements == 1
@@ -108,6 +176,14 @@ def test_1141_verified_adjacency_pass(context_factory, run_rgaa):
     ],
 )
 def test_1142_allowed_positions(context_factory, run_rgaa, position, direction):
+    """Verify the allowed positions scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        position: Scenario value for position.
+        direction: Scenario value for direction.
+    """
     result = run_with_layout(
         context_factory,
         run_rgaa,
@@ -128,6 +204,14 @@ def test_1142_allowed_positions(context_factory, run_rgaa, position, direction):
     ],
 )
 def test_1142_disallowed_positions(context_factory, run_rgaa, position, direction):
+    """Verify the disallowed positions scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        position: Scenario value for position.
+        direction: Scenario value for direction.
+    """
     result = run_with_layout(
         context_factory,
         run_rgaa,
@@ -149,6 +233,14 @@ def test_1142_disallowed_positions(context_factory, run_rgaa, position, directio
     ],
 )
 def test_1143_allowed_positions(context_factory, run_rgaa, position, direction):
+    """Verify the allowed positions scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        position: Scenario value for position.
+        direction: Scenario value for direction.
+    """
     result = run_with_layout(
         context_factory,
         run_rgaa,
@@ -170,6 +262,14 @@ def test_1143_allowed_positions(context_factory, run_rgaa, position, direction):
     ],
 )
 def test_1143_disallowed_positions(context_factory, run_rgaa, position, direction):
+    """Verify the disallowed positions scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        position: Scenario value for position.
+        direction: Scenario value for direction.
+    """
     result = run_with_layout(
         context_factory,
         run_rgaa,
@@ -183,6 +283,13 @@ def test_1143_disallowed_positions(context_factory, run_rgaa, position, directio
 
 @pytest.mark.parametrize("role", ["checkbox", "radio", "switch"])
 def test_1143_aria_roles(context_factory, run_rgaa, role):
+    """Verify the ARIA roles scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        role: Scenario value for role.
+    """
     html = f'<span id="l">Choix</span><div id="c" role="{role}" aria-labelledby="l" tabindex="0"></div>'
     result = run_with_layout(
         context_factory,
@@ -197,6 +304,13 @@ def test_1143_aria_roles(context_factory, run_rgaa, role):
 
 @pytest.mark.parametrize("type_", ["checkbox", "radio"])
 def test_1142_excludes_native_choices(context_factory, run_rgaa, type_):
+    """Verify the excludes native choices scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        type_: Scenario value for type.
+    """
     html = f'<label for="x">Choix</label><input id="x" type="{type_}">'
     result = run_rgaa(Test1142(), context_factory(html))
     assert result.status == Status.NOT_APPLICABLE
@@ -212,6 +326,13 @@ def test_1142_excludes_native_choices(context_factory, run_rgaa, type_):
     ],
 )
 def test_1143_verified_exception_not_applicable(context_factory, run_rgaa, exception):
+    """Verify the verified exception not applicable scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        exception: Scenario value for exception.
+    """
     result = run_with_layout(
         context_factory,
         run_rgaa,
@@ -225,6 +346,12 @@ def test_1143_verified_exception_not_applicable(context_factory, run_rgaa, excep
 
 
 def test_1142_unverified_exception_review(context_factory, run_rgaa):
+    """Verify the unverified exception review scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_with_layout(
         context_factory,
         run_rgaa,
@@ -236,6 +363,12 @@ def test_1142_unverified_exception_review(context_factory, run_rgaa):
 
 
 def test_1141_exception_does_not_override_adjacency(context_factory, run_rgaa):
+    """Verify that exception does not override adjacency for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_with_layout(
         context_factory,
         run_rgaa,
@@ -255,6 +388,13 @@ def test_1141_exception_does_not_override_adjacency(context_factory, run_rgaa):
     ],
 )
 def test_invalid_or_stale_proof_review(context_factory, run_rgaa, change):
+    """Verify the invalid or stale proof review scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        change: Scenario value for change.
+    """
     record = proof(label_text="Courriel")
     record.update(change)
     result = run_with_layout(context_factory, run_rgaa, Test1142(), HTML_TEXT, record)
@@ -262,6 +402,12 @@ def test_invalid_or_stale_proof_review(context_factory, run_rgaa, change):
 
 
 def test_missing_adjacent_review(context_factory, run_rgaa):
+    """Verify the missing adjacent review scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     record = proof()
     del record["adjacent"]
     result = run_with_layout(context_factory, run_rgaa, Test1141(), HTML_TEXT, record)
@@ -276,6 +422,14 @@ def test_missing_adjacent_review(context_factory, run_rgaa):
     ],
 )
 def test_missing_position_or_direction_review(context_factory, run_rgaa, position, direction):
+    """Verify the missing position or direction review scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        position: Scenario value for position.
+        direction: Scenario value for direction.
+    """
     result = run_with_layout(
         context_factory,
         run_rgaa,
@@ -287,36 +441,72 @@ def test_missing_position_or_direction_review(context_factory, run_rgaa, positio
 
 
 def test_aria_label_without_visible_label_review(context_factory, run_rgaa):
+    """Verify the ARIA label without visible label review scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<input id="email" aria-label="Courriel">'
     result = run_with_layout(context_factory, run_rgaa, Test1141(), html, proof())
     assert result.status == Status.NEEDS_REVIEW
 
 
 def test_title_without_visible_label_review(context_factory, run_rgaa):
+    """Verify the title without visible label review scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<input id="email" title="Courriel">'
     result = run_rgaa(Test1141(), context_factory(html))
     assert result.status == Status.NEEDS_REVIEW
 
 
 def test_wrapping_label_supported(context_factory, run_rgaa):
+    """Verify the wrapping label supported scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<label>Courriel <input id="email"></label>'
     result = run_with_layout(context_factory, run_rgaa, Test1141(), html, proof())
     assert result.status == Status.PASS
 
 
 def test_aria_labelledby_supported(context_factory, run_rgaa):
+    """Verify the ARIA labelledby supported scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<span id="l">Courriel</span><input id="email" aria-labelledby="l">'
     result = run_with_layout(context_factory, run_rgaa, Test1141(), html, proof())
     assert result.status == Status.PASS
 
 
 def test_duplicate_aria_labelledby_id_review(context_factory, run_rgaa):
+    """Verify the duplicate ARIA labelledby ID review scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<span id="l">Courriel</span><span id="l">Email</span><input id="email" aria-labelledby="l">'
     result = run_with_layout(context_factory, run_rgaa, Test1141(), html, proof())
     assert result.status == Status.NEEDS_REVIEW
 
 
 def test_fail_priority_over_review(context_factory, run_rgaa):
+    """Verify the fail priority over review scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
     <label for="a">A</label><input id="a">
     <label for="b">B</label><input id="b">
@@ -331,6 +521,12 @@ def test_fail_priority_over_review(context_factory, run_rgaa):
 
 
 def test_review_priority_over_pass(context_factory, run_rgaa):
+    """Verify the review priority over pass scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
     <label for="a">A</label><input id="a">
     <label for="b">B</label><input id="b">
@@ -342,18 +538,36 @@ def test_review_priority_over_pass(context_factory, run_rgaa):
 
 
 def test_hidden_input_not_in_scope(context_factory, run_rgaa):
+    """Verify the hidden input not in scope scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<input type="hidden" id="secret">'
     result = run_rgaa(Test1141(), context_factory(html))
     assert result.status == Status.NOT_APPLICABLE
 
 
 def test_nonstandard_aria_role_without_exception_review(context_factory, run_rgaa):
+    """Verify the nonstandard ARIA role without exception review scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<label for="x">Option</label><div role="switch" id="x"></div>'
     result = run_rgaa(Test1143(), context_factory(html))
     assert result.status == Status.NEEDS_REVIEW
 
 
 def test_duplicate_field_id_needs_review(context_factory, run_rgaa):
+    """Verify the duplicate field ID needs review scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<label for="x">Un</label><input id="x"><input id="x">'
     context = context_factory(html)
     context.form_label_layout = {"input#x": proof()}
@@ -363,6 +577,12 @@ def test_duplicate_field_id_needs_review(context_factory, run_rgaa):
 
 
 def test_nonadjacent_without_direction_still_fail(context_factory, run_rgaa):
+    """Verify the nonadjacent without direction still fail scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     record = proof(adjacent=False)
     del record["position"]
     del record["direction"]
@@ -371,6 +591,12 @@ def test_nonadjacent_without_direction_still_fail(context_factory, run_rgaa):
 
 
 def test_nonstandard_choice_exception_not_for_standard(context_factory, run_rgaa):
+    """Verify the nonstandard choice exception not for standard scenario for criterion 11.4.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     record = proof(exception="nonstandard_choice_appearance", exception_verified=True)
     result = run_with_layout(context_factory, run_rgaa, Test1142(), HTML_TEXT, record)
     assert result.status == Status.NEEDS_REVIEW

@@ -27,6 +27,10 @@ from accessi_code.rgaa.outcomes import build_result, make_outcome, not_applicabl
 
 
 class _SuggestionTest(RGAATest):
+    """Contrôle 11.11, rattaché à ce critère du RGAA. Dans chaque formulaire, le contrôle de saisie est-il
+    accompagné, si nécessaire, de suggestions facilitant la correction des erreurs de saisie ?
+    """
+
     criterion_id = "11.11"
     required_capabilities = frozenset({Capability.DOM})
     kind: ClassVar[str]
@@ -35,6 +39,15 @@ class _SuggestionTest(RGAATest):
     pattern_title_passes: ClassVar[bool] = False
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.11 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")

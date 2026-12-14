@@ -18,6 +18,14 @@ ALLOWED = {"pass", "fail", "not_applicable"}
 
 
 def _overall(statuses: list[str]) -> str:
+    """Détermine le statut agrégé à partir des statuts des tests revus.
+
+    Args:
+        statuses: Statuts individuels à agréger.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return next((status for status in PRIORITY if status in statuses), "not_tested")
 
 
@@ -116,6 +124,11 @@ def resolve_report(report: dict[str, Any], decisions: list[dict[str, Any]]) -> d
 
 
 def main() -> None:
+    """Charge un rapport et les décisions de revue, puis écrit le rapport révisé.
+
+    Raises:
+        ValueError: Le fichier de décisions doit contenir une liste JSON.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
     parser.add_argument("decisions", type=Path)

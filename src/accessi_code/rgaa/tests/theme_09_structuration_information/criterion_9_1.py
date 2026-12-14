@@ -46,12 +46,30 @@ from accessi_code.rgaa.outcomes import build_result, make_outcome, not_applicabl
 
 
 def _dom(context: AuditContext, test_id: str) -> BeautifulSoup:
+    """Récupère le document HTML du contexte utilisé par le contrôle.
+
+    Args:
+        context: Contexte d’audit contenant la page et les ressources disponibles.
+        test_id: Identifiant complet du contrôle RGAA.
+
+    Returns:
+        Document HTML mis à disposition du contrôle.
+    """
     if not isinstance(context.dom, BeautifulSoup):
         raise ValueError(f"Le test {test_id} nécessite un DOM.")
     return context.dom
 
 
 def _identifier(tag: Tag, soup: BeautifulSoup) -> str:
+    """Construit un identifiant lisible permettant de retrouver l’élément concerné.
+
+    Args:
+        tag: Balise HTML à examiner.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return get_element_identifier(tag, soup.find_all(tag.name).index(tag))
 
 
@@ -94,6 +112,18 @@ class Test911(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 9.1.1. La hiérarchie entre les titres est-elle pertinente ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            TypeError: RelevanceAnalysis attendu.
+        """
         soup = _dom(context, self.test_id)
         outline = headings(soup)
         if not outline:
@@ -159,6 +189,19 @@ class Test911(RGAATest):
     def _result(self, status, message, recommendation, outline, metadata, concerned: list[Heading]) -> TestResult:
         # L'observation porte sur toute la hiérarchie : elle est située au premier titre en cause,
         # les lignes de tous les titres en cause sont gardées dans les preuves.
+        """Regroupe les constats et les preuves dans le résultat du contrôle.
+
+        Args:
+            status: Statut du résultat concerné.
+            message: Message explicatif à associer à l’observation ou à l’état affiché.
+            recommendation: Recommandation destinée à la personne qui corrige le problème.
+            outline: Donnée « outline » utilisée par ce traitement.
+            metadata: Données complémentaires à recopier dans le résultat.
+            concerned: Donnée « concerned » utilisée par ce traitement.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         outcome = make_outcome(
             status,
             "titres de la page",
@@ -187,6 +230,15 @@ class Test912(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 9.1.2. Le contenu de chaque titre est-il pertinent ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = _dom(context, self.test_id)
         outline = headings(soup)
         if not outline:
@@ -251,6 +303,16 @@ class Test913(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 9.1.3. Chaque passage de texte constituant un titre est-il structuré comme un titre
+        ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = _dom(context, self.test_id)
         outline = headings(soup)
         invalid = invalid_aria_headings(soup)
@@ -311,5 +373,11 @@ class Test913(RGAATest):
 
 
 def _following_text(tag: Tag, limit: int = 300) -> str:
+    """Extrait le texte situé après l’élément pour interpréter son rôle de titre.
+
+    Args:
+        tag: Balise HTML à examiner.
+        limit: Nombre maximal d’éléments ou de caractères à conserver.
+    """
     sibling = tag.find_next_sibling()
     return sibling.get_text(" ", strip=True)[:limit] if isinstance(sibling, Tag) else ""

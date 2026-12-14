@@ -20,6 +20,20 @@ def create_result(
     confidence: str | None = "high",
     issues: tuple[str, ...] = (),
 ) -> EvalResult:
+    """Prepare the result used by the scenario.
+
+    Args:
+        case_id: Scenario value for case ID.
+        status: Status supplied to or expected from the check.
+        score: Scenario value for score.
+        expected: Expected output or verdict for this scenario.
+        actual: Observed value passed to the comparison.
+        confidence: Confidence supplied by the simulated model.
+        issues: Scenario value for issues.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return EvalResult(
         task_name="title",
         case_id=case_id,
@@ -48,6 +62,14 @@ def create_result(
 def create_report(
     results: list[EvalResult],
 ) -> EvalReport:
+    """Prepare the report used by the scenario.
+
+    Args:
+        results: Scenario value for results.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return EvalReport.from_results(
         task_name="title",
         dataset_name="train",
@@ -56,6 +78,7 @@ def create_report(
 
 
 def test_comparator_detects_incorrect_to_correct_improvement():
+    """Verify that comparator detects incorrect to correct improvement."""
     baseline_results = [
         create_result(
             "title_001",
@@ -98,6 +121,7 @@ def test_comparator_detects_incorrect_to_correct_improvement():
 
 
 def test_comparator_detects_correct_to_incorrect_regression():
+    """Verify that comparator detects correct to incorrect regression."""
     baseline_results = [
         create_result(
             "title_001",
@@ -141,6 +165,7 @@ def test_comparator_detects_correct_to_incorrect_regression():
 
 
 def test_comparator_detects_score_improvement_without_status_change():
+    """Verify that comparator detects score improvement without status change."""
     baseline_results = [
         create_result(
             "title_001",
@@ -183,6 +208,7 @@ def test_comparator_detects_score_improvement_without_status_change():
 
 
 def test_comparator_detects_score_regression_without_status_change():
+    """Verify that comparator detects score regression without status change."""
     baseline_results = [
         create_result(
             "title_001",
@@ -222,6 +248,7 @@ def test_comparator_detects_score_regression_without_status_change():
 
 
 def test_comparator_calculates_global_deltas():
+    """Verify the comparator calculates global deltas scenario."""
     baseline_results = [
         create_result(
             "title_001",
@@ -281,6 +308,7 @@ def test_comparator_calculates_global_deltas():
 
 
 def test_comparator_compares_critical_errors():
+    """Verify the comparator compares critical errors scenario."""
     baseline_results = [
         create_result(
             "title_001",
@@ -322,6 +350,7 @@ def test_comparator_compares_critical_errors():
 
 
 def test_comparator_rejects_different_case_sets():
+    """Verify that comparator rejects different case sets."""
     baseline_results = [
         create_result(
             "title_001",
@@ -353,6 +382,7 @@ def test_comparator_rejects_different_case_sets():
 
 
 def test_comparator_can_report_improvements_and_regressions_together():
+    """Verify the comparator can report improvements and regressions together scenario."""
     baseline_results = [
         create_result(
             "fixed_case",

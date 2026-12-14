@@ -7,6 +7,8 @@ from typing import Any
 
 class TestStatus(str, Enum):
     # Statuts communs utilisés par tous les tests d'accessibilité.
+    """Énumère les verdicts et les états d’exécution possibles d’un contrôle RGAA."""
+
     PASS = "pass"
     FAIL = "fail"
     NOT_APPLICABLE = "not_applicable"

@@ -36,6 +36,14 @@ _REVIEW_STEP = re.compile(
 
 
 def is_search_form(form: Tag) -> bool:
+    """Détermine si un formulaire est destiné à la recherche.
+
+    Args:
+        form: Balise html associé à « form ».
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if clean(form.get("role")).lower() == "search" or form.find_parent(attrs={"role": "search"}):
         return True
     inputs = [
@@ -60,6 +68,12 @@ def visible_mechanisms(form: Tag, soup: BeautifulSoup) -> list[str]:
 
 
 class _TransactionTest(RGAATest):
+    """Contrôle 11.12, rattaché à ce critère du RGAA. Pour chaque formulaire qui modifie ou supprime des données,
+    ou qui transmet des réponses à un test ou à un examen, ou dont la validation a des conséquences financières
+    ou juridiques, les données saisies peuvent-elles être modifiées, mises à jour ou récupérées par
+    l'utilisateur ?
+    """
+
     criterion_id = "11.12"
     required_capabilities = frozenset({Capability.DOM})
     scope_kind: ClassVar[str]
@@ -67,6 +81,15 @@ class _TransactionTest(RGAATest):
     proof_keys: ClassVar[tuple[str, ...]]
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.12 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
@@ -111,6 +134,17 @@ class _TransactionTest(RGAATest):
         return build_result(self, outcomes, empty_summary="Aucun formulaire dans le périmètre.", noun="formulaire(s)")
 
     def _mechanism_outcome(self, form: Tag, soup: BeautifulSoup, proof: Mapping, index: int):
+        """Établit le constat sur le mécanisme de protection ou de validation de la transaction.
+
+        Args:
+            form: Balise html associé à « form ».
+            soup: Document HTML analysé avec Beautiful Soup.
+            proof: Donnée « proof » utilisée par ce traitement.
+            index: Position de l’élément dans la collection.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         values = [proof.get(key) for key in self.proof_keys]
         if any(value is True for value in values):
             return make_outcome(TestStatus.PASS)

@@ -23,6 +23,11 @@ def create_text_file(
 
 
 def test_dom_contains_expected_elements(tmp_path: Path):
+    """Verify the DOM contains expected elements scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     html = create_text_file(
         tmp_path / "inputs",
         "index.html",
@@ -58,6 +63,11 @@ def test_dom_contains_expected_elements(tmp_path: Path):
 
 
 def test_html_source_is_preserved(tmp_path: Path):
+    """Verify that HTML source is preserved.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     source = """
     <!DOCTYPE html>
     <html lang="fr">
@@ -79,6 +89,11 @@ def test_html_source_is_preserved(tmp_path: Path):
 
 
 def test_html_without_doctype(tmp_path: Path):
+    """Verify the HTML without doctype scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     html = create_text_file(
         tmp_path / "inputs",
         "index.html",
@@ -99,6 +114,11 @@ def test_html_without_doctype(tmp_path: Path):
 
 
 def test_doctype_is_extracted(tmp_path: Path):
+    """Verify that doctype is extracted.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     html = create_text_file(
         tmp_path / "inputs",
         "index.html",
@@ -114,6 +134,11 @@ def test_doctype_is_extracted(tmp_path: Path):
 
 
 def test_doctype_is_case_insensitive(tmp_path: Path):
+    """Verify that doctype is case insensitive.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     html = create_text_file(
         tmp_path / "inputs",
         "index.html",
@@ -130,6 +155,7 @@ def test_doctype_is_case_insensitive(tmp_path: Path):
 
 
 def test_extract_doctype_returns_none_when_missing():
+    """Verify that extract doctype returns None when missing."""
     source = """
     <html>
         <body></body>
@@ -140,6 +166,7 @@ def test_extract_doctype_returns_none_when_missing():
 
 
 def test_extract_doctype_returns_complete_declaration():
+    """Verify that extract doctype returns complete declaration."""
     source = """
     <!DOCTYPE html>
     <html></html>

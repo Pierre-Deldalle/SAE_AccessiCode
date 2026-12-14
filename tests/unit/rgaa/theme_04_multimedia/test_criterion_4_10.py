@@ -10,6 +10,12 @@ def test_criterion_410_without_automatic_sound_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 410 without automatic sound is not applicable for criterion 4.10.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <audio controls src="audio.mp3"></audio>
@@ -45,6 +51,13 @@ def test_criterion_410_detects_automatic_sound(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 410 detects automatic sound for criterion 4.10.
+
+    Args:
+        media: Scenario value for media.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(
         Test4101(),
         context_factory(media),
@@ -72,6 +85,13 @@ def test_criterion_410_autoplay_with_native_controls(
     context_factory,
     run_rgaa,
 ):
+    """Verify the criterion 410 autoplay with native controls scenario for criterion 4.10.
+
+    Args:
+        media: Scenario value for media.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(
         Test4101(),
         context_factory(media),
@@ -103,6 +123,13 @@ def test_criterion_410_muted_media_is_not_considered_as_automatic_sound(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 410 muted media is not considered as automatic sound for criterion 4.10.
+
+    Args:
+        media: Scenario value for media.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(
         Test4101(),
         context_factory(media),
@@ -122,6 +149,12 @@ def test_criterion_410_detects_explicit_stop_button(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 410 detects explicit stop button for criterion 4.10.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <audio autoplay src="audio.mp3"></audio>
@@ -150,6 +183,12 @@ def test_criterion_410_detects_explicit_volume_control(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 410 detects explicit volume control for criterion 4.10.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <audio autoplay src="audio.mp3"></audio>
@@ -183,6 +222,12 @@ def test_criterion_410_detects_javascript_audio_playback(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 410 detects javascript audio playback for criterion 4.10.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <script>
             const audio = new Audio("notification.mp3");
@@ -211,6 +256,12 @@ def test_criterion_410_detects_web_audio_api(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 410 detects web audio API for criterion 4.10.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <script>
             const context = new AudioContext();
@@ -238,6 +289,12 @@ def test_criterion_410_multiple_automatic_sounds(
     context_factory,
     run_rgaa,
 ):
+    """Verify the criterion 410 multiple automatic sounds scenario for criterion 4.10.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <audio autoplay src="audio-1.mp3"></audio>
@@ -275,6 +332,13 @@ def test_criterion_410_ignores_decorative_media(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 410 ignores decorative media for criterion 4.10.
+
+    Args:
+        media: Scenario value for media.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(
         Test4101(),
         context_factory(media),
@@ -286,6 +350,12 @@ def test_criterion_410_ignores_decorative_media(
 
 
 def test_criterion_410_javascript_finding_points_to_script_line(context_factory, run_rgaa):
+    """Verify the criterion 410 javascript finding points to script line scenario for criterion 4.10.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<p>Bienvenue</p>\n<script>\nconst son = new Audio('a.mp3');\nson.play();\n</script>"
 
     result = run_rgaa(Test4101(), context_factory(html))
@@ -296,6 +366,12 @@ def test_criterion_410_javascript_finding_points_to_script_line(context_factory,
 
 
 def test_criterion_410_media_finding_points_to_media_line(context_factory, run_rgaa):
+    """Verify the criterion 410 media finding points to media line scenario for criterion 4.10.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<p>Bienvenue</p>\n<audio autoplay src='a.mp3'></audio>"
 
     result = run_rgaa(Test4101(), context_factory(html))
@@ -305,6 +381,13 @@ def test_criterion_410_media_finding_points_to_media_line(context_factory, run_r
 
 
 def test_criterion_410_uncontrolled_media_recommendation_shows_controls_example(context_factory, run_rgaa):
+    """Verify the criterion 410 uncontrolled media recommendation shows controls example scenario for criterion
+    4.10.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test4101(), context_factory("<audio autoplay src='musique.mp3'></audio>"))
 
     assert result.findings[0].recommendation.endswith(
@@ -313,6 +396,12 @@ def test_criterion_410_uncontrolled_media_recommendation_shows_controls_example(
 
 
 def test_criterion_410_javascript_and_object_have_no_example(context_factory, run_rgaa):
+    """Verify the criterion 410 javascript and object have no example scenario for criterion 4.10.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<object autoplay data='a.mp3'></object><script>son.play();</script>"
 
     result = run_rgaa(Test4101(), context_factory(html))

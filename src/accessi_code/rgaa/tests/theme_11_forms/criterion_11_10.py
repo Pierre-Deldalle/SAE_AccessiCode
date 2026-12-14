@@ -66,6 +66,14 @@ def _mandatory_example(field: Tag, soup: BeautifulSoup) -> str:
 
 
 def _invalid_example(field: Tag) -> str:
+    """Construit un exemple de balisage signalant la saisie invalide.
+
+    Args:
+        field: Champ de formulaire concerné par le contrôle.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return example(opening_tag(field), opening_tag(field, **{"aria-invalid": "true"}))
 
 
@@ -78,12 +86,30 @@ def _describedby_example(field: Tag, soup: BeautifulSoup) -> str:
 
 
 def _dom(context: AuditContext, test_id: str) -> BeautifulSoup:
+    """Récupère le document HTML du contexte utilisé par le contrôle.
+
+    Args:
+        context: Contexte d’audit contenant la page et les ressources disponibles.
+        test_id: Identifiant complet du contrôle RGAA.
+
+    Returns:
+        Document HTML mis à disposition du contrôle.
+    """
     if not isinstance(context.dom, BeautifulSoup):
         raise ValueError(f"Le test {test_id} nécessite un DOM.")
     return context.dom
 
 
 def _group_text(field: Tag, soup: BeautifulSoup) -> str:
+    """Rassemble le texte du groupe utilisé pour interpréter l’erreur de saisie.
+
+    Args:
+        field: Champ de formulaire concerné par le contrôle.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     group = field.find_parent(lambda node: node.name == "fieldset" or node.get("role") in {"group", "radiogroup"})
     return group_legend(group, soup) if isinstance(group, Tag) else ""
 
@@ -114,6 +140,16 @@ class Test11101(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.10.1. Chaque champ obligatoire est-il signalé (indication visible ou required /
+        aria-required) ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = _dom(context, self.test_id)
         exempt = _exempt_forms(soup)
         outcomes: list[Outcome] = []
@@ -155,6 +191,16 @@ class Test11102(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.10.2. L'indication d'obligation est-elle visible dans l'étiquette ou un passage
+        associé ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = _dom(context, self.test_id)
         exempt = _exempt_forms(soup)
         outcomes = []
@@ -189,9 +235,26 @@ class _ErrorIdentificationTest(RGAATest):
     empty_summary: ClassVar[str]
 
     def in_scope(self, field: Tag) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 11.10.
+
+        Args:
+            field: Champ de formulaire concerné par le contrôle.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         raise NotImplementedError
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.10. Message d'erreur identifiant le champ, ou aria-invalid="true".
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = _dom(context, self.test_id)
         outcomes = []
         pending: list[tuple[Tag, str]] = []
@@ -238,6 +301,14 @@ class Test11103(_ErrorIdentificationTest):
     empty_summary = "Aucun message d'erreur de champ obligatoire dans le DOM fourni."
 
     def in_scope(self, field: Tag) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 11.10.3.
+
+        Args:
+            field: Champ de formulaire concerné par le contrôle.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return required(field)
 
 
@@ -248,6 +319,14 @@ class Test11106(_ErrorIdentificationTest):
     empty_summary = "Aucun message d'erreur de format dans le DOM fourni."
 
     def in_scope(self, field: Tag) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 11.10.6.
+
+        Args:
+            field: Champ de formulaire concerné par le contrôle.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return has_format(field)
 
 
@@ -259,6 +338,16 @@ class Test11104(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.10.4. Le message d'erreur d'un champ obligatoire invalide est-il dans l'étiquette
+        ou un passage associé ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = _dom(context, self.test_id)
         candidates = [field for field in fields(soup) if required(field) and invalid(field)]
         if not candidates:
@@ -291,9 +380,26 @@ class _FormatInstructionTest(RGAATest):
     empty_summary: ClassVar[str]
 
     def in_scope(self, field: Tag) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 11.10.
+
+        Args:
+            field: Champ de formulaire concerné par le contrôle.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         raise NotImplementedError
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.10. Instruction de type ou de format dans l'étiquette ou le passage associé.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = _dom(context, self.test_id)
         candidates = [field for field in fields(soup) if self.in_scope(field)]
         if not candidates:
@@ -336,6 +442,14 @@ class Test11105(_FormatInstructionTest):
     empty_summary = "Aucun champ obligatoire avec un type ou un format imposé."
 
     def in_scope(self, field: Tag) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 11.10.5.
+
+        Args:
+            field: Champ de formulaire concerné par le contrôle.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return required(field) and has_format(field)
 
 
@@ -346,4 +460,12 @@ class Test11107(_FormatInstructionTest):
     empty_summary = "Aucun champ en erreur avec un type ou un format imposé dans le DOM fourni."
 
     def in_scope(self, field: Tag) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 11.10.7.
+
+        Args:
+            field: Champ de formulaire concerné par le contrôle.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return invalid(field) and has_format(field)

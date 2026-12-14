@@ -20,6 +20,14 @@ from accessi_code.models.result import Finding, TestResult, TestStatus
 
 
 def pages(context):
+    """Associe les clés de pages aux documents disponibles pour les contrôles de navigation.
+
+    Args:
+        context: Contexte d’audit contenant la page et les ressources disponibles.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     data = dict(getattr(context, "page_doms", None) or {})
     key = context.html_path.name if context.html_path else "index.html"
     if context.dom is not None:
@@ -28,23 +36,64 @@ def pages(context):
 
 
 def current_key(context):
+    """Retrouve la clé de la page principale dans le contexte d’audit.
+
+    Args:
+        context: Contexte d’audit contenant la page et les ressources disponibles.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return context.html_path.name if context.html_path else "index.html"
 
 
 def evidence(context, test_id):
+    """Construit les données de contexte associées au résultat du contrôle de navigation.
+
+    Args:
+        context: Contexte d’audit contenant la page et les ressources disponibles.
+        test_id: Identifiant complet du contrôle RGAA.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     value = (getattr(context, "navigation_evidence", None) or {}).get(test_id, {})
     return value if isinstance(value, Mapping) else {}
 
 
 def text(tag):
+    """Extrait le texte de la balise en uniformisant ses espaces.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return " ".join(tag.get_text(" ", strip=True).split()).casefold()
 
 
 def navs(soup):
+    """Repère les zones de navigation du document.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return [tag for tag in soup.find_all(True) if tag.name == "nav" or tag.get("role") == "navigation"]
 
 
 def sitemap_links(soup):
+    """Repère les liens qui mènent au plan du site.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return [
         tag
         for tag in soup.find_all("a", href=True)
@@ -55,11 +104,28 @@ def sitemap_links(soup):
 
 
 def is_sitemap(soup, key=""):
+    """Détermine si le document correspond à une page de plan du site.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+        key: Clé qui identifie l’entrée.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     title = " ".join(text(tag) for tag in soup.find_all(["title", "h1"]))
     return "plan du site" in title or "sitemap" in key.casefold() or "plan-du-site" in key.casefold()
 
 
 def searches(soup):
+    """Recense les éléments qui donnent accès à la recherche.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return [
         tag
         for tag in soup.find_all(True)
@@ -70,6 +136,14 @@ def searches(soup):
 
 
 def search_access(soup):
+    """Retrouve le premier formulaire ou lien qui donne accès à la recherche.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Première balise donnant accès à la recherche, ou None.
+    """
     found = searches(soup)
     if found:
         return found[0]
@@ -80,11 +154,27 @@ def search_access(soup):
 
 
 def sitemap_access(soup):
+    """Retrouve le premier lien de plan du site, s’il existe.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Premier lien de plan du site, ou None.
+    """
     found = sitemap_links(soup)
     return found[0] if found else None
 
 
 def kind(tag):
+    """Classe l’élément selon le type de moyen de navigation qu’il représente.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     if tag is None:
         return None
     if tag.name == "input":
@@ -278,6 +368,19 @@ def positive_tabindex_example(tag):
 
 
 def result(test, count, failures=None, reviews=None, *, empty="Aucun élément concerné.", metadata=None):
+    """Regroupe les constats et les preuves dans le résultat du contrôle.
+
+    Args:
+        test: Contrôle qui produit le résultat ou instance utilisée dans le scénario.
+        count: Nombre d’éléments retenus dans le calcul.
+        failures: Observations des non-conformités détectées.
+        reviews: Observations qui nécessitent une vérification humaine.
+        empty: Texte à afficher quand aucun élément ne relève du contrôle.
+        metadata: Données complémentaires à recopier dans le résultat.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     failures = failures or []
     reviews = reviews or []
     status = (

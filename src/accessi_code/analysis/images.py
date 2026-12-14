@@ -28,6 +28,16 @@ DescriptionSource = Literal[
 
 @dataclass
 class DetailedDescription:
+    """Représente une description détaillée avec son origine et son contenu.
+
+    Attributes:
+        source: Donnée « source » utilisée par ce traitement.
+        content: Texte associé à « content ».
+        reference: Référence à partir de laquelle la ressource ou la valeur est retrouvée.
+        available: Booléen associé à « available ».
+        error: Exception ou erreur utilisée dans le scénario.
+    """
+
     source: DescriptionSource
     content: str
 
@@ -38,6 +48,19 @@ class DetailedDescription:
 
 @dataclass
 class ImageInfo:
+    """Rassemble la source d’une image, son alternative et les données de contexte de la page.
+
+    Attributes:
+        src: Source déclarée pour la ressource.
+        alt: Donnée « alt » utilisée par ce traitement.
+        element_html: Fragment HTML de l’élément soumis à l’analyse.
+        descriptions: Donnée « descriptions » utilisée par ce traitement.
+        context_text: Texte associé à « context text ».
+        index: Position de l’élément dans la collection.
+        image_path: Donnée « image path » utilisée par ce traitement.
+        image_data: Donnée « image data » utilisée par ce traitement.
+    """
+
     src: str
     alt: str | None
     element_html: str
@@ -82,6 +105,11 @@ ResourceLoader = Callable[
 def _get_text(
     element: Tag | None,
 ) -> str:
+    """Extrait le texte de la balise en uniformisant ses espaces.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+    """
     if not isinstance(
         element,
         Tag,
@@ -98,6 +126,12 @@ def _add_description(
     descriptions: list[DetailedDescription],
     description: DetailedDescription,
 ) -> None:
+    """Ajoute une description à la liste si elle n’est pas déjà représentée.
+
+    Args:
+        descriptions: Donnée « descriptions » utilisée par ce traitement.
+        description: Description à interpréter ou à associer au résultat.
+    """
     duplicate = any(
         existing.source == description.source
         and existing.reference == description.reference
@@ -113,6 +147,15 @@ def resolve_image_source(
     src: str,
     base_dir: str | Path | None,
 ) -> tuple[str | None, bytes | None]:
+    """Résout la source d’image à partir du dossier de la page.
+
+    Args:
+        src: Source déclarée pour la ressource.
+        base_dir: Dossier de base pour résoudre les références locales.
+
+    Returns:
+        Tuple des valeurs produites par le traitement.
+    """
     image_path: str | None = None
     image_data: bytes | None = None
 
@@ -157,6 +200,17 @@ def build_image_info_from_tag(
     base_dir: str | Path | None = None,
     descriptions: list[DetailedDescription] | None = None,
 ) -> ImageInfo:
+    """Construit les données d’image à partir d’une balise HTML et de ses descriptions.
+
+    Args:
+        image: Informations de l’image, avec sa source et son contexte.
+        index: Position de l’élément dans la collection.
+        base_dir: Dossier de base pour résoudre les références locales.
+        descriptions: Donnée « descriptions » utilisée par ce traitement.
+
+    Returns:
+        Informations d’image disponible pour la suite du traitement.
+    """
     src = str(
         image.get(
             "src",
@@ -210,6 +264,17 @@ def make_local_resource_loader(
     def load(
         reference: str,
     ) -> str:
+        """Charge une ressource référencée depuis le dossier local de la page.
+
+        Args:
+            reference: Référence à partir de laquelle la ressource ou la valeur est retrouvée.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+
+        Raises:
+            ValueError: Le chargeur local ne prend pas en charge les URL distantes.
+        """
         parsed = urlparse(reference)
 
         if parsed.scheme in {
@@ -259,6 +324,15 @@ def get_referenced_descriptions(
     image: Tag,
     soup: BeautifulSoup,
 ) -> list[DetailedDescription]:
+    """Récupère les descriptions liées à l’image par des références dans le document.
+
+    Args:
+        image: Informations de l’image, avec sa source et son contexte.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Liste des descriptions détaillées qui correspondent aux données soumises.
+    """
     descriptions: list[DetailedDescription] = []
 
     value = image.get("aria-describedby")
@@ -302,6 +376,14 @@ def get_referenced_descriptions(
 def _get_figure_description(
     image: Tag,
 ) -> DetailedDescription | None:
+    """Lit la description associée à l’image via sa figure.
+
+    Args:
+        image: Informations de l’image, avec sa source et son contexte.
+
+    Returns:
+        Description détaillée, ou None si elle n’est pas disponible.
+    """
     figure = image.find_parent("figure")
 
     if not isinstance(
@@ -342,6 +424,17 @@ def get_adjacent_description(
     page_url: str | None,
     resource_loader: ResourceLoader | None,
 ) -> DetailedDescription | None:
+    """Recherche une description détaillée dans le voisinage de l’image.
+
+    Args:
+        image: Informations de l’image, avec sa source et son contexte.
+        soup: Document HTML analysé avec Beautiful Soup.
+        page_url: Adresse de la page utilisée pour résoudre les références relatives.
+        resource_loader: Fonction qui charge le contenu d’une ressource référencée.
+
+    Returns:
+        Description détaillée, ou None si elle n’est pas disponible.
+    """
     siblings = (
         image.find_next_sibling(),
         image.find_previous_sibling(),
@@ -467,6 +560,17 @@ def extract_images(
     resource_loader: ResourceLoader | None = None,
     base_dir: str | Path | None = None,
 ) -> list[ImageInfo]:
+    """Recense les images et les sources de description que le document permet de retrouver.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+        page_url: Adresse de la page utilisée pour résoudre les références relatives.
+        resource_loader: Fonction qui charge le contenu d’une ressource référencée.
+        base_dir: Dossier de base pour résoudre les références locales.
+
+    Returns:
+        Liste des informations d’image qui correspondent aux données soumises.
+    """
     images: list[ImageInfo] = []
 
     for index, image in enumerate(soup.find_all("img")):
@@ -632,6 +736,14 @@ def extract_image_map_areas(
         def string_attribute(
             name: str,
         ) -> str | None:
+            """Lit un attribut textuel sur la balise d’image.
+
+            Args:
+                name: Texte associé à « name ».
+
+            Returns:
+                Texte, ou None si elle n’est pas disponible.
+            """
             value = area.get(name)
 
             if isinstance(value, str) and value.strip():
@@ -667,6 +779,14 @@ def extract_image_map_areas(
 def get_images_with_description_candidates(
     images: list[ImageInfo],
 ) -> list[ImageInfo]:
+    """Sélectionne les images disposant d’une piste de description détaillée.
+
+    Args:
+        images: Donnée « images » utilisée par ce traitement.
+
+    Returns:
+        Liste des informations d’image qui correspondent aux données soumises.
+    """
     return [image for image in images if image.descriptions]
 
 

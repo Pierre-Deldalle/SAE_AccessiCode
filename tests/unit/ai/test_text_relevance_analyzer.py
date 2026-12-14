@@ -12,6 +12,7 @@ NOT_RELEVANT = {"relevant": False, "explanation": "Titre générique.", "problem
 
 @pytest.mark.asyncio
 async def test_returns_one_analysis_per_item_in_order() -> None:
+    """Verify that returns one analysis per item in order."""
     llm = FakeModel(batch(RELEVANT, NOT_RELEVANT))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -30,6 +31,7 @@ async def test_returns_one_analysis_per_item_in_order() -> None:
 
 @pytest.mark.asyncio
 async def test_prompt_contains_rgaa_rule_and_items() -> None:
+    """Verify the prompt contains RGAA rule and items scenario."""
     llm = FakeModel(batch(RELEVANT))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -59,6 +61,13 @@ async def test_prompt_contains_rgaa_rule_and_items() -> None:
     ],
 )
 async def test_relevance_suggestion_is_optional(kind, reply, expected) -> None:
+    """Verify that relevance suggestion is optional.
+
+    Args:
+        kind: Analysis mode exercised by this scenario.
+        reply: Scenario value for reply.
+        expected: Expected output or verdict for this scenario.
+    """
     payload = NOT_RELEVANT | reply
     llm = FakeModel(batch(payload))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
@@ -73,6 +82,7 @@ async def test_relevance_suggestion_is_optional(kind, reply, expected) -> None:
 
 @pytest.mark.asyncio
 async def test_items_are_sent_in_batches() -> None:
+    """Verify that items are sent in batches."""
     llm = FakeModel(batch(RELEVANT, RELEVANT), batch(NOT_RELEVANT))
     analyzer = OllamaTextRelevanceAnalyzer(llm, batch_size=2)
 
@@ -84,6 +94,7 @@ async def test_items_are_sent_in_batches() -> None:
 
 @pytest.mark.asyncio
 async def test_cached_items_are_not_sent_again() -> None:
+    """Verify that cached items are not sent again."""
     llm = FakeModel(batch(RELEVANT), batch(NOT_RELEVANT))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -98,6 +109,7 @@ async def test_cached_items_are_not_sent_again() -> None:
 
 @pytest.mark.asyncio
 async def test_missing_item_in_response_gives_low_confidence() -> None:
+    """Verify the missing item in response gives low confidence scenario."""
     llm = FakeModel({"results": [{"id": 0, **RELEVANT}]})
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -110,6 +122,7 @@ async def test_missing_item_in_response_gives_low_confidence() -> None:
 
 @pytest.mark.asyncio
 async def test_missing_item_is_not_cached() -> None:
+    """Verify that missing item is not cached."""
     llm = FakeModel({"results": []}, batch(RELEVANT))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -122,6 +135,7 @@ async def test_missing_item_is_not_cached() -> None:
 
 @pytest.mark.asyncio
 async def test_invalid_relevant_value_gives_low_confidence_for_that_item() -> None:
+    """Verify the invalid relevant value gives low confidence for that item scenario."""
     llm = FakeModel(batch({"relevant": "oui", "explanation": "x", "confidence": "high"}, RELEVANT))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -134,6 +148,7 @@ async def test_invalid_relevant_value_gives_low_confidence_for_that_item() -> No
 
 @pytest.mark.asyncio
 async def test_unknown_confidence_becomes_low() -> None:
+    """Verify the unknown confidence becomes low scenario."""
     llm = FakeModel(batch({"relevant": True, "explanation": "ok", "confidence": "certain"}))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -144,6 +159,7 @@ async def test_unknown_confidence_becomes_low() -> None:
 
 @pytest.mark.asyncio
 async def test_corrupted_explanation_cancels_the_conclusion() -> None:
+    """Verify the corrupted explanation cancels the conclusion scenario."""
     looping = {"relevant": True, "explanation": "ok ok ok ok ok ok", "confidence": "high"}
     llm = FakeModel(batch(looping))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
@@ -156,6 +172,7 @@ async def test_corrupted_explanation_cancels_the_conclusion() -> None:
 
 @pytest.mark.asyncio
 async def test_invalid_json_is_retried_then_raises() -> None:
+    """Verify that invalid JSON is retried then raises."""
     llm = FakeModel("pas du json", "toujours pas")
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -166,6 +183,7 @@ async def test_invalid_json_is_retried_then_raises() -> None:
 
 @pytest.mark.asyncio
 async def test_response_without_results_list_raises() -> None:
+    """Verify that response without results list raises."""
     llm = FakeModel({"relevant": True})
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -175,6 +193,7 @@ async def test_response_without_results_list_raises() -> None:
 
 @pytest.mark.asyncio
 async def test_network_error_is_retried_then_raises_runtime_error() -> None:
+    """Verify that network error is retried then raises runtime error."""
     llm = FakeModel(aiohttp.ClientError("coupure"), aiohttp.ClientError("coupure"))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -185,6 +204,7 @@ async def test_network_error_is_retried_then_raises_runtime_error() -> None:
 
 @pytest.mark.asyncio
 async def test_unknown_kind_raises() -> None:
+    """Verify that unknown kind raises."""
     analyzer = OllamaTextRelevanceAnalyzer(FakeModel())
 
     with pytest.raises(ValueError):
@@ -193,6 +213,7 @@ async def test_unknown_kind_raises() -> None:
 
 @pytest.mark.asyncio
 async def test_empty_list_does_not_call_the_model() -> None:
+    """Verify that empty list does not call the model."""
     llm = FakeModel()
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -202,6 +223,7 @@ async def test_empty_list_does_not_call_the_model() -> None:
 
 @pytest.mark.asyncio
 async def test_suggestion_is_requested_only_for_kinds_that_ask_for_it() -> None:
+    """Verify that suggestion is requested only for kinds that ask for it."""
     llm = FakeModel(batch(RELEVANT), batch(RELEVANT))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -223,6 +245,12 @@ async def test_suggestion_is_requested_only_for_kinds_that_ask_for_it() -> None:
     ],
 )
 async def test_table_kinds_suggestion_request(kind, requested) -> None:
+    """Verify the table kinds suggestion request scenario.
+
+    Args:
+        kind: Analysis mode exercised by this scenario.
+        requested: Scenario value for requested.
+    """
     llm = FakeModel(batch(RELEVANT))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -248,6 +276,12 @@ async def test_table_kinds_suggestion_request(kind, requested) -> None:
     ],
 )
 async def test_consultation_kinds_suggestion_request(kind, requested) -> None:
+    """Verify the consultation kinds suggestion request scenario.
+
+    Args:
+        kind: Analysis mode exercised by this scenario.
+        requested: Scenario value for requested.
+    """
     llm = FakeModel(batch({**NOT_RELEVANT, "suggestion": "à plus tard"}))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -263,6 +297,7 @@ async def test_consultation_kinds_suggestion_request(kind, requested) -> None:
 
 @pytest.mark.asyncio
 async def test_heading_kind_requests_a_suggestion() -> None:
+    """Verify the heading kind requests a suggestion scenario."""
     llm = FakeModel(batch({**NOT_RELEVANT, "suggestion": "Horaires d'ouverture"}))
     analyzer = OllamaTextRelevanceAnalyzer(llm)
 
@@ -286,6 +321,12 @@ async def test_heading_kind_requests_a_suggestion() -> None:
     ],
 )
 async def test_suggestion_is_read_or_ignored(value, expected) -> None:
+    """Verify that suggestion is read or ignored.
+
+    Args:
+        value: Input value selected for this scenario.
+        expected: Expected output or verdict for this scenario.
+    """
     entry = {**NOT_RELEVANT, "suggestion": value}
     analyzer = OllamaTextRelevanceAnalyzer(FakeModel(batch(entry)))
 
@@ -297,6 +338,7 @@ async def test_suggestion_is_read_or_ignored(value, expected) -> None:
 
 @pytest.mark.asyncio
 async def test_missing_suggestion_field_does_not_break_analysis() -> None:
+    """Verify that missing suggestion field does not break analysis."""
     analyzer = OllamaTextRelevanceAnalyzer(FakeModel(batch(NOT_RELEVANT)))
 
     [result] = await analyzer.analyze_relevance("frame_title", [RelevanceItem("iframe")])
@@ -336,4 +378,10 @@ async def test_missing_suggestion_field_does_not_break_analysis() -> None:
     ],
 )
 def test_form_kinds_ask_for_a_suggestion_only_for_texts(kind, asks) -> None:
+    """Verify the form kinds ask for a suggestion only for texts scenario.
+
+    Args:
+        kind: Analysis mode exercised by this scenario.
+        asks: Scenario value for asks.
+    """
     assert bool(RELEVANCE_KINDS[kind].suggestion) is asks

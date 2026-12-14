@@ -20,6 +20,11 @@ from evals.optimization.storage import (
 
 
 def create_result() -> EvalResult:
+    """Prepare the result used by the scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return EvalResult(
         task_name="title",
         case_id="title_001",
@@ -45,6 +50,11 @@ def create_result() -> EvalResult:
 def test_store_creates_run_directory(
     tmp_path,
 ):
+    """Verify that store creates run directory.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = PromptCandidateStore(root_directory=(tmp_path / "prompts"))
 
     run_id, directory = store.create_run_directory(
@@ -62,6 +72,11 @@ def test_store_creates_run_directory(
 def test_store_refuses_existing_run_directory(
     tmp_path,
 ):
+    """Verify the store refuses existing run directory scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = PromptCandidateStore(root_directory=(tmp_path / "prompts"))
 
     store.create_run_directory(
@@ -79,6 +94,11 @@ def test_store_refuses_existing_run_directory(
 def test_store_saves_candidates_and_manifest(
     tmp_path,
 ):
+    """Verify the store saves candidates and manifest scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = PromptCandidateStore(root_directory=(tmp_path / "prompts"))
 
     _, directory = store.create_run_directory(
@@ -121,6 +141,11 @@ def test_store_saves_candidates_and_manifest(
 def test_store_saves_evaluation_report(
     tmp_path,
 ):
+    """Verify the store saves evaluation report scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = PromptCandidateStore(root_directory=(tmp_path / "prompts"))
 
     _, directory = store.create_run_directory(

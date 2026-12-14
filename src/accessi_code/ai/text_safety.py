@@ -10,6 +10,15 @@ import re
 
 
 def clean_explanation(value: object, max_chars: int = 450) -> tuple[str, bool]:
+    """Nettoie et borne l’explication en signalant une génération incohérente.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+        max_chars: Nombre maximal de caractères de la valeur conservée.
+
+    Returns:
+        Tuple des valeurs produites par le traitement.
+    """
     text = " ".join(str(value or "").split())
     if not text:
         return "Analyse IA sans explication exploitable.", True

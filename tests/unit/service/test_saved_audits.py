@@ -9,6 +9,11 @@ from accessi_code.service.theme_summary import ThemeState, summarize_themes
 
 
 def _summaries():
+    """Provide the summaries fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     finding = Finding(
         element="img",
         message="Image sans alternative.",
@@ -36,6 +41,11 @@ def _summaries():
 
 
 def test_save_then_load_gives_same_results(tmp_path):
+    """Verify the save then load gives same results scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = SavedAuditStore(tmp_path)
     summaries = _summaries()
 
@@ -60,6 +70,11 @@ def test_save_then_load_gives_same_results(tmp_path):
 
 
 def test_entries_newest_first_and_same_name_kept(tmp_path):
+    """Verify the entries newest first and same name kept scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = SavedAuditStore(tmp_path)
     first = store.save("Audit", _summaries(), [])
     second = store.save("Audit", _summaries(), [])
@@ -71,6 +86,11 @@ def test_entries_newest_first_and_same_name_kept(tmp_path):
 
 
 def test_rename_and_delete(tmp_path):
+    """Verify the rename and delete scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = SavedAuditStore(tmp_path)
     entry = store.save("Ancien", _summaries(), [])
 
@@ -83,18 +103,33 @@ def test_rename_and_delete(tmp_path):
 
 
 def test_empty_name_refused(tmp_path):
+    """Verify the empty name refused scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = SavedAuditStore(tmp_path)
     with pytest.raises(ValueError):
         store.save("   ", _summaries(), [])
 
 
 def test_invalid_id_refused(tmp_path):
+    """Verify the invalid ID refused scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = SavedAuditStore(tmp_path)
     with pytest.raises(ValueError):
         store.load("../secret")
 
 
 def test_unreadable_files_ignored(tmp_path):
+    """Verify the unreadable files ignored scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     store = SavedAuditStore(tmp_path)
     (tmp_path / "abime.json").write_text("{pas du json", encoding="utf-8")
     entry = store.save("Bon", _summaries(), [])
@@ -103,9 +138,15 @@ def test_unreadable_files_ignored(tmp_path):
 
 
 def test_missing_directory_gives_empty_list(tmp_path):
+    """Verify the missing directory gives empty list scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     assert SavedAuditStore(tmp_path / "absent").entries() == []
 
 
 def test_clean_name_limits_length():
+    """Verify the clean name limits length scenario."""
     assert clean_name("a" * 200) == "a" * 80
     assert clean_name(None) == ""

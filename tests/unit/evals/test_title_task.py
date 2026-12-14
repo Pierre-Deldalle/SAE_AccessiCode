@@ -8,10 +8,17 @@ from evals.tasks.title import TitleEvalTask
 
 
 class FakePageAnalyzer:
+    """Model the page analyzer dependency used by these scenarios."""
+
     def __init__(
         self,
         analysis: TitleAnalysis,
     ):
+        """Initialize the fake page analyzer test double with the supplied state.
+
+        Args:
+            analysis: Scenario value for analysis.
+        """
         self.analysis = analysis
 
         self.received: dict[str, str] | None = None
@@ -24,6 +31,17 @@ class FakePageAnalyzer:
         *,
         prompt_template: str | None = None,
     ) -> TitleAnalysis:
+        """Simulate title analysis for the scenario.
+
+        Args:
+            title: Scenario value for title.
+            heading: Scenario value for heading.
+            content: Content supplied to the function under test.
+            prompt_template: Replacement prompt used by the scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         self.received = {
             "title": title,
             "heading": heading,
@@ -38,6 +56,14 @@ def create_title_case(
     *,
     expected_relevant: bool | None,
 ) -> EvalCase:
+    """Prepare the title case used by the scenario.
+
+    Args:
+        expected_relevant: Scenario value for expected relevant.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return EvalCase(
         id="title_001",
         input_data={
@@ -52,6 +78,7 @@ def create_title_case(
 
 
 def test_title_task_calls_page_analyzer_with_case_data():
+    """Verify that title task calls page analyzer with case data."""
     analyzer = FakePageAnalyzer(
         TitleAnalysis(
             relevant=True,
@@ -94,6 +121,11 @@ def test_title_task_calls_page_analyzer_with_case_data():
 def test_title_task_reads_expected_decision(
     expected,
 ):
+    """Verify the title task reads expected decision scenario.
+
+    Args:
+        expected: Expected output or verdict for this scenario.
+    """
     analyzer = FakePageAnalyzer(
         TitleAnalysis(
             relevant=True,
@@ -114,6 +146,7 @@ def test_title_task_reads_expected_decision(
 
 
 def test_title_task_reads_actual_decision():
+    """Verify the title task reads actual decision scenario."""
     analyzer = FakePageAnalyzer(
         TitleAnalysis(
             relevant=True,
@@ -137,6 +170,7 @@ def test_title_task_reads_actual_decision():
 
 
 def test_title_task_reads_confidence():
+    """Verify the title task reads confidence scenario."""
     analyzer = FakePageAnalyzer(
         TitleAnalysis(
             relevant=True,
@@ -170,6 +204,11 @@ def test_title_task_reads_confidence():
 def test_title_task_rejects_missing_input_field(
     missing_field,
 ):
+    """Verify that title task rejects missing input field.
+
+    Args:
+        missing_field: Scenario value for missing field.
+    """
     analyzer = FakePageAnalyzer(
         TitleAnalysis(
             relevant=True,
@@ -206,6 +245,7 @@ def test_title_task_rejects_missing_input_field(
 
 
 def test_title_task_forwards_prompt_template():
+    """Verify that title task forwards prompt template."""
     analyzer = FakePageAnalyzer(
         TitleAnalysis(
             relevant=True,
@@ -246,6 +286,7 @@ Contenu :
 
 
 def test_title_task_rejects_empty_prompt_template():
+    """Verify that title task rejects empty prompt template."""
     analyzer = FakePageAnalyzer(
         TitleAnalysis(
             relevant=True,
@@ -266,6 +307,7 @@ def test_title_task_rejects_empty_prompt_template():
 
 
 def test_title_task_accepts_valid_prompt_template():
+    """Verify that title task accepts valid prompt template."""
     analyzer = FakePageAnalyzer(
         TitleAnalysis(
             relevant=True,
@@ -301,6 +343,7 @@ Retourne :
 
 
 def test_title_task_rejects_invalid_json_braces_in_prompt():
+    """Verify that title task rejects invalid JSON braces in prompt."""
     analyzer = FakePageAnalyzer(
         TitleAnalysis(
             relevant=True,
@@ -336,6 +379,7 @@ Contenu :
 
 
 def test_title_task_rejects_unknown_prompt_variable():
+    """Verify that title task rejects unknown prompt variable."""
     analyzer = FakePageAnalyzer(
         TitleAnalysis(
             relevant=True,

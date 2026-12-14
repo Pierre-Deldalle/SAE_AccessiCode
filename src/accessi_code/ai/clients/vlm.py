@@ -23,6 +23,12 @@ class OllamaVLM(BaseModelEndpoint):
         model: str,
         host: str = "http://localhost:11434",
     ):
+        """Initialise les données et dépendances de OllamaVLM.
+
+        Args:
+            model: Modèle auquel adresser les requêtes.
+            host: Texte associé à « host ».
+        """
         self.model = model
         self.host = host.rstrip("/")
 

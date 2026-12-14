@@ -131,6 +131,14 @@ def _show_page_urls(result: AuditResult, page_urls: dict[str, str]) -> None:
 
 
 def _valid_url(url: str) -> bool:
+    """Vérifie que la saisie peut être interprétée comme une adresse web.
+
+    Args:
+        url: Adresse de la page ou de la ressource.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     try:
         normalize_url(url)
     except SiteCaptureError:
@@ -211,6 +219,17 @@ class AuditOrchestrator:
         ai_check: AiCheck | None = None,
         url_capturer: UrlCapturer | None = DEFAULT_URL_CAPTURER,
     ):
+        """Initialise les données et dépendances de AuditOrchestrator.
+
+        Args:
+            workspace_root: Chemin local associé à « workspace root ».
+            registry_factory: Donnée « registry factory » utilisée par ce traitement.
+            services_factory: Donnée « services factory » utilisée par ce traitement.
+            enricher_factory: Donnée « enricher factory » utilisée par ce traitement.
+            timing_store: Donnée « timing store » utilisée par ce traitement.
+            ai_check: Donnée « AI check » utilisée par ce traitement.
+            url_capturer: Donnée « URL capturer » utilisée par ce traitement.
+        """
         self.workspace_root = Path(workspace_root)
         self.registry_factory = registry_factory
         self.services_factory = services_factory
@@ -260,6 +279,17 @@ class AuditOrchestrator:
         on_progress: AuditProgressCallback | None,
         usage: TokenUsage,
     ) -> AuditOutcome:
+        """Prépare la page, exécute les contrôles sélectionnés et rassemble les résultats, la progression et les
+        métriques.
+
+        Args:
+            request: Demande d’audit qui réunit la source à analyser et les thèmes choisis.
+            on_progress: Rappel optionnel appelé à chaque publication de la progression.
+            usage: Compteurs de tokens de l’audit en cours.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         started = time.perf_counter()
         notices = self._validate(request)
 
@@ -300,6 +330,15 @@ class AuditOrchestrator:
             remaining: float | None = None,
             floor: float | None = None,
         ) -> None:
+            """Diffuse l’état courant de la préparation ou de l’exécution à l’interface.
+
+            Args:
+                step: Étape de préparation, de contrôle ou de synthèse affichée.
+                done: Entier associé à « done ».
+                last: Donnée « last » utilisée par ce traitement.
+                remaining: Donnée « remaining » utilisée par ce traitement.
+                floor: Donnée « floor » utilisée par ce traitement.
+            """
             await notify_progress(
                 on_progress,
                 AuditProgress(
@@ -368,6 +407,13 @@ class AuditOrchestrator:
         last_tick = time.perf_counter()
 
         async def on_test_done(done: int, total_tests: int, test_result: TestResult) -> None:
+            """Met à jour les mesures et la progression à la fin d’un contrôle.
+
+            Args:
+                done: Entier associé à « done ».
+                total_tests: Entier associé à « total tests ».
+                test_result: Résultat du contrôle associé à « test result ».
+            """
             nonlocal last_tick
             now = time.perf_counter()
             duration = now - last_tick
@@ -494,9 +540,19 @@ class AuditOrchestrator:
         return context
 
     def _should_check_ai(self) -> bool:
+        """Indique si l’orchestrateur doit vérifier la disponibilité de l’IA.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return self.ai_check is not None and self.services_factory is not None
 
     async def _check_ai(self) -> bool:
+        """Effectue la vérification de disponibilité de l’IA pour l’audit.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         try:
             return bool(await self.ai_check())
         except asyncio.CancelledError:
@@ -505,6 +561,14 @@ class AuditOrchestrator:
             return False
 
     def _uses_enrichment(self, registry: TestRegistry) -> bool:
+        """Indique si les contrôles sélectionnés nécessitent une analyse du rendu.
+
+        Args:
+            registry: Registre des contrôles disponibles pour l’exécution.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return self.enricher_factory is not None and needs_rendering(registry)
 
     async def _enrich(self, context) -> str | None:
@@ -612,5 +676,10 @@ class AuditOrchestrator:
 
 
 def _format_themes(numbers: Iterable[int]) -> str:
+    """Formate les numéros de thèmes pour un message d’audit.
+
+    Args:
+        numbers: Donnée « numbers » utilisée par ce traitement.
+    """
     labels = [THEMES_BY_NUMBER[n].label for n in sorted(numbers) if n in THEMES_BY_NUMBER]
     return ", ".join(labels) if labels else "aucune"

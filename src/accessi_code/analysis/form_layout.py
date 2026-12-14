@@ -23,6 +23,17 @@ MAX_OBVIOUS_GAP_PX = 16
 def classify_geometry(
     label: dict[str, float], field: dict[str, float], direction: str, *, max_gap: float = MAX_OBVIOUS_GAP_PX
 ) -> dict[str, Any] | None:
+    """Évalue la position et la distance du libellé par rapport au champ selon le sens de lecture.
+
+    Args:
+        label: Libellé associé à l’élément.
+        field: Champ de formulaire concerné par le contrôle.
+        direction: Sens de lecture utilisé par le contrôle.
+        max_gap: Nombre associé à « max gap ».
+
+    Returns:
+        Valeur recherchée, ou None si elle n’est pas disponible.
+    """
     if direction not in {"ltr", "rtl"}:
         return None
     for rect in (label, field):
@@ -79,6 +90,15 @@ _MEASURE_SCRIPT = r"""() => {
 
 
 def evidence_from_measurements(context: AuditContext, rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Construit les preuves de placement des libellés à partir des mesures du navigateur.
+
+    Args:
+        context: Contexte d’audit contenant la page et les ressources disponibles.
+        rows: Donnée « rows » utilisée par ce traitement.
+
+    Returns:
+        Dictionnaire contenant les données préparées.
+    """
     fields = find_form_fields(context.dom)
     identifiers = [get_element_identifier(field, i) for i, field in enumerate(fields)]
     records: dict[str, dict[str, Any]] = {}

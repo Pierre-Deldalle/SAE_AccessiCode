@@ -52,6 +52,14 @@ SUGGESTION_TASKS = {
 
 
 def build_registry_with_model(response: dict):
+    """Prepare the registry with model used by the scenario.
+
+    Args:
+        response: Scenario value for response.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     services = build_default_audit_services(ollama_host="http://unused", llm_model="test", vlm_model="test-vision")
     llm = services.page_analyzer.llm
     vlm = services.image_analyzer.vlm
@@ -61,6 +69,15 @@ def build_registry_with_model(response: dict):
 
 
 def model_response(task_name: str, expected: dict) -> dict:
+    """Provide the model response fixture or helper used by this scenario.
+
+    Args:
+        task_name: Scenario value for task name.
+        expected: Expected output or verdict for this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     if task_name == "image_observation":
         return {"summary": " ; ".join(fact[0] for fact in expected["facts"]), "important_information": []}
 
@@ -78,6 +95,11 @@ def model_response(task_name: str, expected: dict) -> dict:
 @pytest.mark.parametrize("task_name", PROMPTS)
 @pytest.mark.asyncio
 async def test_real_analyzer_routes_and_datasets(task_name):
+    """Verify the real analyzer routes and datasets scenario.
+
+    Args:
+        task_name: Scenario value for task name.
+    """
     ids, inputs = set(), set()
     scene_splits = {}
     runner = EvalRunner()
@@ -132,6 +154,11 @@ async def test_real_analyzer_routes_and_datasets(task_name):
 
 @pytest.mark.parametrize("split", SPLITS)
 def test_shared_templates_cover_every_mode_in_each_split(split):
+    """Verify the shared templates cover every mode in each split scenario.
+
+    Args:
+        split: Scenario value for split.
+    """
     for task, key, kinds in [
         ("text_relevance", "kind", relevance.RELEVANCE_KINDS),
         ("structure_candidates", "kind", structure.STRUCTURE_RULES),
@@ -149,6 +176,7 @@ def test_shared_templates_cover_every_mode_in_each_split(split):
 
 @pytest.mark.asyncio
 async def test_visual_observation_rejects_correct_values_assigned_to_wrong_labels():
+    """Verify that visual observation rejects correct values assigned to wrong labels."""
     cases = load_eval_cases(DATASETS / "image_observation" / "train.json")
     case = next(case for case in cases if case.input_data["image"] == "visuel_visites.png")
     registry, _, _ = build_registry_with_model(
@@ -162,6 +190,7 @@ async def test_visual_observation_rejects_correct_values_assigned_to_wrong_label
 
 @pytest.mark.asyncio
 async def test_missing_batch_element_is_not_scored_as_a_correct_abstention():
+    """Verify that missing batch element is not scored as a correct abstention."""
     registry, _, _ = build_registry_with_model({"results": []})
     case = EvalCase(
         "unclear",
@@ -185,10 +214,17 @@ async def test_missing_batch_element_is_not_scored_as_a_correct_abstention():
     ],
 )
 def test_suggestion_requires_a_correct_language_code(suggestion, grade):
+    """Verify that suggestion requires a correct language code.
+
+    Args:
+        suggestion: Correction supplied by the simulated model.
+        grade: Scenario value for grade.
+    """
     assert grade_suggestions({"suggestion": {"code": "en"}}, {"suggestion": suggestion}) == {0: grade}
 
 
 def test_suggestion_grades_batched_facts_abstention_and_missing_element():
+    """Verify the suggestion grades batched facts abstention and missing element scenario."""
     expected = {
         "items": [
             {"suggestion": {"facts": [["voie sud", "accès sud"]], "forbidden": ["fermée"]}},
@@ -214,6 +250,11 @@ def test_suggestion_grades_batched_facts_abstention_and_missing_element():
 
 @pytest.mark.asyncio
 async def test_optimizer_rejects_losing_an_annotated_suggestion_even_with_better_verdicts(tmp_path):
+    """Verify that optimizer rejects losing an annotated suggestion even with better verdicts.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     validation = load_eval_cases(DATASETS / "language" / "validation.json")
     repair = next(case for case in validation if case.expected.get("suggestion"))
     conforming = next(case for case in validation if case.expected["relevant"] is True)
@@ -257,6 +298,12 @@ async def test_optimizer_rejects_losing_an_annotated_suggestion_even_with_better
 @pytest.mark.parametrize("task_name", ["text_relevance", "image_observation"])
 @pytest.mark.asyncio
 async def test_optimizer_compares_and_saves_real_tasks_with_simulated_ollama(task_name, tmp_path):
+    """Verify the optimizer compares and saves real tasks with simulated ollama scenario.
+
+    Args:
+        task_name: Scenario value for task name.
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     train = load_eval_cases(DATASETS / task_name / "train.json")[0]
     validation = load_eval_cases(DATASETS / task_name / "validation.json")[0]
     registry, llm, vlm = build_registry_with_model({})

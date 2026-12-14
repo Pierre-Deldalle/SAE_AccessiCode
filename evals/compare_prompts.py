@@ -28,6 +28,11 @@ EVALS_ROOT = Path(__file__).resolve().parent
 
 
 def parse_args() -> argparse.Namespace:
+    """Déclare les options de la commande et lit les arguments fournis.
+
+    Returns:
+        Arguments lus pour la commande.
+    """
     parser = argparse.ArgumentParser(
         description=("Compare plusieurs variantes d'un prompt AccessiCode."),
     )
@@ -59,6 +64,11 @@ def parse_args() -> argparse.Namespace:
 def print_comparison(
     comparison: PromptComparison,
 ) -> None:
+    """Affiche les écarts entre le prompt de référence et le candidat, par score et par cas.
+
+    Args:
+        comparison: Comparaison détaillée associé à « comparison ».
+    """
     print()
     print("=" * 70)
 
@@ -123,6 +133,11 @@ def print_comparison(
 
 
 async def main() -> None:
+    """Charge les variantes et compare leurs résultats sur le jeu demandé.
+
+    Raises:
+        SystemExit: --concurrency doit être supérieur ou égal à 1.
+    """
     args = parse_args()
 
     if args.concurrency < 1:

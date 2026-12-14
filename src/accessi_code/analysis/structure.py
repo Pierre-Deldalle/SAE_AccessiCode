@@ -67,6 +67,14 @@ def accessible_text(tag: Tag) -> str:
 
 @dataclass
 class Heading:
+    """Représente un titre de la page avec son niveau, son texte et sa balise.
+
+    Attributes:
+        tag: Balise HTML à examiner.
+        level: Entier associé à « level ».
+        text: Texte sur lequel porte la vérification.
+    """
+
     tag: Tag
     level: int
     text: str

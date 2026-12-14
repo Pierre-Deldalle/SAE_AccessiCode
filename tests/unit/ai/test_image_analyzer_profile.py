@@ -19,6 +19,14 @@ PROFILE = {
 
 
 def make_image(**overrides) -> ImageInfo:
+    """Prepare the image used by the scenario.
+
+    Args:
+        **overrides: Scenario value for overrides.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     values = {
         "src": "ventes.png",
         "alt": "Ventes",
@@ -32,6 +40,7 @@ def make_image(**overrides) -> ImageInfo:
 
 @pytest.mark.asyncio
 async def test_profile_reads_every_field() -> None:
+    """Verify the profile reads every field scenario."""
     analyzer = OllamaImageAnalyzer(vlm=FakeModel(VISUAL), llm=FakeModel(PROFILE))
 
     profile = await analyzer.profile(make_image())
@@ -46,6 +55,7 @@ async def test_profile_reads_every_field() -> None:
 
 @pytest.mark.asyncio
 async def test_profile_is_computed_once_per_image() -> None:
+    """Verify that profile is computed once per image."""
     vlm, llm = FakeModel(VISUAL), FakeModel(PROFILE)
     analyzer = OllamaImageAnalyzer(vlm=vlm, llm=llm)
     image = make_image()
@@ -60,6 +70,7 @@ async def test_profile_is_computed_once_per_image() -> None:
 
 @pytest.mark.asyncio
 async def test_visual_observation_is_shared_between_profile_and_alternative() -> None:
+    """Verify that visual observation is shared between profile and alternative."""
     vlm = FakeModel(VISUAL)
     llm = FakeModel(PROFILE, {"relevant": True, "concise": True, "explanation": "ok", "confidence": "high"})
     analyzer = OllamaImageAnalyzer(vlm=vlm, llm=llm)
@@ -76,6 +87,7 @@ async def test_visual_observation_is_shared_between_profile_and_alternative() ->
 
 @pytest.mark.asyncio
 async def test_invalid_flag_raises() -> None:
+    """Verify that invalid flag raises."""
     analyzer = OllamaImageAnalyzer(vlm=FakeModel(VISUAL), llm=FakeModel({**PROFILE, "is_captcha": "peut-être"}))
 
     with pytest.raises(ValueError):
@@ -84,6 +96,7 @@ async def test_invalid_flag_raises() -> None:
 
 @pytest.mark.asyncio
 async def test_corrupted_profile_has_no_conclusion() -> None:
+    """Verify that corrupted profile has no conclusion."""
     corrupted = {**PROFILE, "explanation": "image image image image image"}
     analyzer = OllamaImageAnalyzer(vlm=FakeModel(VISUAL), llm=FakeModel(corrupted))
 
@@ -96,6 +109,7 @@ async def test_corrupted_profile_has_no_conclusion() -> None:
 
 @pytest.mark.asyncio
 async def test_profile_element_does_not_call_the_vlm() -> None:
+    """Verify that profile element does not call the VLM."""
     vlm, llm = FakeModel(), FakeModel(PROFILE)
     analyzer = OllamaImageAnalyzer(vlm=vlm, llm=llm)
 
@@ -108,6 +122,7 @@ async def test_profile_element_does_not_call_the_vlm() -> None:
 
 @pytest.mark.asyncio
 async def test_analyze_alternative_without_image_uses_html_only() -> None:
+    """Verify that analyze alternative without image uses HTML only."""
     vlm = FakeModel()
     llm = FakeModel(
         {
@@ -138,6 +153,12 @@ async def test_analyze_alternative_without_image_uses_html_only() -> None:
     [("Graphique des ventes", "Graphique des ventes"), (["Graphique"], None), (None, None)],
 )
 async def test_analyze_alternative_parses_optional_suggestion(suggestion, expected) -> None:
+    """Verify the analyze alternative parses optional suggestion scenario.
+
+    Args:
+        suggestion: Correction supplied by the simulated model.
+        expected: Expected output or verdict for this scenario.
+    """
     llm = FakeModel(
         {
             "relevant": False,
@@ -158,6 +179,7 @@ async def test_analyze_alternative_parses_optional_suggestion(suggestion, expect
 
 @pytest.mark.asyncio
 async def test_analyze_description_reads_the_corrected_text() -> None:
+    """Verify the analyze description reads the corrected text scenario."""
     suggestion = "Les ventes ont augmenté de 10 % en 2025."
     llm = FakeModel(
         {
@@ -179,6 +201,7 @@ async def test_analyze_description_reads_the_corrected_text() -> None:
 
 @pytest.mark.asyncio
 async def test_analyze_alternative_captcha_mode_uses_rule_1_4() -> None:
+    """Verify that analyze alternative captcha mode uses rule 1 4."""
     llm = FakeModel({"relevant": True, "concise": True, "explanation": "ok", "confidence": "high"})
     analyzer = OllamaImageAnalyzer(vlm=FakeModel(), llm=llm)
 
@@ -189,6 +212,7 @@ async def test_analyze_alternative_captcha_mode_uses_rule_1_4() -> None:
 
 @pytest.mark.asyncio
 async def test_analyze_alternative_is_cached() -> None:
+    """Verify that analyze alternative is cached."""
     llm = FakeModel({"relevant": True, "concise": True, "explanation": "ok", "confidence": "high"})
     analyzer = OllamaImageAnalyzer(vlm=FakeModel(), llm=llm)
 
@@ -200,6 +224,7 @@ async def test_analyze_alternative_is_cached() -> None:
 
 @pytest.mark.asyncio
 async def test_analyze_alternative_rejects_unknown_mode() -> None:
+    """Verify that analyze alternative rejects unknown mode."""
     analyzer = OllamaImageAnalyzer(vlm=FakeModel(), llm=FakeModel())
 
     with pytest.raises(ValueError):

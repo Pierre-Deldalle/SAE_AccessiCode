@@ -16,6 +16,8 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test811(RGAATest):
+    """Contrôle 8.1.1, rattaché à ce critère du RGAA. Chaque page web est-elle définie par un type de document ?"""
+
     test_id = "8.1.1"
     criterion_id = "8.1"
 
@@ -30,6 +32,18 @@ class Test811(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 8.1.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Source HTML indisponible.
+        """
         source = context.html_source
 
         if source is None:
@@ -66,6 +80,8 @@ class Test811(RGAATest):
 
 
 class Test812(RGAATest):
+    """Contrôle 8.1.2, rattaché à ce critère du RGAA. Chaque page web est-elle définie par un type de document ?"""
+
     test_id = "8.1.2"
     criterion_id = "8.1"
 
@@ -80,6 +96,18 @@ class Test812(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 8.1.2 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Source HTML indisponible.
+        """
         source = context.html_source
 
         if source is None:
@@ -123,6 +151,8 @@ class Test812(RGAATest):
 
 
 class Test813(RGAATest):
+    """Contrôle 8.1.3, rattaché à ce critère du RGAA. Chaque page web est-elle définie par un type de document ?"""
+
     test_id = "8.1.3"
     criterion_id = "8.1"
 
@@ -137,6 +167,18 @@ class Test813(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 8.1.3 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Source HTML indisponible.
+        """
         source = context.html_source
 
         if source is None:

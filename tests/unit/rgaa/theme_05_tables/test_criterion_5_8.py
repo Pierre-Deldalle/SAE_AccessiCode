@@ -226,6 +226,12 @@ def test_581_no_table_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that no table is not applicable for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main><p>Pas de tableau.</p></main>")
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.NOT_APPLICABLE
@@ -236,6 +242,12 @@ def test_581_only_data_tables_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that only data tables is not applicable for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(DATA_TABLE_SIMPLE)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.NOT_APPLICABLE
@@ -246,6 +258,12 @@ def test_581_simple_layout_table_without_role_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that simple layout table without role passes for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_LAYOUT_TABLE_WO_ROLE)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.PASS
@@ -257,6 +275,12 @@ def test_581_layout_table_with_role_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with role passes for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(SIMPLE_LAYOUT_TABLE_WITH_ROLE)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.PASS
@@ -268,6 +292,12 @@ def test_581_layout_table_with_non_empty_summary_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with non empty summary fails for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_WITH_SUMMARY)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.FAIL
@@ -279,6 +309,12 @@ def test_581_layout_table_with_empty_summary_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with empty summary passes for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_WITH_EMPTY_SUMMARY)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.PASS
@@ -290,6 +326,12 @@ def test_581_layout_table_with_caption_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with caption fails for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_WITH_CAPTION)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.FAIL
@@ -301,6 +343,12 @@ def test_581_layout_table_with_th_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with th fails for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_WITH_TH)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.FAIL
@@ -312,6 +360,12 @@ def test_581_layout_table_with_thead_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with thead fails for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_WITH_THEAD)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.FAIL
@@ -323,6 +377,12 @@ def test_581_layout_table_with_tfoot_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with tfoot fails for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_WITH_TFOOT)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.FAIL
@@ -334,6 +394,12 @@ def test_581_layout_table_with_role_rowheader_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with role rowheader fails for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_WITH_ROLE_ROWHEADER)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.FAIL
@@ -345,6 +411,12 @@ def test_581_layout_table_with_role_columnheader_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with role columnheader fails for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_WITH_ROLE_COLUMNHEADER)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.FAIL
@@ -356,6 +428,12 @@ def test_581_layout_table_with_scope_on_td_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with scope on td fails for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_WITH_SCOPE_ON_TD)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.FAIL
@@ -367,6 +445,12 @@ def test_581_layout_table_with_headers_on_td_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with headers on td fails for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_WITH_HEADERS_ON_TD)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.FAIL
@@ -378,6 +462,12 @@ def test_581_layout_table_with_axis_on_td_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that layout table with axis on td fails for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(LAYOUT_TABLE_WITH_AXIS_ON_TD)
     result = run_rgaa(RGAA581(), context)
     assert result.status == Status.FAIL
@@ -389,6 +479,12 @@ def test_581_mixed_tables_evaluates_correctly(
     context_factory,
     run_rgaa,
 ):
+    """Verify the mixed tables evaluates correctly scenario for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = DATA_TABLE_SIMPLE + SIMPLE_LAYOUT_TABLE_WITH_ROLE + LAYOUT_TABLE_WITH_TH
     context = context_factory(html)
     result = run_rgaa(RGAA581(), context)
@@ -401,6 +497,12 @@ def test_581_all_good_layout_tables_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that all good layout tables passes for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = (
         SIMPLE_LAYOUT_TABLE_WITH_ROLE
         + """
@@ -420,6 +522,12 @@ def test_581_all_good_layout_tables_passes(
 
 
 def test_581_finding_locates_the_table(context_factory, run_rgaa):
+    """Verify the finding locates the table scenario for criterion 5.8.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<p>Mise en page</p>\n<table role="presentation"><caption>Menu</caption><tr><td>A</td></tr></table>'
     result = run_rgaa(RGAA581(), context_factory(html))
     assert result.status == Status.FAIL

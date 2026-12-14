@@ -26,6 +26,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test571(RGAATest):
+    """Contrôle 5.7.1, rattaché à ce critère du RGAA. Pour chaque tableau de données, la technique appropriée
+    permettant d’associer chaque cellule avec ses en-têtes est-elle utilisée (hors cas particuliers) ?
+    """
+
     test_id = "5.7.1"
     criterion_id = "5.7"
 
@@ -40,6 +44,18 @@ class Test571(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 5.7.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 5.7.1 nécessite un DOM.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,
@@ -287,6 +303,10 @@ class Test571(RGAATest):
 
 
 class Test572(RGAATest):
+    """Contrôle 5.7.2, rattaché à ce critère du RGAA. Pour chaque tableau de données, la technique appropriée
+    permettant d’associer chaque cellule avec ses en-têtes est-elle utilisée (hors cas particuliers) ?
+    """
+
     test_id = "5.7.2"
     criterion_id = "5.7"
 
@@ -301,6 +321,18 @@ class Test572(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 5.7.2 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 5.7.2 nécessite un DOM.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,
@@ -553,6 +585,10 @@ class Test572(RGAATest):
 
 
 class Test573(RGAATest):
+    """Contrôle 5.7.3, rattaché à ce critère du RGAA. Pour chaque tableau de données, la technique appropriée
+    permettant d’associer chaque cellule avec ses en-têtes est-elle utilisée (hors cas particuliers) ?
+    """
+
     test_id = "5.7.3"
     criterion_id = "5.7"
 
@@ -567,6 +603,18 @@ class Test573(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 5.7.3 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 5.7.3 nécessite un DOM.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,
@@ -783,6 +831,10 @@ class Test573(RGAATest):
 
 
 class Test574(RGAATest):
+    """Contrôle 5.7.4, rattaché à ce critère du RGAA. Pour chaque tableau de données, la technique appropriée
+    permettant d’associer chaque cellule avec ses en-têtes est-elle utilisée (hors cas particuliers) ?
+    """
+
     test_id = "5.7.4"
     criterion_id = "5.7"
 
@@ -797,6 +849,18 @@ class Test574(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 5.7.4 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 5.7.4 nécessite un DOM.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,
@@ -989,6 +1053,10 @@ class Test574(RGAATest):
 
 
 class Test575(RGAATest):
+    """Contrôle 5.7.5, rattaché à ce critère du RGAA. Pour chaque tableau de données, la technique appropriée
+    permettant d’associer chaque cellule avec ses en-têtes est-elle utilisée (hors cas particuliers) ?
+    """
+
     test_id = "5.7.5"
     criterion_id = "5.7"
 
@@ -1003,6 +1071,18 @@ class Test575(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 5.7.5 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 5.7.5 nécessite un DOM.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,

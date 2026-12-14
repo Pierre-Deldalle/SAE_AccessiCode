@@ -7,6 +7,11 @@ from accessi_code.models.capabilities import Capability
 def test_builder_preserves_site_structure_and_extracts_css(
     tmp_path: Path,
 ):
+    """Verify that builder preserves site structure and extracts CSS.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     site = tmp_path / "site"
     css_directory = site / "css"
     css_directory.mkdir(parents=True)

@@ -33,6 +33,10 @@ RECOMMENDATION = (
 
 
 class RelevantAlternativeTest:
+    """Contrôle 10.10, rattaché à ce critère du RGAA. Dans chaque page web, l’information ne doit pas être donnée
+    par la forme, taille ou position uniquement. Cette règle est-elle implémentée de façon pertinente ?
+    """
+
     kind = "shape_size_position"
     criterion_id = "10.10"
     judge_alternative = True
@@ -52,6 +56,15 @@ class Test10101(RelevantAlternativeTest, SensoryTextTest):
     )
 
     def candidates(self, context: AuditContext, soup: BeautifulSoup) -> list[Candidate]:
+        """Sélectionne les éléments de page qui doivent être examinés par le contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Liste des éléments qui correspondent aux données soumises.
+        """
         return text_candidates(soup, SHAPE_SIZE_POSITION)
 
 

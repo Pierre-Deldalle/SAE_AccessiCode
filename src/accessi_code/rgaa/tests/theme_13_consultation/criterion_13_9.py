@@ -96,11 +96,24 @@ def rotate_message_element(soup: BeautifulSoup) -> Tag | None:
 
 
 class Test1391(RGAATest):
+    """Contrôle 13.9.1, rattaché à ce critère du RGAA. Dans chaque page web, le contenu proposé est-il consultable
+    quelle que soit l’orientation de l’écran (portrait ou paysage) (hors cas particuliers) ?
+    """
+
     test_id = "13.9.1"
     criterion_id = "13.9"
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.9.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")

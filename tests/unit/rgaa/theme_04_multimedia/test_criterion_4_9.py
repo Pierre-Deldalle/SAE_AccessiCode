@@ -10,6 +10,12 @@ def test_criterion_49_without_non_temporal_media_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 49 without non temporal media is not applicable for criterion 4.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <p>Un contenu classique.</p>
@@ -32,6 +38,12 @@ def test_criterion_49_without_alternative_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 49 without alternative is not applicable for criterion 4.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <object
@@ -67,6 +79,13 @@ def test_criterion_49_with_alternative_needs_review(
     context_factory,
     run_rgaa,
 ):
+    """Verify the criterion 49 with alternative needs review scenario for criterion 4.9.
+
+    Args:
+        media: Scenario value for media.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = f'<div>{media}<a href="alternative.html">Lire l’alternative</a></div>'
 
     result = run_rgaa(
@@ -97,6 +116,13 @@ def test_criterion_49_detects_alternative(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 49 detects alternative for criterion 4.9.
+
+    Args:
+        control: Scenario value for control.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = f'<div><object id="document" data="document.pdf"></object>{control}</div>'
 
     result = run_rgaa(
@@ -117,6 +143,12 @@ def test_criterion_49_ignores_invalid_link(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 49 ignores invalid link for criterion 4.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <object
@@ -142,6 +174,12 @@ def test_criterion_49_ignores_non_identifiable_control(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 49 ignores non identifiable control for criterion 4.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <object
@@ -169,6 +207,12 @@ def test_criterion_49_multiple_media_with_alternatives(
     context_factory,
     run_rgaa,
 ):
+    """Verify the criterion 49 multiple media with alternatives scenario for criterion 4.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <object
@@ -209,6 +253,12 @@ def test_criterion_49_multiple_media_one_with_alternative(
     context_factory,
     run_rgaa,
 ):
+    """Verify the criterion 49 multiple media one with alternative scenario for criterion 4.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <object
@@ -254,6 +304,13 @@ def test_criterion_49_ignores_decorative_media(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 49 ignores decorative media for criterion 4.9.
+
+    Args:
+        media: Scenario value for media.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(
         Test491(),
         context_factory(media),
@@ -265,6 +322,12 @@ def test_criterion_49_ignores_decorative_media(
 
 
 def test_finding_points_to_the_alternative_link(context_factory, run_rgaa):
+    """Verify the finding points to the alternative link scenario for criterion 4.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<div>\n<object data='c.pdf'></object>\n<a href='catalogue.html'>Version HTML du catalogue</a>\n</div>"
 
     result = run_rgaa(Test491(), context_factory(html))

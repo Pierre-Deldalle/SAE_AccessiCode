@@ -20,6 +20,8 @@ from accessi_code.service.audit_service import AuditService
 
 
 class PassingTest(RGAATest):
+    """Simulate check fake.1 in tests of the audit machinery."""
+
     test_id = "fake.1"
     criterion_id = "fake"
 
@@ -28,6 +30,15 @@ class PassingTest(RGAATest):
         context,
         services=None,
     ):
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return Result(
             test_id=self.test_id,
             criterion_id=self.criterion_id,
@@ -37,6 +48,8 @@ class PassingTest(RGAATest):
 
 
 class FailingTest(RGAATest):
+    """Simulate check fake.2 in tests of the audit machinery."""
+
     test_id = "fake.2"
     criterion_id = "fake"
 
@@ -45,6 +58,15 @@ class FailingTest(RGAATest):
         context,
         services=None,
     ):
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return Result(
             test_id=self.test_id,
             criterion_id=self.criterion_id,
@@ -60,6 +82,11 @@ class OrderedTest(RGAATest):
     criterion_id = "fake"
 
     def __init__(self, events: list[str]) -> None:
+        """Initialize the ordered test test double with the supplied state.
+
+        Args:
+            events: Scenario value for events.
+        """
         self.events = events
 
     async def run(
@@ -67,6 +94,15 @@ class OrderedTest(RGAATest):
         context,
         services=None,
     ):
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         self.events.append("test")
 
         return Result(
@@ -149,6 +185,14 @@ async def test_audit_service_enriches_before_running_tests(tmp_path):
     events: list[str] = []
 
     async def fake_enrich(context):
+        """Prepare the enrich used by the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         events.append("enrichissement")
 
         return ContextEnrichmentReport(

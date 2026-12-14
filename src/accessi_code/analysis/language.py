@@ -31,10 +31,26 @@ _RTL_RANGES = (
 
 
 def normalize(value: str) -> str:
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join(value.split())
 
 
 def own_lang(tag: Tag) -> str | None:
+    """Lit la déclaration de langue propre à la balise.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Texte, ou None si elle n’est pas disponible.
+    """
     for attribute in LANG_ATTRIBUTES:
         value = tag.get(attribute)
         if isinstance(value, str):
@@ -64,6 +80,11 @@ def text_without_marked(
     parts: list[str] = []
 
     def collect(node: Tag) -> None:
+        """Visite le sous-arbre pour recueillir les segments à analyser.
+
+        Args:
+            node: Nœud de l’arbre HTML à traiter.
+        """
         for child in node.children:
             if isinstance(child, NavigableString):
                 parts.append(str(child))
@@ -82,6 +103,14 @@ def text_without_marked(
 
 
 def has_words(text: str) -> bool:
+    """Vérifie si un texte contient des indices lexicaux exploitables.
+
+    Args:
+        text: Texte sur lequel porte la vérification.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return any(len(word) > 1 and any(character.isalpha() for character in word) for word in text.split())
 
 
@@ -95,10 +124,24 @@ class Segment:
 
     @property
     def text(self) -> str:
+        """Restitue le texte associé au segment linguistique.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         return " / ".join(self.texts)
 
 
 def language_segments(soup: BeautifulSoup, limit: int = SEGMENT_LIMIT) -> list[Segment]:
+    """Recense les portions de texte avec leur déclaration de langue et leur contexte.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+        limit: Nombre maximal d’éléments ou de caractères à conserver.
+
+    Returns:
+        Liste des éléments qui correspondent aux données soumises.
+    """
     blocks = text_blocks(soup)
     block_ids = {id(block) for block in blocks}
     segments: list[Segment] = []
@@ -134,6 +177,14 @@ def language_changes(soup: BeautifulSoup) -> list[Tag]:
 
 
 def is_rtl_character(character: str) -> bool:
+    """Reconnaît un caractère de direction droite à gauche.
+
+    Args:
+        character: Texte associé à « character ».
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     code = ord(character)
     return any(start <= code <= end for start, end in _RTL_RANGES)
 
@@ -154,6 +205,14 @@ def text_direction(text: str) -> str | None:
 
 
 def default_direction(soup: BeautifulSoup) -> str:
+    """Détermine la direction de lecture déclarée à la racine du document.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     html = soup.find("html")
     value = str(html.get("dir") or "").strip().lower() if isinstance(html, Tag) else ""
     return value if value in DIRECTIONS else "ltr"

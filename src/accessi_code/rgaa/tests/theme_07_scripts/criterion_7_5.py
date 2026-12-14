@@ -83,6 +83,14 @@ PROGRESS_WORDS = re.compile(
 
 
 def normalize(value: str) -> str:
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join(value.split())
 
 
@@ -100,6 +108,14 @@ def live_role(element: Tag) -> str:
 
 
 def live_markers(element: Tag) -> tuple[str, str, str]:
+    """Recense les attributs ou rôles qui peuvent annoncer une mise à jour dynamique.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Tuple des valeurs produites par le traitement.
+    """
     return (
         live_role(element),
         str(element.get("aria-live") or "").strip().lower(),
@@ -108,11 +124,28 @@ def live_markers(element: Tag) -> tuple[str, str, str]:
 
 
 def is_live_region(element: Tag) -> bool:
+    """Indique si l’élément fait partie d’une zone d’annonce dynamique.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     role, live, _ = live_markers(element)
     return role in LIVE_ROLES or live in {"polite", "assertive"}
 
 
 def element_identifier(element: Tag, index: int) -> str:
+    """Identifie dans les observations l’élément dont le statut est examiné.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        index: Position de l’élément dans la collection.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     element_id = element.get("id")
     if isinstance(element_id, str) and element_id.strip():
         return f"{element.name}#{element_id.strip()}"
@@ -139,9 +172,27 @@ class StatusMessageTest(RGAATest):
     recommendation: ClassVar[str]
 
     def accepts(self, role: str, live: str, atomic: str) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 7.5.
+
+        Args:
+            role: Texte associé à « role ».
+            live: Texte associé à « live ».
+            atomic: Texte associé à « atomic ».
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         raise NotImplementedError
 
     def candidates(self, soup: BeautifulSoup) -> list[Tag]:
+        """Sélectionne les éléments de page qui doivent être examinés par le contrôle.
+
+        Args:
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Liste des balises HTML qui correspondent aux données soumises.
+        """
         found: list[Tag] = []
         for element in soup.find_all(True):
             if element.name in NON_MESSAGE_TAGS or element.find_parent(["head", "script", "template"]):
@@ -158,6 +209,15 @@ class StatusMessageTest(RGAATest):
         ]
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 7.5. Base commune des trois catégories de messages de statut.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 
@@ -211,6 +271,11 @@ class StatusMessageTest(RGAATest):
 
 
 def _context(element: Tag) -> str:
+    """Extrait le texte nécessaire pour interpréter le message de statut.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+    """
     role, live, atomic = live_markers(element)
     markers = ", ".join(part for part in (f"role={role}" if role else "", f"aria-live={live}" if live else "") if part)
     parent = element.parent if isinstance(element.parent, Tag) else None
@@ -242,6 +307,16 @@ class Test751(StatusMessageTest):
     recommendation = 'Ajouter role="status" (ou aria-live="polite" et aria-atomic="true") sur le conteneur du message.'
 
     def accepts(self, role: str, live: str, atomic: str) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 7.5.1.
+
+        Args:
+            role: Texte associé à « role ».
+            live: Texte associé à « live ».
+            atomic: Texte associé à « atomic ».
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return role == "status" or (live == "polite" and atomic == "true")
 
 
@@ -263,6 +338,16 @@ class Test752(StatusMessageTest):
     )
 
     def accepts(self, role: str, live: str, atomic: str) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 7.5.2.
+
+        Args:
+            role: Texte associé à « role ».
+            live: Texte associé à « live ».
+            atomic: Texte associé à « atomic ».
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return role == "alert" or (live == "assertive" and atomic == "true")
 
 
@@ -280,4 +365,14 @@ class Test753(StatusMessageTest):
     recommendation = 'Ajouter role="log", role="progressbar" ou role="status" (ou aria-live="polite") sur le message.'
 
     def accepts(self, role: str, live: str, atomic: str) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 7.5.3.
+
+        Args:
+            role: Texte associé à « role ».
+            live: Texte associé à « live ».
+            atomic: Texte associé à « atomic ».
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return role in {"log", "progressbar", "status"} or live == "polite"
