@@ -42,6 +42,8 @@ class OllamaStructureAnalyzer(JsonAnalyzer):
         self,
         kind: str,
         candidates: list[StructureCandidate],
+        *,
+        prompt_template: str | None = None,
     ) -> list[StructureCandidateAnalysis]:
         """Un résultat par candidat, dans l'ordre fourni."""
         rule = STRUCTURE_RULES.get(kind)
@@ -65,10 +67,11 @@ class OllamaStructureAnalyzer(JsonAnalyzer):
             for candidate in candidates
         ]
 
+        template = STRUCTURE_BATCH_PROMPT if prompt_template is None else prompt_template
         return await self._run_batched(
-            keys=[make_key("structure", kind, payload) for payload in payloads],
+            keys=[make_key("structure", kind, prompt_template, payload) for payload in payloads],
             payloads=payloads,
-            build_prompt=lambda items_json: STRUCTURE_BATCH_PROMPT.format(subject=subject, rule=rule, items=items_json),
+            build_prompt=lambda items_json: template.format(subject=subject, rule=rule, items=items_json),
             parse_item=lambda entry: _parse_candidate(entry, suggest=suggest),
             missing_item=_unknown_candidate,
             cache=self.cache,
@@ -80,6 +83,8 @@ class OllamaStructureAnalyzer(JsonAnalyzer):
         self,
         outline: list[tuple[int, str]],
         suspicious: list[str],
+        *,
+        prompt_template: str | None = None,
     ) -> RelevanceAnalysis:
         """
         Juge la pertinence de la hiérarchie des titres.
@@ -96,13 +101,14 @@ class OllamaStructureAnalyzer(JsonAnalyzer):
             outline_text += f"\n… ({len(outline) - MAX_OUTLINE_ENTRIES} titres supplémentaires non affichés)"
         suspicious_text = "\n".join(f"- {item}" for item in suspicious) or "- aucun"
 
-        key = make_key("hierarchy", outline_text, suspicious_text)
+        key = make_key("hierarchy", prompt_template, outline_text, suspicious_text)
         cached = self.hierarchy_cache.get(key)
         if cached is not None:
             return cached
 
+        template = HEADING_HIERARCHY_PROMPT if prompt_template is None else prompt_template
         data = await self._generate_json(
-            HEADING_HIERARCHY_PROMPT.format(outline=outline_text, suspicious=suspicious_text),
+            template.format(outline=outline_text, suspicious=suspicious_text),
             max_tokens=700,
         )
 

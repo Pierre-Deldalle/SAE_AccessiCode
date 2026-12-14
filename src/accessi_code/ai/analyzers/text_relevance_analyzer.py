@@ -43,6 +43,8 @@ class OllamaTextRelevanceAnalyzer(JsonAnalyzer):
         self,
         kind: str,
         items: list[RelevanceItem],
+        *,
+        prompt_template: str | None = None,
     ) -> list[RelevanceAnalysis]:
         """
         Retourne un jugement par élément, dans l'ordre des éléments fournis.
@@ -58,9 +60,10 @@ class OllamaTextRelevanceAnalyzer(JsonAnalyzer):
             return []
 
         payloads = [_payload(item, spec.text_limit) for item in items]
+        template = RELEVANCE_BATCH_PROMPT if prompt_template is None else prompt_template
 
         def build_prompt(items_json: str) -> str:
-            return RELEVANCE_BATCH_PROMPT.format(
+            return template.format(
                 subject=spec.subject,
                 rule=spec.rule,
                 relevant_when=spec.relevant_when,
@@ -70,7 +73,7 @@ class OllamaTextRelevanceAnalyzer(JsonAnalyzer):
             )
 
         return await self._run_batched(
-            keys=[make_key("relevance", kind, payload) for payload in payloads],
+            keys=[make_key("relevance", kind, prompt_template, payload) for payload in payloads],
             payloads=payloads,
             build_prompt=build_prompt,
             parse_item=lambda entry: _parse_relevance(entry, asks=bool(spec.suggestion or spec.suggestion_rule)),

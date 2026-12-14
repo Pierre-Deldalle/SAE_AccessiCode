@@ -3,11 +3,11 @@ from typing import Any
 import pytest
 
 from evals.models.case import EvalCase
-from evals.tasks.base import EvalTask
+from evals.tasks.base import TernaryEvalTask
 from evals.tasks.registry import EvalTaskRegistry
 
 
-class FakeEvalTask(EvalTask):
+class FakeEvalTask(TernaryEvalTask):
     name = "fake"
 
     async def execute(

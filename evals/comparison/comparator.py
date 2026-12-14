@@ -10,6 +10,9 @@ from evals.models.result import (
     EvalStatus,
 )
 
+# Une proposition erronée expose l'utilisateur à une mauvaise correction.
+_SUGGESTION_QUALITY = {"unavailable": 0, "incorrect": 0, "unexpected": 0, "missing": 1, "correct": 2, "abstained": 2}
+
 
 class PromptComparator:
     """
@@ -38,11 +41,20 @@ class PromptComparator:
 
         score_improvements: list[CaseChange] = []
         score_regressions: list[CaseChange] = []
+        suggestion_improvements: dict[str, list[int]] = {}
+        suggestion_regressions: dict[str, list[int]] = {}
 
         for case_id in baseline_by_id:
             baseline = baseline_by_id[case_id]
 
             candidate = candidate_by_id[case_id]
+            for index in sorted(baseline.suggestion_grades.keys() | candidate.suggestion_grades.keys()):
+                before = _SUGGESTION_QUALITY[baseline.suggestion_grades.get(index, "unavailable")]
+                after = _SUGGESTION_QUALITY[candidate.suggestion_grades.get(index, "unavailable")]
+                if after > before:
+                    suggestion_improvements.setdefault(case_id, []).append(index)
+                elif after < before:
+                    suggestion_regressions.setdefault(case_id, []).append(index)
 
             change = CaseChange(
                 case_id=case_id,
@@ -84,4 +96,8 @@ class PromptComparator:
             regressions=regressions,
             score_improvements=score_improvements,
             score_regressions=score_regressions,
+            baseline_suggestion_counts=baseline_report.suggestion_counts,
+            candidate_suggestion_counts=candidate_report.suggestion_counts,
+            suggestion_improvements=suggestion_improvements,
+            suggestion_regressions=suggestion_regressions,
         )

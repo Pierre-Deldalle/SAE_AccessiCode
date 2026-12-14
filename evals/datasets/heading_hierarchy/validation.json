@@ -1,0 +1,869 @@
+[
+  {
+    "id": "heading_hierarchy_validation_001",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Exposition sur le vent"
+        ],
+        [
+          2,
+          "Parcours adultes"
+        ],
+        [
+          3,
+          "Visites commentées"
+        ],
+        [
+          2,
+          "Groupes scolaires"
+        ],
+        [
+          3,
+          "Ateliers"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_controle"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_002",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Formations adultes"
+        ],
+        [
+          2,
+          "Informatique"
+        ],
+        [
+          3,
+          "Comptabilité"
+        ],
+        [
+          2,
+          "Relations clients"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "plan_controle",
+      "description": "Les trois formations sont des catégories sœurs"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_003",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Section X"
+        ],
+        [
+          4,
+          "Bloc K"
+        ],
+        [
+          3,
+          "Zone Q"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Section X »",
+        "h2 → h4 : « Bloc K »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "plan_avec_indice",
+      "description": "Les titres sont anonymisés et le sens des sections est indisponible"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_004",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Déchèterie"
+        ],
+        [
+          2,
+          "Avant de venir"
+        ],
+        [
+          3,
+          "Justificatifs à emporter"
+        ],
+        [
+          2,
+          "Sur place"
+        ],
+        [
+          3,
+          "Consignes de sécurité"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_controle"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_005",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Inscription au marché"
+        ],
+        [
+          3,
+          "Conditions"
+        ],
+        [
+          5,
+          "Coordonnées du secrétariat"
+        ],
+        [
+          4,
+          "Tarifs"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Inscription au marché »",
+        "h3 → h5 : « Coordonnées du secrétariat »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "plan_avec_indice",
+      "description": "Le contact et les tarifs ne dépendent pas des conditions"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_006",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Exposition des métiers"
+        ],
+        [
+          2,
+          "Accès"
+        ],
+        [
+          3,
+          "Plan"
+        ],
+        [
+          2,
+          "Programme"
+        ],
+        [
+          3,
+          "Ateliers de l'après-midi"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_controle"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_007",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Refuges côtiers"
+        ],
+        [
+          2,
+          "Refuge des Pins"
+        ],
+        [
+          4,
+          "Refuge du Port"
+        ],
+        [
+          2,
+          "Préparer son séjour"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Refuge du Port »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "plan_avec_indice",
+      "description": "Refuge du Port est rattaché à un autre établissement"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_008",
+    "input": {
+      "outline": [
+        [
+          1,
+          "xx"
+        ],
+        [
+          4,
+          "yy"
+        ],
+        [
+          2,
+          "zz"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h4 : « yy »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "plan_avec_indice",
+      "description": "Le plan ne contient que des codes sans intitulé descriptif"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_009",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Déclaration de sinistre"
+        ],
+        [
+          3,
+          "Identité"
+        ],
+        [
+          3,
+          "Description du sinistre"
+        ],
+        [
+          4,
+          "Lieu et date"
+        ],
+        [
+          4,
+          "Photos"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Déclaration de sinistre »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_avec_indice"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_010",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Activités du club"
+        ],
+        [
+          2,
+          "Danse"
+        ],
+        [
+          3,
+          "Atelier théâtre"
+        ],
+        [
+          3,
+          "Yoga"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "plan_controle",
+      "description": "Théâtre et yoga figurent dans le sous-plan Danse au lieu d'être au même niveau"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_011",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Chorale du quartier"
+        ],
+        [
+          2,
+          "Séances d'essai"
+        ],
+        [
+          3,
+          "Groupe débutant"
+        ],
+        [
+          4,
+          "Concerts caritatifs"
+        ],
+        [
+          5,
+          "Participation au concert de juin"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "section_soeur_sous_un_detail",
+      "scene": "Chorale du quartier"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_012",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Maison des artisans"
+        ],
+        [
+          2,
+          "Essentiel"
+        ],
+        [
+          4,
+          "Zone A"
+        ],
+        [
+          3,
+          "Suite du dossier"
+        ],
+        [
+          3,
+          "À reprendre"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Zone A »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Maison des artisans"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_013",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Créer une association"
+        ],
+        [
+          2,
+          "Rédiger les statuts"
+        ],
+        [
+          4,
+          "Désigner le bureau"
+        ],
+        [
+          2,
+          "Déclarer l'association"
+        ],
+        [
+          3,
+          "Choisir une adresse"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Désigner le bureau »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "saut_de_niveau_avec_parent_logique",
+      "scene": "Créer une association"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_014",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Cours de plongée"
+        ],
+        [
+          2,
+          "Apprentissage en bassin"
+        ],
+        [
+          3,
+          "Rendez-vous au port"
+        ],
+        [
+          2,
+          "Sortie en mer"
+        ],
+        [
+          3,
+          "Mise à l'eau"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "sous_sections_inversees",
+      "scene": "Cours de plongée"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_015",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Petits travaux d'isolation"
+        ],
+        [
+          2,
+          "Isoler les murs"
+        ],
+        [
+          3,
+          "Boucher les fissures"
+        ],
+        [
+          2,
+          "Isoler le plafond"
+        ],
+        [
+          3,
+          "Protéger l'électricité"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_regular",
+      "scene": "Petits travaux d'isolation"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_016",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Foire aux graines"
+        ],
+        [
+          3,
+          "Préparer ses sachets"
+        ],
+        [
+          2,
+          "Visiter l'exposition"
+        ],
+        [
+          3,
+          "Parcours des cultures"
+        ],
+        [
+          2,
+          "Participer à l'échange"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « Préparer ses sachets »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "detail_avant_son_parent",
+      "scene": "Foire aux graines"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_017",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Entretenir les vélos"
+        ],
+        [
+          3,
+          "Régler les freins"
+        ],
+        [
+          4,
+          "Aligner les patins"
+        ],
+        [
+          3,
+          "Réparer les pneus"
+        ],
+        [
+          4,
+          "Trouver la crevaison"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Entretenir les vélos »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "extrait_hierarchiquement_coherent",
+      "scene": "Entretenir les vélos"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_018",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Veille des inondations"
+        ],
+        [
+          2,
+          "Surveiller les capteurs"
+        ],
+        [
+          3,
+          "Capteur aval"
+        ],
+        [
+          4,
+          "Informer les riverains"
+        ],
+        [
+          5,
+          "Messages aux quartiers"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "section_soeur_sous_un_detail",
+      "scene": "Veille des inondations"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_019",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Service de traduction"
+        ],
+        [
+          2,
+          "Panorama"
+        ],
+        [
+          4,
+          "Complément"
+        ],
+        [
+          3,
+          "Cas général"
+        ],
+        [
+          3,
+          "Cas particulier"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Complément »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Service de traduction"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_020",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Circuit des œuvres"
+        ],
+        [
+          2,
+          "Préparer le transport"
+        ],
+        [
+          4,
+          "Inventaire des éléments"
+        ],
+        [
+          2,
+          "Monter l'exposition"
+        ],
+        [
+          3,
+          "Éclairage des œuvres"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Inventaire des éléments »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "saut_de_niveau_avec_parent_logique",
+      "scene": "Circuit des œuvres"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_021",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Aides aux animaux"
+        ],
+        [
+          2,
+          "Dons matériels"
+        ],
+        [
+          3,
+          "Promenade des chiens"
+        ],
+        [
+          2,
+          "Bénévolat"
+        ],
+        [
+          3,
+          "Collecte de couvertures"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "sous_sections_inversees",
+      "scene": "Aides aux animaux"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_022",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Classer les manuscrits"
+        ],
+        [
+          2,
+          "Trier par auteur"
+        ],
+        [
+          3,
+          "Variantes de nom"
+        ],
+        [
+          2,
+          "Trier par date"
+        ],
+        [
+          3,
+          "Documents non datés"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_regular",
+      "scene": "Classer les manuscrits"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_023",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Préparer un trail"
+        ],
+        [
+          3,
+          "Réserve d'eau"
+        ],
+        [
+          2,
+          "Points de secours"
+        ],
+        [
+          3,
+          "Poste à mi-parcours"
+        ],
+        [
+          2,
+          "Matériel obligatoire"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « Réserve d'eau »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "detail_avant_son_parent",
+      "scene": "Préparer un trail"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_024",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Déménager le secrétariat"
+        ],
+        [
+          3,
+          "Préparer les dossiers"
+        ],
+        [
+          4,
+          "Classer les pièces"
+        ],
+        [
+          3,
+          "Prévenir les usagers"
+        ],
+        [
+          4,
+          "Modifier la signalétique"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Déménager le secrétariat »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "extrait_hierarchiquement_coherent",
+      "scene": "Déménager le secrétariat"
+    }
+  },
+  {
+    "id": "heading_hierarchy_validation_025",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Visiter la grotte"
+        ],
+        [
+          2,
+          "Conditions météo"
+        ],
+        [
+          3,
+          "Restrictions après pluie"
+        ],
+        [
+          4,
+          "Choisir une visite"
+        ],
+        [
+          5,
+          "Visites au crépuscule"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "section_soeur_sous_un_detail",
+      "scene": "Visiter la grotte"
+    }
+  }
+]

@@ -33,11 +33,15 @@ Thumbs.db
 # Workspace d'audits
 workspace/audits/*
 
+# Captures temporaires des pages auditées à partir d'un lien
+workspace/telechargements/
+
 # Durées mesurées des audits (propres à chaque machine)
 workspace/audit_timings.json
 
-evals/prompts/title/generated/*
+evals/prompts/*/generated/*
 
+# Extension navigateur
 extension/node_modules/
 extension/.wxt/
 extension/.output/

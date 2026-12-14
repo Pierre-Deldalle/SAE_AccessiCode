@@ -6,6 +6,7 @@ from typing import Any
 import aiohttp
 
 from accessi_code.ai.clients.base import BaseModelEndpoint, cap_max_tokens
+from accessi_code.ai.token_usage import record_response
 
 
 class OllamaLLM(BaseModelEndpoint):
@@ -48,6 +49,7 @@ class OllamaLLM(BaseModelEndpoint):
         if not isinstance(data, dict):
             raise ValueError("La réponse Ollama n'est pas un objet JSON.")
 
+        record_response(data)
         return data
 
     async def generate(
@@ -67,6 +69,9 @@ class OllamaLLM(BaseModelEndpoint):
             "model": self.model,
             "prompt": prompt,
             "stream": False,
+            # Un modèle à raisonnement (gemma4…) qui « réfléchit » sous la contrainte
+            # format="json" produit un JSON dégénéré : le raisonnement est désactivé.
+            "think": False,
             "options": {
                 "temperature": temperature,
                 "num_predict": cap_max_tokens(max_tokens),
@@ -112,6 +117,7 @@ class OllamaLLM(BaseModelEndpoint):
             "model": self.model,
             "messages": list(messages),
             "stream": False,
+            "think": False,
             "options": {
                 "temperature": temperature,
                 "num_predict": cap_max_tokens(max_tokens),

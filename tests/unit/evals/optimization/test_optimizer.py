@@ -6,6 +6,7 @@ from evals.comparison.comparator import (
     PromptComparator,
 )
 from evals.models.case import EvalCase
+from evals.models.result import EvalGrade
 from evals.optimization.context import (
     OptimizationContextBuilder,
 )
@@ -19,13 +20,15 @@ from evals.optimization.storage import (
     PromptCandidateStore,
 )
 from evals.runners.runner import EvalRunner
-from evals.tasks.base import EvalTask
+from evals.tasks.base import EvalTask, TernaryEvalTask
+from evals.tasks.spec import PromptOptimizationSpec
 
 
-class FakeOptimizationTask(EvalTask):
+class FakeOptimizationTask(TernaryEvalTask):
     name = "fake_optimization"
 
     production_prompt_template = "PROMPT PRODUCTION"
+    optimization_spec = PromptOptimizationSpec("Tâche simulée", (), "Verdict JSON", "Suivre le cas.")
 
     async def execute(
         self,
@@ -59,16 +62,70 @@ class FakeGenerator:
     ):
         self.candidates = candidates
         self.received_context = None
+        self.received_spec = None
 
     async def generate(
         self,
         *,
+        spec: PromptOptimizationSpec,
         optimization_context,
         candidate_count: int,
     ):
         self.received_context = optimization_context
+        self.received_spec = spec
 
         return self.candidates[:candidate_count]
+
+
+@pytest.mark.asyncio
+async def test_optimizer_accepts_structured_grading_and_only_exposes_train_inputs(tmp_path):
+    class StructuredTask(EvalTask):
+        name = "fake_structured"
+        production_prompt_template = "Classer {items}"
+        optimization_spec = PromptOptimizationSpec("Classer des éléments", ("items",), "Liste JSON", "Garder l'ordre.")
+
+        async def execute(self, case, *, prompt_template=None):
+            if prompt_template is None:
+                return {"labels": ["unknown"]}
+            return case.expected
+
+        def grade_response(self, expected, actual):
+            correct = expected == actual
+            return EvalGrade(
+                correct=correct,
+                score=100.0 if correct else 0.0,
+                actual_decision=actual,
+                decision_issues=() if correct else ("misclassified",),
+                critical_error=not correct,
+            )
+
+        def format_case_for_optimization(self, case):
+            return {"items": case.input_data["items"]}
+
+    task = StructuredTask()
+    train = EvalCase("case_train", {"items": ["TRAIN" * 200], "excluded": "EXCLUDED"}, {"labels": ["a"]})
+    validation = EvalCase("case_validation", {"items": ["VALIDATION"]}, {"labels": ["b"]})
+    generator = FakeGenerator([GeneratedPromptCandidate("candidate_001", "Attribuer les labels à {items}", "")])
+    optimizer = PromptOptimizer(
+        runner=EvalRunner(),
+        comparator=PromptComparator(),
+        context_builder=OptimizationContextBuilder(),
+        generator=generator,
+        store=PromptCandidateStore(tmp_path),
+    )
+
+    result = await optimizer.optimize(task=task, train_cases=[train], validation_cases=[validation], candidate_count=1)
+
+    assert generator.received_spec is task.optimization_spec
+    assert generator.received_context["problematic_cases"][0]["input"] == {"items": ["TRAIN" * 140 + "..."]}
+    assert "VALIDATION" not in str(generator.received_context)
+    assert "EXCLUDED" not in str(generator.received_context)
+    assert generator.received_context["baseline_metrics"]["decision_issue_counts"] == {"misclassified": 1}
+    baseline = result.baseline_validation_report
+    assert not baseline.uses_ternary_decision
+    assert baseline.null_total == 0
+    assert baseline.critical_errors == 1
+    assert result.candidates[0].validation_report.accuracy == 1.0
 
 
 def create_case(

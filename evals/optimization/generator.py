@@ -11,171 +11,35 @@ from accessi_code.ai.json_utils import parse_ai_json
 from evals.optimization.models import (
     GeneratedPromptCandidate,
 )
-
-CANDIDATE_STRATEGIES = (
-    """
-Adopte une stratégie équilibrée.
-
-Cherche à améliorer globalement :
-- l'exactitude de relevant ;
-- la distinction entre true, false et null ;
-- la conservation des comportements déjà corrects.
-
-Évite de surcorriger une catégorie d'erreurs au détriment des autres.
-""".strip(),
-    """
-Concentre particulièrement ce candidat sur la gestion des preuves
-insuffisantes.
-
-Le prompt doit aider le modèle à distinguer :
-- une contradiction réelle, qui peut justifier false ;
-- une correspondance claire, qui peut justifier true ;
-- une absence réelle d'informations suffisantes, qui doit conduire à null.
-
-Évite les verdicts forcés lorsque le contenu est incomplet, ambigu,
-corrompu, principalement constitué de navigation ou encore en chargement,
-sans pour autant utiliser null lorsqu'une conclusion est clairement possible.
-""".strip(),
-    """
-Concentre particulièrement ce candidat sur la calibration de confidence
-et la prévention des erreurs critiques.
-
-Le prompt doit :
-- encourager high uniquement lorsque les preuves sont réellement fortes ;
-- éviter une confiance élevée lorsqu'il existe une contradiction,
-  une ambiguïté ou une information insuffisante ;
-- conserver une confiance élevée sur les cas clairement déterminables ;
-- ne pas confondre incertitude sur relevant et manque total de confiance
-  dans le verdict choisi.
-""".strip(),
-)
-
+from evals.prompts.templates import normalize_prompt_template
+from evals.tasks.spec import PromptOptimizationSpec
 
 OPTIMIZER_PROMPT = """
-Tu dois améliorer un prompt utilisé par AccessiCode pour déterminer
-si le titre HTML d'une page permet d'identifier correctement son contenu.
+Tu dois améliorer un prompt utilisé par AccessiCode pour la tâche suivante :
 
-Tu reçois :
-- le prompt de production actuel ;
-- des erreurs représentatives observées uniquement sur le dataset TRAIN ;
-- quelques exemples déjà correctement traités ;
-- une stratégie particulière à suivre pour ce candidat.
+{description}
 
-Tu dois produire UN SEUL nouveau prompt COMPLET, AUTONOME.
+Tu reçois le prompt de production et des cas représentatifs issus de TRAIN.
+Produis UN SEUL prompt complet et autonome. Réduis les erreurs observées et
+préserve les comportements déjà corrects.
 
-STRATÉGIE IMPOSÉE POUR CE CANDIDAT :
-
+STRATÉGIE POUR CE CANDIDAT :
 {strategy}
 
-OBJECTIFS GÉNÉRAUX :
-- améliorer l'exactitude de relevant ;
-- préserver les comportements déjà corrects ;
-- distinguer une page réellement identifiée par son titre d'une page
-  seulement liée au même thème ;
-- détecter les incohérences importantes portant notamment sur une action,
-  une étape, un état, un identifiant, une date, une pagination,
-  une ressource ou toute autre information distinctive ;
-- utiliser relevant=null lorsque les informations disponibles sont
-  réellement insuffisantes pour conclure ;
-- ne pas forcer true ou false lorsque le contenu est trop incomplet,
-  ambigu, corrompu, principalement constitué de navigation,
-  ou encore en cours de chargement ;
-- ne pas utiliser null lorsque les informations permettent clairement
-  de conclure ;
-- mieux calibrer confidence ;
-- éviter particulièrement les verdicts incorrects avec une confiance élevée.
+VARIABLES À CONSERVER :
+{required_variables}
 
-RÈGLE FONDAMENTALE DE GÉNÉRALISATION :
+CONTRAT DE SORTIE DU PROMPT CANDIDAT :
+{output_contract}
 
-Les exemples du dataset TRAIN servent uniquement à identifier des
-principes généraux.
+RÈGLES PROPRES À LA TÂCHE :
+{rules}
 
-Tu ne dois JAMAIS mémoriser ou recopier dans un prompt candidat une
-valeur précise provenant des exemples TRAIN.
-
-En particulier :
-- ne cite aucun identifiant de cas ;
-- ne cite aucun nom de site ou de service observé dans TRAIN ;
-- ne cite aucun titre exact observé dans TRAIN ;
-- ne cite aucun produit, ville, personne, numéro, date, identifiant
-  ou valeur spécifique provenant de TRAIN ;
-- ne transforme pas un exemple particulier en exception spéciale ;
-- ne crée pas une règle disant qu'un type précis de page reçoit
-  automatiquement true ou false simplement parce qu'un exemple TRAIN
-  appartenait à ce type.
-
-Exemple de mauvaise généralisation :
-"Le titre X doit être considéré comme faux."
-
-Exemple de bonne généralisation :
-"Un titre constitué uniquement du nom du site ne suffit pas forcément
-à identifier le contenu spécifique de la page."
-
-Autre exemple de mauvaise généralisation :
-"Une page d'erreur doit toujours être considérée comme non pertinente."
-
-Exemple de bonne généralisation :
-"Un titre décrivant correctement l'état réel d'une page peut être pertinent ;
-le verdict doit dépendre de la correspondance entre le titre et le contenu,
-et non du type de page."
-
-Pour chaque erreur TRAIN, cherche donc la règle générale expliquant
-l'erreur plutôt que de recopier l'exemple.
-
-CONTRAINTES DU PROMPT CANDIDAT :
-
-Chaque prompt candidat doit :
-- être directement utilisable ;
-- contenir exactement les trois variables suivantes :
-  {{title}}
-  {{heading}}
-  {{content}}
-- demander une réponse JSON uniquement ;
-- utiliser exactement les champs :
-  relevant
-  explanation
-  contradictions
-  uncertainties
-  confidence
-- rester concis : chaque prompt candidat doit idéalement tenir en moins
-  de 500 mots ;
-- ne pas ajouter d'exemples spécifiques si une règle générale suffit ;
-- éviter les répétitions entre les différentes consignes du prompt.
-
-Le champ relevant doit pouvoir valoir :
-- true ;
-- false ;
-- null.
-
-Le champ confidence doit pouvoir valoir uniquement :
-- "low" ;
-- "medium" ;
-- "high".
-
-confidence représente la confiance dans la valeur choisie pour relevant.
-
-IMPORTANT :
-relevant=null signifie que les informations disponibles sont réellement
-insuffisantes pour déterminer si le titre est pertinent.
-
-Cela ne signifie PAS automatiquement confidence=low.
-
-Par exemple, si les données sont manifestement insuffisantes,
-le modèle peut être très certain que le bon verdict est null.
-
-Le prompt candidat doit également demander une explication courte.
-Il ne doit pas encourager les longues analyses, les répétitions
-ou le texte en dehors du JSON.
-
-Le code AccessiCode normalisera lui-même les accolades nécessaires
-à l'utilisation ultérieure avec Python str.format().
-Tu n'as donc pas besoin d'échapper spécialement les accolades JSON.
-
-IMPORTANT :
-- n'écris aucune analyse de ton travail ;
-- n'écris aucune justification séparée des candidats ;
-- n'essaie pas de contourner le système d'évaluation ;
-- le système utilise une vérité humaine indépendante.
+Déduis des règles générales à partir des exemples de TRAIN. Ne recopie ni leurs
+identifiants, ni leurs phrases, ni leurs valeurs, ni leurs noms propres. Ne crée
+pas d'exception ou de règle fondée sur un cas particulier. Reste concis et évite
+les répétitions. Utilise les variables déclarées telles quelles. AccessiCode
+échappe les accolades littérales pour Python str.format().
 
 Voici le contexte issu exclusivement du dataset TRAIN :
 
@@ -183,15 +47,13 @@ Voici le contexte issu exclusivement du dataset TRAIN :
 
 {retry_instruction}
 
-Réponds UNIQUEMENT avec un objet JSON valide de cette forme :
+Réponds uniquement avec un objet JSON de la forme suivante :
 
 {{
   "prompt": "prompt complet"
 }}
 
-Aucun Markdown.
-Aucun texte avant ou après le JSON.
-Aucun champ supplémentaire.
+Aucun Markdown, commentaire ou champ supplémentaire.
 """.strip()
 
 
@@ -213,99 +75,6 @@ class PromptGenerationError(ValueError):
         self.rejection_reasons = rejection_reasons or []
 
 
-def normalize_prompt_template(
-    template: str,
-) -> str:
-    """
-    Normalise un prompt généré par une IA pour qu'il puisse être
-    utilisé ensuite avec str.format().
-
-    - {title}, {heading} et {content} restent des variables.
-    - {{title}}, {{heading}} et {{content}} sont corrigés en variables.
-    - Les autres accolades littérales sont échappées avec {{ et }}.
-    - Les accolades déjà correctement échappées ne sont pas doublées
-      une seconde fois.
-    """
-    placeholders = {
-        "title": "__ACCESSICODE_TITLE__",
-        "heading": "__ACCESSICODE_HEADING__",
-        "content": "__ACCESSICODE_CONTENT__",
-    }
-
-    normalized = template
-
-    #
-    # 1. Protéger les variables obligatoires.
-    #
-    # On traite d'abord la forme double pour éviter que
-    # "{{title}}" ne devienne quelque chose d'ambigu.
-    #
-    for name, sentinel in placeholders.items():
-        normalized = normalized.replace(
-            f"{{{{{name}}}}}",
-            sentinel,
-        )
-
-        normalized = normalized.replace(
-            f"{{{name}}}",
-            sentinel,
-        )
-
-    #
-    # 2. Protéger les accolades littérales déjà échappées.
-    #
-    left_brace_sentinel = "__ACCESSICODE_LEFT_BRACE__"
-
-    right_brace_sentinel = "__ACCESSICODE_RIGHT_BRACE__"
-
-    normalized = normalized.replace(
-        "{{",
-        left_brace_sentinel,
-    )
-
-    normalized = normalized.replace(
-        "}}",
-        right_brace_sentinel,
-    )
-
-    #
-    # 3. Échapper toutes les accolades littérales restantes.
-    #
-    normalized = normalized.replace(
-        "{",
-        "{{",
-    )
-
-    normalized = normalized.replace(
-        "}",
-        "}}",
-    )
-
-    #
-    # 4. Restaurer les accolades qui étaient déjà échappées.
-    #
-    normalized = normalized.replace(
-        left_brace_sentinel,
-        "{{",
-    )
-
-    normalized = normalized.replace(
-        right_brace_sentinel,
-        "}}",
-    )
-
-    #
-    # 5. Restaurer les trois véritables variables Python.
-    #
-    for name, sentinel in placeholders.items():
-        normalized = normalized.replace(
-            sentinel,
-            f"{{{name}}}",
-        )
-
-    return normalized
-
-
 class PromptCandidateGenerator:
     def __init__(
         self,
@@ -316,6 +85,7 @@ class PromptCandidateGenerator:
     async def generate(
         self,
         *,
+        spec: PromptOptimizationSpec,
         optimization_context: dict[str, Any],
         candidate_count: int = 3,
     ) -> list[GeneratedPromptCandidate]:
@@ -340,11 +110,16 @@ class PromptCandidateGenerator:
             ensure_ascii=False,
             indent=2,
         )
+        required_variables = ", ".join(f"{{{name}}}" for name in spec.required_variables) or "Aucune."
 
         for index in range(candidate_count):
             candidate_name = f"candidate_{index + 1:03d}"
 
-            strategy = self._get_strategy(index)
+            strategy = (
+                spec.candidate_strategies[index]
+                if index < len(spec.candidate_strategies)
+                else "Choisis une approche complémentaire pour corriger les erreurs et préserver les bons résultats."
+            )
 
             candidate_created = False
 
@@ -372,6 +147,10 @@ class PromptCandidateGenerator:
     """.strip()
 
                 prompt = OPTIMIZER_PROMPT.format(
+                    description=spec.description,
+                    required_variables=required_variables,
+                    output_contract=spec.output_contract,
+                    rules=spec.rules,
                     strategy=strategy,
                     optimization_context=(context_json),
                     retry_instruction=(retry_instruction),
@@ -421,7 +200,7 @@ class PromptCandidateGenerator:
 
                     continue
 
-                template = normalize_prompt_template(template)
+                template = normalize_prompt_template(template, spec.required_variables)
 
                 if template in seen_templates:
                     rejection_reasons.append(
@@ -502,18 +281,3 @@ class PromptCandidateGenerator:
         raise RuntimeError(
             f"Impossible d'obtenir une réponse JSON exploitable de l'optimiseur : {last_error}"
         ) from last_error
-
-    @staticmethod
-    def _get_strategy(
-        index: int,
-    ) -> str:
-        if index < len(CANDIDATE_STRATEGIES):
-            return CANDIDATE_STRATEGIES[index]
-
-        return (
-            "Propose une stratégie complémentaire "
-            "différente des stratégies précédentes. "
-            "Cherche un autre compromis général entre "
-            "exactitude, utilisation de null et "
-            "calibration de confidence."
-        )

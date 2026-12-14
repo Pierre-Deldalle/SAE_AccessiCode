@@ -73,6 +73,10 @@ def parse_args() -> argparse.Namespace:
     )
 
     parser.add_argument(
+        "--evaluation-vlm-model",
+        help="Modèle visuel Ollama évalué (par défaut : VLM_MODEL).",
+    )
+    parser.add_argument(
         "--optimizer-model",
         type=str,
         default=None,
@@ -154,6 +158,12 @@ def print_result(result) -> None:
         print(f"VALID regressions : {len(validation_comparison.regressions)}")
 
         print(f"Critical errors   : {evaluation.validation_report.critical_errors}")
+        if validation_comparison.baseline_suggestion_counts or validation_comparison.candidate_suggestion_counts:
+            print(
+                f"Suggestions VALID : {validation_comparison.baseline_suggestion_counts} → "
+                f"{validation_comparison.candidate_suggestion_counts}"
+            )
+            print(f"Suggestions dégradées : {sum(map(len, validation_comparison.suggestion_regressions.values()))}")
 
         if validation_comparison.improvements:
             print("Validation improvements:")
@@ -237,6 +247,7 @@ async def main() -> None:
     args = parse_args()
 
     evaluation_model = args.evaluation_model if args.evaluation_model is not None else settings.LLM_MODEL
+    evaluation_vlm_model = args.evaluation_vlm_model or settings.VLM_MODEL
 
     optimizer_model = args.optimizer_model if args.optimizer_model is not None else settings.VLM_MODEL
 
@@ -249,7 +260,7 @@ async def main() -> None:
     services = build_default_audit_services(
         ollama_host=settings.OLLAMA_HOST,
         llm_model=evaluation_model,
-        vlm_model=settings.VLM_MODEL,
+        vlm_model=evaluation_vlm_model,
     )
 
     registry = build_default_eval_registry(services)
@@ -260,18 +271,13 @@ async def main() -> None:
 
     validation_cases = load_eval_cases(EVALS_ROOT / "datasets" / task.name / "validation.json")
 
-    #
-    # Le modèle évalué reste Gemma via services.page_analyzer.
-    #
-    # En revanche, l'optimiseur de prompts utilise Qwen
-    # comme modèle textuel indépendant.
-    #
     optimizer_llm = OllamaLLM(
         model=optimizer_model,
         host=settings.OLLAMA_HOST,
     )
 
-    print(f"Modèle évalué             : {evaluation_model}")
+    print(f"Modèle textuel configuré  : {evaluation_model}")
+    print(f"Modèle visuel configuré   : {evaluation_vlm_model}")
 
     print(f"Modèle utilisé pour l'optimisation : {optimizer_model}")
 

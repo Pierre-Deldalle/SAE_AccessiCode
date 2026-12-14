@@ -6,6 +6,7 @@ moteur existant :
 
     AuditRequest
       -> registre filtré par thématique
+      -> UrlCapturer, pour un lien seul   (capture de la page par le navigateur)
       -> AuditContextBuilder              (préparation des documents)
       -> ContextEnricher, si nécessaire   (analyse du rendu avec Playwright)
       -> AuditService                     (tests RGAA)
@@ -20,13 +21,18 @@ Elle ne dépend pas de Gradio et ne contient aucune logique RGAA.
 from __future__ import annotations
 
 import asyncio
+import shutil
 import time
+import uuid
 from collections.abc import Awaitable, Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from accessi_code.ai.token_usage import TokenUsage, track_tokens
 from accessi_code.input.context_builder import AuditContextBuilder
 from accessi_code.input.file_classifier import is_html_file, pick_main_html
+from accessi_code.input.url_capture import SiteCaptureError, UrlCapturer, normalize_url
+from accessi_code.models.audit_context import AuditContext
 from accessi_code.models.audit_result import AuditResult
 from accessi_code.models.capabilities import Capability
 from accessi_code.models.result import TestResult, TestStatus
@@ -87,6 +93,9 @@ class AuditOutcome:
     executed_themes: frozenset[int]
     # Informations à signaler à l'utilisateur (URL ignorée, etc.).
     notices: list[str] = field(default_factory=list)
+    # Tokens consommés par les appels à l'IA et durée totale de l'audit, en secondes.
+    tokens_used: int = 0
+    duration_seconds: float = 0.0
 
 
 ServicesFactory = Callable[[], AuditServices]
@@ -101,6 +110,32 @@ AI_UNAVAILABLE_NOTICE = (
 )
 
 AiCheck = Callable[[], Awaitable[bool]]
+
+# Capture des pages à partir d'un lien (navigateur Playwright).
+DEFAULT_URL_CAPTURER = UrlCapturer()
+
+
+def _show_page_urls(result: AuditResult, page_urls: dict[str, str]) -> None:
+    """
+    Audit d'un lien : les observations désignent la page par son adresse
+    d'origine (« https://exemple.fr/contact/ ») plutôt que par le chemin de sa
+    copie dans l'audit (« contact/index.html »).
+    """
+    if not page_urls:
+        return
+    for criterion in result.criteria:
+        for test in criterion.tests:
+            for finding in test.findings:
+                if finding.file in page_urls:
+                    finding.file = page_urls[finding.file]
+
+
+def _valid_url(url: str) -> bool:
+    try:
+        normalize_url(url)
+    except SiteCaptureError:
+        return False
+    return True
 
 
 async def check_ai_available() -> bool:
@@ -174,6 +209,7 @@ class AuditOrchestrator:
         enricher_factory: EnricherFactory | None = build_context_enricher,
         timing_store: AuditTimingStore | None = None,
         ai_check: AiCheck | None = None,
+        url_capturer: UrlCapturer | None = DEFAULT_URL_CAPTURER,
     ):
         self.workspace_root = Path(workspace_root)
         self.registry_factory = registry_factory
@@ -184,6 +220,8 @@ class AuditOrchestrator:
         self._services_notice: str | None = None
         # Vérification du serveur d'IA avant chaque audit (None : pas de vérification).
         self.ai_check = ai_check
+        # Capture d'une page à partir de son lien (None : audit de lien désactivé).
+        self.url_capturer = url_capturer
 
     def estimate(self, themes: frozenset[int]) -> AuditEstimate | None:
         """Durée estimée d'un audit des thématiques données, ou None si aucun test."""
@@ -200,16 +238,28 @@ class AuditOrchestrator:
         self,
         request: AuditRequest,
         on_progress: AuditProgressCallback | None = None,
+        *,
+        token_usage: TokenUsage | None = None,
     ) -> AuditOutcome:
         """
         Exécute l'audit demandé.
 
-        ``on_progress`` reçoit l'avancement réel (étape, tests terminés)
-        ainsi que le temps écoulé et le temps restant estimé.
+        ``on_progress`` reçoit l'avancement réel (étape, tests terminés),
+        le temps écoulé, le temps restant estimé et les tokens consommés.
+        ``token_usage`` : compteur à remplir (l'appelant peut le lire pendant l'audit).
 
         Raises:
             AuditRequestError: si la demande ne permet pas de lancer un audit.
         """
+        with track_tokens(token_usage) as usage:
+            return await self._run(request, on_progress, usage)
+
+    async def _run(
+        self,
+        request: AuditRequest,
+        on_progress: AuditProgressCallback | None,
+        usage: TokenUsage,
+    ) -> AuditOutcome:
         started = time.perf_counter()
         notices = self._validate(request)
 
@@ -240,6 +290,7 @@ class AuditOrchestrator:
         with_enrichment = self._uses_enrichment(registry)
         tracker = RemainingTimeTracker(self.timing, test_ids)
         errors: list[str] = []
+        site_url = self._captured_url(request)
 
         async def report(
             step: AuditStep,
@@ -247,6 +298,7 @@ class AuditOrchestrator:
             done: int = 0,
             last: str | None = None,
             remaining: float | None = None,
+            floor: float | None = None,
         ) -> None:
             await notify_progress(
                 on_progress,
@@ -258,30 +310,40 @@ class AuditOrchestrator:
                     error_test_ids=tuple(errors),
                     elapsed_seconds=time.perf_counter() - started,
                     remaining_seconds=remaining,
+                    remaining_floor_seconds=floor,
                     enrichment_needed=with_enrichment,
                     ai_available=ai_available,
+                    tokens_used=usage.total,
+                    site_url=site_url,
                 ),
             )
 
         # 1. Préparation : copie et analyse des fichiers, hors boucle asyncio.
         estimate = self.timing.estimate(test_ids, with_enrichment=with_enrichment)
-        await report(AuditStep.PREPARATION, remaining=estimate.seconds)
+        await report(
+            AuditStep.PREPARATION,
+            remaining=estimate.seconds,
+            floor=estimate.seconds - self.timing.preparation_seconds(),
+        )
         step_start = time.perf_counter()
-        builder = AuditContextBuilder(workspace_root=self.workspace_root)
         try:
-            context = await asyncio.to_thread(builder.build, list(request.files))
+            context, from_url = await self._prepare(request, notices)
             if ai_task is not None:
                 ai_available = await ai_task
         except BaseException:
             if ai_task is not None:
                 ai_task.cancel()
             raise
-        self.timing.record_preparation(time.perf_counter() - step_start)
+        if not from_url:
+            # La durée d'une capture dépend du site : elle ne sert pas à estimer les imports de fichiers.
+            self.timing.record_preparation(time.perf_counter() - step_start)
 
         if ai_available is False:
-            # Les tests IA concluent aussitôt « non testé » au lieu d'attendre l'échec de connexion.
+            # Les tests IA concluent aussitôt « non testé » au lieu d'attendre l'échec de connexion :
+            # le temps restant s'appuie donc sur les durées mesurées sans IA.
             services = AuditServices()
             notices.append(AI_UNAVAILABLE_NOTICE)
+            tracker = RemainingTimeTracker(self.timing, test_ids, with_ai=False)
         else:
             services = self._get_services()
             if self._services_notice:
@@ -292,6 +354,7 @@ class AuditOrchestrator:
             await report(
                 AuditStep.ENRICHMENT,
                 remaining=self.timing.enrichment_seconds() + tracker.remaining_seconds(0),
+                floor=tracker.remaining_seconds(0),
             )
             step_start = time.perf_counter()
             enrichment_notice = await self._enrich(context)
@@ -301,7 +364,7 @@ class AuditOrchestrator:
                 notices.append(enrichment_notice)
 
         # 3. Tests RGAA, chronométrés un par un.
-        await report(AuditStep.TESTS, remaining=tracker.remaining_seconds(0))
+        await report(AuditStep.TESTS, remaining=tracker.remaining_seconds(0), floor=tracker.remaining_after_current(0))
         last_tick = time.perf_counter()
 
         async def on_test_done(done: int, total_tests: int, test_result: TestResult) -> None:
@@ -311,9 +374,12 @@ class AuditOrchestrator:
             last_tick = now
 
             tracker.record(done - 1, duration)
-            # Un test non exécuté ou en erreur ne reflète pas sa durée normale.
-            # Sans IA, les tests IA sont anormalement rapides : leurs durées ne sont pas retenues.
-            if ai_available is not False and test_result.status not in (TestStatus.NOT_TESTED, TestStatus.ERROR):
+            # Un test en erreur ne reflète pas sa durée normale. Sans IA, les tests IA concluent
+            # aussitôt « non testé » : leurs durées sont conservées à part (audits sans IA).
+            if ai_available is False:
+                if test_result.status != TestStatus.ERROR:
+                    self.timing.record_test(test_result.test_id, duration, with_ai=False)
+            elif test_result.status not in (TestStatus.NOT_TESTED, TestStatus.ERROR):
                 self.timing.record_test(test_result.test_id, duration)
             if test_result.status == TestStatus.ERROR:
                 errors.append(test_result.test_id)
@@ -323,9 +389,11 @@ class AuditOrchestrator:
                 done=done,
                 last=test_result.test_id,
                 remaining=tracker.remaining_seconds(done),
+                floor=tracker.remaining_after_current(done),
             )
 
         result = await AuditService(registry=registry, services=services).audit(context, on_test_done)
+        _show_page_urls(result, context.page_urls)
 
         # 4. Synthèse puis enregistrement des durées mesurées.
         await report(AuditStep.SYNTHESIS, done=total, remaining=0.0)
@@ -338,7 +406,92 @@ class AuditOrchestrator:
             implemented_themes=available,
             executed_themes=executed,
             notices=notices,
+            tokens_used=usage.total,
+            duration_seconds=time.perf_counter() - started,
         )
+
+    def _captured_url(self, request: AuditRequest) -> str | None:
+        """Adresse du site capturé pendant la préparation (lien seul, sans fichier HTML), sinon None."""
+        url = (request.url or "").strip()
+        if not url or self.url_capturer is None or not _valid_url(url):
+            return None
+        if any(is_html_file(path) for path in request.files):
+            return None
+        return normalize_url(url)
+
+    async def _prepare(self, request: AuditRequest, notices: list[str]) -> tuple[AuditContext, bool]:
+        """
+        Construit le contexte d'audit : (contexte, True si la page vient du lien saisi).
+
+        - fichiers HTML importés : ils sont audités ; le lien éventuel ne sert
+          qu'aux captures d'écran de la page ;
+        - lien seul : la page et quelques pages internes sont capturées par le
+          navigateur, puis auditées comme un site importé.
+        """
+        builder = AuditContextBuilder(workspace_root=self.workspace_root)
+        url = (request.url or "").strip()
+        has_html = any(is_html_file(path) for path in request.files)
+
+        if url and not has_html and self.url_capturer is not None:
+            return await self._prepare_from_url(builder, url, request.files, notices), True
+
+        context = await asyncio.to_thread(builder.build, list(request.files))
+        if url and self.url_capturer is not None and _valid_url(url):
+            try:
+                context.screenshots = await self.url_capturer.screenshots(url, context.workspace_path / "captures")
+                context.source_url = normalize_url(url)
+                notices.append("Les fichiers importés sont audités : le lien sert uniquement aux captures d'écran.")
+            except SiteCaptureError as error:
+                notices.append(
+                    f"Captures d'écran du lien impossibles : {error} Seuls les fichiers importés sont audités."
+                )
+        return context, False
+
+    async def _prepare_from_url(
+        self,
+        builder: AuditContextBuilder,
+        url: str,
+        extra_files: Iterable[Path],
+        notices: list[str],
+    ) -> AuditContext:
+        """Capture la page du lien dans un dossier temporaire, puis construit le contexte à partir de la copie."""
+        download = self.workspace_root / "telechargements" / uuid.uuid4().hex
+        try:
+            try:
+                capture = await self.url_capturer.site(url, download)
+            except SiteCaptureError as error:
+                raise AuditRequestError(str(error)) from error
+
+            # Fichiers importés en complément (captures, documents) : rangés à part dans la copie du site.
+            files = list(capture.files)
+            for path in extra_files:
+                destination = capture.root / "fichiers-importes" / path.name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, destination)
+                files.append(destination)
+
+            context = await asyncio.to_thread(builder.build, files, capture.root, capture.main_page)
+
+            screenshots_dir = context.workspace_path / "captures"
+            screenshots_dir.mkdir(parents=True, exist_ok=True)
+            context.screenshots = [
+                Path(shutil.copy2(path, screenshots_dir / path.name)) for path in capture.screenshots
+            ]
+            context.source_url = capture.url
+            context.page_urls = capture.page_urls
+            # Les pages internes non capturées gardent un lien absolu : l'inventaire du builder ne les voit pas.
+            context.site_inventory_complete = context.site_inventory_complete and capture.inventory_complete
+        finally:
+            shutil.rmtree(download, ignore_errors=True)
+
+        others = [key for key, page_url in capture.page_urls.items() if page_url != capture.url]
+        notices.append(
+            f"Page auditée : {capture.url}, telle qu'affichée par le navigateur (après exécution du JavaScript)."
+            + (f" Pages internes capturées pour les critères multipages : {', '.join(others)}." if others else "")
+            + " Les numéros de ligne renvoient au code de la page capturée, pas au code source du site."
+        )
+        notices.extend(capture.notices)
+        return context
 
     def _should_check_ai(self) -> bool:
         return self.ai_check is not None and self.services_factory is not None
@@ -386,8 +539,7 @@ class AuditOrchestrator:
             )
         return None
 
-    @staticmethod
-    def _validate(request: AuditRequest) -> list[str]:
+    def _validate(self, request: AuditRequest) -> list[str]:
         """Vérifie la demande et retourne les avertissements non bloquants."""
         notices: list[str] = []
 
@@ -405,14 +557,31 @@ class AuditOrchestrator:
         url = (request.url or "").strip()
 
         if not html_files:
-            if url:
+            if not url:
                 raise AuditRequestError(
-                    "L'audit d'une URL n'est pas encore disponible. Importez le fichier HTML de la page à auditer."
+                    "Saisissez le lien de la page à auditer ou importez au moins un fichier HTML (.html ou .htm)."
                 )
-            raise AuditRequestError("Importez au moins un fichier HTML (.html ou .htm).")
+            if self.url_capturer is None:
+                raise AuditRequestError(
+                    "L'audit d'un lien n'est pas disponible. Importez le fichier HTML de la page à auditer."
+                )
+            try:
+                normalize_url(url)
+            except SiteCaptureError as error:
+                raise AuditRequestError(str(error)) from error
+            return notices
 
+        # Fichiers HTML importés : ils sont audités en priorité sur le lien.
         if url:
-            notices.append("L'URL saisie n'a pas été analysée : seuls les fichiers importés sont audités.")
+            if self.url_capturer is None:
+                notices.append("Le lien saisi n'a pas été analysé : seuls les fichiers importés sont audités.")
+            else:
+                try:
+                    normalize_url(url)
+                except SiteCaptureError as error:
+                    notices.append(
+                        f"Le lien saisi n'a pas été utilisé ({error}) : seuls les fichiers importés sont audités."
+                    )
         if len(html_files) > 1:
             main_page = html_files[pick_main_html(html_files)]
             notices.append(

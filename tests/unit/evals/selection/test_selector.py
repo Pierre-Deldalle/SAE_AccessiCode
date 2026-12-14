@@ -37,6 +37,8 @@ def make_evaluation(
             score_delta=(validation_score_delta),
             improvements=[object() for _ in range(validation_improvements)],
             regressions=[object() for _ in range(validation_regressions)],
+            suggestion_improvements={},
+            suggestion_regressions={},
         ),
         train_report=SimpleNamespace(
             accuracy=train_accuracy,

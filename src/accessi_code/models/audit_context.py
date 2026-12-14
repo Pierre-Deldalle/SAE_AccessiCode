@@ -130,6 +130,11 @@ class AuditContext:
     # Ensemble de pages HTML importées, pour RGAA 11.3.2.
     page_doms: dict[str, Any] = field(default_factory=dict)
 
+    # Audit d'un lien : adresse saisie, et adresse d'origine de chaque page
+    # capturée (clé : chemin de la page dans l'audit, comme page_doms).
+    source_url: str | None = None
+    page_urls: dict[str, str] = field(default_factory=dict)
+
     # Mesures de disposition collectées depuis un navigateur pour RGAA 11.4.
     form_label_layout: dict[str, dict[str, Any]] = field(default_factory=dict)
 

@@ -47,6 +47,6 @@ def build_default_audit_services(
             llm=llm,
         ),
         text_relevance_analyzer=OllamaTextRelevanceAnalyzer(llm),
-        sensory_analyzer=OllamaSensoryAnalyzer(llm, image_analyzer),
+        sensory_analyzer=OllamaSensoryAnalyzer(llm, image_analyzer, vlm=vlm),
         structure_analyzer=OllamaStructureAnalyzer(llm),
     )

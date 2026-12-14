@@ -189,3 +189,60 @@ async def test_image_prompt_asks_for_a_suggestion_for_color() -> None:
 
     assert result.suggestion == "Rouge : en retard ; vert : à l'heure"
     assert "propose dans suggestion le texte à ajouter à l'alternative" in llm.prompts[0]
+
+
+# ---------------------------------------------------------------------------
+# Capture d'écran de la page (VLM)
+# ---------------------------------------------------------------------------
+
+
+def _screenshot(tmp_path):
+    path = tmp_path / "page-entiere-01.png"
+    path.write_bytes(b"png")
+    return path
+
+
+@pytest.mark.asyncio
+async def test_analyze_screenshot_reads_issues(tmp_path) -> None:
+    vlm = FakeModel(
+        {
+            "issues": [
+                {"visible_text": "Champs obligatoires", "description": "bordure rouge seule", "confidence": "high"},
+                {"visible_text": "", "description": "légende en pastilles", "confidence": "bizarre"},
+                "pas un objet",
+            ]
+        }
+    )
+    analyzer = OllamaSensoryAnalyzer(FakeModel(), vlm=vlm)
+    image = _screenshot(tmp_path)
+
+    observations = await analyzer.analyze_screenshot("color", image, 2, 5)
+
+    assert [(o.visible_text, o.confidence) for o in observations] == [
+        ("Champs obligatoires", "high"),
+        ("", "low"),
+    ]
+    assert "partie 2 sur 5" in vlm.prompts[0]
+    assert "RGAA 3.1" in vlm.prompts[0]
+    assert vlm.calls[0]["image"] == image
+    assert vlm.calls[0]["format"] == "json"
+    # Même partie : réponse en cache, pas de second appel.
+    await analyzer.analyze_screenshot("color", image, 2, 5)
+    assert vlm.call_count == 1
+
+
+@pytest.mark.asyncio
+async def test_analyze_screenshot_retries_then_fails_on_bad_json(tmp_path) -> None:
+    vlm = FakeModel({"autre": 1}, {"issues": "non"})
+    analyzer = OllamaSensoryAnalyzer(FakeModel(), vlm=vlm)
+
+    with pytest.raises(ValueError, match="inexploitable"):
+        await analyzer.analyze_screenshot("shape_size_position", _screenshot(tmp_path))
+    assert vlm.call_count == 2
+    assert "RGAA 10.9" in vlm.prompts[0]
+
+
+@pytest.mark.asyncio
+async def test_analyze_screenshot_requires_vlm(tmp_path) -> None:
+    with pytest.raises(RuntimeError, match="modèle de vision"):
+        await OllamaSensoryAnalyzer(FakeModel()).analyze_screenshot("color", _screenshot(tmp_path))

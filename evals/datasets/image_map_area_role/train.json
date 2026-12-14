@@ -1,0 +1,893 @@
+[
+  {
+    "id": "image_map_area_role_train_001",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,12,90,80\" href=\"/itineraire/quai\">",
+      "href": "/itineraire/quai",
+      "shape": "rect",
+      "coords": "20,12,90,80",
+      "context": "Chaque zone du plan ouvre l'itinéraire vers le quai qu'elle représente.",
+      "visual": {
+        "summary": "Plan de gare avec une zone Quai A."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_002",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"30,30,8\">",
+      "shape": "circle",
+      "coords": "30,30,8",
+      "context": "Zone sans action ni information, dédiée à un motif d'ornement tracé en marge.",
+      "visual": {
+        "summary": "Motif rond dans la marge."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_003",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"1,1,6,6,10,1\">",
+      "shape": "poly",
+      "coords": "1,1,6,6,10,1",
+      "context": "La carte n'est pas chargée et la zone n'a pas de destination connue."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "zone_sans_observation"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_004",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"14,15,51,46,9,47\" href=\"/dossier/atelier\">",
+      "href": "/dossier/atelier",
+      "shape": "poly",
+      "coords": "14,15,51,46,9,47",
+      "context": "La zone ouvre la page de réservation de l'atelier sélectionné.",
+      "visual": {
+        "summary": "Carte du centre où la zone recouvre l'atelier."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_005",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"0,0,9,9\">",
+      "shape": "rect",
+      "coords": "0,0,9,9",
+      "context": "La zone recouvre uniquement un fleuron décoratif. Aucune action n'est associée.",
+      "visual": {
+        "summary": "Motif autour du plan."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_006",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"15,20,10\" href=\"/visite/salle6\">",
+      "href": "/visite/salle6",
+      "shape": "circle",
+      "coords": "15,20,10",
+      "context": "Le clic sélectionne la salle 6 et ouvre sa fiche descriptive."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "zone_sans_observation"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_007",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"98,10,121,30\">",
+      "shape": "rect",
+      "coords": "98,10,121,30",
+      "context": "Zone inscrite sur un coin de page illustré et dépourvue d'action.",
+      "visual": {
+        "summary": "Pli décoratif du plan."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_008",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" href=\"/carte/accueil_centre\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "href": "/carte/accueil_centre",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « ACCUEIL AU 2E ÉTAGE ».",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « ACCUEIL AU 2E ÉTAGE ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "accueil_centre"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_009",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" href=\"/carte/chantier\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "href": "/carte/chantier",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « PASSAGE CONDAMNÉ »."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "chantier"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_010",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" href=\"/carte/facture\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "href": "/carte/facture",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Ouvre directement la facture PDF du mois.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une feuille pliée et une flèche vers le bas, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "facture"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_011",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" href=\"/carte/sirene\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "href": "/carte/sirene",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Désactive le son sans désactiver les notifications texte."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "sirene"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_012",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" href=\"/carte/visites\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "href": "/carte/visites",
+      "context": "Zone du schéma « Visites du centre » ouvrant la fiche lundi.",
+      "visual": {
+        "summary": "Le graphique intitulé « Visites du centre » contient trois entrées : lundi : 18 visites ; jeudi : 42 visites ; samedi : 71 visites."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "visites"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_013",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" href=\"/carte/reemploi\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "href": "/carte/reemploi",
+      "context": "Zone du schéma « Collecte de textiles » ouvrant la fiche mars."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "reemploi"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_014",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Motif répété derrière les citations d'un recueil, indépendant du texte.",
+      "visual": {
+        "summary": "Petites taches de peinture éparpillées, sans lettres ni pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "papier_tache"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_015",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" alt=\"\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Frise identique au-dessus de toutes les pages du journal."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "ruban_banniere"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_016",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "context": "Zone sans destination déclarée, fonction éventuellement fournie par un script indisponible. L'extrait ne comporte ni la légende ni le cadre autour du visuel."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "amorces_milieu"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_017",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" href=\"/carte/entree_service\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "href": "/carte/entree_service",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « COULOIR RÉSERVÉ AU PERSONNEL ».",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « COULOIR RÉSERVÉ AU PERSONNEL ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "entree_service"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_018",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" href=\"/carte/quai_bus\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "href": "/carte/quai_bus",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « DÉPART QUAI 6 »."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "quai_bus"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_019",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" href=\"/carte/curation\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "href": "/carte/curation",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Mémorise l'article sur le profil.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant un marque-page évidé, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "curation"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_020",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" href=\"/carte/panorama\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "href": "/carte/panorama",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Agrandit l'image à la taille de l'écran."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "panorama"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_021",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" href=\"/carte/glycines\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "href": "/carte/glycines",
+      "context": "Zone du schéma « Plantations par secteur » ouvrant la fiche canal.",
+      "visual": {
+        "summary": "Le graphique intitulé « Plantations par secteur » contient trois entrées : canal : 30 plants ; école : 12 plants ; place : 5 plants."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "glycines"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_022",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" href=\"/carte/traversees\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "href": "/carte/traversees",
+      "context": "Zone du schéma « Traversées annulées » ouvrant la fiche brume."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "traversees"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_023",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Habillage identique de chaque carte produit, sans état associé.",
+      "visual": {
+        "summary": "Halo ocre dégradé et encadrement arrondi, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "halo"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_024",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" alt=\"\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Pied de page dont tous les liens sont textuels ; la texture est derrière."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "peinture_pied"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_025",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" alt=\"\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "context": "Zone sans destination déclarée, fonction éventuellement fournie par un script indisponible. Une image générique apparaît dans un fragment de code HTML, sans texte environnant."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "fichier_opaque"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_026",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"26,16,54,55\" href=\"/carte/locaux_tech\">",
+      "shape": "rect",
+      "coords": "26,16,54,55",
+      "href": "/carte/locaux_tech",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « LOCAL TECHNIQUE ».",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « LOCAL TECHNIQUE ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "locaux_tech"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_027",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"29,42,11\" href=\"/carte/borne_ticket\">",
+      "shape": "circle",
+      "coords": "29,42,11",
+      "href": "/carte/borne_ticket",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « TICKET OBLIGATOIRE »."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "borne_ticket"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_028",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"26,16,54,55\" href=\"/carte/lien_court\">",
+      "shape": "rect",
+      "coords": "26,16,54,55",
+      "href": "/carte/lien_court",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Copie dans le presse-papiers l'adresse de l'article.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant deux maillons imbriqués, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "lien_court"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_029",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"29,42,11\" href=\"/carte/recadrage\">",
+      "shape": "circle",
+      "coords": "29,42,11",
+      "href": "/carte/recadrage",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Ouvre le réglage de la zone à conserver."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "recadrage"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_030",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"26,16,54,55\" href=\"/carte/maison\">",
+      "shape": "rect",
+      "coords": "26,16,54,55",
+      "href": "/carte/maison",
+      "context": "Zone du schéma « Réservations de la maison de quartier » ouvrant la fiche atelier.",
+      "visual": {
+        "summary": "Le graphique intitulé « Réservations de la maison de quartier » contient trois entrées : atelier : 26 réservations ; répétition : 52 réservations ; conférence : 11 réservations."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "maison"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_031",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"29,42,11\" href=\"/carte/eoliennes\">",
+      "shape": "circle",
+      "coords": "29,42,11",
+      "href": "/carte/eoliennes",
+      "context": "Zone du schéma « Production des éoliennes » ouvrant la fiche aube."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "eoliennes"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_032",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"26,16,54,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "26,16,54,55",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Feuillage de bordure qui ne fait partie ni des photos ni des consignes.",
+      "visual": {
+        "summary": "Rameaux stylisés répétés derrière le titre, aucune lettre."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "ramures"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_033",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"29,42,11\" alt=\"\">",
+      "shape": "circle",
+      "coords": "29,42,11",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Intercalaire entre des rubriques de l'annuaire."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "losanges"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_034",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" alt=\"\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "context": "Zone sans destination déclarée, fonction éventuellement fournie par un script indisponible. Le titre du document et la légende ne font pas partie de la capture."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "bas_diagramme"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_035",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"29,16,57,55\" href=\"/carte/permanence\">",
+      "shape": "rect",
+      "coords": "29,16,57,55",
+      "href": "/carte/permanence",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « JEUDI 17 H ».",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « JEUDI 17 H ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "permanence"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_036",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"25,18,42,47,29,64\" href=\"/carte/retrait_sud\">",
+      "shape": "poly",
+      "coords": "25,18,42,47,29,64",
+      "href": "/carte/retrait_sud",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « RETRAIT PORTE SUD »."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "retrait_sud"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_037",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"29,16,57,55\" href=\"/carte/choisir_fichier\">",
+      "shape": "rect",
+      "coords": "29,16,57,55",
+      "href": "/carte/choisir_fichier",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Ouvre la sélection du document à joindre.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant un trombone, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "choisir_fichier"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_038",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"25,18,42,47,29,64\" href=\"/carte/virement\">",
+      "shape": "poly",
+      "coords": "25,18,42,47,29,64",
+      "href": "/carte/virement",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Ouvre le choix du compte bancaire destinataire."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "virement"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_039",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"29,16,57,55\" href=\"/carte/foret\">",
+      "shape": "rect",
+      "coords": "29,16,57,55",
+      "href": "/carte/foret",
+      "context": "Zone du schéma « Indice de bruit en forêt » ouvrant la fiche est.",
+      "visual": {
+        "summary": "Le graphique intitulé « Indice de bruit en forêt » contient trois entrées : est : 47 dB ; sud : 55 dB ; ouest : 39 dB."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "foret"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_040",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"25,18,42,47,29,64\" href=\"/carte/medicaments\">",
+      "shape": "poly",
+      "coords": "25,18,42,47,29,64",
+      "href": "/carte/medicaments",
+      "context": "Zone du schéma « Livraisons de médicaments » ouvrant la fiche urgence."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "medicaments"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_041",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"29,16,57,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "29,16,57,55",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Enluminure répétée en marge des longues consignes.",
+      "visual": {
+        "summary": "Miniature géométrique abstraite, sans sceau ni inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "ecusson_neutre"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_042",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"25,18,42,47,29,64\" alt=\"\">",
+      "shape": "poly",
+      "coords": "25,18,42,47,29,64",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Dégradé visuel en arrière-plan, reproduit sur les pages météo et agenda."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "pluie"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_043",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "context": "Zone sans destination déclarée, fonction éventuellement fournie par un script indisponible. Le cadre est visible avant le chargement de l'image du dossier."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "avant_chargement"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_044",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"32,42,11\" href=\"/carte/vide_stock\">",
+      "shape": "circle",
+      "coords": "32,42,11",
+      "href": "/carte/vide_stock",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « STOCK ÉPUISÉ »."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "vide_stock"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_045",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"32,42,11\" href=\"/carte/retouche\">",
+      "shape": "circle",
+      "coords": "32,42,11",
+      "href": "/carte/retouche",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Ouvre l'édition de la fiche de contact."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "retouche"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_046",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"32,16,60,55\" href=\"/carte/espece\">",
+      "shape": "rect",
+      "coords": "32,16,60,55",
+      "href": "/carte/espece",
+      "context": "Zone du schéma « Comptage des oiseaux » ouvrant la fiche merles.",
+      "visual": {
+        "summary": "Le graphique intitulé « Comptage des oiseaux » contient trois entrées : merles : 36 ; étourneaux : 51 ; pies : 17."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "espece"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_047",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"32,42,11\" href=\"/carte/cuissons\">",
+      "shape": "circle",
+      "coords": "32,42,11",
+      "href": "/carte/cuissons",
+      "context": "Zone du schéma « Relevés du laboratoire de cuisson » ouvrant la fiche préchauffage."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "cuissons"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_048",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"32,42,11\" alt=\"\">",
+      "shape": "circle",
+      "coords": "32,42,11",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Décor de la couverture, sans valeur d'état ni interaction."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "cadre_pastille"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_049",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"29,42,11\" alt=\"\">",
+      "shape": "circle",
+      "coords": "29,42,11",
+      "context": "Zone sans destination déclarée, fonction éventuellement fournie par un script indisponible. Image jointe à une section tronquée, sans titre de lieu ni légende."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "toponyme_inconnu"
+    }
+  },
+  {
+    "id": "image_map_area_role_train_050",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"28,18,45,47,32,64\" href=\"/carte/tri_papier\">",
+      "shape": "poly",
+      "coords": "28,18,45,47,32,64",
+      "href": "/carte/tri_papier",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « PAPIER UNIQUEMENT »."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "tri_papier"
+    }
+  }
+]

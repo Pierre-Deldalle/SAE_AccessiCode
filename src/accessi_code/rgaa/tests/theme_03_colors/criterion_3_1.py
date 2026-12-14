@@ -11,7 +11,9 @@ la couleur porte une information et si un autre moyen la transmet aussi :
 - 3.1.4 : propriétés CSS de couleur (liens non soulignés dans un texte, états
   signalés par une couleur, styles en ligne) ;
 - 3.1.5 : médias temporels vidéo (le son n'a pas de couleur) ;
-- 3.1.6 : médias non temporels (objets embarqués).
+- 3.1.6 : médias non temporels (objets embarqués) ;
+- 3.1.visuel : capture d'écran de la page observée par le VLM (audit avec un
+  lien) ; complète les tests précédents par des points à vérifier.
 """
 
 from __future__ import annotations
@@ -29,7 +31,12 @@ from accessi_code.analysis.sensory import (
     text_candidates,
 )
 from accessi_code.models.audit_context import AuditContext
-from accessi_code.rgaa.sensory_tests import SensoryImageTest, SensoryMediaTest, SensoryTextTest
+from accessi_code.rgaa.sensory_tests import (
+    SensoryImageTest,
+    SensoryMediaTest,
+    SensoryScreenshotTest,
+    SensoryTextTest,
+)
 
 RECOMMENDATION = (
     "Transmettre aussi l'information par un autre moyen que la couleur : texte explicite, "
@@ -128,6 +135,12 @@ class Test315(ColorTest, SensoryMediaTest):
         "Le contenu de la vidéo ne peut pas être analysé automatiquement : vérifier qu'aucune information "
         "n'y est donnée uniquement par la couleur."
     )
+
+
+class Test31Visual(ColorTest, SensoryScreenshotTest):
+    """Vérification visuelle : informations données uniquement par la couleur sur la capture d'écran."""
+
+    test_id = "3.1.visuel"
 
 
 class Test316(ColorTest, SensoryMediaTest):

@@ -1,0 +1,1772 @@
+[
+  {
+    "id": "heading_hierarchy_train_001",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Inscriptions au conservatoire"
+        ],
+        [
+          3,
+          "Conditions d'accès"
+        ],
+        [
+          4,
+          "Âges admis"
+        ],
+        [
+          3,
+          "Pièces à fournir"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Inscriptions au conservatoire »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_avec_indice",
+      "description": "Profondeur cohérente des sections"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_002",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Activités de la médiathèque"
+        ],
+        [
+          2,
+          "Atelier photo"
+        ],
+        [
+          3,
+          "Prêt de livres"
+        ],
+        [
+          3,
+          "Jeux vidéo"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "plan_controle",
+      "description": "Prêt de livres et jeux vidéo sont des activités indépendantes de l'atelier"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_003",
+    "input": {
+      "outline": [
+        [
+          2,
+          "???"
+        ],
+        [
+          4,
+          "…"
+        ],
+        [
+          3,
+          "---"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « ??? »",
+        "h2 → h4 : « … »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "plan_avec_indice",
+      "description": "Le contenu des titres est illisible"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_004",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Rapport sur les dunes"
+        ],
+        [
+          2,
+          "Suivi des espèces"
+        ],
+        [
+          3,
+          "Oiseaux nicheurs"
+        ],
+        [
+          3,
+          "Plantes pionnières"
+        ],
+        [
+          2,
+          "Actions prévues"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_controle",
+      "description": "Deux sous-parties du suivi des espèces"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_005",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Sols du jardin"
+        ],
+        [
+          2,
+          "Arrosage"
+        ],
+        [
+          4,
+          "Taille des arbres"
+        ],
+        [
+          2,
+          "Paillage"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Taille des arbres »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "plan_avec_indice",
+      "description": "Taille des arbres apparaît comme une sous-partie de l'arrosage"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_006",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Point relais"
+        ],
+        [
+          3,
+          "Déposer un colis"
+        ],
+        [
+          3,
+          "Retirer un colis"
+        ],
+        [
+          4,
+          "Pièces d'identité acceptées"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Point relais »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_avec_indice"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_007",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Horaires du refuge"
+        ],
+        [
+          3,
+          "Été"
+        ],
+        [
+          2,
+          "Tarifs du refuge"
+        ],
+        [
+          4,
+          "Petit déjeuner"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « Été »",
+        "h2 → h4 : « Petit déjeuner »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "plan_avec_indice",
+      "description": "Les tarifs du petit déjeuner sont la seule sous-section de Tarifs et sautent deux niveaux"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_008",
+    "input": {
+      "outline": [
+        [
+          1,
+          "01"
+        ],
+        [
+          3,
+          "02"
+        ],
+        [
+          2,
+          "03"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « 02 »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "plan_avec_indice",
+      "description": "Aucun indice de relation entre les sections"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_009",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Programme sportif"
+        ],
+        [
+          3,
+          "Sports collectifs"
+        ],
+        [
+          4,
+          "Basketball"
+        ],
+        [
+          3,
+          "Sports individuels"
+        ],
+        [
+          4,
+          "Escalade"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Programme sportif »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_avec_indice"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_010",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Location de salles"
+        ],
+        [
+          2,
+          "Petite salle"
+        ],
+        [
+          3,
+          "Grande salle"
+        ],
+        [
+          4,
+          "Tarif petite salle"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "plan_controle",
+      "description": "Chaque salle est une option au même niveau et le tarif est placé sous la mauvaise salle"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_011",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Médiathèque de plage"
+        ],
+        [
+          3,
+          "Horaires du prêt"
+        ],
+        [
+          4,
+          "Dernier retour du soir"
+        ],
+        [
+          3,
+          "Animations estivales"
+        ],
+        [
+          4,
+          "Ateliers lecture"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Médiathèque de plage »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "extrait_hierarchiquement_coherent",
+      "scene": "Médiathèque de plage"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_012",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Camping municipal"
+        ],
+        [
+          2,
+          "Emplacements"
+        ],
+        [
+          3,
+          "Branchement électrique"
+        ],
+        [
+          4,
+          "Restauration"
+        ],
+        [
+          5,
+          "Menus du soir"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "section_soeur_sous_un_detail",
+      "scene": "Camping municipal"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_013",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Semaine du cirque"
+        ],
+        [
+          2,
+          "Vue générale"
+        ],
+        [
+          4,
+          "Liaison 17"
+        ],
+        [
+          3,
+          "Entrées (suite)"
+        ],
+        [
+          3,
+          "Repère bleu"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Liaison 17 »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Semaine du cirque"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_014",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Guide de l'apiculteur"
+        ],
+        [
+          2,
+          "Entretien des ruches"
+        ],
+        [
+          4,
+          "Nettoyage du matériel"
+        ],
+        [
+          2,
+          "Récolte du miel"
+        ],
+        [
+          3,
+          "Extraction après floraison"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Nettoyage du matériel »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "saut_de_niveau_avec_parent_logique",
+      "scene": "Guide de l'apiculteur"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_015",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Réseau des fontaines"
+        ],
+        [
+          2,
+          "Plan des points d'eau"
+        ],
+        [
+          3,
+          "Relevés du laboratoire"
+        ],
+        [
+          2,
+          "Qualité de l'eau"
+        ],
+        [
+          3,
+          "Fontaines du sud"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "sous_sections_inversees",
+      "scene": "Réseau des fontaines"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_016",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Festival du film court"
+        ],
+        [
+          2,
+          "Programme des projections"
+        ],
+        [
+          3,
+          "Séance du dimanche"
+        ],
+        [
+          2,
+          "Venir au festival"
+        ],
+        [
+          3,
+          "Plan du centre"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_regular",
+      "scene": "Festival du film court"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_017",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Gérer un abonnement"
+        ],
+        [
+          3,
+          "Ajouter un téléphone"
+        ],
+        [
+          2,
+          "Formules"
+        ],
+        [
+          3,
+          "Abonnement étudiant"
+        ],
+        [
+          2,
+          "Coordonnées"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « Ajouter un téléphone »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "detail_avant_son_parent",
+      "scene": "Gérer un abonnement"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_018",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Conseils pour le potager"
+        ],
+        [
+          3,
+          "Choisir les semis"
+        ],
+        [
+          4,
+          "Repiquer les laitues"
+        ],
+        [
+          3,
+          "Observer les ravageurs"
+        ],
+        [
+          4,
+          "Limaces"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Conseils pour le potager »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "extrait_hierarchiquement_coherent",
+      "scene": "Conseils pour le potager"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_019",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Empreinte de l'usine"
+        ],
+        [
+          2,
+          "Consommation d'électricité"
+        ],
+        [
+          3,
+          "Atelier de découpe"
+        ],
+        [
+          4,
+          "Consommation d'eau"
+        ],
+        [
+          5,
+          "Atelier de lavage"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "section_soeur_sous_un_detail",
+      "scene": "Empreinte de l'usine"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_020",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Conservatoire des archives"
+        ],
+        [
+          2,
+          "Panorama"
+        ],
+        [
+          4,
+          "Complément"
+        ],
+        [
+          3,
+          "Cas général"
+        ],
+        [
+          3,
+          "Cas particulier"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Complément »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Conservatoire des archives"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_021",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Service de soins"
+        ],
+        [
+          2,
+          "Analyses de laboratoire"
+        ],
+        [
+          4,
+          "Résultats sanguins"
+        ],
+        [
+          2,
+          "Rendez-vous médicaux"
+        ],
+        [
+          3,
+          "Consultations pédiatriques"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Résultats sanguins »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "saut_de_niveau_avec_parent_logique",
+      "scene": "Service de soins"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_022",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Réservations de vélos"
+        ],
+        [
+          2,
+          "Types de vélo"
+        ],
+        [
+          3,
+          "Paniers amovibles"
+        ],
+        [
+          2,
+          "Accessoires"
+        ],
+        [
+          3,
+          "Vélos pliants"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "sous_sections_inversees",
+      "scene": "Réservations de vélos"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_023",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Aide à la scolarité"
+        ],
+        [
+          2,
+          "Élèves du primaire"
+        ],
+        [
+          3,
+          "Soutien en lecture"
+        ],
+        [
+          2,
+          "Élèves du secondaire"
+        ],
+        [
+          3,
+          "Préparation du brevet"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_regular",
+      "scene": "Aide à la scolarité"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_024",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Centre de télétravail"
+        ],
+        [
+          3,
+          "Bureaux à la demi-journée"
+        ],
+        [
+          2,
+          "Salles fermées"
+        ],
+        [
+          3,
+          "Capacité des studios"
+        ],
+        [
+          2,
+          "Postes partagés"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « Bureaux à la demi-journée »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "detail_avant_son_parent",
+      "scene": "Centre de télétravail"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_025",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Rentrée de l'orchestre"
+        ],
+        [
+          3,
+          "Répétitions"
+        ],
+        [
+          4,
+          "Séance des cordes"
+        ],
+        [
+          3,
+          "Concerts"
+        ],
+        [
+          4,
+          "Répertoire du samedi"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Rentrée de l'orchestre »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "extrait_hierarchiquement_coherent",
+      "scene": "Rentrée de l'orchestre"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_026",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Installer un composteur"
+        ],
+        [
+          2,
+          "Choisir un emplacement"
+        ],
+        [
+          3,
+          "Préparer le sol"
+        ],
+        [
+          4,
+          "Choisir les déchets"
+        ],
+        [
+          5,
+          "Matières brunes"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "section_soeur_sous_un_detail",
+      "scene": "Installer un composteur"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_027",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Préparer une marche"
+        ],
+        [
+          2,
+          "Contexte 2"
+        ],
+        [
+          4,
+          "Volet B"
+        ],
+        [
+          3,
+          "Synthèse (partielle)"
+        ],
+        [
+          3,
+          "Annexe 1"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Volet B »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Préparer une marche"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_028",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Réseau des pistes"
+        ],
+        [
+          2,
+          "Pistes de fond"
+        ],
+        [
+          4,
+          "Boucle des Sapins"
+        ],
+        [
+          2,
+          "Pistes de randonnée"
+        ],
+        [
+          3,
+          "Col du Lac"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Boucle des Sapins »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "saut_de_niveau_avec_parent_logique",
+      "scene": "Réseau des pistes"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_029",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Matériel de l'atelier"
+        ],
+        [
+          2,
+          "Outils manuels"
+        ],
+        [
+          3,
+          "Perceuse sur colonne"
+        ],
+        [
+          2,
+          "Machines"
+        ],
+        [
+          3,
+          "Tournevis et pinces"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "sous_sections_inversees",
+      "scene": "Matériel de l'atelier"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_030",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Sécurité des conférences"
+        ],
+        [
+          2,
+          "Accès aux salles"
+        ],
+        [
+          3,
+          "Demander un badge"
+        ],
+        [
+          2,
+          "Évacuation"
+        ],
+        [
+          3,
+          "Point de rassemblement"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_regular",
+      "scene": "Sécurité des conférences"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_031",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Aide au logement"
+        ],
+        [
+          3,
+          "Plafond de ressources"
+        ],
+        [
+          2,
+          "Dépôt de la demande"
+        ],
+        [
+          3,
+          "Déposer les pièces"
+        ],
+        [
+          2,
+          "Conditions d'éligibilité"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « Plafond de ressources »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "detail_avant_son_parent",
+      "scene": "Aide au logement"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_032",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Entretien des locaux"
+        ],
+        [
+          3,
+          "Nettoyage quotidien"
+        ],
+        [
+          4,
+          "Couloirs"
+        ],
+        [
+          3,
+          "Nettoyage annuel"
+        ],
+        [
+          4,
+          "Tapis de la salle"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Entretien des locaux »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "extrait_hierarchiquement_coherent",
+      "scene": "Entretien des locaux"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_033",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Service des cartes"
+        ],
+        [
+          2,
+          "Acheter un titre"
+        ],
+        [
+          3,
+          "Tarif famille"
+        ],
+        [
+          4,
+          "Gérer une perte"
+        ],
+        [
+          5,
+          "Faire opposition"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "section_soeur_sous_un_detail",
+      "scene": "Service des cartes"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_034",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Pêche en eau douce"
+        ],
+        [
+          2,
+          "Autres sujets"
+        ],
+        [
+          4,
+          "Mise en attente"
+        ],
+        [
+          3,
+          "Point de passage"
+        ],
+        [
+          3,
+          "Rappel"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Mise en attente »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Pêche en eau douce"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_035",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Guide pour les parents"
+        ],
+        [
+          2,
+          "Gérer les absences"
+        ],
+        [
+          4,
+          "Justificatif médical"
+        ],
+        [
+          2,
+          "Réunions de classe"
+        ],
+        [
+          3,
+          "Calendrier des rencontres"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Justificatif médical »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "saut_de_niveau_avec_parent_logique",
+      "scene": "Guide pour les parents"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_036",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Système d'alerte"
+        ],
+        [
+          2,
+          "Recevoir les alertes"
+        ],
+        [
+          3,
+          "Déclaration d'incident"
+        ],
+        [
+          2,
+          "Déclencher les alertes"
+        ],
+        [
+          3,
+          "Choix du canal SMS"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "sous_sections_inversees",
+      "scene": "Système d'alerte"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_037",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Maison de justice"
+        ],
+        [
+          2,
+          "Permanences juridiques"
+        ],
+        [
+          3,
+          "Aide au logement"
+        ],
+        [
+          2,
+          "Médiation"
+        ],
+        [
+          3,
+          "Médiation familiale"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_regular",
+      "scene": "Maison de justice"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_038",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Festival des lumières"
+        ],
+        [
+          3,
+          "Balisage des places"
+        ],
+        [
+          2,
+          "Visites guidées"
+        ],
+        [
+          3,
+          "Créneaux en soirée"
+        ],
+        [
+          2,
+          "Installation du parcours"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « Balisage des places »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "detail_avant_son_parent",
+      "scene": "Festival des lumières"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_039",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Location d'une remorque"
+        ],
+        [
+          3,
+          "Vérifier le permis"
+        ],
+        [
+          4,
+          "Catégories admises"
+        ],
+        [
+          3,
+          "Retirer le matériel"
+        ],
+        [
+          4,
+          "Point de rendez-vous"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Location d'une remorque »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "extrait_hierarchiquement_coherent",
+      "scene": "Location d'une remorque"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_040",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Culture des agrumes"
+        ],
+        [
+          2,
+          "Préparer l'arrosage"
+        ],
+        [
+          3,
+          "Fréquence en été"
+        ],
+        [
+          4,
+          "Prévenir les maladies"
+        ],
+        [
+          5,
+          "Parasites foliaires"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "section_soeur_sous_un_detail",
+      "scene": "Culture des agrumes"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_041",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Clinique pour animaux"
+        ],
+        [
+          2,
+          "Vue générale"
+        ],
+        [
+          4,
+          "Liaison 17"
+        ],
+        [
+          3,
+          "Entrées (suite)"
+        ],
+        [
+          3,
+          "Repère bleu"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Liaison 17 »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Clinique pour animaux"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_042",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Modifier le catalogue"
+        ],
+        [
+          2,
+          "Ajouter un produit"
+        ],
+        [
+          4,
+          "Composition"
+        ],
+        [
+          2,
+          "Retirer un produit"
+        ],
+        [
+          3,
+          "Historique de suppression"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Composition »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "saut_de_niveau_avec_parent_logique",
+      "scene": "Modifier le catalogue"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_043",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Prêt de matériel audio"
+        ],
+        [
+          2,
+          "Réserver le matériel"
+        ],
+        [
+          3,
+          "Rendre les câbles"
+        ],
+        [
+          2,
+          "Faciliter le retour"
+        ],
+        [
+          3,
+          "Choisir un microphone"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "sous_sections_inversees",
+      "scene": "Prêt de matériel audio"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_044",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Ville sans voiture"
+        ],
+        [
+          2,
+          "Accès en bus"
+        ],
+        [
+          3,
+          "Lignes de nuit"
+        ],
+        [
+          2,
+          "Accès à pied"
+        ],
+        [
+          3,
+          "Traverse piétonne"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "plan_regular",
+      "scene": "Ville sans voiture"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_045",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Mener un entretien"
+        ],
+        [
+          3,
+          "Liste de sujets"
+        ],
+        [
+          2,
+          "Compte rendu"
+        ],
+        [
+          3,
+          "Signaler un désaccord"
+        ],
+        [
+          2,
+          "Préparation"
+        ]
+      ],
+      "suspicious": [
+        "h1 → h3 : « Liste de sujets »"
+      ]
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "detail_avant_son_parent",
+      "scene": "Mener un entretien"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_046",
+    "input": {
+      "outline": [
+        [
+          2,
+          "Fabrication des conserves"
+        ],
+        [
+          3,
+          "Cuisson"
+        ],
+        [
+          4,
+          "Température du bain"
+        ],
+        [
+          3,
+          "Conditionnement"
+        ],
+        [
+          4,
+          "Taille des bocaux"
+        ]
+      ],
+      "suspicious": [
+        "le premier titre est de niveau 2 : « Fabrication des conserves »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "extrait_hierarchiquement_coherent",
+      "scene": "Fabrication des conserves"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_047",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Découverte de la rivière"
+        ],
+        [
+          2,
+          "Observation de la faune"
+        ],
+        [
+          3,
+          "Poissons et invertébrés"
+        ],
+        [
+          4,
+          "Qualité de l'eau"
+        ],
+        [
+          5,
+          "Mesure du pH"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "section_soeur_sous_un_detail",
+      "scene": "Découverte de la rivière"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_048",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Embouteillage du jus"
+        ],
+        [
+          2,
+          "Essentiel"
+        ],
+        [
+          4,
+          "Zone A"
+        ],
+        [
+          3,
+          "Suite du dossier"
+        ],
+        [
+          3,
+          "À reprendre"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Zone A »"
+      ]
+    },
+    "expected": {
+      "relevant": null
+    },
+    "metadata": {
+      "category": "relations_indecidables",
+      "scene": "Embouteillage du jus"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_049",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Reprendre le sport"
+        ],
+        [
+          2,
+          "Activités collectives"
+        ],
+        [
+          4,
+          "Basket au gymnase"
+        ],
+        [
+          2,
+          "Activités individuelles"
+        ],
+        [
+          3,
+          "Natation"
+        ]
+      ],
+      "suspicious": [
+        "h2 → h4 : « Basket au gymnase »"
+      ]
+    },
+    "expected": {
+      "relevant": true
+    },
+    "metadata": {
+      "category": "saut_de_niveau_avec_parent_logique",
+      "scene": "Reprendre le sport"
+    }
+  },
+  {
+    "id": "heading_hierarchy_train_050",
+    "input": {
+      "outline": [
+        [
+          1,
+          "Maîtriser ses déchets"
+        ],
+        [
+          2,
+          "Réduire les emballages"
+        ],
+        [
+          3,
+          "Bac à compost"
+        ],
+        [
+          2,
+          "Valoriser les restes"
+        ],
+        [
+          3,
+          "Achats en vrac"
+        ]
+      ],
+      "suspicious": []
+    },
+    "expected": {
+      "relevant": false
+    },
+    "metadata": {
+      "category": "sous_sections_inversees",
+      "scene": "Maîtriser ses déchets"
+    }
+  }
+]

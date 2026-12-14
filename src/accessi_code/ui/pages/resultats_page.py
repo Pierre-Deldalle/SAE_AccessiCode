@@ -9,6 +9,7 @@ import gradio as gr
 
 from accessi_code.rgaa.themes import RGAA_THEMES
 from accessi_code.service.theme_summary import ThemeSummary
+from accessi_code.ui.components.bouton_component import create_button
 from accessi_code.ui.results_view import (
     DEFAULT_THEME_DETAIL,
     LEGEND_TEXT,
@@ -21,6 +22,13 @@ from accessi_code.ui.results_view import (
     priority_label,
     score_category,
     show_detail,
+)
+from accessi_code.ui.saved_audits_view import (
+    build_save_dialog,
+    close_save_dialog,
+    duplicate_name_warning,
+    open_save_dialog,
+    save_audit,
 )
 
 __all__ = [
@@ -35,14 +43,17 @@ __all__ = [
 ]
 
 
-def results_updates(summaries: tuple[ThemeSummary, ...], notices: list[str]) -> list:
+def results_updates(summaries: tuple[ThemeSummary, ...], notices: list[str], stats: str = "") -> list:
     """
-    Mises à jour Gradio, dans l'ordre :
-    état des résultats, avertissements, détail, puis les 13 cartes.
+    Mises à jour Gradio, dans l'ordre : état des résultats, données à enregistrer
+    (avertissements et statistiques), message d'enregistrement, avertissements
+    (précédés de la durée et des tokens de l'audit), détail, puis les 13 cartes.
     """
-    notices_md = build_notices(notices)
+    notices_md = build_notices(notices, stats)
     return [
         summaries,
+        (list(notices), stats),
+        gr.update(value="", visible=False),
         gr.update(value=notices_md, visible=bool(notices_md)),
         gr.update(value=DEFAULT_THEME_DETAIL),
         *[gr.update(value=card_label(s), elem_classes=card_classes(s)) for s in summaries],
@@ -53,6 +64,8 @@ def reset_updates() -> list:
     """Mises à jour remettant la page dans son état initial (même ordre)."""
     return [
         (),
+        ([], ""),
+        gr.update(value="", visible=False),
         gr.update(value="", visible=False),
         gr.update(value=DEFAULT_THEME_DETAIL),
         *[gr.update(value=theme.label, elem_classes=initial_card_classes()) for theme in RGAA_THEMES],
@@ -62,6 +75,8 @@ def reset_updates() -> list:
 def build_resultats_page():
     """Construit la page des résultats et sa confirmation de retour."""
     results_state = gr.State(())
+    # Avertissements et statistiques de l'audit affiché, pour son enregistrement.
+    record_state = gr.State(([], ""))
 
     with gr.Column(
         visible=False,
@@ -69,11 +84,18 @@ def build_resultats_page():
         elem_classes=["page-container"],
     ) as resultats_page:
         with gr.Row(elem_id="resultats-header", equal_height=False):
-            home_button = gr.Button(
+            home_button = create_button(
                 "← Nouvel audit",
                 variant="secondary",
                 elem_id="resultats-home-button",
             )
+            save_button = create_button(
+                "💾 Enregistrer l'audit",
+                variant="primary",
+                elem_id="resultats-save-button",
+            )
+
+        save_status = gr.Markdown("", visible=False, elem_id="resultats-save-status")
 
         gr.Markdown(
             "# Votre audit d'accessibilité",
@@ -112,7 +134,8 @@ def build_resultats_page():
                 "## Détail du thème",
                 elem_id="resultats-detail-title",
             )
-            theme_detail = gr.Markdown(
+            # Détail en HTML (voir ui/theme_detail_view.py) : textes échappés à la construction.
+            theme_detail = gr.HTML(
                 DEFAULT_THEME_DETAIL,
                 elem_id="resultats-detail-content",
             )
@@ -131,16 +154,46 @@ def build_resultats_page():
                     elem_id="resultats-confirmation-message",
                 )
                 with gr.Row(elem_id="resultats-confirmation-actions"):
-                    cancel_button = gr.Button(
+                    cancel_button = create_button(
                         "Annuler",
                         variant="secondary",
                         elem_id="resultats-cancel-button",
                     )
-                    confirm_button = gr.Button(
+                    confirm_button = create_button(
                         "Confirmer le retour",
                         variant="primary",
                         elem_id="resultats-confirm-button",
                     )
+
+        (
+            save_dialog,
+            save_name,
+            save_date,
+            save_warning,
+            save_error,
+            save_cancel_button,
+            save_confirm_button,
+        ) = build_save_dialog()
+
+    save_button.click(
+        fn=open_save_dialog,
+        outputs=[save_dialog, save_name, save_date, save_warning, save_error],
+        show_progress="hidden",
+    )
+    save_name.change(
+        fn=duplicate_name_warning,
+        inputs=[save_name],
+        outputs=[save_warning],
+        show_progress="hidden",
+    )
+    save_cancel_button.click(fn=close_save_dialog, outputs=[save_dialog], show_progress="hidden")
+    for trigger in (save_confirm_button.click, save_name.submit):
+        trigger(
+            fn=save_audit,
+            inputs=[save_name, results_state, record_state],
+            outputs=[save_dialog, save_error, save_status],
+            show_progress="hidden",
+        )
 
     for index, button in enumerate(theme_buttons):
         button.click(
@@ -159,5 +212,7 @@ def build_resultats_page():
         cancel_button,
         confirm_button,
         results_state,
+        record_state,
+        save_status,
         audit_notices,
     )

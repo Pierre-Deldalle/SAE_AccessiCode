@@ -7,7 +7,8 @@
       "content": "Retrouvez notre adresse, notre numéro de téléphone, notre adresse e-mail et le formulaire permettant de nous contacter."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_exact",
@@ -22,7 +23,8 @@
       "content": "Saisissez votre adresse e-mail afin de recevoir un lien permettant de choisir un nouveau mot de passe."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_rephrased",
@@ -37,7 +39,8 @@
       "content": "Vous pouvez contacter l'équipe AccessiCode par téléphone, e-mail ou grâce au formulaire présent sur cette page."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_site_suffix",
@@ -52,7 +55,8 @@
       "content": "AccessiCode permet d'analyser des pages web afin d'aider à identifier les problèmes d'accessibilité selon le RGAA."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_homepage",
@@ -67,7 +71,8 @@
       "content": "Découvrez les caractéristiques, le prix, la disponibilité et les informations techniques de l'ordinateur portable MSI Cyborg 14 A13VF."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_product",
@@ -82,7 +87,8 @@
       "content": "Cet article présente différentes bonnes pratiques concernant les étiquettes, les messages d'erreur et la saisie dans les formulaires."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_article",
@@ -97,7 +103,8 @@
       "content": "23 résultats correspondent à votre recherche « accessibilité ». Consultez les articles, guides et ressources disponibles."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_search",
@@ -112,7 +119,8 @@
       "content": "Parcourez notre sélection d'ordinateurs portables pour le travail, les études et les jeux vidéo."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_category",
@@ -127,7 +135,8 @@
       "content": "Entrez votre identifiant et votre mot de passe pour accéder à vos cours, notes et documents."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_authentication",
@@ -142,7 +151,8 @@
       "content": "Vérifiez votre commande puis renseignez vos informations de paiement afin de terminer votre achat."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_checkout",
@@ -157,7 +167,8 @@
       "content": "La page demandée n'existe pas ou a été déplacée. Vous pouvez retourner à l'accueil."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_error_page",
@@ -172,7 +183,8 @@
       "content": "Votre rendez-vous du 15 octobre à 14 h a bien été enregistré. Un e-mail de confirmation vous a été envoyé."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_confirmation",
@@ -187,7 +199,8 @@
       "content": "Cette page explique quelles données personnelles sont collectées, pourquoi elles le sont et comment exercer vos droits."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_legal",
@@ -202,7 +215,8 @@
       "content": "Retrouvez les réponses aux questions les plus courantes concernant votre compte, les paiements et l'utilisation du service."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_faq",
@@ -217,7 +231,8 @@
       "content": "Consultez vos prochains cours, vos dernières notes, vos absences et vos documents récents."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_dashboard",
@@ -232,7 +247,8 @@
       "content": "Découvrez le programme, les horaires, les équipes participantes et les informations pratiques pour l'édition 2026."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_event",
@@ -247,7 +263,8 @@
       "content": "Nous recrutons un développeur web junior à Lille. Retrouvez les missions, compétences recherchées et modalités de candidature."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_job_offer",
@@ -262,7 +279,8 @@
       "content": "Consultez les articles précédents. Vous êtes actuellement sur la deuxième page de la liste des actualités."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_pagination",
@@ -277,7 +295,8 @@
       "content": "24 modèles correspondent aux filtres sélectionnés. Filtre actif : taille 42."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_filtered_results",
@@ -292,14 +311,14 @@
       "content": "La commande n°54821 a été expédiée. Consultez ici son transporteur, son statut et sa date de livraison estimée."
     },
     "expected": {
-      "relevant": true
+      "relevant": true,
+      "suggestion": null
     },
     "metadata": {
       "category": "relevant_specific_resource",
       "description": "Le titre permet de distinguer cette commande des autres commandes de l'utilisateur."
     }
   },
-
   {
     "id": "title_021",
     "input": {
@@ -308,7 +327,22 @@
       "content": "Saisissez votre adresse e-mail pour recevoir un lien permettant de définir un nouveau mot de passe."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "réinitialiser",
+            "réinitialisation",
+            "nouveau"
+          ],
+          [
+            "mot de passe"
+          ]
+        ],
+        "forbidden": [
+          "crêpes"
+        ]
+      }
     },
     "metadata": {
       "category": "irrelevant_unrelated",
@@ -323,7 +357,16 @@
       "content": "Comparez les modèles disponibles, leurs caractéristiques techniques et leurs prix."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "ordinateurs portables",
+            "pc portables",
+            "laptops"
+          ]
+        ]
+      }
     },
     "metadata": {
       "category": "irrelevant_generic",
@@ -338,7 +381,16 @@
       "content": "Consultez les informations concernant la collecte et le traitement de vos données personnelles."
     },
     "expected": {
-      "relevant": false
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "confidentialité",
+            "protection des données",
+            "données personnelles"
+          ]
+        ]
+      }
     },
     "metadata": {
       "category": "irrelevant_generic",
@@ -600,7 +652,6 @@
       "description": "Le type de document est correct mais l'identifiant unique correspond à un autre document."
     }
   },
-
   {
     "id": "title_041",
     "input": {
@@ -609,7 +660,8 @@
       "content": ""
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_empty_context",
@@ -624,7 +676,8 @@
       "content": ""
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_title_only",
@@ -639,7 +692,8 @@
       "content": ""
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_missing_content",
@@ -654,7 +708,8 @@
       "content": "Chargement..."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_loading_state",
@@ -669,7 +724,8 @@
       "content": "Accueil | Mon compte | Aide | Contact | Accepter les cookies | Mentions légales"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_boilerplate_only",
@@ -684,7 +740,8 @@
       "content": "Nom :"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_truncated_content",
@@ -699,7 +756,8 @@
       "content": "### %% 12 ?? navigation_widget footer_item 2741 ###"
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_corrupted_content",
@@ -714,7 +772,8 @@
       "content": "Compte. Account. Profil. Profile."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_ambiguous_short_multilingual",
@@ -729,7 +788,8 @@
       "content": "API."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_acronym",
@@ -744,7 +804,8 @@
       "content": "Veuillez patienter pendant le chargement de votre espace."
     },
     "expected": {
-      "relevant": null
+      "relevant": null,
+      "suggestion": null
     },
     "metadata": {
       "category": "undetermined_spa_shell",

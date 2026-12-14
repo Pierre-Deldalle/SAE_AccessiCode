@@ -1,0 +1,446 @@
+[
+  {
+    "id": "image_map_area_role_validation_001",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"8,6,60,30\" href=\"/cycle/abri\">",
+      "href": "/cycle/abri",
+      "shape": "rect",
+      "coords": "8,6,60,30",
+      "context": "Le raccourci donne accès à l'état d'ouverture de l'abri à vélos.",
+      "visual": {
+        "summary": "Plan avec l'abri dessiné."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_002",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"1,2,4,8,7,5\">",
+      "shape": "poly",
+      "coords": "1,2,4,8,7,5",
+      "context": "Forme de décoration qui se répète en fond ; aucune zone active.",
+      "visual": {
+        "summary": "Graphisme abstrait."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_003",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"12,18,4\">",
+      "shape": "circle",
+      "coords": "12,18,4",
+      "context": "Zone définie sans photo, carte ni comportement disponible."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "zone_sans_observation"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_004",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"30,50,45,82\" href=\"/signalement/inondation\">",
+      "href": "/signalement/inondation",
+      "shape": "rect",
+      "coords": "30,50,45,82",
+      "context": "La zone lance le formulaire de signalement pour le secteur sélectionné.",
+      "visual": {
+        "summary": "Plan des secteurs de la commune."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_005",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"2,2,2\">",
+      "shape": "circle",
+      "coords": "2,2,2",
+      "context": "Zone sans interaction sur la bordure du tableau de bord.",
+      "visual": {
+        "summary": "Pastille purement décorative."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "image_observee"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_006",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"24,34,25,48,38,53\" href=\"/ville/mairie\">",
+      "href": "/ville/mairie",
+      "shape": "poly",
+      "coords": "24,34,25,48,38,53",
+      "context": "La zone mène aux informations d'accueil de la mairie."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "zone_sans_observation"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_007",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"12,12,48,36\">",
+      "shape": "rect",
+      "coords": "12,12,48,36",
+      "context": "La carte associée n'est pas fournie. Le rôle de cette zone n'est pas connu."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "zone_sans_observation"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_008",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" href=\"/carte/vestiaires\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "href": "/carte/vestiaires",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « VESTIAIRES À GAUCHE ».",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « VESTIAIRES À GAUCHE ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "vestiaires"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_009",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" href=\"/carte/file_prioritaire\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "href": "/carte/file_prioritaire",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « FILE PRIORITAIRE »."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "file_prioritaire"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_010",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" href=\"/carte/ordonner\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "href": "/carte/ordonner",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Modifie l'ordre des résultats de recherche.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une flèche verticale et trois traits, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "ordonner"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_011",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" href=\"/carte/plan_marque\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "href": "/carte/plan_marque",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Déplace la carte vers le jardin botanique."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "plan_marque"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_012",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" href=\"/carte/pistes\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "href": "/carte/pistes",
+      "context": "Zone du schéma « Fréquentation des pistes » ouvrant la fiche junior.",
+      "visual": {
+        "summary": "Le graphique intitulé « Fréquentation des pistes » contient trois entrées : junior : 48 passages ; bleue : 83 passages ; rouge : 24 passages."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "pistes"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_013",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" href=\"/carte/luthiers\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "href": "/carte/luthiers",
+      "context": "Zone du schéma « Réparations par atelier » ouvrant la fiche lutherie."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "luthiers"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_014",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Frise de la page, répétée indépendamment du sujet.",
+      "visual": {
+        "summary": "Cannelures blanches et gris clair, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "cannelures"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_015",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" alt=\"\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Texture imprimée en marge du programme ; chaque entrée est lisible sans elle."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "triangles_marge"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_016",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"20,16,48,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "20,16,48,55",
+      "context": "Zone sans destination déclarée, fonction éventuellement fournie par un script indisponible. La photo est incomplète et sans légende ni indication de fonction."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "photo_ligne"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_017",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" href=\"/carte/refermer\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "href": "/carte/refermer",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « REFERMEZ LE PORTILLON ».",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « REFERMEZ LE PORTILLON ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "refermer"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_018",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" href=\"/carte/bassin\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "href": "/carte/bassin",
+      "context": "Zone cliquable du plan, ouvre la fiche qui indique « BASSIN INTERDIT »."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "bassin"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_019",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" href=\"/carte/carton\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "href": "/carte/carton",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Retire seulement l'article sélectionné.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une petite boîte et une croix, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "carton"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_020",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" href=\"/carte/conserver\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "href": "/carte/conserver",
+      "context": "Sur la vignette interactive, chaque zone réalise une action. Déplace le fil dans les archives."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "conserver"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_021",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" href=\"/carte/association\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "href": "/carte/association",
+      "context": "Zone du schéma « Adhésions par formule » ouvrant la fiche découverte.",
+      "visual": {
+        "summary": "Le graphique intitulé « Adhésions par formule » contient trois entrées : découverte : 23 ; régulière : 51 ; soutien : 14."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "association"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_022",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" href=\"/carte/transit\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "href": "/carte/transit",
+      "context": "Zone du schéma « Aires de transit au port » ouvrant la fiche nord."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "transit"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_023",
+    "input": {
+      "area_html": "<area shape=\"rect\" coords=\"23,16,51,55\" alt=\"\">",
+      "shape": "rect",
+      "coords": "23,16,51,55",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Fond répétitif de la page légale, sans sens dans la procédure.",
+      "visual": {
+        "summary": "Petits carrés crème et beige, dépourvus de texte."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "pixels_fond"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_024",
+    "input": {
+      "area_html": "<area shape=\"poly\" coords=\"22,18,39,47,26,64\" alt=\"\">",
+      "shape": "poly",
+      "coords": "22,18,39,47,26,64",
+      "context": "Zone sans lien ni réaction couvrant un ornement qui ne désigne aucune destination. Dessins de bordure décorant les cartes d'activités du club."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "papillon"
+    }
+  },
+  {
+    "id": "image_map_area_role_validation_025",
+    "input": {
+      "area_html": "<area shape=\"circle\" coords=\"26,42,11\" alt=\"\">",
+      "shape": "circle",
+      "coords": "26,42,11",
+      "context": "Zone sans destination déclarée, fonction éventuellement fournie par un script indisponible. Un bloc de code HTML montre une image sans contexte autour."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "codes_zone"
+    }
+  }
+]

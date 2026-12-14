@@ -111,6 +111,60 @@ Retourne uniquement :
 """.strip()
 
 
+# Vérification visuelle de la page : règle résumée pour le VLM, qui voit une capture d'écran.
+SCREENSHOT_RULES: dict[str, str] = {
+    "color": (
+        "RGAA 3.1 : une information ne doit pas être donnée uniquement par la couleur. "
+        "Exemples à signaler : champs de formulaire obligatoires ou en erreur signalés seulement par une "
+        "bordure ou un texte rouge, légende de graphique faite seulement de pastilles de couleur, statut "
+        "(disponible, en retard…) indiqué seulement par une couleur, lien distingué du texte qui l'entoure "
+        "seulement par sa couleur (sans soulignement ni autre marque). "
+        "À ne pas signaler : couleurs décoratives ; texte coloré par la charte graphique du site (titres, "
+        "logo, mention de copyright, liens du menu ou du pied de page, boutons), qui ne transmet aucune "
+        "information propre ; information aussi donnée par un texte, une icône, un symbole, un motif ou un "
+        "soulignement. Ne signale un cas que si la couleur change le sens de ce qui est affiché."
+    ),
+    "shape_size_position": (
+        "RGAA 10.9 : une information ne doit pas être donnée uniquement par la forme, la taille ou la "
+        "position. Exemples à signaler : texte qui renvoie à un élément par sa forme ou sa place (« cliquez "
+        "sur le bouton rond », « voir la colonne de droite », « ci-dessous »), icône dont seule la forme "
+        "indique le sens sans texte à côté, importance indiquée seulement par une taille de texte. "
+        "À ne pas signaler : mise en page ordinaire, information aussi donnée par un texte explicite, un "
+        "intitulé ou un titre de section."
+    ),
+}
+
+
+SENSORY_SCREENSHOT_PROMPT = """
+Tu observes la partie {part} sur {total} d'une capture d'écran de page web, de haut en bas.
+Applique la règle suivante :
+
+{rule}
+
+Liste uniquement les informations visibles qui reposent sur cette caractéristique SANS autre moyen
+visible. Pour chacune :
+- visible_text : le texte affiché le plus proche de l'information, recopié exactement tel qu'il
+  apparaît (quelques mots), ou "" s'il n'y en a pas ;
+- description : ce qui est donné uniquement par la caractéristique, en une phrase ;
+- confidence : "low", "medium" ou "high".
+
+Ne décris pas l'image. Ne signale rien en cas de doute sur le sens de l'information. Si rien n'est
+concerné, retourne une liste vide.
+
+Retourne uniquement :
+
+{{
+  "issues": [
+    {{
+      "visible_text": "Champs obligatoires",
+      "description": "les champs obligatoires sont signalés seulement par une bordure rouge",
+      "confidence": "medium"
+    }}
+  ]
+}}
+""".strip()
+
+
 # Propositions de correction, demandées seulement pour ces types (les autres prompts restent inchangés).
 SENSORY_SUGGESTIONS: dict[str, dict[str, str]] = {
     "color": {

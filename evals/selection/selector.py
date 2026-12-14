@@ -50,6 +50,7 @@ class PromptSelector:
                 len(item[0].validation_comparison.regressions),
                 -item[0].validation_comparison.accuracy_delta,
                 -item[0].validation_comparison.score_delta,
+                -sum(map(len, item[0].validation_comparison.suggestion_improvements.values())),
                 len(item[0].train_comparison.regressions),
                 -item[0].train_comparison.score_delta,
                 item[0].candidate.name,
@@ -152,6 +153,9 @@ class PromptSelector:
         if validation_report.critical_errors > baseline_validation.critical_errors:
             reasons.append("Le candidat augmente le nombre de critical errors sur VALIDATION.")
 
+        if validation_comparison.suggestion_regressions:
+            reasons.append("Le candidat dégrade au moins une suggestion annotée sur VALIDATION.")
+
         #
         # 3. Il doit apporter au moins
         # une amélioration mesurable.
@@ -160,6 +164,7 @@ class PromptSelector:
             validation_comparison.accuracy_delta > 0
             or validation_comparison.score_delta > 0
             or (validation_report.critical_errors < baseline_validation.critical_errors)
+            or bool(validation_comparison.suggestion_improvements)
         )
 
         if not has_improvement:

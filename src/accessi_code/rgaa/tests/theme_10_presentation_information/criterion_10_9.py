@@ -10,7 +10,9 @@ sur cette caractéristique.
 - 10.9.1 : textes ;
 - 10.9.2 : images porteuses d'information (VLM) ;
 - 10.9.3 : médias temporels (vidéo, son) ;
-- 10.9.4 : médias non temporels.
+- 10.9.4 : médias non temporels ;
+- 10.9.visuel : capture d'écran de la page observée par le VLM (audit avec un
+  lien) ; complète les tests précédents par des points à vérifier.
 """
 
 from __future__ import annotations
@@ -19,7 +21,12 @@ from bs4 import BeautifulSoup
 
 from accessi_code.analysis.sensory import SHAPE_SIZE_POSITION, Candidate, text_candidates
 from accessi_code.models.audit_context import AuditContext
-from accessi_code.rgaa.sensory_tests import SensoryImageTest, SensoryMediaTest, SensoryTextTest
+from accessi_code.rgaa.sensory_tests import (
+    SensoryImageTest,
+    SensoryMediaTest,
+    SensoryScreenshotTest,
+    SensoryTextTest,
+)
 
 RECOMMENDATION = (
     "Transmettre aussi l'information par un autre moyen que la forme, la taille ou la position : "
@@ -87,3 +94,9 @@ class Test1094(ShapeSizePositionTest, SensoryMediaTest):
         "Le contenu de ce média ne peut pas être analysé automatiquement : vérifier qu'aucune information "
         "n'y est donnée uniquement par la forme, la taille ou la position."
     )
+
+
+class Test109Visual(ShapeSizePositionTest, SensoryScreenshotTest):
+    """Vérification visuelle : informations données uniquement par la forme, la taille ou la position."""
+
+    test_id = "10.9.visuel"

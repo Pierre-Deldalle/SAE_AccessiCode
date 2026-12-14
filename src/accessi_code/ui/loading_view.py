@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from html import escape
 
+from accessi_code.ai.token_usage import format_tokens
 from accessi_code.service.audit_progress import (
     STEP_LABELS,
     STEP_ORDER,
@@ -57,16 +58,27 @@ def _render_steps(progress: AuditProgress | None) -> str:
         items.append(
             f'<li class="accessicode-step accessicode-step-{state}"{current}>'
             f'<span class="accessicode-step-marker" aria-hidden="true">{marker}</span>'
-            f"{escape(STEP_LABELS[step])}"
+            f"{escape(_step_label(step, progress))}"
             f'<span class="accessicode-sr-only"> ({label})</span></li>'
         )
     return '<ol class="accessicode-steps">' + "".join(items) + "</ol>"
+
+
+def _step_label(step: AuditStep, progress: AuditProgress | None) -> str:
+    if step == AuditStep.PREPARATION and progress is not None and progress.site_url:
+        return "Capture du site"
+    return STEP_LABELS[step]
 
 
 def _description(progress: AuditProgress | None) -> str:
     if progress is None or progress.step == AuditStep.PREPARATION:
         total = progress.total_tests if progress else 0
         suffix = f" {total} test(s) à exécuter." if total else ""
+        if progress is not None and progress.site_url:
+            return (
+                f"Capture du site en cours : ouverture de {progress.site_url} dans un navigateur, "
+                "puis téléchargement de la page, de quelques pages internes, des styles et des images…" + suffix
+            )
         return "Copie et analyse des documents importés…" + suffix
     if progress.step == AuditStep.ENRICHMENT:
         return "Analyse du rendu de la page dans un navigateur (styles et contrastes)…"
@@ -95,6 +107,17 @@ def _timing(progress: AuditProgress | None) -> str:
     if not parts:
         return ""
     return '<p class="accessicode-progress-timing">' + escape(" · ".join(parts)) + "</p>"
+
+
+def _tokens(progress: AuditProgress | None) -> str:
+    """Tokens consommés par l'IA depuis le lancement, affichés sous le temps."""
+    if progress is None or progress.step == AuditStep.DONE:
+        return ""
+    if progress.ai_available is False:
+        value = "aucun (IA indisponible)"
+    else:
+        value = format_tokens(progress.tokens_used)
+    return '<p class="accessicode-progress-tokens">' + escape(f"Tokens utilisés par l'IA : {value}") + "</p>"
 
 
 AI_WARNING_TEXT = "IA non disponible, certains tests ne seront pas évalués."
@@ -147,6 +170,7 @@ def render_progress(progress: AuditProgress | None) -> str:
         + bar
         + f'<p class="accessicode-progress-description" aria-live="polite">{escape(_description(progress))}</p>'
         + _timing(progress)
+        + _tokens(progress)
         + _ai_warning(progress)
         + alert
         + "</div>"
