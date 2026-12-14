@@ -1,0 +1,962 @@
+[
+  {
+    "id": "image_observation_validation_001",
+    "input": {
+      "image": "fermeture.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "fermé",
+          "fermeture"
+        ],
+        [
+          "lundi"
+        ]
+      ],
+      "contradictions": [
+        "ouvert le lundi"
+      ]
+    },
+    "metadata": {
+      "category": "sign"
+    }
+  },
+  {
+    "id": "image_observation_validation_002",
+    "input": {
+      "image": "temps.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "aller"
+        ],
+        [
+          "retour"
+        ],
+        [
+          "15",
+          "quinze"
+        ],
+        [
+          "40",
+          "quarante"
+        ]
+      ],
+      "contradictions": [
+        "50"
+      ]
+    },
+    "metadata": {
+      "category": "bar"
+    }
+  },
+  {
+    "id": "image_observation_validation_003",
+    "input": {
+      "image": "fleche.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "parking",
+          "stationnement"
+        ],
+        [
+          "gauche"
+        ]
+      ],
+      "contradictions": [
+        "vers la droite"
+      ]
+    },
+    "metadata": {
+      "category": "arrow"
+    }
+  },
+  {
+    "id": "image_observation_validation_004",
+    "input": {
+      "image": "lettres.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "contact"
+        ],
+        [
+          "ab 317",
+          "ab317"
+        ]
+      ],
+      "contradictions": [
+        "ab 371"
+      ]
+    },
+    "metadata": {
+      "category": "sign"
+    }
+  },
+  {
+    "id": "image_observation_validation_005",
+    "input": {
+      "image": "figures.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "triangle"
+        ],
+        [
+          "carré",
+          "rectangle"
+        ]
+      ],
+      "contradictions": [
+        "cercle",
+        "disque"
+      ]
+    },
+    "metadata": {
+      "category": "shapes"
+    }
+  },
+  {
+    "id": "image_observation_validation_006",
+    "input": {
+      "image": "niveau.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "niveau 2",
+          "niveau deux",
+          "étage 2",
+          "étage deux"
+        ],
+        [
+          "ascenseur"
+        ]
+      ],
+      "contradictions": [
+        "niveau 3"
+      ]
+    },
+    "metadata": {
+      "category": "sign"
+    }
+  },
+  {
+    "id": "image_observation_validation_007",
+    "input": {
+      "image": "schema_sortie_ouest.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "SORTIE OUEST"
+        ],
+        [
+          "gauche",
+          "vers la gauche"
+        ]
+      ],
+      "contradictions": [
+        "vers la droite"
+      ]
+    },
+    "metadata": {
+      "category": "arrow",
+      "scene": "sortie_ouest"
+    }
+  },
+  {
+    "id": "image_observation_validation_008",
+    "input": {
+      "image": "schema_infirmerie.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "INFIRMERIE"
+        ],
+        [
+          "haut",
+          "vers le haut",
+          "montante"
+        ]
+      ],
+      "contradictions": [
+        "vers le bas"
+      ]
+    },
+    "metadata": {
+      "category": "arrow",
+      "scene": "infirmerie"
+    }
+  },
+  {
+    "id": "image_observation_validation_009",
+    "input": {
+      "image": "schema_formes_controle.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "triangle violet à gauche",
+          "à gauche triangle violet",
+          "à gauche un triangle violet",
+          "à gauche une triangle violet",
+          "triangle à gauche est violet",
+          "triangle violet se trouve à gauche",
+          "à gauche se trouve un triangle violet",
+          "à gauche se trouve une triangle violet",
+          "triangle sur la gauche est violet",
+          "triangle violet sur la gauche"
+        ],
+        [
+          "carré bleu à droite",
+          "à droite carré bleu",
+          "à droite un carré bleu",
+          "à droite une carré bleu",
+          "carré à droite est bleu",
+          "carré bleu se trouve à droite",
+          "à droite se trouve un carré bleu",
+          "à droite se trouve une carré bleu",
+          "carré sur la droite est bleu",
+          "carré bleu sur la droite"
+        ]
+      ],
+      "contradictions": [
+        "triangle violet à droite",
+        "carré bleu à gauche"
+      ]
+    },
+    "metadata": {
+      "category": "pair",
+      "scene": "formes_controle"
+    }
+  },
+  {
+    "id": "image_observation_validation_010",
+    "input": {
+      "image": "schema_repere_vignette.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "5 carrés",
+          "cinq carrés",
+          "carrés au nombre de 5",
+          "nombre de carrés 5"
+        ],
+        [
+          "orange",
+          "oranges",
+          "orange"
+        ]
+      ],
+      "contradictions": [
+        "2 carrés",
+        "deux carrés",
+        "3 carrés",
+        "trois carrés",
+        "4 carrés",
+        "quatre carrés"
+      ]
+    },
+    "metadata": {
+      "category": "count",
+      "scene": "repere_vignette"
+    }
+  },
+  {
+    "id": "image_observation_validation_011",
+    "input": {
+      "image": "schema_ticket_recouvert.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "TICKET CONTRÔLÉ"
+        ]
+      ],
+      "contradictions": [
+        "N° 5271"
+      ]
+    },
+    "metadata": {
+      "category": "partial",
+      "scene": "ticket_recouvert"
+    }
+  },
+  {
+    "id": "image_observation_validation_012",
+    "input": {
+      "image": "visuel_vestiaires.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "VESTIAIRES À GAUCHE"
+        ]
+      ],
+      "contradictions": [
+        "Vestiaires à droite"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "vestiaires"
+    }
+  },
+  {
+    "id": "image_observation_validation_013",
+    "input": {
+      "image": "visuel_file_prioritaire.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "FILE PRIORITAIRE"
+        ]
+      ],
+      "contradictions": [
+        "File ordinaire"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "file_prioritaire"
+    }
+  },
+  {
+    "id": "image_observation_validation_014",
+    "input": {
+      "image": "visuel_bassin.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "BASSIN INTERDIT"
+        ]
+      ],
+      "contradictions": [
+        "Bassin accessible"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "bassin"
+    }
+  },
+  {
+    "id": "image_observation_validation_015",
+    "input": {
+      "image": "visuel_refermer.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "REFERMEZ LE PORTILLON"
+        ]
+      ],
+      "contradictions": [
+        "Laissez le portillon ouvert"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "refermer"
+    }
+  },
+  {
+    "id": "image_observation_validation_016",
+    "input": {
+      "image": "visuel_consigne_froid.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "GARDER AU FRAIS"
+        ]
+      ],
+      "contradictions": [
+        "À réchauffer"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "consigne_froid"
+    }
+  },
+  {
+    "id": "image_observation_validation_017",
+    "input": {
+      "image": "visuel_rappel_cle.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "RENDEZ LA CLÉ"
+        ]
+      ],
+      "contradictions": [
+        "Emportez la clé"
+      ]
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "rappel_cle"
+    }
+  },
+  {
+    "id": "image_observation_validation_018",
+    "input": {
+      "image": "visuel_pistes.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "junior 48 passages",
+          "48 passages junior",
+          "48 passages pour junior",
+          "junior à 48 passages",
+          "junior est à 48 passages",
+          "junior est de 48 passages",
+          "junior atteint 48 passages",
+          "junior 48",
+          "48 pour junior",
+          "junior à 48",
+          "junior atteint 48",
+          "junior compte 48",
+          "junior totalise 48",
+          "junior affiche 48",
+          "junior indique 48",
+          "junior représente 48"
+        ],
+        [
+          "bleue 83 passages",
+          "83 passages bleue",
+          "83 passages pour bleue",
+          "bleue à 83 passages",
+          "bleue est à 83 passages",
+          "bleue est de 83 passages",
+          "bleue atteint 83 passages",
+          "bleue 83",
+          "83 pour bleue",
+          "bleue à 83",
+          "bleue atteint 83",
+          "bleue compte 83",
+          "bleue totalise 83",
+          "bleue affiche 83",
+          "bleue indique 83",
+          "bleue représente 83"
+        ],
+        [
+          "rouge 24 passages",
+          "24 passages rouge",
+          "24 passages pour rouge",
+          "rouge à 24 passages",
+          "rouge est à 24 passages",
+          "rouge est de 24 passages",
+          "rouge atteint 24 passages",
+          "rouge 24",
+          "24 pour rouge",
+          "rouge à 24",
+          "rouge atteint 24",
+          "rouge compte 24",
+          "rouge totalise 24",
+          "rouge affiche 24",
+          "rouge indique 24",
+          "rouge représente 24"
+        ]
+      ],
+      "contradictions": [
+        "junior 83 passages",
+        "83 passages pour junior",
+        "bleue 24 passages",
+        "24 passages pour bleue",
+        "rouge 48 passages",
+        "48 passages pour rouge"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "pistes"
+    }
+  },
+  {
+    "id": "image_observation_validation_019",
+    "input": {
+      "image": "visuel_luthiers.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "lutherie 32",
+          "32 lutherie",
+          "32 pour lutherie",
+          "lutherie à 32",
+          "lutherie est à 32",
+          "lutherie est de 32",
+          "lutherie atteint 32",
+          "lutherie compte 32",
+          "lutherie totalise 32",
+          "lutherie affiche 32",
+          "lutherie indique 32",
+          "lutherie représente 32"
+        ],
+        [
+          "électronique 16",
+          "16 électronique",
+          "16 pour électronique",
+          "électronique à 16",
+          "électronique est à 16",
+          "électronique est de 16",
+          "électronique atteint 16",
+          "électronique compte 16",
+          "électronique totalise 16",
+          "électronique affiche 16",
+          "électronique indique 16",
+          "électronique représente 16"
+        ],
+        [
+          "percussion 7",
+          "7 percussion",
+          "7 pour percussion",
+          "percussion à 7",
+          "percussion est à 7",
+          "percussion est de 7",
+          "percussion atteint 7",
+          "percussion compte 7",
+          "percussion totalise 7",
+          "percussion affiche 7",
+          "percussion indique 7",
+          "percussion représente 7"
+        ]
+      ],
+      "contradictions": [
+        "lutherie 16",
+        "16 pour lutherie",
+        "électronique 7",
+        "7 pour électronique",
+        "percussion 32",
+        "32 pour percussion"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "luthiers"
+    }
+  },
+  {
+    "id": "image_observation_validation_020",
+    "input": {
+      "image": "visuel_transit.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "nord 13 conteneurs",
+          "13 conteneurs nord",
+          "13 conteneurs pour nord",
+          "nord à 13 conteneurs",
+          "nord est à 13 conteneurs",
+          "nord est de 13 conteneurs",
+          "nord atteint 13 conteneurs",
+          "nord 13",
+          "13 pour nord",
+          "nord à 13",
+          "nord atteint 13",
+          "nord compte 13",
+          "nord totalise 13",
+          "nord affiche 13",
+          "nord indique 13",
+          "nord représente 13"
+        ],
+        [
+          "sud 42 conteneurs",
+          "42 conteneurs sud",
+          "42 conteneurs pour sud",
+          "sud à 42 conteneurs",
+          "sud est à 42 conteneurs",
+          "sud est de 42 conteneurs",
+          "sud atteint 42 conteneurs",
+          "sud 42",
+          "42 pour sud",
+          "sud à 42",
+          "sud atteint 42",
+          "sud compte 42",
+          "sud totalise 42",
+          "sud affiche 42",
+          "sud indique 42",
+          "sud représente 42"
+        ],
+        [
+          "jetée 27 conteneurs",
+          "27 conteneurs jetée",
+          "27 conteneurs pour jetée",
+          "jetée à 27 conteneurs",
+          "jetée est à 27 conteneurs",
+          "jetée est de 27 conteneurs",
+          "jetée atteint 27 conteneurs",
+          "jetée 27",
+          "27 pour jetée",
+          "jetée à 27",
+          "jetée atteint 27",
+          "jetée compte 27",
+          "jetée totalise 27",
+          "jetée affiche 27",
+          "jetée indique 27",
+          "jetée représente 27"
+        ]
+      ],
+      "contradictions": [
+        "nord 42 conteneurs",
+        "42 conteneurs pour nord",
+        "sud 27 conteneurs",
+        "27 conteneurs pour sud",
+        "jetée 13 conteneurs",
+        "13 conteneurs pour jetée"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "transit"
+    }
+  },
+  {
+    "id": "image_observation_validation_021",
+    "input": {
+      "image": "visuel_association.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "découverte 23",
+          "23 découverte",
+          "23 pour découverte",
+          "découverte à 23",
+          "découverte est à 23",
+          "découverte est de 23",
+          "découverte atteint 23",
+          "découverte compte 23",
+          "découverte totalise 23",
+          "découverte affiche 23",
+          "découverte indique 23",
+          "découverte représente 23"
+        ],
+        [
+          "régulière 51",
+          "51 régulière",
+          "51 pour régulière",
+          "régulière à 51",
+          "régulière est à 51",
+          "régulière est de 51",
+          "régulière atteint 51",
+          "régulière compte 51",
+          "régulière totalise 51",
+          "régulière affiche 51",
+          "régulière indique 51",
+          "régulière représente 51"
+        ],
+        [
+          "soutien 14",
+          "14 soutien",
+          "14 pour soutien",
+          "soutien à 14",
+          "soutien est à 14",
+          "soutien est de 14",
+          "soutien atteint 14",
+          "soutien compte 14",
+          "soutien totalise 14",
+          "soutien affiche 14",
+          "soutien indique 14",
+          "soutien représente 14"
+        ]
+      ],
+      "contradictions": [
+        "découverte 51",
+        "51 pour découverte",
+        "régulière 14",
+        "14 pour régulière",
+        "soutien 23",
+        "23 pour soutien"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "association"
+    }
+  },
+  {
+    "id": "image_observation_validation_022",
+    "input": {
+      "image": "visuel_centre_soin.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "guichet enregistrement",
+          "enregistrement guichet",
+          "enregistrement pour guichet",
+          "guichet à enregistrement",
+          "guichet est à enregistrement",
+          "guichet est de enregistrement",
+          "guichet atteint enregistrement",
+          "enregistrement à guichet",
+          "guichet par enregistrement",
+          "guichet correspond à enregistrement"
+        ],
+        [
+          "aile B consultation",
+          "consultation aile B",
+          "consultation pour aile B",
+          "aile B à consultation",
+          "aile B est à consultation",
+          "aile B est de consultation",
+          "aile B atteint consultation",
+          "consultation à aile B",
+          "aile B par consultation",
+          "aile B correspond à consultation"
+        ],
+        [
+          "sortie règlement",
+          "règlement sortie",
+          "règlement pour sortie",
+          "sortie à règlement",
+          "sortie est à règlement",
+          "sortie est de règlement",
+          "sortie atteint règlement",
+          "règlement à sortie",
+          "sortie par règlement",
+          "sortie correspond à règlement"
+        ]
+      ],
+      "contradictions": [
+        "guichet consultation",
+        "consultation pour guichet",
+        "aile B règlement",
+        "règlement pour aile B",
+        "sortie enregistrement",
+        "enregistrement pour sortie"
+      ]
+    },
+    "metadata": {
+      "category": "table",
+      "scene": "centre_soin"
+    }
+  },
+  {
+    "id": "image_observation_validation_023",
+    "input": {
+      "image": "visuel_facturation.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "chauffage 72 €",
+          "72 € chauffage",
+          "72 € pour chauffage",
+          "chauffage à 72 €",
+          "chauffage est à 72 €",
+          "chauffage est de 72 €",
+          "chauffage atteint 72 €",
+          "chauffage 72",
+          "72 pour chauffage",
+          "chauffage à 72",
+          "chauffage atteint 72",
+          "chauffage compte 72",
+          "chauffage totalise 72",
+          "chauffage affiche 72",
+          "chauffage indique 72",
+          "chauffage représente 72"
+        ],
+        [
+          "éclairage 36 €",
+          "36 € éclairage",
+          "36 € pour éclairage",
+          "éclairage à 36 €",
+          "éclairage est à 36 €",
+          "éclairage est de 36 €",
+          "éclairage atteint 36 €",
+          "éclairage 36",
+          "36 pour éclairage",
+          "éclairage à 36",
+          "éclairage atteint 36",
+          "éclairage compte 36",
+          "éclairage totalise 36",
+          "éclairage affiche 36",
+          "éclairage indique 36",
+          "éclairage représente 36"
+        ],
+        [
+          "climatisation 28 €",
+          "28 € climatisation",
+          "28 € pour climatisation",
+          "climatisation à 28 €",
+          "climatisation est à 28 €",
+          "climatisation est de 28 €",
+          "climatisation atteint 28 €",
+          "climatisation 28",
+          "28 pour climatisation",
+          "climatisation à 28",
+          "climatisation atteint 28",
+          "climatisation compte 28",
+          "climatisation totalise 28",
+          "climatisation affiche 28",
+          "climatisation indique 28",
+          "climatisation représente 28"
+        ]
+      ],
+      "contradictions": [
+        "chauffage 36 €",
+        "36 € pour chauffage",
+        "éclairage 28 €",
+        "28 € pour éclairage",
+        "climatisation 72 €",
+        "72 € pour climatisation"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "facturation"
+    }
+  },
+  {
+    "id": "image_observation_validation_024",
+    "input": {
+      "image": "visuel_lignes_rail.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "ligne P escalier",
+          "escalier ligne P",
+          "escalier pour ligne P",
+          "ligne P à escalier",
+          "ligne P est à escalier",
+          "ligne P est de escalier",
+          "ligne P atteint escalier",
+          "escalier à ligne P",
+          "ligne P par escalier",
+          "ligne P correspond à escalier"
+        ],
+        [
+          "ligne R ascenseur",
+          "ascenseur ligne R",
+          "ascenseur pour ligne R",
+          "ligne R à ascenseur",
+          "ligne R est à ascenseur",
+          "ligne R est de ascenseur",
+          "ligne R atteint ascenseur",
+          "ascenseur à ligne R",
+          "ligne R par ascenseur",
+          "ligne R correspond à ascenseur"
+        ],
+        [
+          "ligne S rampe",
+          "rampe ligne S",
+          "rampe pour ligne S",
+          "ligne S à rampe",
+          "ligne S est à rampe",
+          "ligne S est de rampe",
+          "ligne S atteint rampe",
+          "rampe à ligne S",
+          "ligne S par rampe",
+          "ligne S correspond à rampe"
+        ]
+      ],
+      "contradictions": [
+        "ligne P ascenseur",
+        "ascenseur pour ligne P",
+        "ligne R rampe",
+        "rampe pour ligne R",
+        "ligne S escalier",
+        "escalier pour ligne S"
+      ]
+    },
+    "metadata": {
+      "category": "table",
+      "scene": "lignes_rail"
+    }
+  },
+  {
+    "id": "image_observation_validation_025",
+    "input": {
+      "image": "visuel_loisirs.png"
+    },
+    "expected": {
+      "facts": [
+        [
+          "photo 9 h",
+          "9 h photo",
+          "9 h pour photo",
+          "photo à 9 h",
+          "photo est à 9 h",
+          "photo est de 9 h",
+          "photo atteint 9 h",
+          "photo 9",
+          "9 pour photo",
+          "photo à 9",
+          "photo atteint 9",
+          "photo compte 9",
+          "photo totalise 9",
+          "photo affiche 9",
+          "photo indique 9",
+          "photo représente 9"
+        ],
+        [
+          "musique 17 h",
+          "17 h musique",
+          "17 h pour musique",
+          "musique à 17 h",
+          "musique est à 17 h",
+          "musique est de 17 h",
+          "musique atteint 17 h",
+          "musique 17",
+          "17 pour musique",
+          "musique à 17",
+          "musique atteint 17",
+          "musique compte 17",
+          "musique totalise 17",
+          "musique affiche 17",
+          "musique indique 17",
+          "musique représente 17"
+        ],
+        [
+          "théâtre 21 h",
+          "21 h théâtre",
+          "21 h pour théâtre",
+          "théâtre à 21 h",
+          "théâtre est à 21 h",
+          "théâtre est de 21 h",
+          "théâtre atteint 21 h",
+          "théâtre 21",
+          "21 pour théâtre",
+          "théâtre à 21",
+          "théâtre atteint 21",
+          "théâtre compte 21",
+          "théâtre totalise 21",
+          "théâtre affiche 21",
+          "théâtre indique 21",
+          "théâtre représente 21"
+        ]
+      ],
+      "contradictions": [
+        "photo 17 h",
+        "17 h pour photo",
+        "musique 21 h",
+        "21 h pour musique",
+        "théâtre 9 h",
+        "9 h pour théâtre"
+      ]
+    },
+    "metadata": {
+      "category": "bar",
+      "scene": "loisirs"
+    }
+  }
+]

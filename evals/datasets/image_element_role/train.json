@@ -1,0 +1,695 @@
+[
+  {
+    "id": "image_element_role_train_001",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Abri vélo à côté du quai 4</title><path d=\"M0 0L2 2\"/></svg>",
+      "context": "Le dessin est le seul emplacement de l'abri vélo sur le plan."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "svg"
+    }
+  },
+  {
+    "id": "image_element_role_train_002",
+    "input": {
+      "element_html": "<svg role=\"img\"><circle r=\"5\"/></svg>",
+      "context": "Pastille d'ornement répétée à chaque bord de la page, sans fonction."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "svg"
+    }
+  },
+  {
+    "id": "image_element_role_train_003",
+    "input": {
+      "element_html": "<canvas role=\"img\" id=\"c1\"></canvas>",
+      "context": "Le script et le contenu du canevas ne sont pas disponibles."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "canvas"
+    }
+  },
+  {
+    "id": "image_element_role_train_004",
+    "input": {
+      "element_html": "<span role=\"img\" aria-label=\"Retard de deux heures\">●</span>",
+      "context": "Le statut du train dépend exclusivement de ce symbole."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "span"
+    }
+  },
+  {
+    "id": "image_element_role_train_005",
+    "input": {
+      "element_html": "<span role=\"img\">✦</span>",
+      "context": "Étoile d'ornement ajoutée après chaque titre sans variation."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "span"
+    }
+  },
+  {
+    "id": "image_element_role_train_006",
+    "input": {
+      "element_html": "<svg role=\"img\"><text x=\"0\" y=\"12\">Bassin fermé</text></svg>",
+      "context": "La fermeture n'est indiquée que dans ce dessin."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "svg"
+    }
+  },
+  {
+    "id": "image_element_role_train_007",
+    "input": {
+      "element_html": "<svg role=\"img\"><path d=\"M4 3L6 5\"/></svg>",
+      "context": "Motif utilisé comme interligne décoratif et identique entre toutes les sections."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "svg"
+    }
+  },
+  {
+    "id": "image_element_role_train_008",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">ACCUEIL AU 2E ÉTAGE</text></svg>",
+      "context": "Panneau d'orientation du centre municipal. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "accueil_centre"
+    }
+  },
+  {
+    "id": "image_element_role_train_009",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-facture\"></span>",
+      "context": "Ouvre directement la facture PDF du mois. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "facture"
+    }
+  },
+  {
+    "id": "image_element_role_train_010",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Visites du centre</title><text>lundi : 18 visites ; jeudi : 42 visites ; samedi : 71 visites</text></svg>",
+      "context": "Visites du centre. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "visites"
+    }
+  },
+  {
+    "id": "image_element_role_train_011",
+    "input": {
+      "element_html": "<svg role=\"img\" class=\"papier_tache\"><path d=\"M1 1L12 3L4 13\"/></svg>",
+      "context": "Motif répété derrière les citations d'un recueil, indépendant du texte."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "papier_tache"
+    }
+  },
+  {
+    "id": "image_element_role_train_012",
+    "input": {
+      "element_html": "<canvas role=\"img\" id=\"amorces_milieu\"></canvas>",
+      "context": "L'extrait ne comporte ni la légende ni le cadre autour du visuel."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "amorces_milieu"
+    }
+  },
+  {
+    "id": "image_element_role_train_013",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">PASSAGE CONDAMNÉ</text></svg>",
+      "context": "Panneau à l'entrée d'un passage piéton. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "chantier"
+    }
+  },
+  {
+    "id": "image_element_role_train_014",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-sirene\"></span>",
+      "context": "Désactive le son sans désactiver les notifications texte. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "sirene"
+    }
+  },
+  {
+    "id": "image_element_role_train_015",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Collecte de textiles</title><text>mars : 12 kg ; avril : 21 kg ; mai : 34 kg</text></svg>",
+      "context": "Collecte de textiles. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "reemploi"
+    }
+  },
+  {
+    "id": "image_element_role_train_016",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"ruban_banniere\">❧</span>",
+      "context": "Frise identique au-dessus de toutes les pages du journal."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "ruban_banniere"
+    }
+  },
+  {
+    "id": "image_element_role_train_017",
+    "input": {
+      "element_html": "<svg role=\"img\"><use href=\"symboles.svg#fichier_opaque\"/></svg>",
+      "context": "Une image générique apparaît dans un fragment de code HTML, sans texte environnant."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "fichier_opaque"
+    }
+  },
+  {
+    "id": "image_element_role_train_018",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">DÉPART QUAI 6</text></svg>",
+      "context": "Indication d'embarquement sur une fiche de trajet. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "quai_bus"
+    }
+  },
+  {
+    "id": "image_element_role_train_019",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-panorama\"></span>",
+      "context": "Agrandit l'image à la taille de l'écran. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "panorama"
+    }
+  },
+  {
+    "id": "image_element_role_train_020",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Traversées annulées</title><text>brume : 2 traversées ; vent : 9 traversées ; panne : 4 traversées</text></svg>",
+      "context": "Traversées annulées. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "traversees"
+    }
+  },
+  {
+    "id": "image_element_role_train_021",
+    "input": {
+      "element_html": "<svg role=\"img\" class=\"peinture_pied\"><path d=\"M1 1L12 3L4 13\"/></svg>",
+      "context": "Pied de page dont tous les liens sont textuels ; la texture est derrière."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "peinture_pied"
+    }
+  },
+  {
+    "id": "image_element_role_train_022",
+    "input": {
+      "element_html": "<canvas role=\"img\" id=\"bas_diagramme\"></canvas>",
+      "context": "Le titre du document et la légende ne font pas partie de la capture."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "bas_diagramme"
+    }
+  },
+  {
+    "id": "image_element_role_train_023",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">COULOIR RÉSERVÉ AU PERSONNEL</text></svg>",
+      "context": "Panneau sur le plan d'un bâtiment. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "entree_service"
+    }
+  },
+  {
+    "id": "image_element_role_train_024",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-curation\"></span>",
+      "context": "Mémorise l'article sur le profil. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "curation"
+    }
+  },
+  {
+    "id": "image_element_role_train_025",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Plantations par secteur</title><text>canal : 30 plants ; école : 12 plants ; place : 5 plants</text></svg>",
+      "context": "Plantations par secteur. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "glycines"
+    }
+  },
+  {
+    "id": "image_element_role_train_026",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"halo\">❧</span>",
+      "context": "Habillage identique de chaque carte produit, sans état associé."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "halo"
+    }
+  },
+  {
+    "id": "image_element_role_train_027",
+    "input": {
+      "element_html": "<svg role=\"img\"><use href=\"symboles.svg#avant_chargement\"/></svg>",
+      "context": "Le cadre est visible avant le chargement de l'image du dossier."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "avant_chargement"
+    }
+  },
+  {
+    "id": "image_element_role_train_028",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">TICKET OBLIGATOIRE</text></svg>",
+      "context": "Instruction affichée à côté d'une borne. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "borne_ticket"
+    }
+  },
+  {
+    "id": "image_element_role_train_029",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-recadrage\"></span>",
+      "context": "Ouvre le réglage de la zone à conserver. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "recadrage"
+    }
+  },
+  {
+    "id": "image_element_role_train_030",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Production des éoliennes</title><text>aube : 14 MWh ; midi : 41 MWh ; nuit : 23 MWh</text></svg>",
+      "context": "Production des éoliennes. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "eoliennes"
+    }
+  },
+  {
+    "id": "image_element_role_train_031",
+    "input": {
+      "element_html": "<svg role=\"img\" class=\"losanges\"><path d=\"M1 1L12 3L4 13\"/></svg>",
+      "context": "Intercalaire entre des rubriques de l'annuaire."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "losanges"
+    }
+  },
+  {
+    "id": "image_element_role_train_032",
+    "input": {
+      "element_html": "<canvas role=\"img\" id=\"toponyme_inconnu\"></canvas>",
+      "context": "Image jointe à une section tronquée, sans titre de lieu ni légende."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "toponyme_inconnu"
+    }
+  },
+  {
+    "id": "image_element_role_train_033",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">RETRAIT PORTE SUD</text></svg>",
+      "context": "Panneau indiquant le point de retrait. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "retrait_sud"
+    }
+  },
+  {
+    "id": "image_element_role_train_034",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-virement\"></span>",
+      "context": "Ouvre le choix du compte bancaire destinataire. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "virement"
+    }
+  },
+  {
+    "id": "image_element_role_train_035",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Livraisons de médicaments</title><text>urgence : 16 colis ; tournée : 37 colis ; retrait : 8 colis</text></svg>",
+      "context": "Livraisons de médicaments. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "medicaments"
+    }
+  },
+  {
+    "id": "image_element_role_train_036",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"pluie\">❧</span>",
+      "context": "Dégradé visuel en arrière-plan, reproduit sur les pages météo et agenda."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "pluie"
+    }
+  },
+  {
+    "id": "image_element_role_train_037",
+    "input": {
+      "element_html": "<svg role=\"img\"><use href=\"symboles.svg#banniere_en_cours\"/></svg>",
+      "context": "Le navigateur a masqué la ressource et le contexte d'emploi est absent."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "banniere_en_cours"
+    }
+  },
+  {
+    "id": "image_element_role_train_038",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">LOCAL TECHNIQUE</text></svg>",
+      "context": "Plaque rectangulaire sur le plan de sécurité. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "locaux_tech"
+    }
+  },
+  {
+    "id": "image_element_role_train_039",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-lien_court\"></span>",
+      "context": "Copie dans le presse-papiers l'adresse de l'article. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "lien_court"
+    }
+  },
+  {
+    "id": "image_element_role_train_040",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Réservations de la maison de quartier</title><text>atelier : 26 réservations ; répétition : 52 réservations ; conférence : 11 réservations</text></svg>",
+      "context": "Réservations de la maison de quartier. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "maison"
+    }
+  },
+  {
+    "id": "image_element_role_train_041",
+    "input": {
+      "element_html": "<svg role=\"img\" class=\"ramures\"><path d=\"M1 1L12 3L4 13\"/></svg>",
+      "context": "Feuillage de bordure qui ne fait partie ni des photos ni des consignes."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "ramures"
+    }
+  },
+  {
+    "id": "image_element_role_train_042",
+    "input": {
+      "element_html": "<canvas role=\"img\" id=\"texture_incomplete\"></canvas>",
+      "context": "Le fragment ne conserve qu'un seul bord et aucun élément voisin."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "texture_incomplete"
+    }
+  },
+  {
+    "id": "image_element_role_train_043",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">STOCK ÉPUISÉ</text></svg>",
+      "context": "État du produit sur sa fiche. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "vide_stock"
+    }
+  },
+  {
+    "id": "image_element_role_train_044",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-retouche\"></span>",
+      "context": "Ouvre l'édition de la fiche de contact. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "retouche"
+    }
+  },
+  {
+    "id": "image_element_role_train_045",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Relevés du laboratoire de cuisson</title><text>préchauffage : 10 min ; cuisson : 46 min ; refroidissement : 32 min</text></svg>",
+      "context": "Relevés du laboratoire de cuisson. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "cuissons"
+    }
+  },
+  {
+    "id": "image_element_role_train_046",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"cadre_pastille\">❧</span>",
+      "context": "Décor de la couverture, sans valeur d'état ni interaction."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "cadre_pastille"
+    }
+  },
+  {
+    "id": "image_element_role_train_047",
+    "input": {
+      "element_html": "<svg role=\"img\"><use href=\"symboles.svg#source_chargee\"/></svg>",
+      "context": "Le HTML indique une source mais l'extrait de page ne montre aucune tâche ni rubrique."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "source_chargee"
+    }
+  },
+  {
+    "id": "image_element_role_train_048",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">PAPIER UNIQUEMENT</text></svg>",
+      "context": "Inscription sur le bac de tri. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "tri_papier"
+    }
+  },
+  {
+    "id": "image_element_role_train_049",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-masquer\"></span>",
+      "context": "Masque les caractères d'un champ de saisie. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "masquer"
+    }
+  },
+  {
+    "id": "image_element_role_train_050",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Production de pièces</title><text>acier : 19 pièces ; fonte : 31 pièces ; aluminium : 62 pièces</text></svg>",
+      "context": "Production de pièces. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "moules"
+    }
+  }
+]

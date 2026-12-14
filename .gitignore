@@ -31,13 +31,16 @@ dist/
 Thumbs.db
 
 # Workspace d'audits
-workspace/audit_timings.json
 workspace/audits/*
 
-#Dossier build de la documentation utilisateur
+# Captures temporaires des pages auditées à partir d'un lien
+workspace/telechargements/
+
+# Durées mesurées des audits (propres à chaque machine)
+workspace/audit_timings.json
+
+evals/prompts/*/generated/*
+
+# Build de la documentation utilisateur
 src/accessi_code/docs/user-guide/build/
-
-# MkDocs build
 site/
-
-evals/prompts

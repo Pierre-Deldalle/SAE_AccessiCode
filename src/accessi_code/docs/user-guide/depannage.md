@@ -6,7 +6,8 @@ Lancez AccessiCode depuis la racine du dépôt, avec le Python de l’environnem
 
 ## L’audit ne démarre pas
 
-- **Aucun document HTML.** Ajoutez un fichier `.html` ou `.htm` lisible dans **Insérer vos documents**. Une URL seule ne suffit pas.
+- **Aucun document HTML.** Ajoutez un fichier `.html` ou `.htm` lisible dans **Insérer vos documents**, ou saisissez une adresse complète (par exemple `https://www.exemple.com`) dans **Lien du site web**.
+- **La page du lien n’a pas pu être capturée.** Vérifiez l’adresse, la connexion à Internet et qu’aucune authentification n’est demandée. Sinon, enregistrez la page depuis votre navigateur et importez ses fichiers.
 - **Aucun thème sélectionné.** Cochez au moins une thématique. Le bouton **Lancer l’audit** est désactivé quand la sélection est vide.
 - **Fichier introuvable ou fichier d’une précédente sélection.** Retirez l’entrée, puis ajoutez à nouveau le fichier depuis son emplacement actuel.
 - **Page principale inattendue.** Lors d’un import multiple, `index.html` ou `index.htm` est prioritaire. Vérifiez le nom indiqué dans les avertissements ou relancez avec le seul fichier HTML que vous souhaitez auditer.

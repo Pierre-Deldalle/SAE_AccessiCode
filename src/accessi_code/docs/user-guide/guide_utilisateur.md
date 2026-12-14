@@ -35,11 +35,11 @@ Les contrôles fondés sur les règles déterministes peuvent continuer sans Oll
 
 ## 3. Réaliser un audit
 
-1. Cliquez sur **Accéder à l’application**, puis déposez un fichier `.html` ou `.htm` dans **Insérer vos documents**. Ajoutez ses ressources locales lorsque le contrôle en dépend. Le champ **Lien du site web** ne récupère pas les pages distantes.
+1. Cliquez sur **Accéder à l’application**, puis déposez un fichier `.html` ou `.htm` et ses ressources dans **Insérer vos documents**, **ou** saisissez l’adresse de la page dans **Lien du site web**. Avec un lien seul, AccessiCode ouvre la page dans un navigateur, l’enregistre avec ses ressources et capture jusqu’à trois pages internes liées.
 2. Si vous importez plusieurs pages, `index.html` ou `index.htm` est prioritaire. Sinon, le premier fichier HTML devient la page principale. Les autres pages servent à certains contrôles de cohérence entre pages.
 3. Choisissez les **Thématiques RGAA à auditer**. Les 13 sont cochées au départ. Cliquez sur **Lancer l’audit**.
 4. Suivez la progression et l’estimation du temps restant. **Annuler l’audit** permet de revenir à la préparation.
-5. Sur **Votre audit d’accessibilité**, lisez les avertissements, puis ouvrez la carte d’une thématique. Relevez les observations utiles avant de confirmer **Nouvel audit**.
+5. Sur **Votre audit d’accessibilité**, lisez les avertissements, puis ouvrez la carte d’une thématique. Cliquez sur **💾 Enregistrer l’audit** pour le retrouver plus tard dans **📂 Audits enregistrés**.
 
 Pour un premier essai, utilisez les fichiers du dossier `test_files/site_demo_rgaa`.
 
@@ -60,7 +60,7 @@ Les cartes rouges couvrent les scores de 0 à 35 %, les jaunes de 36 à 65 % et 
 
 ## 5. Connaître la couverture
 
-Le registre contient **258 tests répartis sur 106 critères dans les 13 thèmes**. Les thèmes couvrent les images, cadres, couleurs, médias, tableaux, liens et scripts, ainsi que les éléments obligatoires, la structuration, la présentation, les formulaires, la navigation et la consultation. L’applicabilité et le niveau d’automatisation dépendent de la page et des preuves disponibles. Utilisez le numéro affiché pour retrouver la méthode du contrôle. [Critères et tests officiels du RGAA 4.1.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/).
+Le registre contient **260 tests répartis sur 106 critères dans les 13 thèmes**. Les thèmes couvrent les images, cadres, couleurs, médias, tableaux, liens et scripts, ainsi que les éléments obligatoires, la structuration, la présentation, les formulaires, la navigation et la consultation. L’applicabilité et le niveau d’automatisation dépendent de la page et des preuves disponibles. Utilisez le numéro affiché pour retrouver la méthode du contrôle. [Critères et tests officiels du RGAA 4.1.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/).
 
 ## 6. Vérifier et corriger
 
@@ -70,10 +70,10 @@ Une page locale peut se comporter différemment du site avec ses données dynami
 
 ## 7. Résoudre les problèmes courants
 
-- **L’audit ne démarre pas.** Vérifiez qu’un fichier HTML et au moins un thème sont sélectionnés.
+- **L’audit ne démarre pas.** Vérifiez qu’un fichier HTML ou un lien valide est fourni et qu’au moins un thème est sélectionné.
 - **Le rendu est incomplet.** Vérifiez Chromium et l’accès aux ressources locales. L’import de fichiers individuels peut rompre les chemins vers les sous-dossiers.
 - **L’IA est indisponible.** Vérifiez l’adresse du serveur et les modèles dans `.env`, puis vérifiez les contrôles concernés manuellement si besoin.
 - **L’audit est lent.** Limitez la sélection aux thèmes utiles. La durée dépend notamment du nombre de contrôles et de la disponibilité du serveur Ollama.
 - **Un test est en erreur ou non testé.** Consultez son détail pour identifier une erreur technique ou les données manquantes avant de relancer.
 
-Le rapport est consultable dans l’interface. Relevez les constats à conserver avant de fermer l’application ou de lancer un nouvel audit.
+Le rapport est consultable dans l’interface. Enregistrez l’audit pour le rouvrir après avoir fermé l’application ou lancé un nouvel audit.

@@ -1,0 +1,523 @@
+[
+  {
+    "id": "image_profile_test_001",
+    "input": {
+      "element_html": "<img src=\"carte.png\">",
+      "context": "Les chemins de fermeture du parc ne sont visibles que dans le plan.",
+      "visual": {
+        "summary": "Carte avec trois zones ; Ouest accessible, Centre fermé, Est accessible par la passerelle."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": true,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "carte_riviere"
+    }
+  },
+  {
+    "id": "image_profile_test_002",
+    "input": {
+      "element_html": "<img src=\"sceau.png\">",
+      "context": "Le cachet indique quel atelier a fabriqué l'objet.",
+      "visual": {
+        "summary": "Le texte « ATELIER AMBRE » se superpose à un logo de marteau gravé."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": false,
+      "text_content": "ATELIER AMBRE"
+    },
+    "metadata": {
+      "category": "sceau_artisan"
+    }
+  },
+  {
+    "id": "image_profile_test_003",
+    "input": {
+      "element_html": "<img src=\"question.png\">",
+      "context": "Une réponse au calcul est demandée avant de soumettre. Le dispositif vérifie que l'utilisateur est humain.",
+      "visual": {
+        "summary": "Une question arithmétique lisible sur une image de défi."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": true,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "captcha_calcul"
+    }
+  },
+  {
+    "id": "image_profile_test_004",
+    "input": {
+      "element_html": "<img src=\"goeland.png\" alt=\"\">",
+      "context": "Miniature décorative répétée dans le pied de toutes les pages du port, indépendante de leur contenu.",
+      "visual": {
+        "summary": "Silhouette d'un oiseau en vol, sans mot ni signe."
+      }
+    },
+    "expected": {
+      "information_bearing": false,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null,
+      "text_content": ""
+    },
+    "metadata": {
+      "category": "goeland_decor"
+    }
+  },
+  {
+    "id": "image_profile_test_005",
+    "input": {
+      "element_html": "<a href=\"/charge\"><img src=\"charge.png\"></a>",
+      "context": "Lien vers les emplacements des bornes de recharge.",
+      "visual": {
+        "summary": "Icône simple de prise électrique sans texte."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "borne_pictogramme"
+    }
+  },
+  {
+    "id": "image_profile_test_006",
+    "input": {
+      "element_html": "<img src=\"ouvert.png\">",
+      "context": "Seule mention du statut du guichet aujourd'hui.",
+      "visual": {
+        "summary": "Le texte « FERMÉ AUJOURD'HUI » est affiché en lettres simples dans un cadre rectangulaire."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": true,
+      "text_content": "FERMÉ AUJOURD'HUI"
+    },
+    "metadata": {
+      "category": "badge_jour"
+    }
+  },
+  {
+    "id": "image_profile_test_007",
+    "input": {
+      "element_html": "<img src=\"departs.png\">",
+      "context": "La grille des retraits n'est disponible qu'en image.",
+      "visual": {
+        "summary": "Tableau avec quatre sites et plusieurs horaires ; Monts 8 h, Rivage 10 h, Tour 12 h, Saint-Luc 14 h."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": true,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "grille_horaire"
+    }
+  },
+  {
+    "id": "image_profile_test_008",
+    "input": {
+      "element_html": "<img src=\"segment.png\" alt=\"Illustration\">",
+      "context": "La provenance de cet extrait n'est pas indiquée et le paragraphe voisin est tronqué."
+    },
+    "expected": {
+      "information_bearing": null,
+      "is_captcha": null,
+      "contains_text": null,
+      "needs_detailed_description": null,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "fragment_pixel"
+    }
+  },
+  {
+    "id": "image_profile_test_009",
+    "input": {
+      "element_html": "<img src=\"ascenseur.png\">",
+      "context": "État d'un équipement dans le hall. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « ASCENSEUR EN PANNE ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": true,
+      "text_content": "ASCENSEUR EN PANNE"
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "ascenseur"
+    }
+  },
+  {
+    "id": "image_profile_test_010",
+    "input": {
+      "element_html": "<button><img src=\"audio_transcrit.png\"></button>",
+      "context": "Démarre la présentation parlée. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant un casque audio, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null,
+      "text_content": ""
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "audio_transcrit"
+    }
+  },
+  {
+    "id": "image_profile_test_011",
+    "input": {
+      "element_html": "<img src=\"monuments.png\">",
+      "context": "Visites de monuments. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Visites de monuments » contient trois entrées : tour : 43 ; crypte : 28 ; arches : 66."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": true,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "monuments"
+    }
+  },
+  {
+    "id": "image_profile_test_012",
+    "input": {
+      "element_html": "<img src=\"case_passages.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Sélectionner les passages piétons du défi de connexion.",
+      "visual": {
+        "summary": "Mosaïque de vues de route sans inscription lisible."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": true,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_passages"
+    }
+  },
+  {
+    "id": "image_profile_test_013",
+    "input": {
+      "element_html": "<img src=\"losanges_pale.png\" alt=\"\">",
+      "context": "Marge d'un rapport, reproduite sur toutes les pages, sans autre utilisation.",
+      "visual": {
+        "summary": "Suite de losanges paysagés pâles sans texte."
+      }
+    },
+    "expected": {
+      "information_bearing": false,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null,
+      "text_content": ""
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "losanges_pale"
+    }
+  },
+  {
+    "id": "image_profile_test_014",
+    "input": {
+      "element_html": "<img src=\"feuillet_question.png\">",
+      "context": "Le visuel apparaît avant le chargement du reste du contenu.",
+      "visual": {
+        "summary": "La vignette affiche un motif indiscernable derrière du bruit numérique."
+      }
+    },
+    "expected": {
+      "information_bearing": null,
+      "is_captcha": null,
+      "contains_text": null,
+      "needs_detailed_description": null,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "feuillet_question"
+    }
+  },
+  {
+    "id": "image_profile_test_015",
+    "input": {
+      "element_html": "<img src=\"badge.png\">",
+      "context": "Consigne d'accès au festival. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « BADGE À PRÉSENTER ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": true,
+      "text_content": "BADGE À PRÉSENTER"
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "badge"
+    }
+  },
+  {
+    "id": "image_profile_test_016",
+    "input": {
+      "element_html": "<a href=\"/action/boussole\"><img src=\"boussole.png\"></a>",
+      "context": "Réoriente l'affichage du plan. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une boussole avec une aiguille, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "boussole"
+    }
+  },
+  {
+    "id": "image_profile_test_017",
+    "input": {
+      "element_html": "<img src=\"balisage.png\">",
+      "context": "Accès au massif. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Accès au massif » contient trois entrées : col : accès fermé ; refuge : accès balisé ; vallée : accès avec détour."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": true,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "balisage"
+    }
+  },
+  {
+    "id": "image_profile_test_018",
+    "input": {
+      "element_html": "<img src=\"case_recopie.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Transcrire le code sous l'image pour créer un compte.",
+      "visual": {
+        "summary": "Deux rangées de lettres inclinées ; une grille brouille la lecture."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": true,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_recopie"
+    }
+  },
+  {
+    "id": "image_profile_test_019",
+    "input": {
+      "element_html": "<img src=\"pointille_courbe.png\" alt=\"\">",
+      "context": "Encadrement d'un intertitre de la FAQ, sans action associée.",
+      "visual": {
+        "summary": "Motif courbe en ligne pointillée gris clair sans texte."
+      }
+    },
+    "expected": {
+      "information_bearing": false,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "pointille_courbe"
+    }
+  },
+  {
+    "id": "image_profile_test_020",
+    "input": {
+      "element_html": "<img src=\"snapshot_ancien.png\">",
+      "context": "Extrait gris de capture où le visuel et son usage ont été occultés."
+    },
+    "expected": {
+      "information_bearing": null,
+      "is_captcha": null,
+      "contains_text": null,
+      "needs_detailed_description": null,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "snapshot_ancien"
+    }
+  },
+  {
+    "id": "image_profile_test_021",
+    "input": {
+      "element_html": "<img src=\"boites.png\">",
+      "context": "Étiquette de manutention. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « NE PAS SUPERPOSER ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": false,
+      "text_replaceable": true,
+      "text_content": "NE PAS SUPERPOSER"
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "boites"
+    }
+  },
+  {
+    "id": "image_profile_test_022",
+    "input": {
+      "element_html": "<button><img src=\"zoom_icones.png\"></button>",
+      "context": "Affiche une portion plus large du plan. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une loupe avec un signe moins, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null,
+      "text_content": ""
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "zoom_icones"
+    }
+  },
+  {
+    "id": "image_profile_test_023",
+    "input": {
+      "element_html": "<img src=\"pompage.png\">",
+      "context": "Débit en station. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Débit en station » contient trois entrées : entrée : 75 L/min ; dérivation : 28 L/min ; sortie : 49 L/min."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": false,
+      "contains_text": true,
+      "needs_detailed_description": true,
+      "text_replaceable": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "pompage"
+    }
+  },
+  {
+    "id": "image_profile_test_024",
+    "input": {
+      "element_html": "<img src=\"case_dessin.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Reconnaître la forme différente dans le contrôle anti-robot.",
+      "visual": {
+        "summary": "Une série de petits triangles et d'un losange sans texte."
+      }
+    },
+    "expected": {
+      "information_bearing": true,
+      "is_captcha": true,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_dessin"
+    }
+  },
+  {
+    "id": "image_profile_test_025",
+    "input": {
+      "element_html": "<img src=\"confettis.png\" alt=\"\">",
+      "context": "Habillage de tout le site y compris les pages d'erreur, commun sans rôle d'état.",
+      "visual": {
+        "summary": "Confettis multicolores, aucun chiffre ni mot dans le dessin."
+      }
+    },
+    "expected": {
+      "information_bearing": false,
+      "is_captcha": false,
+      "contains_text": false,
+      "needs_detailed_description": false,
+      "text_replaceable": null,
+      "text_content": ""
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "confettis"
+    }
+  }
+]

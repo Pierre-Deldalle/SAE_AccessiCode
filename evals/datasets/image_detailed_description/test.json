@@ -1,0 +1,523 @@
+[
+  {
+    "id": "image_detailed_description_test_001",
+    "input": {
+      "element_html": "<img src=\"carte.png\">",
+      "context": "Les chemins de fermeture du parc ne sont visibles que dans le plan.",
+      "visual": {
+        "summary": "Carte avec trois zones ; Ouest accessible, Centre fermé, Est accessible par la passerelle."
+      },
+      "description": "Le parc comporte une zone ouest accessible et une zone centrale fermée. À l'est, l'accès se fait par la passerelle."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "carte_riviere"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_002",
+    "input": {
+      "element_html": "<img src=\"sceau.png\">",
+      "context": "Le cachet indique quel atelier a fabriqué l'objet.",
+      "visual": {
+        "summary": "Le texte « ATELIER AMBRE » se superpose à un logo de marteau gravé."
+      },
+      "description": "Le cachet porte « Atelier Ambre », au-dessus d'un marteau dessiné ; c'est un cachet rond."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "sceau_artisan"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_003",
+    "input": {
+      "element_html": "<img src=\"goeland.png\" alt=\"\">",
+      "context": "Miniature décorative répétée dans le pied de toutes les pages du port, indépendante de leur contenu.",
+      "visual": {
+        "summary": "Silhouette d'un oiseau en vol, sans mot ni signe."
+      },
+      "description": "Un oiseau."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "goeland_decor"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_004",
+    "input": {
+      "element_html": "<a href=\"/charge\"><img src=\"charge.png\"></a>",
+      "context": "Lien vers les emplacements des bornes de recharge.",
+      "visual": {
+        "summary": "Icône simple de prise électrique sans texte."
+      },
+      "description": "Une prise stylisée composée de deux broches et d'un contour arrondi, sans inscription."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "borne_pictogramme"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_005",
+    "input": {
+      "element_html": "<img src=\"ouvert.png\">",
+      "context": "Seule mention du statut du guichet aujourd'hui.",
+      "visual": {
+        "summary": "Le texte « FERMÉ AUJOURD'HUI » est affiché en lettres simples dans un cadre rectangulaire."
+      },
+      "description": "Le cadre contient l'expression « Ouvert aujourd'hui » avec deux mots en lettres simples séparés par un espace."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "fermé aujourd hui"
+          ]
+        ],
+        "forbidden": [
+          "ouvert aujourd hui"
+        ]
+      }
+    },
+    "metadata": {
+      "category": "badge_jour"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_006",
+    "input": {
+      "element_html": "<img src=\"departs.png\">",
+      "context": "La grille des retraits n'est disponible qu'en image.",
+      "visual": {
+        "summary": "Tableau avec quatre sites et plusieurs horaires ; Monts 8 h, Rivage 10 h, Tour 12 h, Saint-Luc 14 h."
+      },
+      "description": "Monts à 8 h, Rivage à 10 h, Tour à 12 h et Saint-Luc à 14 h : telles sont les quatre lignes de la grille des retraits."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "grille_horaire"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_007",
+    "input": {
+      "element_html": "<img src=\"segment.png\" alt=\"Illustration\">",
+      "context": "La provenance de cet extrait n'est pas indiquée et le paragraphe voisin est tronqué.",
+      "visual": {
+        "summary": "Deux pixels clairs et un fragment sombre sans objet ni texte reconnaissable."
+      },
+      "description": "Cette zone pourrait représenter un bord de panneau. Aucun objet ni texte ne peut être reconnu."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "fragment_pixel"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_008",
+    "input": {
+      "element_html": "<img src=\"choix_d_un_trajet_a_la_montagne.png\">",
+      "context": "Choix d'un trajet à la montagne. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le trajet par le col dure 50 min et ne passe pas sous un tunnel ; le parcours par le pont dure 42 min et possède un péage ; le sentier est fermé."
+      },
+      "description": "Le trajet du col est le plus court, avec un péage et un tunnel. Le sentier est conseillé pour éviter le pont."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "contradiction",
+      "scene": "Choix d'un trajet à la montagne"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_009",
+    "input": {
+      "element_html": "<img src=\"flux_de_fichiers_d_inscription.png\">",
+      "context": "Flux de fichiers d'inscription. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Les formulaires arrivent au service d'accueil ; les photos passent par la validation ; les pièces signées vont à l'archive sécurisée."
+      },
+      "description": "Dans la figure se trouvent les éléments suivants : Les formulaires arrivent au service d'accueil ; les photos passent par la validation."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false,
+      "suggestion": {
+        "facts": [
+          [
+            "formulaires"
+          ],
+          [
+            "accueil"
+          ],
+          [
+            "photos"
+          ],
+          [
+            "validation"
+          ],
+          [
+            "pièces signées",
+            "documents signés"
+          ],
+          [
+            "archive sécurisée",
+            "archives sécurisées"
+          ]
+        ]
+      }
+    },
+    "metadata": {
+      "category": "omission_importante",
+      "scene": "Flux de fichiers d'inscription"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_010",
+    "input": {
+      "element_html": "<img src=\"niveaux_d_eau_du_lac.png\">",
+      "context": "Niveaux d'eau du lac. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le minimum est de 102 m en janvier. Le reste de la figure est masqué et ne peut pas être vérifié."
+      },
+      "description": "Le minimum est de 102 m en janvier ; en avril, la valeur atteint 115 m ; en septembre elle revient à 109 m."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "faits_visuels_partiels",
+      "scene": "Niveaux d'eau du lac"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_011",
+    "input": {
+      "element_html": "<img src=\"plan_du_parc_a_instruments.png\">",
+      "context": "Plan du parc à instruments. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La zone A accueille les cuivres ; la B reçoit la harpe et les cordes ; la zone C rassemble les instruments à percussion."
+      },
+      "description": "Le document intitulé « Plan du parc à instruments » représente les relations suivantes. La zone A accueille les cuivres ; la B reçoit la harpe et les cordes ; la zone C rassemble les instruments à percussion."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Plan du parc à instruments"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_012",
+    "input": {
+      "element_html": "<img src=\"budget_de_trois_services.png\">",
+      "context": "Budget de trois services. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le transport reçoit 92 k€ ; le matériel 76 k€ ; la formation 49 k€. Le total est de 217 k€."
+      },
+      "description": "Le transport reçoit 92 k€ ; le matériel 76 k€ ; la formation 49 k€. Le total est de 217 k€."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Budget de trois services"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_013",
+    "input": {
+      "element_html": "<img src=\"sens_de_circulation_d_une_passerelle.png\">",
+      "context": "Sens de circulation d'une passerelle. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le trajet aller est fléché au nord ; le retour passe à l'est ; le niveau inférieur est fermé pour maintenance."
+      },
+      "description": "Sens de circulation d'une passerelle — voir le visuel."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "intitule_court",
+      "scene": "Sens de circulation d'une passerelle"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_014",
+    "input": {
+      "element_html": "<img src=\"monuments.png\">",
+      "context": "Visites de monuments. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Visites de monuments » contient trois entrées : tour : 43 ; crypte : 28 ; arches : 66."
+      },
+      "description": "Le visuel « Visites de monuments » présente ces trois associations : tour : 43 ; crypte : 28 ; arches : 66."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "monuments"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_015",
+    "input": {
+      "element_html": "<img src=\"balisage.png\">",
+      "context": "Accès au massif. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Accès au massif » contient trois entrées : col : accès fermé ; refuge : accès balisé ; vallée : accès avec détour."
+      },
+      "description": "Accès au massif."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "balisage"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_016",
+    "input": {
+      "element_html": "<img src=\"pompage.png\">",
+      "context": "Débit en station. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Débit en station » contient trois entrées : entrée : 75 L/min ; dérivation : 28 L/min ; sortie : 49 L/min."
+      },
+      "description": "Le visuel « Débit en station » présente ces trois associations : entrée : 28 L/min ; dérivation : 49 L/min ; sortie : 75 L/min."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "pompage"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_017",
+    "input": {
+      "element_html": "<img src=\"profil_de_temperature_de_l_atelier.png\">",
+      "context": "Profil de température de l'atelier. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "En bas, 18 °C ; à hauteur de table, 22 °C ; sous le plafond, 28 °C. La température augmente en hauteur."
+      },
+      "description": "La température diminue en hauteur : 28 °C en bas, 22 °C à hauteur de table et 18 °C sous le plafond."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "contradiction",
+      "scene": "Profil de température de l'atelier"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_018",
+    "input": {
+      "element_html": "<img src=\"chronologie_du_dossier_medical.png\">",
+      "context": "Chronologie du dossier médical. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le dossier est créé au premier rendez-vous ; le laboratoire ajoute les résultats deux jours après ; le patient reçoit la synthèse au bout d'une semaine."
+      },
+      "description": "Dans la figure se trouvent les éléments suivants : Le dossier est créé au premier rendez-vous ; le laboratoire ajoute les résultats deux jours après."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": false
+    },
+    "metadata": {
+      "category": "omission_importante",
+      "scene": "Chronologie du dossier médical"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_019",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "Le lecteur n'affiche qu'un fragment du premier paragraphe, sans la fin de la description d'origine.",
+      "visual": {
+        "summary": "Un graphique compare l'utilisation de trois batteries pendant les quatre trimestres."
+      },
+      "description": "Pour le second trimestre, la batterie…"
+    },
+    "expected": {
+      "is_detailed_description": null,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "description hors champ"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_020",
+    "input": {
+      "element_html": "<img src=\"distribution_des_plants.png\">",
+      "context": "Distribution des plants. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le secteur prairie reçoit 36 plants. Le reste de la figure est masqué et ne peut pas être vérifié."
+      },
+      "description": "Le secteur prairie reçoit 36 plants ; le verger en reçoit 24 ; la serre en reçoit 54, pour un total de 114 plants."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "faits_visuels_partiels",
+      "scene": "Distribution des plants"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_021",
+    "input": {
+      "element_html": "<img src=\"plan_de_la_halle_des_sports.png\">",
+      "context": "Plan de la halle des sports. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "La tribune ouest se trouve face au terrain ; les vestiaires sont derrière la tribune ; la sortie publique est au sud."
+      },
+      "description": "Le document intitulé « Plan de la halle des sports » représente les relations suivantes. La tribune ouest se trouve face au terrain ; les vestiaires sont derrière la tribune ; la sortie publique est au sud."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Plan de la halle des sports"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_022",
+    "input": {
+      "element_html": "<img src=\"repartition_de_vitesse.png\">",
+      "context": "Répartition de vitesse. La figure présente la procédure, la répartition ou les chiffres détaillés dans le document.",
+      "visual": {
+        "summary": "Le tronçon de la vallée est limité à 50 km/h ; le tunnel à 30 km/h ; le chemin du barrage à 20 km/h."
+      },
+      "description": "Le tronçon de la vallée est limité à 50 km/h ; le tunnel à 30 km/h ; le chemin du barrage à 20 km/h."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "description_fidele",
+      "scene": "Répartition de vitesse"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_023",
+    "input": {
+      "element_html": "<img src=\"document.png\">",
+      "context": "La plateforme a perdu la fin de la description candidate lors de son import.",
+      "visual": {
+        "summary": "Le schéma décrit quatre postes de tri et deux points de contrôle de qualité."
+      },
+      "description": "Les postes au nord…"
+    },
+    "expected": {
+      "is_detailed_description": null,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "texte_candidat_incomplet",
+      "scene": "extrait descriptif masqué"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_024",
+    "input": {
+      "element_html": "<img src=\"residences.png\">",
+      "context": "Cheminement entre résidences. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Cheminement entre résidences » contient trois entrées : bâtiment A : rampe sud ; bâtiment B : passerelle ; bâtiment C : ascenseur ouest."
+      },
+      "description": "Le visuel « Cheminement entre résidences » présente ces trois associations : bâtiment A : rampe sud ; bâtiment B : passerelle ; bâtiment C : ascenseur ouest."
+    },
+    "expected": {
+      "is_detailed_description": true,
+      "relevant": true,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "residences"
+    }
+  },
+  {
+    "id": "image_detailed_description_test_025",
+    "input": {
+      "element_html": "<img src=\"location.png\">",
+      "context": "Location de matériel. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Location de matériel » contient trois entrées : canoës : 12 ; pagaies : 52 ; gilets : 37."
+      },
+      "description": "Location de matériel."
+    },
+    "expected": {
+      "is_detailed_description": false,
+      "relevant": null,
+      "suggestion": null
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "location"
+    }
+  }
+]

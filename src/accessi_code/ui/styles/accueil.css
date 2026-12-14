@@ -1,0 +1,127 @@
+
+/*
+ * AccessiCode — Page d'accueil
+ *
+ * Mise en page volontairement sobre :
+ * titre, logo et barre de progression.
+ *
+ * Les couleurs respectent la charte graphique.
+ */
+
+#accueil-page {
+    box-sizing: border-box;
+
+    width: 100% !important;
+    min-height: 100vh !important;
+    height: auto !important;
+
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 28px !important;
+
+    margin: 0 !important;
+    padding: 48px 24px !important;
+
+    background-color: #ffffff !important;
+}
+
+/* Titre d'accueil */
+
+#welcome-title {
+    width: 100%;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    text-align: center !important;
+}
+
+#welcome-title h2 {
+    margin: 0 !important;
+
+    font-family: var(--font-title) !important;
+    font-size: clamp(28px, 2.6vw, 38px) !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+
+    letter-spacing: -0.025em;
+
+    color: #17212b !important;
+}
+
+/* Logo AccessiCode */
+
+#accueil-logo {
+    width: min(350px, 80vw) !important;
+    max-width: 350px !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+}
+
+#accueil-logo img {
+    display: block;
+
+    width: 100% !important;
+    height: auto !important;
+
+    object-fit: contain !important;
+}
+
+/* Progression de l'ouverture */
+
+#accueil-progress {
+    width: min(290px, 100%) !important;
+    margin: 4px auto 0 !important;
+}
+
+.accueil-progress-track {
+    height: 5px;
+    overflow: hidden;
+    border-radius: 5px;
+    background-color: var(--color-background-muted);
+}
+
+.accueil-progress-fill {
+    height: 100%;
+    background-color: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* Petits écrans */
+
+@media (max-width: 600px) {
+    #accueil-page {
+        min-height: 100dvh !important;
+
+        gap: 24px !important;
+        padding: 40px 20px !important;
+    }
+
+    #welcome-title h2 {
+        font-size: 28px !important;
+    }
+
+    #accueil-logo {
+        width: min(300px, 85vw) !important;
+    }
+}
+
+/* Fenêtres peu hautes */
+
+@media (max-height: 650px) and (min-width: 601px) {
+    #accueil-page {
+        min-height: 100vh !important;
+        gap: 18px !important;
+        padding-top: 24px !important;
+        padding-bottom: 24px !important;
+    }
+
+    #accueil-logo {
+        width: min(270px, 70vw) !important;
+    }
+}

@@ -1,0 +1,345 @@
+[
+  {
+    "id": "image_element_role_validation_001",
+    "input": {
+      "element_html": "<svg role=\"img\" aria-label=\"Visuel\"><use href=\"symboles.svg#p\"/></svg>",
+      "context": "La ressource externe et le contexte d'utilisation sont absents."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "svg"
+    }
+  },
+  {
+    "id": "image_element_role_validation_002",
+    "input": {
+      "element_html": "<span role=\"img\">↑</span>",
+      "context": "Une hausse des ventes est uniquement signalée par la flèche montante."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "span"
+    }
+  },
+  {
+    "id": "image_element_role_validation_003",
+    "input": {
+      "element_html": "<span role=\"img\">◈</span>",
+      "context": "Marque décorative dans la marge de l'article."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "span"
+    }
+  },
+  {
+    "id": "image_element_role_validation_004",
+    "input": {
+      "element_html": "<svg role=\"img\"><text x=\"0\" y=\"32\">Accès par porte B</text></svg>",
+      "context": "Signalétique pour entrer dans le bâtiment, absente du texte voisin."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "svg"
+    }
+  },
+  {
+    "id": "image_element_role_validation_005",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"icon-s42\"></span>",
+      "context": "La feuille de styles qui fournit le dessin est absente."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "span"
+    }
+  },
+  {
+    "id": "image_element_role_validation_006",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"8\" height=\"8\"/></svg>",
+      "context": "Carré répété comme ornements de bordure."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "svg"
+    }
+  },
+  {
+    "id": "image_element_role_validation_007",
+    "input": {
+      "element_html": "<div role=\"img\" aria-label=\"Une place encore disponible\"></div>",
+      "context": "Ce pictogramme constitue le seul indicateur du nombre de places."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "div"
+    }
+  },
+  {
+    "id": "image_element_role_validation_008",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">VESTIAIRES À GAUCHE</text></svg>",
+      "context": "Plan d'une salle de sport. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "vestiaires"
+    }
+  },
+  {
+    "id": "image_element_role_validation_009",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-ordonner\"></span>",
+      "context": "Modifie l'ordre des résultats de recherche. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "ordonner"
+    }
+  },
+  {
+    "id": "image_element_role_validation_010",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Fréquentation des pistes</title><text>junior : 48 passages ; bleue : 83 passages ; rouge : 24 passages</text></svg>",
+      "context": "Fréquentation des pistes. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "pistes"
+    }
+  },
+  {
+    "id": "image_element_role_validation_011",
+    "input": {
+      "element_html": "<svg role=\"img\" class=\"cannelures\"><path d=\"M1 1L12 3L4 13\"/></svg>",
+      "context": "Frise de la page, répétée indépendamment du sujet."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "cannelures"
+    }
+  },
+  {
+    "id": "image_element_role_validation_012",
+    "input": {
+      "element_html": "<canvas role=\"img\" id=\"photo_ligne\"></canvas>",
+      "context": "La photo est incomplète et sans légende ni indication de fonction."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "photo_ligne"
+    }
+  },
+  {
+    "id": "image_element_role_validation_013",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">FILE PRIORITAIRE</text></svg>",
+      "context": "Panneau au-dessus d'un accès au guichet. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "file_prioritaire"
+    }
+  },
+  {
+    "id": "image_element_role_validation_014",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-plan_marque\"></span>",
+      "context": "Déplace la carte vers le jardin botanique. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "plan_marque"
+    }
+  },
+  {
+    "id": "image_element_role_validation_015",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Réparations par atelier</title><text>lutherie : 32 ; électronique : 16 ; percussion : 7</text></svg>",
+      "context": "Réparations par atelier. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "luthiers"
+    }
+  },
+  {
+    "id": "image_element_role_validation_016",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"triangles_marge\">❧</span>",
+      "context": "Texture imprimée en marge du programme ; chaque entrée est lisible sans elle."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "triangles_marge"
+    }
+  },
+  {
+    "id": "image_element_role_validation_017",
+    "input": {
+      "element_html": "<svg role=\"img\"><use href=\"symboles.svg#codes_zone\"/></svg>",
+      "context": "Un bloc de code HTML montre une image sans contexte autour."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "codes_zone"
+    }
+  },
+  {
+    "id": "image_element_role_validation_018",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">BASSIN INTERDIT</text></svg>",
+      "context": "Panneau d'interdiction sur un plan de piscine. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "bassin"
+    }
+  },
+  {
+    "id": "image_element_role_validation_019",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-conserver\"></span>",
+      "context": "Déplace le fil dans les archives. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "conserver"
+    }
+  },
+  {
+    "id": "image_element_role_validation_020",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Aires de transit au port</title><text>nord : 13 conteneurs ; sud : 42 conteneurs ; jetée : 27 conteneurs</text></svg>",
+      "context": "Aires de transit au port. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "transit"
+    }
+  },
+  {
+    "id": "image_element_role_validation_021",
+    "input": {
+      "element_html": "<svg role=\"img\" class=\"papillon\"><path d=\"M1 1L12 3L4 13\"/></svg>",
+      "context": "Dessins de bordure décorant les cartes d'activités du club."
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "papillon"
+    }
+  },
+  {
+    "id": "image_element_role_validation_022",
+    "input": {
+      "element_html": "<canvas role=\"img\" id=\"pixel_figure\"></canvas>",
+      "context": "La ressource est masquée par un volet opaque dans la capture."
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "pixel_figure"
+    }
+  },
+  {
+    "id": "image_element_role_validation_023",
+    "input": {
+      "element_html": "<svg role=\"img\"><rect width=\"180\" height=\"50\"/><text x=\"8\" y=\"24\">REFERMEZ LE PORTILLON</text></svg>",
+      "context": "Consigne dans un document d'accueil. Le texte voisin ne reprend pas l'inscription."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "refermer"
+    }
+  },
+  {
+    "id": "image_element_role_validation_024",
+    "input": {
+      "element_html": "<span role=\"img\" class=\"picto-carton\"></span>",
+      "context": "Retire seulement l'article sélectionné. L'image constitue à elle seule le contenu visible du contrôle."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "carton"
+    }
+  },
+  {
+    "id": "image_element_role_validation_025",
+    "input": {
+      "element_html": "<svg role=\"img\"><title>Adhésions par formule</title><text>découverte : 23 ; régulière : 51 ; soutien : 14</text></svg>",
+      "context": "Adhésions par formule. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement."
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "association"
+    }
+  }
+]

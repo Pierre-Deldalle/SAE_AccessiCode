@@ -4,7 +4,7 @@ AccessiCode aide à repérer des problèmes et à préparer un audit. L’évalu
 
 ## Périmètre des fichiers et des pages
 
-L’audit travaille sur les fichiers importés et prend une page HTML principale comme point de départ. Les autres pages fournies alimentent certaines comparaisons. La récupération depuis une URL, l’exploration du site et le passage automatique par tous les états d’un parcours ne sont pas disponibles.
+L’audit prend une page HTML principale comme point de départ, importée ou capturée à partir de son lien. Les autres pages fournies, ou les quelques pages internes capturées, alimentent certaines comparaisons. L’exploration complète d’un site, l’accès aux pages protégées par une connexion et le passage automatique par tous les états d’un parcours ne sont pas disponibles.
 
 Un document partiel, une image absente ou un chemin CSS cassé peut changer le rendu ou priver un test de ses données. Examinez les avertissements de l’audit, puis comparez le résultat avec la page réellement utilisée.
 
@@ -20,4 +20,4 @@ Une confiance faible ou un manque d’indices peut conduire à **À vérifier ma
 
 ## Lecture d’un résultat incomplet
 
-Même lorsque les 13 thèmes sont sélectionnés, certains contrôles peuvent rester non applicables, non testés, en erreur ou à vérifier. Les cartes calculent leur [score](comprendre-resultats.md#comment-le-pourcentage-est-calcule) sur les seuls critères tranchés. L’interface présente ces résultats à l’écran et ne propose pas d’export de rapport.
+Même lorsque les 13 thèmes sont sélectionnés, certains contrôles peuvent rester non applicables, non testés, en erreur ou à vérifier. Les cartes calculent leur [score](comprendre-resultats.md#comment-le-pourcentage-est-calcule) sur les seuls critères tranchés. L’interface présente ces résultats à l’écran. Un audit peut être enregistré et rouvert dans AccessiCode, mais il n’existe pas d’export de rapport (PDF, tableur…).

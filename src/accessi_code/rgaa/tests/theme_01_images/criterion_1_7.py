@@ -1,307 +1,264 @@
+"""
+RGAA 4.1.2 — critère 1.7 : pour chaque image porteuse d'information ayant une
+description détaillée, cette description est-elle pertinente ?
+
+Chaque description disponible (longdesc chargée, passage adjacent, cible d'un
+lien, aria-describedby…) est comparée au contenu visuel de l'image par
+l'analyseur d'images (VLM + LLM), comme le faisait l'ancien test 1.7.1.
+Sans fichier image exploitable (svg en ligne, canvas), la comparaison visuelle
+est impossible : vérification humaine.
+"""
+
 from __future__ import annotations
 
-from dataclasses import asdict
-from typing import Any
+from pathlib import Path
+from urllib.parse import unquote, urlparse
 
-from bs4 import BeautifulSoup
+from bs4 import Tag
 
-from accessi_code.ai.schemas import (
-    DescriptionAnalysis,
-    ImageRoleAnalysis,
+from accessi_code.ai.schemas import DescriptionAnalysis
+from accessi_code.analysis.image_elements import ImageElement, has_image_file
+from accessi_code.analysis.images import DetailedDescription
+from accessi_code.analysis.location import source_file_name
+from accessi_code.models.result import TestStatus
+from accessi_code.rgaa.ai_decision import Verdict, analysis_evidence, status_from_verdict, worst_status
+from accessi_code.rgaa.tests.theme_01_images._common import (
+    NO_AI_MESSAGE,
+    Evaluation,
+    ImageTest,
+    Outcome,
+    outcome,
 )
-from accessi_code.analysis.images import (
-    extract_images,
-    get_images_with_description_candidates,
-    make_local_resource_loader,
-)
-from accessi_code.models.audit_context import AuditContext
-from accessi_code.models.capabilities import Capability
-from accessi_code.models.result import (
-    Finding,
-    TestResult,
-    TestStatus,
-)
-from accessi_code.rgaa.base import RGAATest
+from accessi_code.rgaa.tests.theme_01_images.criterion_1_6 import present_mechanisms
+
+RECOMMENDATION = "Rédiger une description détaillée qui restitue toute l'information de l'image."
 
 
-class Test171(RGAATest):
-    test_id = "1.7.1"
+class _DescriptionRelevanceTest(ImageTest):
+    """Pertinence des descriptions détaillées d'une image."""
+
     criterion_id = "1.7"
+    empty_summary = "Aucune image avec description détaillée."
 
-    required_capabilities = frozenset(
-        {
-            Capability.DOM,
-        }
-    )
+    def in_scope(self, element: ImageElement) -> bool:
+        return not element.marked_decorative and bool(present_mechanisms(element))
 
-    async def run(
-        self,
-        context: AuditContext,
-        services: Any | None = None,
-    ) -> TestResult:
-        soup = self._get_dom(context)
+    async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        verified = evaluation.evidence(element, "description_relevant")
+        if verified is True:
+            return outcome(TestStatus.PASS)
 
-        base_dir = context.html_path.parent if context.html_path else None
-
-        loader = make_local_resource_loader(base_dir) if base_dir is not None else None
-
-        images = get_images_with_description_candidates(
-            extract_images(
-                soup,
-                base_dir=base_dir,
-                resource_loader=loader,
+        mechanisms = present_mechanisms(element)
+        descriptions = [item for item in element.available_descriptions if item.source in mechanisms]
+        primary = descriptions[0] if descriptions else None
+        if verified is False:
+            return _description_outcome(
+                TestStatus.FAIL,
+                element,
+                evaluation,
+                primary,
+                "La description détaillée n'est pas pertinente.",
+                RECOMMENDATION,
             )
+        if not descriptions:
+            return outcome(
+                TestStatus.NEEDS_REVIEW,
+                element,
+                "La description détaillée n'a pas pu être lue (ressource externe, cible absente ou contenu dynamique).",
+                "Vérifier manuellement le contenu et la pertinence de la description.",
+                errors=[description.error for description in element.descriptions if description.error],
+            )
+
+        analyzer = evaluation.image_analyzer
+        if analyzer is None or not has_image_file(element):
+            reason = NO_AI_MESSAGE if analyzer is None else "Le contenu visuel de l'image n'est pas analysable."
+            return _description_outcome(
+                TestStatus.NEEDS_REVIEW,
+                element,
+                evaluation,
+                primary,
+                f"La pertinence de la description détaillée doit être vérifiée. {reason}",
+                "Comparer la description au contenu de l'image.",
+                descriptions=[_summary(description) for description in descriptions],
+            )
+
+        outcomes = [await self._judge(element, description, evaluation) for description in descriptions]
+        relevant_outcomes = [item for item in outcomes if item.status is not TestStatus.NOT_APPLICABLE]
+        if not relevant_outcomes:
+            return outcome(TestStatus.NOT_APPLICABLE)
+
+        status = worst_status(item.status for item in relevant_outcomes)
+        for item in relevant_outcomes:
+            if item.status is status:
+                return item
+        return relevant_outcomes[0]
+
+    async def _judge(self, element: ImageElement, description: DetailedDescription, evaluation: Evaluation) -> Outcome:
+        if not evaluation.budget.take():
+            return _description_outcome(
+                TestStatus.NEEDS_REVIEW,
+                element,
+                evaluation,
+                description,
+                "Limite d'éléments analysés par l'IA atteinte pour ce test.",
+                "Comparer la description au contenu de l'image.",
+            )
+        evaluation.ai_calls += 1
+        try:
+            analysis = await evaluation.image_analyzer.analyze(element.image_info, description)
+            if not isinstance(analysis, DescriptionAnalysis):
+                raise TypeError("DescriptionAnalysis attendu.")
+        except Exception as error:
+            return _description_outcome(
+                TestStatus.ERROR,
+                element,
+                evaluation,
+                description,
+                "L'analyse IA de la description détaillée a échoué.",
+                "Relancer l'audit ou vérifier manuellement.",
+                error=f"{type(error).__name__}: {error}",
+                description=_summary(description),
+            )
+
+        if analysis.is_detailed_description is False:
+            # Le contenu associé n'est pas une description détaillée de l'image.
+            return outcome(TestStatus.NOT_APPLICABLE)
+
+        status = status_from_verdict(analysis.relevant, analysis.confidence)
+        if status is TestStatus.PASS:
+            return outcome(TestStatus.PASS)
+        message = (
+            "La description détaillée n'est pas pertinente."
+            if status is TestStatus.FAIL
+            else "La pertinence de la description détaillée reste incertaine."
+        )
+        return _description_outcome(
+            status,
+            element,
+            evaluation,
+            description,
+            f"{message} {analysis.explanation}".strip(),
+            Verdict(status, analysis=analysis).recommendation(RECOMMENDATION),
+            description=_summary(description),
+            analysis=analysis_evidence(analysis),
         )
 
-        if not images:
-            return TestResult(
-                self.test_id,
-                self.criterion_id,
-                TestStatus.NOT_APPLICABLE,
-                "Aucun candidat à une description détaillée détecté.",
-            )
 
-        analyzer = (
-            getattr(
-                services,
-                "image_analyzer",
-                None,
-            )
-            if services is not None
+def _description_outcome(
+    status: TestStatus,
+    element: ImageElement,
+    evaluation: Evaluation,
+    source_description: DetailedDescription | None,
+    message: str,
+    recommendation: str,
+    **evidence,
+) -> Outcome:
+    node, file, line = _description_location(element, evaluation, source_description)
+    return outcome(status, element, message, recommendation, node=node, file=file, line=line, **evidence)
+
+
+def _description_location(
+    element: ImageElement, evaluation: Evaluation, description: DetailedDescription | None
+) -> tuple[Tag | None, str | None, int | None]:
+    if description is None:
+        return element.tag, None, None
+    reference = description.reference or ""
+    if description.source in {"longdesc", "adjacent_link"}:
+        return _linked_location(element, evaluation, reference)
+    if description.source == "svg-desc":
+        return element.tag.find("desc", recursive=False) or element.tag, None, None
+    if description.source in {"aria-describedby", "aria-labelledby", "adjacent_button"}:
+        identifiers = reference.split() if description.source == "aria-labelledby" else [reference]
+        for identifier in identifiers:
+            target = evaluation.soup.find(id=identifier)
+            if isinstance(target, Tag) and target.get_text(" ", strip=True):
+                return target, None, None
+    return element.tag, None, None
+
+
+def _linked_location(
+    element: ImageElement, evaluation: Evaluation, reference: str
+) -> tuple[Tag | None, str | None, int | None]:
+    context = evaluation.context
+    parsed = urlparse(reference)
+    if parsed.scheme or parsed.netloc:
+        return element.tag, None, None
+    if not parsed.path:
+        return evaluation.soup.find(id=parsed.fragment) or element.tag, None, None
+    if context.html_path is None:
+        return element.tag, None, None
+
+    path = (context.html_path.parent / unquote(parsed.path)).resolve()
+    if path == context.html_path.resolve():
+        return _document_target(evaluation.soup, parsed.fragment), None, None
+
+    file = source_file_name(context, path)
+    if path.suffix.lower() in {".html", ".htm"}:
+        source_root = (context.workspace_path / "source").resolve()
+        page = (
+            context.page_doms.get(path.relative_to(source_root).as_posix())
+            if path.is_relative_to(source_root)
             else None
         )
+        return _document_target(page, parsed.fragment) if page is not None else None, file, None
+    line = _first_text_line(path) if path.is_relative_to(context.workspace_path.resolve()) else None
+    return None, file, line
 
-        findings: list[Finding] = []
 
-        relevant = 0
-        irrelevant = 0
-        non_detailed = 0
-        outside_scope = 0
-        review = 0
-        errors = 0
-        detailed_descriptions = 0
+def _document_target(document: Tag, fragment: str) -> Tag | None:
+    target = document.find(id=fragment) if fragment else None
+    return target or document.find("body") or document.find(True)
 
-        for image in images:
-            if analyzer is None:
-                review += 1
-                continue
 
-            try:
-                role = await analyzer.analyze_information_role(image)
+def _first_text_line(path: Path) -> int | None:
+    try:
+        with path.open(encoding="utf-8") as source:
+            return next((line for line, text in enumerate(source, start=1) if text.strip()), None)
+    except OSError, UnicodeError:
+        return None
 
-                if not isinstance(
-                    role,
-                    ImageRoleAnalysis,
-                ):
-                    raise TypeError("ImageRoleAnalysis attendu.")
 
-            except Exception as error:
-                errors += 1
+def _summary(description: DetailedDescription) -> dict[str, str | None]:
+    return {"source": description.source, "reference": description.reference, "content": description.content[:300]}
 
-                findings.append(
-                    Finding(
-                        element=f"img[index={image.index}]",
-                        message="L'analyse du rôle de l'image a échoué.",
-                        evidence={
-                            "error": str(error),
-                        },
-                    )
-                )
-                continue
 
-            # Une réponse IA à faible confiance ne doit jamais produire
-            # un verdict RGAA ferme.
-            if role.confidence == "low":
-                review += 1
+class Test171(_DescriptionRelevanceTest):
+    """1.7.1 : image (img ou role="img")."""
 
-                findings.append(
-                    Finding(
-                        element=f"img[index={image.index}]",
-                        message=(role.explanation or "Le rôle informationnel de l'image reste incertain."),
-                        recommendation=("Vérifier manuellement le rôle de l'image."),
-                        evidence={
-                            "analysis_confidence": role.confidence,
-                            "uncertainties": role.uncertainties,
-                        },
-                    )
-                )
-                continue
+    test_id = "1.7.1"
+    kinds = ("img", "role_img")
 
-            if role.information_bearing is False:
-                outside_scope += 1
-                continue
 
-            if role.information_bearing is None:
-                review += 1
+class Test172(_DescriptionRelevanceTest):
+    """1.7.2 : bouton de type image."""
 
-                findings.append(
-                    Finding(
-                        element=f"img[index={image.index}]",
-                        message=(role.explanation or "Le rôle informationnel de l'image reste incertain."),
-                        recommendation=("Vérifier manuellement le rôle de l'image."),
-                        evidence={
-                            "analysis_confidence": role.confidence,
-                            "uncertainties": role.uncertainties,
-                        },
-                    )
-                )
-                continue
+    test_id = "1.7.2"
+    kinds = ("input",)
 
-            for description in image.descriptions:
-                if not description.available:
-                    review += 1
 
-                    findings.append(
-                        Finding(
-                            element=f"img[index={image.index}]",
-                            message=("Un mécanisme de description existe mais son contenu n'est pas accessible."),
-                            evidence={
-                                "source": description.source,
-                                "reference": description.reference,
-                                "error": description.error,
-                            },
-                        )
-                    )
-                    continue
+class Test173(_DescriptionRelevanceTest):
+    """1.7.3 : image objet (object)."""
 
-                try:
-                    analysis = await analyzer.analyze(
-                        image,
-                        description,
-                    )
+    test_id = "1.7.3"
+    kinds = ("object",)
 
-                    if not isinstance(
-                        analysis,
-                        DescriptionAnalysis,
-                    ):
-                        raise TypeError("DescriptionAnalysis attendu.")
 
-                except Exception as error:
-                    errors += 1
+class Test174(_DescriptionRelevanceTest):
+    """1.7.4 : image embarquée (embed)."""
 
-                    findings.append(
-                        Finding(
-                            element=f"img[index={image.index}]",
-                            message="L'analyse de la description a échoué.",
-                            evidence={
-                                "error": str(error),
-                            },
-                        )
-                    )
-                    continue
+    test_id = "1.7.4"
+    kinds = ("embed",)
 
-                evidence = {
-                    "source": description.source,
-                    "reference": description.reference,
-                    "description": description.content,
-                    "analysis": asdict(analysis),
-                }
 
-                # Même garde-fou pour la décision sur la description.
-                if analysis.confidence == "low":
-                    review += 1
+class Test175(_DescriptionRelevanceTest):
+    """1.7.5 : image vectorielle (svg)."""
 
-                    findings.append(
-                        Finding(
-                            element=f"img[index={image.index}]",
-                            message=(
-                                analysis.explanation
-                                or ("La description détaillée n'a pas pu être évaluée avec une confiance suffisante.")
-                            ),
-                            recommendation=("Vérifier manuellement la pertinence de la description détaillée."),
-                            evidence=evidence,
-                        )
-                    )
-                    continue
+    test_id = "1.7.5"
+    kinds = ("svg",)
 
-                if analysis.is_detailed_description is False:
-                    non_detailed += 1
-                    continue
 
-                if analysis.is_detailed_description is None:
-                    review += 1
+class Test176(_DescriptionRelevanceTest):
+    """1.7.6 : image bitmap (canvas)."""
 
-                    findings.append(
-                        Finding(
-                            element=f"img[index={image.index}]",
-                            message=("La nature détaillée de la description n'a pas pu être déterminée."),
-                            recommendation=("Vérifier manuellement si ce contenu constitue une description détaillée."),
-                            evidence=evidence,
-                        )
-                    )
-                    continue
-
-                detailed_descriptions += 1
-
-                if analysis.relevant is True:
-                    relevant += 1
-
-                elif analysis.relevant is False:
-                    irrelevant += 1
-
-                    findings.append(
-                        Finding(
-                            element=f"img[index={image.index}]",
-                            message=(analysis.explanation or ("La description détaillée n'est pas pertinente.")),
-                            recommendation=("Compléter ou corriger la description."),
-                            evidence=evidence,
-                        )
-                    )
-
-                else:
-                    review += 1
-
-                    findings.append(
-                        Finding(
-                            element=f"img[index={image.index}]",
-                            message=(
-                                analysis.explanation
-                                or ("La pertinence de la description détaillée n'a pas pu être déterminée.")
-                            ),
-                            recommendation=("Vérifier manuellement la pertinence de la description détaillée."),
-                            evidence=evidence,
-                        )
-                    )
-
-        if irrelevant:
-            status = TestStatus.FAIL
-        elif errors:
-            status = TestStatus.ERROR
-        elif review:
-            status = TestStatus.NEEDS_REVIEW
-        elif detailed_descriptions == 0:
-            status = TestStatus.NOT_APPLICABLE
-        else:
-            status = TestStatus.PASS
-
-        return TestResult(
-            self.test_id,
-            self.criterion_id,
-            status,
-            (
-                f"{detailed_descriptions} description(s) détaillée(s) : "
-                f"{relevant} pertinente(s), "
-                f"{irrelevant} non pertinente(s), "
-                f"{review} à vérifier."
-            ),
-            findings=findings,
-            tested_elements=detailed_descriptions,
-            metadata={
-                "candidate_images": len(images),
-                "outside_scope_images": outside_scope,
-                "non_detailed_candidates": non_detailed,
-                "errors": errors,
-            },
-        )
-
-    @staticmethod
-    def _get_dom(
-        context: AuditContext,
-    ) -> BeautifulSoup:
-        if not isinstance(
-            context.dom,
-            BeautifulSoup,
-        ):
-            raise ValueError("Le test 1.7.1 nécessite un DOM.")
-
-        return context.dom
+    test_id = "1.7.6"
+    kinds = ("canvas",)

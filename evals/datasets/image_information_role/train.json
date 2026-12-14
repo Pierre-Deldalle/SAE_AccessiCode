@@ -1,0 +1,844 @@
+[
+  {
+    "id": "image_information_role_train_001",
+    "input": {
+      "element_html": "<img src=\"parking.png\">",
+      "context": "Plan d'accès à la gare ; seule l'image indique les cheminements.",
+      "visual": {
+        "summary": "Le parking P2 se trouve à gauche du bâtiment. Les places accessibles sont près de la rampe nord. Le passage piéton rejoint l'entrée B."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "plan_parking"
+    }
+  },
+  {
+    "id": "image_information_role_train_002",
+    "input": {
+      "element_html": "<img src=\"spirales.png\" alt=\"\">",
+      "context": "Motif répété derrière un article ; aucune donnée transmise par ce fond.",
+      "visual": {
+        "summary": "Motif abstrait de spirales grises, sans inscription ni signification dans l'article."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "spirales"
+    }
+  },
+  {
+    "id": "image_information_role_train_003",
+    "input": {
+      "element_html": "<img src=\"sortie.png\" alt=\"image\">",
+      "context": "Seul repère de la sortie d'urgence ; l'image est une inscription simple.",
+      "visual": {
+        "summary": "Un rectangle uni affiche le texte lisible « SORTIE DE SECOURS » en capitales ordinaires."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "affiche_sortie"
+    }
+  },
+  {
+    "id": "image_information_role_train_004",
+    "input": {
+      "element_html": "<img src=\"captcha.png\" id=\"verification\">",
+      "context": "Le formulaire demande de recopier le code visible pour vérifier qu'il s'agit d'une personne.",
+      "visual": {
+        "summary": "Six lettres déformées à recopier, avec un fond de lignes irrégulières."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "captcha_lettres"
+    }
+  },
+  {
+    "id": "image_information_role_train_005",
+    "input": {
+      "element_html": "<img src=\"meteo.png\">",
+      "context": "Bilan mensuel de pluie, données uniquement présentes dans le graphique.",
+      "visual": {
+        "summary": "Diagramme de pluie à trois barres. Mai : 30 mm, juin : 70 mm et juillet : 45 mm. Les axes et mois sont textuels."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "graphe_meteo"
+    }
+  },
+  {
+    "id": "image_information_role_train_006",
+    "input": {
+      "element_html": "<img src=\"marque.png\">",
+      "context": "Identité commerciale du producteur dans une liste de sponsors.",
+      "visual": {
+        "summary": "Logo de la marque « Four des Rives », le nom intégré à un monogramme de blé."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "logo_boulangerie"
+    }
+  },
+  {
+    "id": "image_information_role_train_007",
+    "input": {
+      "element_html": "<img src=\"bloc.png\" alt=\"Visuel\">",
+      "context": "Section incomplète. Aucun usage de l'image n'est identifiable.",
+      "visual": {
+        "summary": "Image coupée. Un aplat brun est visible, sans élément permettant de déterminer ce qui se trouve hors cadre."
+      }
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "banniere_opaque"
+    }
+  },
+  {
+    "id": "image_information_role_train_008",
+    "input": {
+      "element_html": "<button><img src=\"panier.png\"></button>",
+      "context": "Ce bouton ajoute le produit en cours au panier.",
+      "visual": {
+        "summary": "Pictogramme de panier avec un signe plus. Aucun texte."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "bouton_panier"
+    }
+  },
+  {
+    "id": "image_information_role_train_009",
+    "input": {
+      "element_html": "<img src=\"accueil_centre.png\">",
+      "context": "Panneau d'orientation du centre municipal. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « ACCUEIL AU 2E ÉTAGE ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "accueil_centre"
+    }
+  },
+  {
+    "id": "image_information_role_train_010",
+    "input": {
+      "element_html": "<button><img src=\"facture.png\"></button>",
+      "context": "Ouvre directement la facture PDF du mois. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une feuille pliée et une flèche vers le bas, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "facture"
+    }
+  },
+  {
+    "id": "image_information_role_train_011",
+    "input": {
+      "element_html": "<img src=\"visites.png\">",
+      "context": "Visites du centre. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Visites du centre » contient trois entrées : lundi : 18 visites ; jeudi : 42 visites ; samedi : 71 visites."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "visites"
+    }
+  },
+  {
+    "id": "image_information_role_train_012",
+    "input": {
+      "element_html": "<img src=\"case_silhouette.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Sélectionner toutes les images de ponts avant l'envoi.",
+      "visual": {
+        "summary": "Grille de neuf miniatures de villes sans texte ; certaines montrent un pont."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_silhouette"
+    }
+  },
+  {
+    "id": "image_information_role_train_013",
+    "input": {
+      "element_html": "<img src=\"papier_tache.png\" alt=\"\">",
+      "context": "Motif répété derrière les citations d'un recueil, indépendant du texte.",
+      "visual": {
+        "summary": "Petites taches de peinture éparpillées, sans lettres ni pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "papier_tache"
+    }
+  },
+  {
+    "id": "image_information_role_train_014",
+    "input": {
+      "element_html": "<img src=\"amorces_milieu.png\">",
+      "context": "L'extrait ne comporte ni la légende ni le cadre autour du visuel.",
+      "visual": {
+        "summary": "Seule la moitié inférieure d'un dégradé est visible. Aucun signe complet."
+      }
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "amorces_milieu"
+    }
+  },
+  {
+    "id": "image_information_role_train_015",
+    "input": {
+      "element_html": "<img src=\"chantier.png\">",
+      "context": "Panneau à l'entrée d'un passage piéton. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « PASSAGE CONDAMNÉ ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "chantier"
+    }
+  },
+  {
+    "id": "image_information_role_train_016",
+    "input": {
+      "element_html": "<a href=\"/action/sirene\"><img src=\"sirene.png\"></a>",
+      "context": "Désactive le son sans désactiver les notifications texte. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant une cloche barrée, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "sirene"
+    }
+  },
+  {
+    "id": "image_information_role_train_017",
+    "input": {
+      "element_html": "<img src=\"reemploi.png\">",
+      "context": "Collecte de textiles. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Collecte de textiles » contient trois entrées : mars : 12 kg ; avril : 21 kg ; mai : 34 kg."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "reemploi"
+    }
+  },
+  {
+    "id": "image_information_role_train_018",
+    "input": {
+      "element_html": "<img src=\"case_text.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Recopier les caractères pour protéger le formulaire.",
+      "visual": {
+        "summary": "Suite de cinq lettres déformées par des zigzags ; aucune consigne écrite dans l'image."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_text"
+    }
+  },
+  {
+    "id": "image_information_role_train_019",
+    "input": {
+      "element_html": "<img src=\"ruban_banniere.png\" alt=\"\">",
+      "context": "Frise identique au-dessus de toutes les pages du journal.",
+      "visual": {
+        "summary": "Ruban sinueux bleu sur blanc, sans mot."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "ruban_banniere"
+    }
+  },
+  {
+    "id": "image_information_role_train_020",
+    "input": {
+      "element_html": "<img src=\"fichier_opaque.png\">",
+      "context": "Une image générique apparaît dans un fragment de code HTML, sans texte environnant.",
+      "visual": {
+        "summary": "Un flou masque entièrement les éléments au premier plan."
+      }
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "fichier_opaque"
+    }
+  },
+  {
+    "id": "image_information_role_train_021",
+    "input": {
+      "element_html": "<img src=\"quai_bus.png\">",
+      "context": "Indication d'embarquement sur une fiche de trajet. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « DÉPART QUAI 6 ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "quai_bus"
+    }
+  },
+  {
+    "id": "image_information_role_train_022",
+    "input": {
+      "element_html": "<button><img src=\"panorama.png\"></button>",
+      "context": "Agrandit l'image à la taille de l'écran. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant deux flèches rejoignant des coins opposés, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "panorama"
+    }
+  },
+  {
+    "id": "image_information_role_train_023",
+    "input": {
+      "element_html": "<img src=\"traversees.png\">",
+      "context": "Traversées annulées. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Traversées annulées » contient trois entrées : brume : 2 traversées ; vent : 9 traversées ; panne : 4 traversées."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "traversees"
+    }
+  },
+  {
+    "id": "image_information_role_train_024",
+    "input": {
+      "element_html": "<img src=\"case_calcul.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Résoudre un calcul pour confirmer que la demande est humaine.",
+      "visual": {
+        "summary": "Sept moins deux suivi d'un signe égal vide."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_calcul"
+    }
+  },
+  {
+    "id": "image_information_role_train_025",
+    "input": {
+      "element_html": "<img src=\"peinture_pied.png\" alt=\"\">",
+      "context": "Pied de page dont tous les liens sont textuels ; la texture est derrière.",
+      "visual": {
+        "summary": "Aplats d'aquarelle vert pâle, sans motif distinct ni texte."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "peinture_pied"
+    }
+  },
+  {
+    "id": "image_information_role_train_026",
+    "input": {
+      "element_html": "<img src=\"bas_diagramme.png\">",
+      "context": "Le titre du document et la légende ne font pas partie de la capture.",
+      "visual": {
+        "summary": "Bord inférieur d'une figure avec deux traits distincts, sans axe ni objet identifiable."
+      }
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "bas_diagramme"
+    }
+  },
+  {
+    "id": "image_information_role_train_027",
+    "input": {
+      "element_html": "<img src=\"entree_service.png\">",
+      "context": "Panneau sur le plan d'un bâtiment. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « COULOIR RÉSERVÉ AU PERSONNEL ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "entree_service"
+    }
+  },
+  {
+    "id": "image_information_role_train_028",
+    "input": {
+      "element_html": "<a href=\"/action/curation\"><img src=\"curation.png\"></a>",
+      "context": "Mémorise l'article sur le profil. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant un marque-page évidé, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "curation"
+    }
+  },
+  {
+    "id": "image_information_role_train_029",
+    "input": {
+      "element_html": "<img src=\"glycines.png\">",
+      "context": "Plantations par secteur. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Plantations par secteur » contient trois entrées : canal : 30 plants ; école : 12 plants ; place : 5 plants."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "glycines"
+    }
+  },
+  {
+    "id": "image_information_role_train_030",
+    "input": {
+      "element_html": "<img src=\"case_images.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Valider la présence d'un humain en choisissant la bicyclette.",
+      "visual": {
+        "summary": "Six scènes urbaines sans légende dont une bicyclette."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_images"
+    }
+  },
+  {
+    "id": "image_information_role_train_031",
+    "input": {
+      "element_html": "<img src=\"halo.png\" alt=\"\">",
+      "context": "Habillage identique de chaque carte produit, sans état associé.",
+      "visual": {
+        "summary": "Halo ocre dégradé et encadrement arrondi, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "halo"
+    }
+  },
+  {
+    "id": "image_information_role_train_032",
+    "input": {
+      "element_html": "<img src=\"avant_chargement.png\">",
+      "context": "Le cadre est visible avant le chargement de l'image du dossier.",
+      "visual": {
+        "summary": "Une plage grise uniforme sans mention lisible."
+      }
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "avant_chargement"
+    }
+  },
+  {
+    "id": "image_information_role_train_033",
+    "input": {
+      "element_html": "<img src=\"borne_ticket.png\">",
+      "context": "Instruction affichée à côté d'une borne. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « TICKET OBLIGATOIRE ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "borne_ticket"
+    }
+  },
+  {
+    "id": "image_information_role_train_034",
+    "input": {
+      "element_html": "<button><img src=\"recadrage.png\"></button>",
+      "context": "Ouvre le réglage de la zone à conserver. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant deux angles droits entrecroisés, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "recadrage"
+    }
+  },
+  {
+    "id": "image_information_role_train_035",
+    "input": {
+      "element_html": "<img src=\"eoliennes.png\">",
+      "context": "Production des éoliennes. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Production des éoliennes » contient trois entrées : aube : 14 MWh ; midi : 41 MWh ; nuit : 23 MWh."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "eoliennes"
+    }
+  },
+  {
+    "id": "image_information_role_train_036",
+    "input": {
+      "element_html": "<img src=\"case_crypte.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Recopier le code avant de récupérer un document.",
+      "visual": {
+        "summary": "Deux chiffres et deux lettres fortement inclinés sur un fond pointillé."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_crypte"
+    }
+  },
+  {
+    "id": "image_information_role_train_037",
+    "input": {
+      "element_html": "<img src=\"losanges.png\" alt=\"\">",
+      "context": "Intercalaire entre des rubriques de l'annuaire.",
+      "visual": {
+        "summary": "Trois losanges de taille identique, dessinés sans glyphes."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "losanges"
+    }
+  },
+  {
+    "id": "image_information_role_train_038",
+    "input": {
+      "element_html": "<img src=\"toponyme_inconnu.png\">",
+      "context": "Image jointe à une section tronquée, sans titre de lieu ni légende.",
+      "visual": {
+        "summary": "Une petite zone claire au centre d'un fond sombre, le contenu est hors cadre."
+      }
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "toponyme_inconnu"
+    }
+  },
+  {
+    "id": "image_information_role_train_039",
+    "input": {
+      "element_html": "<img src=\"retrait_sud.png\">",
+      "context": "Panneau indiquant le point de retrait. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « RETRAIT PORTE SUD ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "retrait_sud"
+    }
+  },
+  {
+    "id": "image_information_role_train_040",
+    "input": {
+      "element_html": "<a href=\"/action/virement\"><img src=\"virement.png\"></a>",
+      "context": "Ouvre le choix du compte bancaire destinataire. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant deux flèches horizontales opposées, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "virement"
+    }
+  },
+  {
+    "id": "image_information_role_train_041",
+    "input": {
+      "element_html": "<img src=\"medicaments.png\">",
+      "context": "Livraisons de médicaments. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Livraisons de médicaments » contient trois entrées : urgence : 16 colis ; tournée : 37 colis ; retrait : 8 colis."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "medicaments"
+    }
+  },
+  {
+    "id": "image_information_role_train_042",
+    "input": {
+      "element_html": "<img src=\"case_animaux.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Sélectionner les animaux demandés pour poursuivre.",
+      "visual": {
+        "summary": "Une mosaïque de photographies sans texte."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_animaux"
+    }
+  },
+  {
+    "id": "image_information_role_train_043",
+    "input": {
+      "element_html": "<img src=\"pluie.png\" alt=\"\">",
+      "context": "Dégradé visuel en arrière-plan, reproduit sur les pages météo et agenda.",
+      "visual": {
+        "summary": "Traits obliques gris en répétition, sans chiffres."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "pluie"
+    }
+  },
+  {
+    "id": "image_information_role_train_044",
+    "input": {
+      "element_html": "<img src=\"banniere_en_cours.png\">",
+      "context": "Le navigateur a masqué la ressource et le contexte d'emploi est absent.",
+      "visual": {
+        "summary": "Bande opaque à travers laquelle aucun objet ni texte n'est identifiable."
+      }
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "banniere_en_cours"
+    }
+  },
+  {
+    "id": "image_information_role_train_045",
+    "input": {
+      "element_html": "<img src=\"locaux_tech.png\">",
+      "context": "Plaque rectangulaire sur le plan de sécurité. Le texte voisin ne reprend pas l'inscription.",
+      "visual": {
+        "summary": "Panneau rectangulaire, texte en capitales simples : « LOCAL TECHNIQUE ». Aucun pictogramme."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "sign",
+      "scene": "locaux_tech"
+    }
+  },
+  {
+    "id": "image_information_role_train_046",
+    "input": {
+      "element_html": "<button><img src=\"lien_court.png\"></button>",
+      "context": "Copie dans le presse-papiers l'adresse de l'article. L'image constitue à elle seule le contenu visible du contrôle.",
+      "visual": {
+        "summary": "Pictogramme au trait représentant deux maillons imbriqués, sans inscription."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "action",
+      "scene": "lien_court"
+    }
+  },
+  {
+    "id": "image_information_role_train_047",
+    "input": {
+      "element_html": "<img src=\"maison.png\">",
+      "context": "Réservations de la maison de quartier. Les liaisons et les valeurs détaillées sont présentées dans le visuel seulement.",
+      "visual": {
+        "summary": "Le graphique intitulé « Réservations de la maison de quartier » contient trois entrées : atelier : 26 réservations ; répétition : 52 réservations ; conférence : 11 réservations."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "complex",
+      "scene": "maison"
+    }
+  },
+  {
+    "id": "image_information_role_train_048",
+    "input": {
+      "element_html": "<img src=\"case_colonne.png\" id=\"controle\">",
+      "context": "Étape de vérification humaine du formulaire. Taper la série alphanumérique pour envoyer les justificatifs.",
+      "visual": {
+        "summary": "Quatre caractères déformés disposés en colonne."
+      }
+    },
+    "expected": {
+      "information_bearing": true
+    },
+    "metadata": {
+      "category": "captcha",
+      "scene": "case_colonne"
+    }
+  },
+  {
+    "id": "image_information_role_train_049",
+    "input": {
+      "element_html": "<img src=\"ramures.png\" alt=\"\">",
+      "context": "Feuillage de bordure qui ne fait partie ni des photos ni des consignes.",
+      "visual": {
+        "summary": "Rameaux stylisés répétés derrière le titre, aucune lettre."
+      }
+    },
+    "expected": {
+      "information_bearing": false
+    },
+    "metadata": {
+      "category": "decor",
+      "scene": "ramures"
+    }
+  },
+  {
+    "id": "image_information_role_train_050",
+    "input": {
+      "element_html": "<img src=\"texture_incomplete.png\">",
+      "context": "Le fragment ne conserve qu'un seul bord et aucun élément voisin.",
+      "visual": {
+        "summary": "Deux couleurs se touchent ; pas assez de pixels pour caractériser la composition."
+      }
+    },
+    "expected": {
+      "information_bearing": null
+    },
+    "metadata": {
+      "category": "opaque",
+      "scene": "texture_incomplete"
+    }
+  }
+]
