@@ -1,10 +1,18 @@
 # Prise en main
 
-Cette page explique comment passer des fichiers d’une page web à un premier rapport d’accessibilité. Si AccessiCode n’est pas installé, commencez par [l’installation](installation.md).
+Vous pouvez auditer une page accessible dans un navigateur ou importer une copie de ses fichiers. Si AccessiCode n’est pas installé, commencez par [l’installation](installation.md).
 
 ## 1. Préparer la page et ses ressources
 
-Prévoyez un fichier `.html` ou `.htm` lisible, puis ajoutez les ressources locales nécessaires au contrôle. Une feuille CSS référencée, une image ou un fichier de sous-titres peut modifier les conclusions. Utilisez autant que possible le HTML et les ressources correspondant à la page affichée aux utilisateurs.
+### Auditer une adresse web
+
+Dans **Lien du site web**, collez l’adresse exacte de la page, par exemple `https://www.exemple.com/contact`. Pour un site que vous développez sur votre poste, vous pouvez aussi utiliser une adresse comme `http://localhost:3000/contact` si votre serveur de développement est démarré.
+
+AccessiCode ouvre la page dans un navigateur, récupère le HTML après son chargement et prend des captures d’écran. Il essaie aussi de récupérer les ressources utiles et jusqu’à trois pages internes liées. La page saisie reste celle qui est auditée en détail. Les pages internes servent à certains contrôles de cohérence. Pour les auditer en détail, lancez un audit avec l’adresse de chacune.
+
+### Auditer des fichiers
+
+Dans **Insérer vos documents**, déposez un fichier `.html` ou `.htm`, puis ajoutez ses ressources utiles, comme les feuilles CSS, les images ou les sous-titres. Utilisez de préférence les fichiers correspondant à la page affichée aux utilisateurs.
 
 La zone d’import accepte plusieurs fichiers individuels. Ceux-ci sont copiés dans un dossier de travail. Si la page référence une ressource via un sous-dossier, cet import peut rompre le lien relatif. Pour un essai, préparez une copie avec des ressources dans le même dossier et adaptez les références dans cette copie.
 
@@ -12,25 +20,37 @@ La zone d’import accepte plusieurs fichiers individuels. Ceux-ci sont copiés 
 
 AccessiCode privilégie `index.html` ou `index.htm`. En leur absence, le premier fichier HTML devient la page principale. Les autres pages servent à certaines comparaisons entre pages, par exemple la cohérence des formulaires et de la navigation. Pour obtenir une analyse détaillée d’une autre page, lancez un audit en la fournissant comme page principale.
 
+### Utiliser une adresse et des fichiers ensemble
+
+Avec un fichier HTML et une URL, AccessiCode analyse les fichiers importés et utilise l’URL uniquement pour prendre des captures d’écran. Utilisez une URL qui correspond au HTML fourni pour éviter que le code et l’image décrivent deux versions différentes de la page.
+
+Vous pouvez aussi joindre des documents complémentaires à un audit par URL, par exemple un fichier mentionné sur la page, sans importer de fichier HTML.
+
 ## 2. Préparer l’audit
 
-1. Cliquez sur **Accéder à l’application**.
-2. Dans **Insérer vos documents**, déposez vos fichiers ou sélectionnez-les. Laissez le champ **Lien du site web** vide. L’audit utilise les fichiers importés, même si une URL est renseignée.
-3. Sélectionnez au moins une **thématique RGAA à auditer**. Les 13 thèmes sont cochés par défaut. Les boutons **Tout sélectionner** et **Tout désélectionner** permettent de repartir d’une sélection complète ou vide.
+La préparation s’affiche automatiquement au démarrage. Après avoir renseigné l’adresse ou ajouté vos fichiers, sélectionnez au moins une **thématique RGAA à auditer**. Les 13 thèmes sont cochés par défaut. Pour vérifier une correction ciblée, utilisez **Tout désélectionner** puis cochez le thème concerné.
 
 Le bouton **?** ouvre l’aide intégrée à la page de préparation.
 
 ## 3. Lancer et suivre l’audit
 
-Cliquez sur **Lancer l’audit**. Selon les thèmes choisis, AccessiCode prépare les fichiers, analyse le rendu, exécute les contrôles puis prépare la synthèse. L’écran de chargement affiche le nombre de tests terminés ainsi qu’une estimation du temps restant. Les estimations se précisent à partir des audits précédents et varient notamment selon le serveur IA.
+Cliquez sur **Lancer l’audit**. AccessiCode commence par préparer les fichiers ou capturer la page, puis exécute les contrôles. L’écran indique l’étape en cours, le nombre de tests terminés pendant les contrôles et, lorsqu’il peut être estimé, le temps restant. Une page lente à charger ou un serveur d’IA peu réactif peut allonger l’audit.
 
-**Annuler l’audit** interrompt l’exécution et revient à la préparation.
+**Annuler l’audit** interrompt l’exécution et revient à la préparation en conservant vos saisies.
 
 ## 4. Lire les résultats et refaire un audit
 
-Sur **Votre audit d’accessibilité**, commencez par lire les avertissements, puis ouvrez une carte pour voir les critères, les tests et les observations du thème. Consultez [Comprendre les résultats](comprendre-resultats.md) pour interpréter le pourcentage et savoir quoi vérifier en priorité.
+Sur **Votre audit d’accessibilité**, commencez par lire les avertissements, puis ouvrez une carte et dépliez un critère pour voir les tests et leurs observations. Consultez [Comprendre les résultats](comprendre-resultats.md) pour interpréter le pourcentage et savoir quoi vérifier en priorité.
 
-Le bouton **Nouvel audit** vous ramène à l’accueil après confirmation. Relevez les observations que vous souhaitez conserver avant de confirmer.
+Le bouton **Nouvel audit** revient à l’accueil après confirmation. Enregistrez d’abord les résultats si vous souhaitez les retrouver.
+
+## 5. Enregistrer et retrouver un audit
+
+1. Sur la page de résultats, cliquez sur **Enregistrer l’audit**. Donnez-lui un titre, par exemple « Contact avant correction », puis cliquez sur **Enregistrer**. La date est ajoutée automatiquement. Deux audits portant le même titre sont conservés.
+2. Depuis la préparation, cliquez sur **Audits enregistrés**. Sélectionnez un audit, puis cliquez sur **Ouvrir l’audit** pour réafficher ses résultats sans relancer les contrôles.
+3. Dans ce même menu, vous pouvez modifier le titre avec **Renommer** ou supprimer une entrée avec **Supprimer**. La suppression demande une confirmation et est définitive.
+
+Le dossier de sauvegarde est affiché dans le menu. Par défaut, il se trouve dans `Documents/AccessiCode/audits` pour votre compte. La sauvegarde contient les résultats, les observations et les avertissements. Gardez séparément les fichiers ou l’adresse qui vous permettront de refaire l’audit après correction.
 
 ## Essayer avec les exemples du dépôt
 

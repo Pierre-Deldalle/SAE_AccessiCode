@@ -1,6 +1,6 @@
 # Comprendre les résultats
 
-La page **Votre audit d’accessibilité** présente une carte par thématique RGAA. Une carte indique un pourcentage quand au moins un critère a pu être tranché, ou un état qui explique l’absence de score. Ouvrez une carte pour consulter les critères, les tests et leurs observations.
+La page **Votre audit d’accessibilité** présente une carte par thématique RGAA. Commencez par lire les avertissements au-dessus des cartes. Ils peuvent indiquer la page capturée, des ressources manquantes ou l’indisponibilité de l’IA. La synthèse affiche aussi la durée de l’audit et l’utilisation de l’IA.
 
 ## Comment le pourcentage est calculé
 
@@ -32,9 +32,15 @@ La carte **Non sélectionnée** correspond à un thème laissé hors du périmè
 
 ## Exploiter le détail d’un thème
 
-1. Repérez le numéro de critère et le numéro de test. Le test `8.6.1`, par exemple, porte sur la pertinence du titre.
-2. Lisez le résumé, le nombre d’éléments analysés, puis l’identifiant de l’élément, le constat et la recommandation, si elle est disponible. Pour les longues listes, l’interface affiche jusqu’à 15 observations par test et indique combien d’autres existent.
-3. Consultez **Contrôles à vérifier manuellement** pour préparer la suite de l’audit. Les résultats non testés ou en erreur peuvent indiquer une donnée manquante ou la cause du problème.
-4. Confirmez les constats dans la page réellement utilisée, corrigez puis relancez l’audit. [Vérification humaine](verification-humaine.md).
+1. Ouvrez une carte et dépliez un critère. Le détail regroupe d’abord les **Critères non conformes**, puis les **Critères à vérifier manuellement** et les **Critères non évalués**. Le critère présente son intitulé, son impact pour les utilisateurs et un lien vers la fiche RGAA lorsque ces informations sont disponibles.
+2. Repérez le numéro de test, son résumé et le nombre d’éléments analysés. Le test `8.6.1`, par exemple, porte sur la pertinence du titre de la page.
+3. Lisez les observations. Lorsqu’ils sont disponibles, le fichier, le numéro de ligne et le bloc **Code concerné** aident à retrouver le problème. Pour un audit par URL, la ligne renvoie au HTML capturé après chargement. Pour retrouver le code dans votre projet, cherchez le texte, l’identifiant ou la balise de l’élément.
+4. Pour un test **Non testé** ou en **Erreur d’exécution**, consultez les données manquantes ou le détail de l’erreur. L’interface montre jusqu’à 15 observations par test et indique combien d’autres existent.
 
-Le moteur peut associer à une observation un nom de fichier, une ligne ou un extrait HTML. Ces détails sont accessibles lorsqu’ils sont disponibles via le script de diagnostic par thème. [Dépannage en ligne de commande](depannage.md#essayer-un-controle-en-ligne-de-commande).
+## Utiliser les aides à la correction
+
+- **Comment corriger** explique la modification à envisager.
+- **Proposition de l’IA (à relire)** peut donner un titre de remplacement, une alternative textuelle ou un autre texte adapté à l’élément. Vérifiez que la proposition reprend les informations de votre page et préserve le sens ou la fonction de l’élément.
+- **Exemple de correction** ou **Code corrigé (exemple)** montre une modification possible du code. Adaptez-la à votre page. Les changements s’appliquent dans le site ou dans le fichier source que vous maintenez.
+
+Après correction, relancez l’audit avec la même page et les mêmes thèmes. Reproduisez aussi le parcours réel lorsque le contrôle dépend d’une interaction. [Vérification humaine](verification-humaine.md) · [Enregistrer et retrouver un audit](prise-en-main.md#5-enregistrer-et-retrouver-un-audit).

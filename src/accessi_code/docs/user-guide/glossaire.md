@@ -16,6 +16,10 @@ Information textuelle permettant de transmettre le contenu ou la fonction d'un �
 
 Examen structuré d'un site, d'une page ou d'un contenu permettant d'identifier des écarts par rapport à des règles ou à un référentiel.
 
+## Capture de page
+
+Copie de l’état d’une page après son chargement dans le navigateur. Lors d’un audit par URL, AccessiCode récupère le HTML rendu et prend séparément des captures d’écran pour les contrôles visuels.
+
 ## Critère
 
 Règle du RGAA utilisée pour déterminer si un aspect donné de l'accessibilité est respecté.
@@ -44,11 +48,19 @@ Dans AccessiCode, certaines analyses utilisent un modèle d'intelligence artific
 
 ## Ollama
 
-Service qui exécute les modèles d’intelligence artificielle configurés pour AccessiCode. Un modèle textuel (LLM) interprète du texte. Un modèle de vision (VLM) aide à interpréter les images.
+Service qui exécute les modèles d’intelligence artificielle configurés pour AccessiCode. Un modèle textuel (LLM) interprète du texte. Un modèle de vision (VLM) aide à interpréter les images et les captures d’écran.
+
+## Playwright
+
+Outil qui pilote le navigateur pour ouvrir une URL, prendre des captures ou mesurer le rendu d’une page. AccessiCode utilise Chromium pour ces opérations.
 
 ## Rendu local
 
-Affichage d’une page importée dans un navigateur piloté par Playwright. AccessiCode peut y relever des styles calculés ou observer certaines interactions.
+Affichage dans un navigateur de la copie d’une page récupérée par URL ou importée depuis des fichiers. AccessiCode peut y relever, par exemple, les couleurs réellement appliquées aux textes.
+
+## Token
+
+Unité utilisée par un modèle d’IA pour traiter une requête et produire sa réponse. Le compteur de tokens donne une indication de l’utilisation de l’IA pendant l’audit.
 
 ## Lecteur d'écran
 

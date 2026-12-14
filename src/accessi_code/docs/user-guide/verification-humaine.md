@@ -4,10 +4,12 @@ Les résultats **À vérifier manuellement** indiquent les contrôles que l’ap
 
 ## Confirmer un constat
 
-1. Notez le numéro du test, la page, l’élément concerné et l’état de l’interface. Par exemple, précisez si le menu est ouvert ou si le formulaire affiche une erreur.
+1. Notez le numéro du test, la page, l’élément concerné et l’état de l’interface. Par exemple, précisez si le menu est ouvert ou si le formulaire affiche une erreur. Dans un audit par URL, le numéro de ligne correspond à la page capturée. Utilisez l’extrait ou le texte de l’élément pour retrouver l’endroit à corriger dans votre projet.
 2. Lisez le [test officiel correspondant](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/) et reproduisez le parcours dans le navigateur.
 3. Relevez une preuve vérifiable, par exemple un extrait de code, une capture annotée ou les étapes nécessaires pour reproduire le problème.
-4. Si le défaut est confirmé, appliquez la correction adaptée, puis relancez l’audit et reproduisez la vérification. Vérifiez également les comportements voisins qui ont pu changer.
+4. Si le défaut est confirmé, relisez la proposition ou l’exemple de correction, lorsqu’il y en a un. Vérifiez qu’il transmet la bonne information ou conserve la fonction de l’élément. Après modification, relancez l’audit et reproduisez la vérification.
+
+Pour retrouver l’état initial, [enregistrez l’audit avant correction](prise-en-main.md#5-enregistrer-et-retrouver-un-audit). Vous pourrez consulter les deux résultats avec des titres distincts dans **Audits enregistrés**.
 
 ## Vérifier selon le type de problème
 
@@ -21,7 +23,7 @@ Les résultats **À vérifier manuellement** indiquent les contrôles que l’ap
 
 ## Conserver des décisions dans un rapport JSON existant
 
-Ce parcours en ligne de commande s’applique si vous disposez déjà d’un rapport JSON structuré d’AccessiCode, par exemple produit via le moteur dans une intégration. L’interface ne génère pas ce fichier.
+Ce parcours s’adresse aux développeurs qui disposent déjà d’un rapport JSON produit par le moteur, par exemple dans une intégration. Le bouton **Enregistrer l’audit** crée un fichier de sauvegarde destiné à la réouverture dans l’application. Les commandes ci-dessous attendent le format du rapport du moteur.
 
 Depuis le dépôt installé, préparez la liste des tests dont le statut est `needs_review`.
 

@@ -23,23 +23,23 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe src/accessi_code/ui/desktop.py
 ```
 
-Chromium sert aux contrôles qui ont besoin du rendu. Pour les contrôles assistés par IA, utilisez un serveur Ollama joignable, avec les modèles installés sur ce serveur. À la racine du dépôt, créez un fichier `.env` en adaptant l’exemple ci-dessous à votre installation.
+Chromium sert à ouvrir les URL, à prendre des captures et à effectuer les contrôles qui dépendent du rendu. Après une mise à jour, relancez les commandes d’installation des bibliothèques et de Chromium. Pour les contrôles assistés par IA, utilisez un serveur Ollama joignable, avec les modèles installés sur ce serveur. À la racine du dépôt, créez un fichier `.env` en adaptant l’exemple ci-dessous à votre installation.
 
 ```dotenv
 OLLAMA_HOST=http://localhost:11434
-LLM_MODEL=gemma4:26b
+LLM_MODEL=qwen3-vl:8b-instruct
 VLM_MODEL=qwen3-vl:8b-instruct
 ```
 
-Les contrôles fondés sur les règles déterministes peuvent continuer sans Ollama. Les extraits de contenu nécessaires aux analyses IA sont transmis au serveur renseigné dans `OLLAMA_HOST`.
+Vous pouvez commencer sans Ollama. Les analyses qui nécessitent l’IA peuvent rester à vérifier ou non évaluées. Les extraits de contenu, images et captures nécessaires aux analyses IA sont transmis au serveur renseigné dans `OLLAMA_HOST`.
 
 ## 3. Réaliser un audit
 
-1. Cliquez sur **Accéder à l’application**, puis déposez un fichier `.html` ou `.htm` dans **Insérer vos documents**. Ajoutez ses ressources locales lorsque le contrôle en dépend. Le champ **Lien du site web** ne récupère pas les pages distantes.
-2. Si vous importez plusieurs pages, `index.html` ou `index.htm` est prioritaire. Sinon, le premier fichier HTML devient la page principale. Les autres pages servent à certains contrôles de cohérence entre pages.
+1. Après l’écran d’accueil, collez l’adresse de la page dans **Lien du site web** ou déposez un fichier `.html` ou `.htm` dans **Insérer vos documents** avec ses ressources. Vous pouvez saisir l’adresse de votre serveur de développement local.
+2. Par URL, AccessiCode capture la page après son chargement et peut récupérer jusqu’à trois pages internes pour certaines comparaisons. Si vous fournissez aussi un fichier HTML, AccessiCode analyse l’import et utilise l’URL pour les captures d’écran. Si vous importez plusieurs pages, `index.html` ou `index.htm` est prioritaire. Sinon, le premier fichier HTML devient la page principale.
 3. Choisissez les **Thématiques RGAA à auditer**. Les 13 sont cochées au départ. Cliquez sur **Lancer l’audit**.
-4. Suivez la progression et l’estimation du temps restant. **Annuler l’audit** permet de revenir à la préparation.
-5. Sur **Votre audit d’accessibilité**, lisez les avertissements, puis ouvrez la carte d’une thématique. Relevez les observations utiles avant de confirmer **Nouvel audit**.
+4. Suivez la progression et l’estimation du temps restant. **Annuler l’audit** revient à la préparation en conservant vos saisies.
+5. Sur **Votre audit d’accessibilité**, lisez les avertissements, ouvrez la carte d’une thématique et dépliez le critère à examiner.
 
 Pour un premier essai, utilisez les fichiers du dossier `test_files/site_demo_rgaa`.
 
@@ -58,22 +58,29 @@ Chaque carte présente un état ou un pourcentage. Le pourcentage est la part de
 
 Les cartes rouges couvrent les scores de 0 à 35 %, les jaunes de 36 à 65 % et les vertes de 66 à 100 %. Un thème sans score peut signaler une revue manuelle, une erreur, des données manquantes ou l’absence d’éléments concernés. Consultez son libellé et son détail.
 
+Le détail peut afficher le fichier, le numéro de ligne, le **Code concerné**, une recommandation et un exemple de correction. En mode URL, la ligne correspond au HTML capturé. Relisez toute **Proposition de l’IA** et adaptez l’exemple au site avant de modifier le code source.
+
 ## 5. Connaître la couverture
 
-Le registre contient **258 tests répartis sur 106 critères dans les 13 thèmes**. Les thèmes couvrent les images, cadres, couleurs, médias, tableaux, liens et scripts, ainsi que les éléments obligatoires, la structuration, la présentation, les formulaires, la navigation et la consultation. L’applicabilité et le niveau d’automatisation dépendent de la page et des preuves disponibles. Utilisez le numéro affiché pour retrouver la méthode du contrôle. [Critères et tests officiels du RGAA 4.1.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/).
+Le registre contient **260 tests répartis sur 106 critères dans les 13 thèmes**. Les thèmes couvrent les images, cadres, couleurs, médias, tableaux, liens et scripts, ainsi que les éléments obligatoires, la structuration, la présentation, les formulaires, la navigation et la consultation. Certains contrôles complémentaires peuvent examiner une capture pour repérer les informations transmises par la couleur, la forme, la taille ou la position. Utilisez le numéro affiché pour retrouver la méthode du contrôle. [Critères et tests officiels du RGAA 4.1.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/).
 
 ## 6. Vérifier et corriger
 
 Pour une anomalie, relevez la référence du test et retrouvez l’élément dans le code ou la page affichée. Reproduisez le parcours dans le navigateur, au clavier ou au lecteur d’écran selon le contrôle. Confirmez l’observation, corrigez la page, puis relancez l’audit et répétez la vérification humaine.
 
-Une page locale peut se comporter différemment du site avec ses données dynamiques ou une session authentifiée. Vérifiez notamment l’ordre du focus, les messages d’erreur, les états interactifs et les équivalents des contenus multimédias. L’analyse du rendu peut exécuter le JavaScript des fichiers fournis. Utilisez des pages de confiance.
+Le navigateur utilisé pour une capture par URL ouvre sa propre session. Vérifiez les parcours authentifiés, l’ordre du focus, les messages d’erreur et les équivalents des contenus multimédias dans la page réelle. L’analyse du rendu de fichiers importés peut exécuter leur JavaScript. Utilisez des fichiers de confiance.
+
+## Enregistrer et retrouver les résultats
+
+Sur la page de résultats, cliquez sur **Enregistrer l’audit**, saisissez un titre et validez. Depuis la préparation, cliquez sur **Audits enregistrés**, choisissez une entrée et ouvrez-la. Le même menu permet de renommer ou de supprimer un audit. Les sauvegardes se trouvent par défaut dans `Documents/AccessiCode/audits` pour votre compte. Elles conservent les résultats tels qu’ils étaient, même si le site évolue.
 
 ## 7. Résoudre les problèmes courants
 
-- **L’audit ne démarre pas.** Vérifiez qu’un fichier HTML et au moins un thème sont sélectionnés.
-- **Le rendu est incomplet.** Vérifiez Chromium et l’accès aux ressources locales. L’import de fichiers individuels peut rompre les chemins vers les sous-dossiers.
+- **L’audit ne démarre pas.** Vérifiez qu’une URL ou un fichier HTML et au moins un thème sont renseignés.
+- **Le lien ne peut pas être ouvert.** Vérifiez qu’il est joignable et que la page est accessible sans reprendre votre session habituelle. Essayez l’import de fichiers si la capture échoue.
+- **Le rendu est incomplet.** Relancez l’installation de Chromium avec le Python de l’application et vérifiez l’accès aux ressources. L’import de fichiers individuels peut rompre les chemins vers les sous-dossiers.
 - **L’IA est indisponible.** Vérifiez l’adresse du serveur et les modèles dans `.env`, puis vérifiez les contrôles concernés manuellement si besoin.
 - **L’audit est lent.** Limitez la sélection aux thèmes utiles. La durée dépend notamment du nombre de contrôles et de la disponibilité du serveur Ollama.
 - **Un test est en erreur ou non testé.** Consultez son détail pour identifier une erreur technique ou les données manquantes avant de relancer.
 
-Le rapport est consultable dans l’interface. Relevez les constats à conserver avant de fermer l’application ou de lancer un nouvel audit.
+Pour aller plus loin, consultez la [prise en main](prise-en-main.md), le [détail des résultats](comprendre-resultats.md) ou le [dépannage](depannage.md).
