@@ -140,6 +140,15 @@ FOREIGN_ROOTS = frozenset({"svg", "math"})
 
 @dataclass(frozen=True)
 class ValidationError:
+    """Décrit une erreur de validation HTML et son emplacement.
+
+    Attributes:
+        line: Numéro de ligne dans le fichier source.
+        column: Entier associé à « column ».
+        condition: Texte associé à « condition ».
+        message: Message explicatif à associer à l’observation ou à l’état affiché.
+    """
+
     line: int
     column: int
     condition: str
@@ -147,7 +156,14 @@ class ValidationError:
 
 
 class _Checker(HTMLParser):
+    """Parcourt les balises HTML et maintient l’état nécessaire aux vérifications syntaxiques."""
+
     def __init__(self, *, html5: bool) -> None:
+        """Initialise les données et dépendances de _Checker.
+
+        Args:
+            html5: Booléen associé à « html5 ».
+        """
         super().__init__(convert_charrefs=True)
         self.html5 = html5
         self.errors: list[ValidationError] = []
@@ -157,13 +173,30 @@ class _Checker(HTMLParser):
     # -- utilitaires ---------------------------------------------------
 
     def _error(self, condition: str, message: str) -> None:
+        """Enregistre une anomalie HTML à la position courante de l’analyseur.
+
+        Args:
+            condition: Texte associé à « condition ».
+            message: Message explicatif à associer à l’observation ou à l’état affiché.
+        """
         line, column = self.getpos()
         self.errors.append(ValidationError(line, column + 1, condition, message))
 
     def _in_foreign(self) -> bool:
+        """Indique si l’analyse parcourt un contenu étranger au HTML, comme SVG ou MathML.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return any(name in FOREIGN_ROOTS for name, _ in self.stack)
 
     def _check_attributes(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        """Contrôle les attributs relevés sur une balise.
+
+        Args:
+            tag: Balise HTML à examiner.
+            attrs: Paires nom-valeur des attributs de la balise.
+        """
         seen: set[str] = set()
         for name, value in attrs:
             if name in seen:
@@ -186,6 +219,11 @@ class _Checker(HTMLParser):
             self._error("écriture", f"L'élément <{tag}> est obsolète en HTML5.")
 
     def _close_implied(self, tag: str) -> None:
+        """Ferme les éléments dont la fin est implicite avant la balise rencontrée.
+
+        Args:
+            tag: Balise HTML à examiner.
+        """
         if tag in P_CLOSERS and self.stack and self.stack[-1][0] == "p":
             self.stack.pop()
         rule = IMPLIED_CLOSE.get(tag)
@@ -204,6 +242,12 @@ class _Checker(HTMLParser):
     # -- événements du parseur ------------------------------------------
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        """Traite la balise d’ouverture et met à jour la pile des éléments.
+
+        Args:
+            tag: Balise HTML à examiner.
+            attrs: Paires nom-valeur des attributs de la balise.
+        """
         self._check_attributes(tag, attrs)
         if tag in VOID_ELEMENTS | LEGACY_VOID_ELEMENTS and not self._in_foreign():
             return
@@ -212,6 +256,12 @@ class _Checker(HTMLParser):
         self.stack.append((tag, self.getpos()[0]))
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        """Traite une balise déclarée comme autofermante.
+
+        Args:
+            tag: Balise HTML à examiner.
+            attrs: Paires nom-valeur des attributs de la balise.
+        """
         self._check_attributes(tag, attrs)
         if tag in VOID_ELEMENTS | LEGACY_VOID_ELEMENTS or self._in_foreign() or tag in FOREIGN_ROOTS:
             return
@@ -220,6 +270,11 @@ class _Checker(HTMLParser):
         self.stack.append((tag, self.getpos()[0]))
 
     def handle_endtag(self, tag: str) -> None:
+        """Traite la balise de fermeture et contrôle la cohérence de l’imbrication.
+
+        Args:
+            tag: Balise HTML à examiner.
+        """
         if tag in VOID_ELEMENTS | LEGACY_VOID_ELEMENTS and not self._in_foreign():
             self._error("fermeture", f"</{tag}> : un élément vide n'a pas de balise de fermeture.")
             return
@@ -237,6 +292,7 @@ class _Checker(HTMLParser):
                 self._error("imbrication", f"<{name}> ouvert ligne {line} n'est pas fermé avant </{tag}>.")
 
     def close(self) -> None:
+        """Termine l’analyse et vérifie les éléments encore ouverts."""
         super().close()
         for name, line in self.stack:
             if name not in OPTIONAL_END:

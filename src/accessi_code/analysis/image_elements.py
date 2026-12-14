@@ -86,6 +86,11 @@ class ImageElement:
 
     @property
     def html(self) -> str:
+        """Sérialise la balise de l’élément graphique.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         return str(self.tag)[:1500]
 
     @property
@@ -97,10 +102,20 @@ class ImageElement:
 
     @property
     def has_caption(self) -> bool:
+        """Indique si une légende est associée à l’élément graphique.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return self.figcaption is not None and bool(self.figcaption.get_text(" ", strip=True))
 
     @property
     def available_descriptions(self) -> list[DetailedDescription]:
+        """Expose les descriptions détaillées disponibles pour l’élément.
+
+        Returns:
+            Liste des descriptions détaillées qui correspondent aux données soumises.
+        """
         return [description for description in self.descriptions if description.available and description.content]
 
     def alternatives_text(self) -> str:
@@ -200,6 +215,18 @@ def _build_element(
     base_dir: str | Path | None,
     resource_loader: ResourceLoader | None,
 ) -> ImageElement:
+    """Prépare les données d’audit d’un élément à contenu graphique.
+
+    Args:
+        tag: Balise HTML à examiner.
+        kind: Mode d’analyse qui détermine les règles à appliquer.
+        soup: Document HTML analysé avec Beautiful Soup.
+        base_dir: Dossier de base pour résoudre les références locales.
+        resource_loader: Fonction qui charge le contenu d’une ressource référencée.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     element = ImageElement(tag=tag, kind=kind, key="")
 
     alt_attr = tag.get("alt")
@@ -307,6 +334,15 @@ def _descriptions(
 
 
 def _load_longdesc(reference: str, resource_loader: ResourceLoader | None) -> DetailedDescription:
+    """Charge le contenu de la description longue via le lecteur de ressources.
+
+    Args:
+        reference: Référence à partir de laquelle la ressource ou la valeur est retrouvée.
+        resource_loader: Fonction qui charge le contenu d’une ressource référencée.
+
+    Returns:
+        Description détaillée disponible pour la suite du traitement.
+    """
     if reference.startswith("#"):
         return DetailedDescription(
             source="longdesc", content="", reference=reference, available=False, error="Ancre longdesc non résolue."
@@ -361,6 +397,15 @@ def has_image_file(element: ImageElement) -> bool:
 
 
 def _is_image_resource(tag: Tag, attribute: str) -> bool:
+    """Vérifie si l’attribut désigne une ressource image.
+
+    Args:
+        tag: Balise HTML à examiner.
+        attribute: Nom de l’attribut HTML à consulter.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     mime = _attr(tag, "type").lower()
     if mime:
         return mime.startswith("image/")
@@ -368,6 +413,14 @@ def _is_image_resource(tag: Tag, attribute: str) -> bool:
 
 
 def _is_home_link_in_header(tag: Tag) -> bool:
+    """Identifie une image servant de lien vers l’accueil depuis l’en-tête.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     link = tag.find_parent("a")
     if not isinstance(link, Tag):
         return False
@@ -378,6 +431,11 @@ def _is_home_link_in_header(tag: Tag) -> bool:
 
 
 def _context(tag: Tag) -> str:
+    """Extrait le contexte textuel de l’élément graphique.
+
+    Args:
+        tag: Balise HTML à examiner.
+    """
     container = tag.find_parent(_CONTEXT_CONTAINERS) or tag.parent
     text = _text(container) if isinstance(container, Tag) else ""
     return text[:_CONTEXT_LIMIT]
@@ -394,6 +452,14 @@ def _stable_key(tag: Tag, counters: dict[str, int], ids: dict[str, int]) -> str:
 
 
 def _id_counts(soup: BeautifulSoup) -> dict[str, int]:
+    """Compte les occurrences des identifiants HTML.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Dictionnaire contenant les données préparées.
+    """
     counts: dict[str, int] = {}
     for tag in soup.find_all(id=True):
         value = _attr(tag, "id")
@@ -402,6 +468,12 @@ def _id_counts(soup: BeautifulSoup) -> dict[str, int]:
 
 
 def _attr(tag: Tag, name: str) -> str:
+    """Extrait la valeur textuelle de l’attribut d’un élément graphique.
+
+    Args:
+        tag: Balise HTML à examiner.
+        name: Texte associé à « name ».
+    """
     value = tag.get(name)
     if isinstance(value, list):
         value = " ".join(value)
@@ -409,6 +481,11 @@ def _attr(tag: Tag, name: str) -> str:
 
 
 def _text(tag: Tag | None) -> str:
+    """Extrait le texte de la balise en uniformisant ses espaces.
+
+    Args:
+        tag: Balise HTML à examiner.
+    """
     if not isinstance(tag, Tag):
         return ""
     return " ".join(tag.get_text(" ", strip=True).split())

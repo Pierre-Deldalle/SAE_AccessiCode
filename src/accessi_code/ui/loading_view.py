@@ -50,6 +50,14 @@ def _visible_steps(progress: AuditProgress | None) -> tuple[AuditStep, ...]:
 
 
 def _render_steps(progress: AuditProgress | None) -> str:
+    """Construit la liste HTML des étapes avec leur état courant.
+
+    Args:
+        progress: Dernier état de progression fourni par le moteur.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     items = []
     for step in _visible_steps(progress):
         state = _step_state(step, progress)
@@ -65,12 +73,29 @@ def _render_steps(progress: AuditProgress | None) -> str:
 
 
 def _step_label(step: AuditStep, progress: AuditProgress | None) -> str:
+    """Choisit le libellé de l’étape selon le mode de préparation.
+
+    Args:
+        step: Étape de préparation, de contrôle ou de synthèse affichée.
+        progress: Dernier état de progression fourni par le moteur.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     if step == AuditStep.PREPARATION and progress is not None and progress.site_url:
         return "Capture du site"
     return STEP_LABELS[step]
 
 
 def _description(progress: AuditProgress | None) -> str:
+    """Décrit l’étape courante et la progression des contrôles.
+
+    Args:
+        progress: Dernier état de progression fourni par le moteur.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     if progress is None or progress.step == AuditStep.PREPARATION:
         total = progress.total_tests if progress else 0
         suffix = f" {total} test(s) à exécuter." if total else ""

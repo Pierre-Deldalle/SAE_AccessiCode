@@ -23,6 +23,15 @@ FORM = """
 
 
 def with_screenshot(context, height=1500):
+    """Provide the with screenshot fixture or helper used by this scenario.
+
+    Args:
+        context: Audit context prepared for this scenario.
+        height: Scenario value for height.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     path = context.workspace_path / "captures" / "page-entiere.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     Image.new("RGB", (300, height), "white").save(path)
@@ -39,12 +48,20 @@ def vision(*answers):
 
 
 def test_both_visual_tests_are_registered():
+    """Verify that both visual tests are registered."""
     ids = {test.test_id for test in build_default_registry()}
     assert {"3.1.visuel", "10.9.visuel"} <= ids
 
 
 @pytest.mark.parametrize("test_class", [Test31Visual, Test109Visual])
 def test_without_screenshot_is_not_applicable(test_class, context_factory, run_rgaa):
+    """Verify that without screenshot is not applicable.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     services = vision()
     result = run_rgaa(test_class(), context_factory(FORM), services)
 
@@ -54,6 +71,12 @@ def test_without_screenshot_is_not_applicable(test_class, context_factory, run_r
 
 
 def test_observation_is_located_in_code_and_needs_review(context_factory, run_rgaa):
+    """Verify that observation is located in code and needs review.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = with_screenshot(context_factory(FORM))
     services = vision(
         [Seen("les champs obligatoires sont signalés seulement en rouge", "Champs obligatoires", "high")],
@@ -75,6 +98,12 @@ def test_observation_is_located_in_code_and_needs_review(context_factory, run_rg
 
 
 def test_observation_without_matching_text_points_to_screenshot_part(context_factory, run_rgaa):
+    """Verify the observation without matching text points to screenshot part scenario.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = with_screenshot(context_factory(FORM), height=800)
     services = vision([Seen("icône ronde sans texte", "", "high")])
 
@@ -87,6 +116,12 @@ def test_observation_without_matching_text_points_to_screenshot_part(context_fac
 
 
 def test_nothing_seen_or_not_confident_is_not_applicable(context_factory, run_rgaa):
+    """Verify that nothing seen or not confident is not applicable.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = with_screenshot(context_factory(FORM))
     services = vision([], [Seen("peut-être", "Nom", "low"), Seen("charte graphique", "Nom", "medium")])
 
@@ -98,6 +133,12 @@ def test_nothing_seen_or_not_confident_is_not_applicable(context_factory, run_rg
 
 
 def test_model_error_on_one_part_is_reported(context_factory, run_rgaa):
+    """Verify that model error on one part is reported.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = with_screenshot(context_factory(FORM))
     services = vision(RuntimeError("délai dépassé"), [])
 
@@ -108,6 +149,12 @@ def test_model_error_on_one_part_is_reported(context_factory, run_rgaa):
 
 
 def test_without_vision_model_needs_review(context_factory, run_rgaa):
+    """Verify the without vision model needs review scenario.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = with_screenshot(context_factory(FORM))
     result = run_rgaa(Test31Visual(), context, AuditServices())
 

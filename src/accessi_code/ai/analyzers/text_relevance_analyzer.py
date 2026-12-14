@@ -35,6 +35,12 @@ class OllamaTextRelevanceAnalyzer(JsonAnalyzer):
     """Juge la pertinence de textes d'un même type, par lots."""
 
     def __init__(self, llm: Any, *, batch_size: int = DEFAULT_BATCH_SIZE) -> None:
+        """Initialise les données et dépendances de OllamaTextRelevanceAnalyzer.
+
+        Args:
+            llm: Client du modèle de langage.
+            batch_size: Nombre maximal d’éléments traités dans un lot.
+        """
         super().__init__(llm)
         self.batch_size = batch_size
         self.cache: AnalysisCache[RelevanceAnalysis] = AnalysisCache()
@@ -63,6 +69,14 @@ class OllamaTextRelevanceAnalyzer(JsonAnalyzer):
         template = RELEVANCE_BATCH_PROMPT if prompt_template is None else prompt_template
 
         def build_prompt(items_json: str) -> str:
+            """Insère les éléments sérialisés dans le gabarit de la requête.
+
+            Args:
+                items_json: Texte associé à « items JSON ».
+
+            Returns:
+                Texte prêt à être utilisé par l’appelant.
+            """
             return template.format(
                 subject=spec.subject,
                 rule=spec.rule,
@@ -84,6 +98,15 @@ class OllamaTextRelevanceAnalyzer(JsonAnalyzer):
 
 
 def _payload(item: RelevanceItem, text_limit: int = TEXT_LIMIT) -> dict[str, Any]:
+    """Prépare les données textuelles et contextuelles à transmettre au modèle.
+
+    Args:
+        item: Élément individuel à traiter.
+        text_limit: Entier associé à « text limit ».
+
+    Returns:
+        Dictionnaire contenant les données préparées.
+    """
     payload: dict[str, Any] = {"text": truncate(item.text, text_limit)}
     if item.element_html:
         payload["html"] = truncate(item.element_html, HTML_LIMIT)
@@ -113,4 +136,12 @@ def _parse_relevance(entry: dict[str, Any], *, asks: bool = False) -> RelevanceA
 
 
 def _unknown(reason: str) -> RelevanceAnalysis:
+    """Produit un résultat de repli à faible confiance avec le motif indiqué.
+
+    Args:
+        reason: Motif utilisé pour expliquer une absence de verdict ou une action.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return RelevanceAnalysis(relevant=None, explanation=reason, confidence="low")

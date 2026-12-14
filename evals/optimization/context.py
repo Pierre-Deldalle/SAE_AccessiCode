@@ -12,12 +12,23 @@ from evals.models.result import (
 
 
 class OptimizationContextBuilder:
+    """Prépare les exemples TRAIN et les métriques présentés au générateur de prompts."""
+
     def __init__(
         self,
         *,
         max_problem_cases: int = 12,
         max_anchor_cases: int = 3,
     ):
+        """Initialise les données et dépendances de OptimizationContextBuilder.
+
+        Args:
+            max_problem_cases: Nombre maximal d’erreurs à communiquer au générateur.
+            max_anchor_cases: Nombre maximal d’exemples réussis à préserver.
+
+        Raises:
+            ValueError: max_problem_cases doit être supérieur ou égal à 1.
+        """
         if max_problem_cases < 1:
             raise ValueError("max_problem_cases doit être supérieur ou égal à 1.")
 
@@ -39,6 +50,20 @@ class OptimizationContextBuilder:
         format_case_input: Callable[[EvalCase], dict[str, Any]] | None = None,
         balance_case_categories: bool = False,
     ) -> dict[str, Any]:
+        """Compose le contexte du générateur avec les erreurs et les comportements à préserver sur TRAIN.
+
+        Args:
+            task_name: Nom de la tâche dans le registre d’évaluation.
+            production_prompt: Gabarit actuellement utilisé en production et servant de référence.
+            cases: Cas d’évaluation à traiter dans l’ordre fourni.
+            results: Résultats individuels de la campagne.
+            report: Rapport contenant la synthèse des résultats.
+            format_case_input: Fonction facultative de mise en forme des données du cas.
+            balance_case_categories: Active la répartition des exemples entre catégories de cas.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         cases_by_id = {case.id: case for case in cases}
 
         usable_results = [
@@ -120,6 +145,16 @@ class OptimizationContextBuilder:
 
     @staticmethod
     def _select_examples(results: list[EvalResult], limit: int) -> list[EvalResult]:
+        """Sélectionne les exemples dans la limite fixée, en préservant un exemple de correction annotée lorsque
+        possible.
+
+        Args:
+            results: Résultats individuels de la campagne.
+            limit: Nombre maximal d’éléments ou de caractères à conserver.
+
+        Returns:
+            Liste des résultats d’évaluation qui correspondent aux données soumises.
+        """
         selected = results[:limit]
         # Un exemple de correction peut être noyé parmi les verdicts et les abstentions.
         for result in results:
@@ -132,6 +167,15 @@ class OptimizationContextBuilder:
 
     @staticmethod
     def _balance_categories(results: list[EvalResult], cases: dict[str, EvalCase]) -> list[EvalResult]:
+        """Place un exemple de chaque catégorie en tête de la sélection.
+
+        Args:
+            results: Résultats individuels de la campagne.
+            cases: Cas d’évaluation à traiter dans l’ordre fourni.
+
+        Returns:
+            Liste des résultats d’évaluation qui correspondent aux données soumises.
+        """
         first_by_category: list[EvalResult] = []
         remaining: list[EvalResult] = []
         seen: set[str] = set()
@@ -148,6 +192,14 @@ class OptimizationContextBuilder:
     def _problem_priority(
         result: EvalResult,
     ) -> tuple[int, str]:
+        """Classe les cas problématiques par gravité et identifiant.
+
+        Args:
+            result: Résultat de l’exécution à présenter ou à exploiter.
+
+        Returns:
+            Clé de tri composée de la gravité et de l’identifiant du cas.
+        """
         if result.is_critical:
             priority = 0
 
@@ -174,6 +226,16 @@ class OptimizationContextBuilder:
         result: EvalResult,
         format_case_input: Callable[[EvalCase], dict[str, Any]] | None,
     ) -> dict[str, Any]:
+        """Prépare les entrées, les décisions et les corrections annotées d’un cas pour le générateur.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            result: Résultat de l’exécution à présenter ou à exploiter.
+            format_case_input: Fonction facultative de mise en forme des données du cas.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         inputs = case.input_data if format_case_input is None else format_case_input(case)
         serialized: dict[str, Any] = {
             "input": OptimizationContextBuilder._sanitize_input(inputs),
@@ -208,6 +270,14 @@ class OptimizationContextBuilder:
 
     @staticmethod
     def _sanitize_input(value: Any) -> Any:
+        """Borne les chaînes contenues dans les entrées JSON transmises à l’optimiseur.
+
+        Args:
+            value: Valeur à normaliser, valider ou convertir.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         if isinstance(value, str):
             return OptimizationContextBuilder._truncate(value, 700)
         if isinstance(value, dict):
@@ -221,6 +291,15 @@ class OptimizationContextBuilder:
         value: str,
         limit: int,
     ) -> str:
+        """Raccourcit la chaîne à la limite indiquée et signale la coupure.
+
+        Args:
+            value: Valeur à normaliser, valider ou convertir.
+            limit: Nombre maximal d’éléments ou de caractères à conserver.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         if len(value) <= limit:
             return value
 
@@ -231,6 +310,15 @@ class OptimizationContextBuilder:
         correct: int,
         total: int,
     ) -> float | None:
+        """Calcule la proportion, avec une valeur indéfinie lorsque le dénominateur est nul.
+
+        Args:
+            correct: Entier associé à « correct ».
+            total: Nombre total d’éléments pris en compte.
+
+        Returns:
+            Quotient, ou None si le total est nul.
+        """
         if total == 0:
             return None
 

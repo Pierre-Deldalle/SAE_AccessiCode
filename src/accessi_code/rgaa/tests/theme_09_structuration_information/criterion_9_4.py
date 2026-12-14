@@ -57,6 +57,19 @@ async def _candidate_outcomes(
     recommendation: str,
     example: Callable[[Tag, str], str | None],
 ) -> list[Outcome]:
+    """Évalue les passages dont le texte semble citer une autre source.
+
+    Args:
+        services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+        candidates: Variantes de prompt à tester ou éléments susceptibles de relever du contrôle.
+        fail: Texte associé à « fail ».
+        uncertain: Texte associé à « uncertain ».
+        recommendation: Recommandation destinée à la personne qui corrige le problème.
+        example: Donnée « example » utilisée par ce traitement.
+
+    Returns:
+        Liste des résultat de l’éléments qui correspondent aux données soumises.
+    """
     items = [
         StructureCandidate(text=text, element_html=str(tag)[:500], context=tag.get_text(" ", strip=True)[:500])
         for tag, text in candidates
@@ -77,6 +90,15 @@ async def _candidate_outcomes(
 
 
 def _existing_outcomes(tags: list[Tag], name: str) -> list[Outcome]:
+    """Vérifie les citations déjà identifiées dans le balisage.
+
+    Args:
+        tags: Donnée « tags » utilisée par ce traitement.
+        name: Texte associé à « name ».
+
+    Returns:
+        Liste des résultat de l’éléments qui correspondent aux données soumises.
+    """
     return [
         make_outcome(TestStatus.PASS)
         if tag.get_text(strip=True)
@@ -99,6 +121,18 @@ class Test941(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 9.4.1. Chaque citation courte utilise-t-elle une balise <q> ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 9.4.1 nécessite un DOM.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError("Le test 9.4.1 nécessite un DOM.")
         soup = context.dom
@@ -127,6 +161,18 @@ class Test942(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 9.4.2. Chaque bloc de citation utilise-t-il une balise <blockquote> ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 9.4.2 nécessite un DOM.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError("Le test 9.4.2 nécessite un DOM.")
         soup = context.dom

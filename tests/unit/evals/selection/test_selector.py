@@ -21,6 +21,27 @@ def make_evaluation(
     train_score_delta: float = 0.0,
     train_regressions: int = 0,
 ):
+    """Prepare the evaluation used by the scenario.
+
+    Args:
+        name: Scenario value for name.
+        validation_accuracy: Scenario value for validation accuracy.
+        validation_accuracy_delta: Scenario value for validation accuracy delta.
+        validation_score: Scenario value for validation score.
+        validation_score_delta: Scenario value for validation score delta.
+        validation_critical_errors: Scenario value for validation critical errors.
+        validation_errors: Scenario value for validation errors.
+        validation_improvements: Scenario value for validation improvements.
+        validation_regressions: Scenario value for validation regressions.
+        train_accuracy: Scenario value for train accuracy.
+        train_accuracy_delta: Scenario value for train accuracy delta.
+        train_score: Scenario value for train score.
+        train_score_delta: Scenario value for train score delta.
+        train_regressions: Scenario value for train regressions.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return SimpleNamespace(
         candidate=SimpleNamespace(
             name=name,
@@ -56,6 +77,15 @@ def make_result(
     *candidates,
     baseline_critical_errors: int = 1,
 ):
+    """Prepare the result used by the scenario.
+
+    Args:
+        *candidates: Scenario value for candidates.
+        baseline_critical_errors: Scenario value for baseline critical errors.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return SimpleNamespace(
         baseline_validation_report=(SimpleNamespace(critical_errors=(baseline_critical_errors))),
         candidates=list(candidates),
@@ -63,6 +93,7 @@ def make_result(
 
 
 def test_selector_recommends_improved_candidate():
+    """Verify the selector recommends improved candidate scenario."""
     candidate = make_evaluation(
         "candidate_001",
         validation_accuracy=0.84,
@@ -90,6 +121,7 @@ def test_selector_recommends_improved_candidate():
 
 
 def test_selector_rejects_candidate_with_more_critical_errors():
+    """Verify that selector rejects candidate with more critical errors."""
     candidate = make_evaluation(
         "candidate_001",
         validation_accuracy=0.90,
@@ -118,6 +150,7 @@ def test_selector_rejects_candidate_with_more_critical_errors():
 
 
 def test_selector_keeps_production_when_no_candidate_is_eligible():
+    """Verify that selector keeps production when no candidate is eligible."""
     candidate_001 = make_evaluation(
         "candidate_001",
         validation_accuracy_delta=0.0,
@@ -148,6 +181,7 @@ def test_selector_keeps_production_when_no_candidate_is_eligible():
 
 
 def test_selector_prioritizes_fewer_critical_errors():
+    """Verify the selector prioritizes fewer critical errors scenario."""
     safer_candidate = make_evaluation(
         "candidate_safe",
         validation_accuracy=0.82,
@@ -182,6 +216,7 @@ def test_selector_prioritizes_fewer_critical_errors():
 
 
 def test_selector_prioritizes_fewer_validation_regressions():
+    """Verify the selector prioritizes fewer validation regressions scenario."""
     no_regression = make_evaluation(
         "candidate_no_regression",
         validation_accuracy_delta=0.02,
@@ -210,6 +245,7 @@ def test_selector_prioritizes_fewer_validation_regressions():
 
 
 def test_selector_uses_validation_before_train_performance():
+    """Verify that selector uses validation before train performance."""
     better_validation = make_evaluation(
         "candidate_validation",
         validation_accuracy_delta=0.06,
@@ -242,6 +278,7 @@ def test_selector_uses_validation_before_train_performance():
 
 
 def test_selector_rejects_candidate_with_evaluation_errors():
+    """Verify that selector rejects candidate with evaluation errors."""
     candidate = make_evaluation(
         "candidate_001",
         validation_accuracy_delta=0.10,
@@ -265,6 +302,7 @@ def test_selector_rejects_candidate_with_evaluation_errors():
 
 
 def test_selector_rejects_candidate_without_improvement():
+    """Verify that selector rejects candidate without improvement."""
     candidate = make_evaluation(
         "candidate_001",
         validation_accuracy_delta=0.0,
@@ -287,6 +325,7 @@ def test_selector_rejects_candidate_without_improvement():
 
 
 def test_selector_handles_empty_candidate_list():
+    """Verify that selector handles empty candidate list."""
     result = make_result(
         baseline_critical_errors=1,
     )

@@ -68,6 +68,11 @@ class SavedAuditStore:
     """Lit et écrit les audits enregistrés dans un dossier."""
 
     def __init__(self, directory: Path | None = None) -> None:
+        """Initialise les données et dépendances de SavedAuditStore.
+
+        Args:
+            directory: Dossier de lecture ou d’écriture des fichiers.
+        """
         self.directory = directory or default_directory()
 
     def save(
@@ -137,6 +142,14 @@ class SavedAuditStore:
         self._path(audit_id).unlink(missing_ok=True)
 
     def _new_id(self, saved_at: datetime) -> str:
+        """Génère un identifiant de stockage à partir de la date de sauvegarde.
+
+        Args:
+            saved_at: Date et heure de création de la sauvegarde.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         base = saved_at.strftime("%Y%m%d-%H%M%S")
         audit_id, number = base, 2
         while self._path(audit_id).exists():
@@ -144,15 +157,39 @@ class SavedAuditStore:
         return audit_id
 
     def _path(self, audit_id: str) -> Path:
+        """Vérifie l’identifiant et retourne le chemin de son fichier de sauvegarde.
+
+        Args:
+            audit_id: Identifiant utilisé pour retrouver l’audit dans le stockage local.
+
+        Returns:
+            Chemin local disponible pour la suite du traitement.
+        """
         if not _ID_PATTERN.match(audit_id or ""):
             raise ValueError(f"Identifiant d'audit invalide : {audit_id!r}")
         return self.directory / f"{audit_id}.json"
 
     def _read(self, audit_id: str) -> dict[str, Any]:
+        """Lit la sauvegarde correspondant à l’identifiant.
+
+        Args:
+            audit_id: Identifiant utilisé pour retrouver l’audit dans le stockage local.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         return self._read_path(self._path(audit_id))
 
     @staticmethod
     def _read_path(path: Path) -> dict[str, Any]:
+        """Charge et valide la structure JSON d’une sauvegarde d’audit.
+
+        Args:
+            path: Chemin du fichier ou dossier concerné.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             raise ValueError(f"Fichier d'audit invalide : {path.name}")
@@ -160,6 +197,12 @@ class SavedAuditStore:
 
     def _write(self, audit_id: str, data: dict[str, Any]) -> None:
         # Écriture dans un fichier temporaire puis remplacement : jamais de fichier à moitié écrit.
+        """Écrit la sauvegarde JSON dans un fichier temporaire avant son remplacement.
+
+        Args:
+            audit_id: Identifiant utilisé pour retrouver l’audit dans le stockage local.
+            data: Données structurées lues ou produites par l’opération.
+        """
         path = self._path(audit_id)
         temporary = path.with_suffix(".tmp")
         temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
@@ -167,10 +210,27 @@ class SavedAuditStore:
 
 
 def _entry(audit_id: str, data: dict[str, Any]) -> SavedAuditEntry:
+    """Reconstitue l’entrée de liste à partir du contenu de la sauvegarde.
+
+    Args:
+        audit_id: Identifiant utilisé pour retrouver l’audit dans le stockage local.
+        data: Données structurées lues ou produites par l’opération.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return SavedAuditEntry(audit_id, str(data["name"]), datetime.fromisoformat(data["saved_at"]))
 
 
 def _summary_to_dict(summary: ThemeSummary) -> dict[str, Any]:
+    """Convertit la synthèse de thème en données sérialisables.
+
+    Args:
+        summary: Résumé destiné à la synthèse ou au détail de l’audit.
+
+    Returns:
+        Dictionnaire contenant les données préparées.
+    """
     return {
         "theme": summary.theme.number,
         "state": summary.state.value,
@@ -181,6 +241,14 @@ def _summary_to_dict(summary: ThemeSummary) -> dict[str, Any]:
 
 
 def _summary_from_dict(data: dict[str, Any]) -> ThemeSummary:
+    """Reconstruit la synthèse de thème à partir d’une sauvegarde.
+
+    Args:
+        data: Données structurées lues ou produites par l’opération.
+
+    Returns:
+        Synthèse du thème disponible pour la suite du traitement.
+    """
     themes = {theme.number: theme for theme in RGAA_THEMES}
     return ThemeSummary(
         theme=themes[int(data["theme"])],
@@ -192,6 +260,14 @@ def _summary_from_dict(data: dict[str, Any]) -> ThemeSummary:
 
 
 def _criterion_from_dict(data: dict[str, Any]) -> CriterionResult:
+    """Reconstruit le résultat d’un critère à partir d’une sauvegarde.
+
+    Args:
+        data: Données structurées lues ou produites par l’opération.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return CriterionResult(
         criterion_id=data["criterion_id"],
         status=TestStatus(data["status"]),
@@ -201,6 +277,14 @@ def _criterion_from_dict(data: dict[str, Any]) -> CriterionResult:
 
 
 def _test_from_dict(data: dict[str, Any]) -> TestResult:
+    """Reconstruit le test, son statut et ses observations à partir d’une sauvegarde.
+
+    Args:
+        data: Données structurées lues ou produites par l’opération.
+
+    Returns:
+        Statut du contrôle, résumé et observations utiles pour le rapport.
+    """
     return TestResult(
         test_id=data["test_id"],
         criterion_id=data["criterion_id"],

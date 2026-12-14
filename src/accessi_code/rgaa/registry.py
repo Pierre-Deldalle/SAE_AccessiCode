@@ -20,6 +20,11 @@ class TestRegistry:
         self,
         tests: Iterable[RGAATest] | None = None,
     ):
+        """Initialise les données et dépendances de TestRegistry.
+
+        Args:
+            tests: Donnée « tests » utilisée par ce traitement.
+        """
         self._tests: dict[
             str,
             RGAATest,
@@ -90,17 +95,31 @@ class TestRegistry:
     def __iter__(
         self,
     ) -> Iterator[RGAATest]:
+        """Parcourt les éléments dans l’ordre où ils sont enregistrés.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         return iter(self._tests.values())
 
     def __len__(
         self,
     ) -> int:
+        """Retourne le nombre d’éléments enregistrés."""
         return len(self._tests)
 
     def __contains__(
         self,
         test_id: str,
     ) -> bool:
+        """Indique si l’élément demandé est enregistré.
+
+        Args:
+            test_id: Identifiant complet du contrôle RGAA.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return test_id in self._tests
 
     @staticmethod

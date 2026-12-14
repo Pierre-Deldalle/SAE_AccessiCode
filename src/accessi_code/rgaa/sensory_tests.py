@@ -60,16 +60,44 @@ class SensoryTest(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     def _dom(self, context: AuditContext) -> BeautifulSoup:
+        """Récupère le document HTML du contexte utilisé par le contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+
+        Returns:
+            Document HTML mis à disposition du contrôle.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
         return context.dom
 
     def _node(self, tag: Tag) -> Tag | None:
+        """Prépare la référence HTML utilisée pour localiser le constat.
+
+        Args:
+            tag: Balise HTML à examiner.
+
+        Returns:
+            Balise html, ou None si elle n’est pas disponible.
+        """
         return tag if self.detailed_results else None
 
     def _outcome(
         self, element: str, verdict: Verdict, node: Tag | None = None, example: str = "", **evidence: Any
     ) -> Outcome:
+        """Transforme le verdict sensoriel en observation et conserve les preuves exploitables.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            verdict: Donnée « verdict » utilisée par ce traitement.
+            node: Nœud de l’arbre HTML à traiter.
+            example: Texte associé à « example ».
+            **evidence: Éléments complémentaires permettant de justifier le résultat.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         recommendation = self.recommendation
         if self.detailed_results:
             recommendation = verdict.recommendation(recommendation)
@@ -86,6 +114,14 @@ class SensoryTest(RGAATest):
         )
 
     def _result(self, outcomes: list[Outcome]) -> TestResult:
+        """Regroupe les observations sensorielles dans le résultat du test.
+
+        Args:
+            outcomes: Résultats individuels des éléments examinés.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         return build_result(self, outcomes, empty_summary=self.empty_summary, noun=self.noun)
 
 
@@ -94,6 +130,15 @@ class SensoryTextTest(SensoryTest):
 
     @abstractmethod
     def candidates(self, context: AuditContext, soup: BeautifulSoup) -> list[Candidate]:
+        """Sélectionne les éléments de page qui doivent être examinés par le contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Liste des éléments qui correspondent aux données soumises.
+        """
         raise NotImplementedError
 
     def example(self, candidate: Candidate) -> str:
@@ -101,6 +146,15 @@ class SensoryTextTest(SensoryTest):
         return ""
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._dom(context)
         candidates = self.candidates(context, soup)
         if not candidates:
@@ -137,6 +191,15 @@ class SensoryImageTest(SensoryTest):
     optional_capabilities = frozenset({Capability.IMAGES})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         self._dom(context)
         images = informative_images(context)
         if not images:
@@ -188,6 +251,15 @@ class SensoryMediaTest(SensoryTest):
     noun = "média(s)"
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._dom(context)
         elements = media_elements(soup, self.media)
         if not elements:
@@ -218,6 +290,14 @@ MIN_MATCH_LENGTH = 3
 
 
 def _normalized(text: str) -> str:
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        text: Texte sur lequel porte la vérification.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join(text.split()).casefold()
 
 
@@ -265,6 +345,15 @@ class SensoryScreenshotTest(SensoryTest):
     empty_summary = "Rien n'a été repéré sur la capture d'écran."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         sections = await asyncio.to_thread(page_sections, context)
         if not sections:
             return not_applicable(self, self.no_screenshot_summary)
@@ -324,6 +413,17 @@ class SensoryScreenshotTest(SensoryTest):
         )
 
     def _screenshot_outcome(self, observation: Any, soup: BeautifulSoup | None, place: str, section: Path) -> Outcome:
+        """Relie une observation de capture au document et prépare le résultat correspondant.
+
+        Args:
+            observation: Donnée « observation » utilisée par ce traitement.
+            soup: Document HTML analysé avec Beautiful Soup.
+            place: Texte associé à « place ».
+            section: Chemin local associé à « section ».
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         node = element_showing(soup, observation.visible_text) if soup is not None else None
         label = f"« {observation.visible_text} »" if observation.visible_text else place
         return make_outcome(

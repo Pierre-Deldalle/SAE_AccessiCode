@@ -48,6 +48,14 @@ _NO_UNDERLINE = re.compile(r"(text-decoration(?:-line)?\s*:\s*)none", re.IGNOREC
 
 
 def _underlined(css: str) -> str:
+    """Indique si le rendu disponible montre un soulignement du lien.
+
+    Args:
+        css: Texte associé à « CSS ».
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return _NO_UNDERLINE.sub(lambda match: match.group(1) + "underline", css)
 
 
@@ -62,6 +70,10 @@ def underline_example(link: Tag, removed: str | None) -> str:
 
 
 class ColorTest:
+    """Contrôle 3.1, rattaché à ce critère du RGAA. Dans chaque page web, l'information ne doit pas être donnée
+    uniquement par la couleur. Cette règle est-elle respectée ?
+    """
+
     kind = "color"
     criterion_id = "3.1"
     recommendation = RECOMMENDATION
@@ -80,6 +92,15 @@ class Test311(ColorTest, SensoryTextTest):
     )
 
     def candidates(self, context: AuditContext, soup: BeautifulSoup) -> list[Candidate]:
+        """Sélectionne les éléments de page qui doivent être examinés par le contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Liste des éléments qui correspondent aux données soumises.
+        """
         return colored_words(context)
 
 
@@ -93,6 +114,15 @@ class Test312(ColorTest, SensoryTextTest):
     uncertain_message = "Vérifier que l'indication de couleur de ce texte est accompagnée d'un autre moyen de repérage."
 
     def candidates(self, context: AuditContext, soup: BeautifulSoup) -> list[Candidate]:
+        """Sélectionne les éléments de page qui doivent être examinés par le contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Liste des éléments qui correspondent aux données soumises.
+        """
         return text_candidates(soup, COLOR_INDICATION)
 
 
@@ -117,6 +147,15 @@ class Test314(ColorTest, SensoryTextTest):
     )
 
     def candidates(self, context: AuditContext, soup: BeautifulSoup) -> list[Candidate]:
+        """Sélectionne les éléments de page qui doivent être examinés par le contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Liste des éléments qui correspondent aux données soumises.
+        """
         return color_property_candidates(context)
 
     def example(self, candidate: Candidate) -> str:

@@ -42,6 +42,14 @@ _ZONE_LABELS = {"header": "d'en-tête", "nav": "de navigation", "footer": "de pi
 
 
 def _markers(tag: Tag) -> str:
+    """Recense les repères de structure présents dans la page.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join([str(tag.get("id") or ""), " ".join(tag.get("class") or [])])
 
 
@@ -84,6 +92,18 @@ class Test921(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 9.2.1. Structure du document (header, nav, main, footer).
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 9.2.1 nécessite un DOM.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError("Le test 9.2.1 nécessite un DOM.")
         if not is_html5_doctype(context.doctype):

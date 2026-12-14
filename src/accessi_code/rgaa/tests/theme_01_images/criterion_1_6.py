@@ -67,6 +67,14 @@ def present_mechanisms(element: ImageElement) -> list[str]:
 
 
 def _announces_description(element: ImageElement) -> bool:
+    """Détermine si l’alternative annonce qu’une description détaillée est disponible.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     for sibling in (element.tag.find_next_sibling(), element.tag.find_previous_sibling()):
         if sibling is not None and sibling.name in {"a", "button"}:
             label = " ".join([sibling.get_text(" ", strip=True), str(sibling.get("aria-label") or "")])
@@ -84,6 +92,14 @@ def broken_describedby(element: ImageElement) -> bool:
 
 
 def _describedby_recommendation(element: ImageElement) -> str:
+    """Prépare une correction qui associe l’image à sa description détaillée.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     recommendation = "Faire référencer par aria-describedby l'identifiant unique d'un passage de texte non vide."
     valid_ids = [
         description.reference
@@ -110,9 +126,26 @@ class _DetailedDescriptionTest(ImageTest):
     )
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.6.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return not element.marked_decorative
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.6 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         if present_mechanisms(element):
             return outcome(TestStatus.PASS)
 
@@ -140,6 +173,15 @@ class _DetailedDescriptionTest(ImageTest):
         return self._missing(element, analysis=needs.evidence)
 
     def _missing(self, element: ImageElement, **evidence) -> Outcome:
+        """Construit le constat lorsque la description détaillée requise est absente.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            **evidence: Éléments complémentaires permettant de justifier le résultat.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         return outcome(
             TestStatus.FAIL,
             element,
@@ -218,6 +260,14 @@ class _RestitutionTest(ImageTest):
     mechanisms: ClassVar[tuple[str, ...]]
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.6.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         if element.marked_decorative:
             return False
         if broken_describedby(element):
@@ -225,6 +275,15 @@ class _RestitutionTest(ImageTest):
         return any(name in self.mechanisms for name in present_mechanisms(element))
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.6 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         if broken_describedby(element):
             return outcome(
                 TestStatus.FAIL,
@@ -267,6 +326,14 @@ class Test168(_RestitutionTest):
     mechanisms = ("canvas-content",)
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.6.8.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         if element.marked_decorative:
             return False
         return "canvas-content" in present_mechanisms(element) or (

@@ -55,11 +55,28 @@ RECOMMENDATION = (
 
 
 def _is_cosmetic(code: str) -> bool:
+    """Identifie une réaction de pointeur qui ne déclenche qu’un effet visuel.
+
+    Args:
+        code: Fragment du code à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     remaining = COSMETIC.sub("", code)
     return not re.sub(r"[\s;{}]|function\s*\w*\s*\([^)]*\)|\([^)]*\)\s*=>|\w+\s*=>", "", remaining)
 
 
 def _has_release(listener: ListenerCall, listeners: list[ListenerCall]) -> bool:
+    """Recherche un déclenchement au relâchement pour la commande de pointeur.
+
+    Args:
+        listener: Donnée « listener » utilisée par ce traitement.
+        listeners: Donnée « listeners » utilisée par ce traitement.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if listener.element is not None:
         return any(str(name).lower()[2:] in UP_EVENTS for name in listener.element.attrs if str(name).startswith("on"))
     return any(other.source is listener.source for other in listeners if other.event in UP_EVENTS)
@@ -100,11 +117,25 @@ def click_example(listener: ListenerCall) -> str:
 
 
 class Test13111(RGAATest):
+    """Contrôle 13.11.1, rattaché à ce critère du RGAA. Dans chaque page web, les actions déclenchées au moyen d’un
+    dispositif de pointage sur un point unique de l’écran peuvent-elles faire l’objet d’une annulation (hors cas
+    particuliers) ?
+    """
+
     test_id = "13.11.1"
     criterion_id = "13.11"
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.11.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")

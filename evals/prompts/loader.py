@@ -8,6 +8,14 @@ from evals.models.prompt_variant import PromptVariant
 def load_prompt_variant(
     path: Path,
 ) -> PromptVariant:
+    """Lit le gabarit d’un fichier et l’associe à son nom.
+
+    Args:
+        path: Chemin du fichier ou dossier concerné.
+
+    Returns:
+        Valeur trouvée à partir des paramètres fournis.
+    """
     if not path.exists():
         raise FileNotFoundError(f"Prompt candidat introuvable : {path}")
 
@@ -31,6 +39,14 @@ def load_prompt_variant(
 def load_prompt_variants(
     directory: Path,
 ) -> list[PromptVariant]:
+    """Charge les variantes textuelles disponibles dans le dossier.
+
+    Args:
+        directory: Dossier de lecture ou d’écriture des fichiers.
+
+    Returns:
+        Liste des éléments qui correspondent aux données soumises.
+    """
     if not directory.exists():
         raise FileNotFoundError(f"Dossier de prompts introuvable : {directory}")
 

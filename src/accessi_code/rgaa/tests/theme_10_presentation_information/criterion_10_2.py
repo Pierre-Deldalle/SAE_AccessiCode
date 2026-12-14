@@ -13,6 +13,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test1021(RGAATest):
+    """Contrôle 10.2.1, rattaché à ce critère du RGAA. Dans chaque page web, le contenu visible porteur
+    d’information reste-t-il présent lorsque les feuilles de styles sont désactivées ?
+    """
+
     test_id = "10.2.1"
     criterion_id = "10.2"
 

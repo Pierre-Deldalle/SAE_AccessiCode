@@ -287,6 +287,15 @@ class Test331(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 3.3.1. Test 3.3.1 : contraste des composants avec leur arrière-plan.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         return _evaluate_non_text_samples(
             self,
             context.non_text_contrast_samples,
@@ -309,6 +318,15 @@ class Test332(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 3.3.2. Test 3.3.2 : contraste des éléments graphiques avec leur fond.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         return _evaluate_non_text_samples(
             self,
             context.non_text_contrast_samples,
@@ -331,6 +349,15 @@ class Test333(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 3.3.3. Test 3.3.3 : contraste entre couleurs graphiques adjacentes.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         return _evaluate_non_text_samples(
             self,
             context.non_text_contrast_samples,
@@ -353,6 +380,15 @@ class Test334(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 3.3.4. Test 3.3.4 : contraste d'un mécanisme explicitement identifié.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         return _evaluate_non_text_samples(
             self,
             context.non_text_contrast_samples,

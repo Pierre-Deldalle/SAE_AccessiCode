@@ -43,6 +43,16 @@ LABELS = {"rtl": "de droite à gauche", "ltr": "de gauche à droite"}
 
 
 def _direction_recommendation(tag: Tag, direction: str | None, recommendation: str) -> str:
+    """Propose la déclaration HTML adaptée au sens de lecture attendu.
+
+    Args:
+        tag: Balise HTML à examiner.
+        direction: Sens de lecture utilisé par le contrôle.
+        recommendation: Recommandation destinée à la personne qui corrige le problème.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     if direction is None or tag.name in {"[document]", "html", "body"} or tag.find(True) is not None:
         return recommendation
 
@@ -58,10 +68,22 @@ def _direction_recommendation(tag: Tag, direction: str | None, recommendation: s
 
 
 class _TextDirectionTest(RGAATest):
+    """Contrôle 8.10, rattaché à ce critère du RGAA. Dans chaque page web, les changements du sens de lecture sont-
+    ils signalés ?
+    """
+
     criterion_id = "8.10"
     required_capabilities = frozenset({Capability.DOM})
 
     def _dom(self, context: AuditContext) -> BeautifulSoup:
+        """Récupère le document HTML du contexte utilisé par le contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+
+        Returns:
+            Document HTML mis à disposition du contrôle.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
         return context.dom
@@ -74,6 +96,15 @@ class Test8101(_TextDirectionTest):
     empty_summary = "Aucun texte écrit dans un sens de lecture différent du sens par défaut."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 8.10.1. Les textes de sens opposé sont signalés par dir.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._dom(context)
         default = default_direction(soup)
         expected = "ltr" if default == "rtl" else "rtl"
@@ -110,6 +141,15 @@ class Test8102(_TextDirectionTest):
     empty_summary = "Aucun changement de sens de lecture (attribut dir) dans la page."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 8.10.2. Valeur de dir conforme (rtl ou ltr) et pertinente.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._dom(context)
         elements = [
             tag

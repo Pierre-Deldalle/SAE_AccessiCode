@@ -6,6 +6,12 @@ from accessi_code.rgaa.tests.theme_04_multimedia.criterion_4_12 import (
 
 
 def test_4121_no_non_temporal_media(context_factory, run_rgaa):
+    """Verify the no non temporal media scenario for criterion 4.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(
         """
         <html>
@@ -23,6 +29,12 @@ def test_4121_no_non_temporal_media(context_factory, run_rgaa):
 
 
 def test_4122_no_non_temporal_media(context_factory, run_rgaa):
+    """Verify the no non temporal media scenario for criterion 4.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(
         """
         <html>
@@ -40,6 +52,12 @@ def test_4122_no_non_temporal_media(context_factory, run_rgaa):
 
 
 def test_4121_svg_with_button(context_factory, run_rgaa):
+    """Verify the SVG with button scenario for criterion 4.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(
         """
         <html>
@@ -59,6 +77,12 @@ def test_4121_svg_with_button(context_factory, run_rgaa):
 
 
 def test_4122_svg_with_button(context_factory, run_rgaa):
+    """Verify the SVG with button scenario for criterion 4.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(
         """
         <html>
@@ -78,6 +102,12 @@ def test_4122_svg_with_button(context_factory, run_rgaa):
 
 
 def test_4121_svg_with_non_keyboard_control(context_factory, run_rgaa):
+    """Verify the SVG with non keyboard control scenario for criterion 4.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(
         """
         <html>
@@ -101,6 +131,12 @@ def test_4121_svg_with_non_keyboard_control(context_factory, run_rgaa):
 
 
 def test_4122_svg_with_non_keyboard_control(context_factory, run_rgaa):
+    """Verify the SVG with non keyboard control scenario for criterion 4.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(
         """
         <html>
@@ -127,6 +163,12 @@ def test_4121_external_control_with_aria_controls(
     context_factory,
     run_rgaa,
 ):
+    """Verify the external control with ARIA controls scenario for criterion 4.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(
         """
         <html>
@@ -158,6 +200,12 @@ def test_4122_external_control_with_aria_controls(
     context_factory,
     run_rgaa,
 ):
+    """Verify the external control with ARIA controls scenario for criterion 4.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(
         """
         <html>
@@ -185,6 +233,12 @@ def test_4122_external_control_with_aria_controls(
 
 
 def test_4121_failure_points_to_unreachable_control(context_factory, run_rgaa):
+    """Verify the failure points to unreachable control scenario for criterion 4.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<svg id="carte" aria-label="Carte">\n<div role="button" onclick="zoom()">Zoom</div>\n</svg>'
 
     result = run_rgaa(Test4121(), context_factory(html))
@@ -195,6 +249,12 @@ def test_4121_failure_points_to_unreachable_control(context_factory, run_rgaa):
 
 
 def test_4121_failure_recommendation_shows_tabindex_example(context_factory, run_rgaa):
+    """Verify the failure recommendation shows tabindex example scenario for criterion 4.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<svg id="carte" aria-label="Carte"><div role="button" onclick="zoom()">Zoom</div></svg>'
 
     result = run_rgaa(Test4121(), context_factory(html))
@@ -207,6 +267,12 @@ def test_4121_failure_recommendation_shows_tabindex_example(context_factory, run
 
 def test_4122_no_example_when_tabindex_would_not_be_enough(context_factory, run_rgaa):
     # Un lien sans href n'est pas activable : sa destination dépend du site, pas d'exemple.
+    """Verify the no example when tabindex would not be enough scenario for criterion 4.12.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<svg id="carte" aria-label="Carte"><a onclick="zoom()">Zoom</a></svg>'
 
     result = run_rgaa(Test4122(), context_factory(html))

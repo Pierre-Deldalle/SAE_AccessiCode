@@ -76,6 +76,18 @@ class Test1191(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.9.1. L'intitulé de chaque bouton est-il pertinent ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 11.9.1 nécessite un DOM.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le test 11.9.1 nécessite un DOM.")
@@ -137,6 +149,18 @@ class Test1192(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.9.2. Chaque source de nom accessible contient-elle au moins l'intitulé visible ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 11.9.2 nécessite un DOM.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le test 11.9.2 nécessite un DOM.")
@@ -156,6 +180,17 @@ class Test1192(RGAATest):
 
     @staticmethod
     def _compare(tag: Tag, soup: BeautifulSoup, visible: str, sources: dict[str, str]):
+        """Compare l’intitulé visible au nom accessible du bouton.
+
+        Args:
+            tag: Balise HTML à examiner.
+            soup: Document HTML analysé avec Beautiful Soup.
+            visible: Texte associé à « visible ».
+            sources: Donnée « sources » utilisée par ce traitement.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         missing = [source for source, text in sources.items() if _comparable(visible) not in _comparable(text)]
         if not missing:
             return make_outcome(TestStatus.PASS)
@@ -178,6 +213,21 @@ class Test1192(RGAATest):
         )
 
     async def _image_button(self, tag, soup, sources, context, services):
+        """Évalue l’intitulé accessible et le contenu du bouton illustré.
+
+        Args:
+            tag: Balise HTML à examiner.
+            soup: Document HTML analysé avec Beautiful Soup.
+            sources: Donnée « sources » utilisée par ce traitement.
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+
+        Raises:
+            TypeError: ImageProfile attendu.
+        """
         analyzer = get_analyzer(services, "image_analyzer")
         recommendation = "Reprendre dans l'attribut alt le texte affiché dans l'image du bouton."
         if analyzer is None:

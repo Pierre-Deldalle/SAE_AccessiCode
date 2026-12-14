@@ -20,6 +20,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test581(RGAATest):
+    """Contrôle 5.8.1, rattaché à ce critère du RGAA. Chaque tableau de mise en forme ne doit pas utiliser
+    d’éléments propres aux tableaux de données. Cette règle est-elle respectée ?
+    """
+
     test_id = "5.8.1"
     criterion_id = "5.8"
 
@@ -34,6 +38,18 @@ class Test581(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 5.8.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 5.8.1 nécessite un DOM.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,

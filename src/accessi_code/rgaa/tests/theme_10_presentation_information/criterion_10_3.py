@@ -82,6 +82,18 @@ class Test1031(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 10.3.1. Contenu compréhensible dans l'ordre du code.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 10.3.1 nécessite un DOM.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError("Le test 10.3.1 nécessite un DOM.")
         soup = context.dom

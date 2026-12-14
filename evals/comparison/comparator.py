@@ -29,6 +29,22 @@ class PromptComparator:
         candidate_results: list[EvalResult],
         candidate_report: EvalReport,
     ) -> PromptComparison:
+        """Aligne les deux séries de résultats par identifiant et relève les améliorations et régressions.
+
+        Args:
+            baseline_name: Nom d’affichage de la référence.
+            baseline_results: Résultats individuels du prompt de référence.
+            baseline_report: Métriques agrégées du prompt de référence.
+            candidate_name: Nom d’affichage de la variante.
+            candidate_results: Résultats individuels de la variante sur les mêmes cas.
+            candidate_report: Métriques agrégées de la variante.
+
+        Returns:
+            Écarts de performance et détails des régressions et améliorations relevées.
+
+        Raises:
+            ValueError: Les deux prompts doivent être évalués sur exactement les mêmes cas.
+        """
         baseline_by_id = {result.case_id: result for result in baseline_results}
 
         candidate_by_id = {result.case_id: result for result in candidate_results}

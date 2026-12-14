@@ -42,6 +42,18 @@ class Test221(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 2.2.1. Pour chaque cadre ayant un title, le contenu de ce titre est-il pertinent ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 2.2.1 nécessite un DOM.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError("Le test 2.2.1 nécessite un DOM.")
 
@@ -100,4 +112,13 @@ class Test221(RGAATest):
 
     @staticmethod
     def _identifier(frame: Tag, soup: BeautifulSoup) -> str:
+        """Construit un identifiant lisible permettant de retrouver l’élément concerné.
+
+        Args:
+            frame: Cadre intégré dont les attributs ou le titre sont évalués.
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         return get_element_identifier(frame, soup.find_all(["iframe", "frame"]).index(frame))

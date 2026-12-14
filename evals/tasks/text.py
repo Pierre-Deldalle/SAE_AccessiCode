@@ -22,7 +22,25 @@ BATCH_CONTRACT = (
 
 
 def build_text_tasks(services: AuditServices) -> list[EvalTask]:
+    """Associe les gabarits de texte aux analyseurs disponibles dans les services d’audit.
+
+    Args:
+        services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+    Returns:
+        Liste des éléments qui correspondent aux données soumises.
+    """
+
     async def relevance(case: EvalCase, prompt: str | None) -> dict:
+        """Soumet les éléments du cas à l’analyse de pertinence adaptée à son mode.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         items = [RelevanceItem(**item) for item in case.input_data["items"]]
         results = await services.text_relevance_analyzer.analyze_relevance(
             case.input_data["kind"], items, prompt_template=prompt
@@ -30,6 +48,15 @@ def build_text_tasks(services: AuditServices) -> list[EvalTask]:
         return {"items": [asdict(result) for result in results]}
 
     async def structure(case: EvalCase, prompt: str | None) -> dict:
+        """Soumet le lot à l’analyse de structure et conserve l’ordre des résultats.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         items = [StructureCandidate(**item) for item in case.input_data["items"]]
         results = await services.structure_analyzer.classify_candidates(
             case.input_data["kind"], items, prompt_template=prompt
@@ -37,11 +64,29 @@ def build_text_tasks(services: AuditServices) -> list[EvalTask]:
         return {"items": [asdict(result) for result in results]}
 
     async def sensory(case: EvalCase, prompt: str | None) -> dict:
+        """Évalue les indices sensoriels des éléments textuels du lot.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         items = [SensoryCandidate(**item) for item in case.input_data["items"]]
         results = await services.sensory_analyzer.analyze_texts(case.input_data["kind"], items, prompt_template=prompt)
         return {"items": [asdict(result) for result in results]}
 
     async def hierarchy(case: EvalCase, prompt: str | None) -> dict:
+        """Évalue la cohérence du plan de titres et des points d’attention fournis.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         return asdict(
             await services.structure_analyzer.analyze_heading_hierarchy(
                 case.input_data["outline"], case.input_data["suspicious"], prompt_template=prompt

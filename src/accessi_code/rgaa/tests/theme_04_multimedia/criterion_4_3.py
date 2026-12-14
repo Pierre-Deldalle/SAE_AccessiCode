@@ -20,6 +20,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test431(RGAATest):
+    """Contrôle 4.3.1, rattaché à ce critère du RGAA. Chaque média temporel synchronisé pré-enregistré a-t-il, si
+    nécessaire, des sous-titres synchronisés (hors cas particuliers) ?
+    """
+
     test_id = "4.3.1"
     criterion_id = "4.3"
     required_capabilities = frozenset({Capability.DOM})
@@ -29,6 +33,15 @@ class Test431(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 4.3.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 
@@ -97,6 +110,10 @@ class Test431(RGAATest):
 
 
 class Test432(RGAATest):
+    """Contrôle 4.3.2, rattaché à ce critère du RGAA. Chaque média temporel synchronisé pré-enregistré a-t-il, si
+    nécessaire, des sous-titres synchronisés (hors cas particuliers) ?
+    """
+
     test_id = "4.3.2"
     criterion_id = "4.3"
     required_capabilities = frozenset({Capability.DOM})
@@ -106,6 +123,15 @@ class Test432(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 4.3.2 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 
@@ -190,6 +216,11 @@ _NON_SUBTITLE_TRACK_KINDS = {"descriptions", "chapters", "metadata"}
 
 
 def _track_kind(track: Tag) -> str:
+    """Lit le type déclaré d’une piste associée au média.
+
+    Args:
+        track: Balise html associé à « track ».
+    """
     return str(track.get("kind", "")).strip().lower()
 
 
@@ -207,12 +238,28 @@ def _subtitle_track_candidates(tag: Tag) -> list[Tag]:
 
 
 def _has_caption_candidate(item: TemporalMedia) -> bool:
+    """Vérifie si le média possède une piste susceptible de fournir des sous-titres.
+
+    Args:
+        item: Élément individuel à traiter.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     caption_tracks = _tracks_with_kind(item.tag, "captions")
     alternatives = find_adjacent_media_alternatives(item.tag)
     return bool(caption_tracks or alternatives.links_or_buttons)
 
 
 def _caption_evidence(item: TemporalMedia) -> dict[str, Any]:
+    """Regroupe les preuves relatives aux sources de sous-titres.
+
+    Args:
+        item: Élément individuel à traiter.
+
+    Returns:
+        Dictionnaire contenant les données préparées.
+    """
     caption_tracks = _tracks_with_kind(item.tag, "captions")
     alternatives = find_adjacent_media_alternatives(item.tag)
     return {
@@ -222,12 +269,29 @@ def _caption_evidence(item: TemporalMedia) -> dict[str, Any]:
 
 
 def _tracks_with_kind(tag: Tag, kind: str) -> list[Tag]:
+    """Sélectionne les pistes déclarées avec les types recherchés.
+
+    Args:
+        tag: Balise HTML à examiner.
+        kind: Mode d’analyse qui détermine les règles à appliquer.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     return [
         track for track in tag.find_all("track", recursive=False) if str(track.get("kind", "")).strip().lower() == kind
     ]
 
 
 def _aggregate_statuses(statuses: list[TestStatus]) -> TestStatus:
+    """Combine les statuts des éléments pour déterminer le verdict global du contrôle.
+
+    Args:
+        statuses: Statuts individuels à agréger.
+
+    Returns:
+        Statut du contrôle disponible pour la suite du traitement.
+    """
     if TestStatus.FAIL in statuses:
         return TestStatus.FAIL
     if TestStatus.NEEDS_REVIEW in statuses:

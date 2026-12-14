@@ -4,6 +4,14 @@ from accessi_code.analysis.images import extract_images
 
 
 def parse_html(html: str) -> BeautifulSoup:
+    """Provide the parse HTML fixture or helper used by this scenario.
+
+    Args:
+        html: HTML input for this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return BeautifulSoup(
         html,
         "html.parser",
@@ -11,6 +19,7 @@ def parse_html(html: str) -> BeautifulSoup:
 
 
 def test_extract_images_keeps_detailed_description_sources_separate():
+    """Verify that extract images keeps detailed description sources separate."""
     html = """
     <figure>
         <img
@@ -52,6 +61,7 @@ def test_extract_images_keeps_detailed_description_sources_separate():
 
 
 def test_adjacent_link_is_kept_as_description_evidence():
+    """Verify that adjacent link is kept as description evidence."""
     html = '<img src="graph.png" alt="Graphique"><a href="details.html">Détails du graphique</a>'
 
     soup = parse_html(html)
@@ -68,6 +78,7 @@ def test_adjacent_link_is_kept_as_description_evidence():
 
 
 def test_adjacent_link_resource_content_is_loaded():
+    """Verify that adjacent link resource content is loaded."""
     html = '<img src="graph.png" alt="Graphique"><a href="details.html">Détails du graphique</a>'
 
     soup = parse_html(html)

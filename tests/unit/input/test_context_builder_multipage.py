@@ -7,6 +7,12 @@ from tests.ai_fakes import relevance, text_services
 
 
 def test_builder_populates_page_doms_and_1132(tmp_path: Path, run_rgaa):
+    """Verify the builder populates page doms and 1132 scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     first = tmp_path / "index.html"
     second = tmp_path / "contact.html"
     first.write_text('<label for="x">Courriel</label><input id="x" name="email">', encoding="utf-8")
@@ -21,6 +27,11 @@ def test_builder_populates_page_doms_and_1132(tmp_path: Path, run_rgaa):
 
 
 def test_builder_main_html_overrides_index(tmp_path: Path):
+    """Verify the builder main HTML overrides index scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     site = tmp_path / "site"
     (site / "contact").mkdir(parents=True)
     home = site / "index.html"
@@ -37,6 +48,11 @@ def test_builder_main_html_overrides_index(tmp_path: Path):
 
 
 def test_builder_unknown_main_html_falls_back_to_index(tmp_path: Path):
+    """Verify the builder unknown main HTML falls back to index scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     home = tmp_path / "index.html"
     home.write_text("<title>Accueil</title>", encoding="utf-8")
 

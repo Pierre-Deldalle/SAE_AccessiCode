@@ -42,6 +42,14 @@ _EMBEDDED = ["img", "svg", "canvas", "video", "audio", "iframe", "object", "embe
 
 
 def _visible(tag: Tag) -> bool:
+    """Vérifie si la balise de citation est visible et concernée par le contrôle.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return tag.find_parent(["head", "template", "noscript"]) is None and not is_hidden(tag)
 
 
@@ -85,6 +93,18 @@ class Test891(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 8.9.1. Pas de balise utilisée uniquement pour la présentation.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 8.9.1 nécessite un DOM.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError("Le test 8.9.1 nécessite un DOM.")
         soup = context.dom

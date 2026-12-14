@@ -8,6 +8,7 @@ from evals.tasks.title import TitleEvalTask
 
 
 def test_default_registry_registers_both_page_tasks():
+    """Verify the default registry registers both page tasks scenario."""
     page_analyzer = OllamaPageAnalyzer(
         llm=object(),
     )
@@ -33,6 +34,7 @@ def test_default_registry_registers_both_page_tasks():
 
 
 def test_default_registry_requires_page_analyzer():
+    """Verify that default registry requires page analyzer."""
     services = AuditServices(
         page_analyzer=None,
     )
@@ -47,6 +49,7 @@ def test_default_registry_requires_page_analyzer():
 
 
 def test_default_registry_rejects_wrong_page_analyzer_type():
+    """Verify that default registry rejects wrong page analyzer type."""
     services = AuditServices(
         page_analyzer=object(),
     )

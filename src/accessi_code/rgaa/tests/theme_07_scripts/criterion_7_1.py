@@ -76,10 +76,22 @@ def api_changes(element: Tag, role: str, states: list[str]) -> dict[str, str | N
 
 
 class ComponentTest(RGAATest):
+    """Contrôle 7.1, rattaché à ce critère du RGAA. Chaque script est-il, si nécessaire, compatible avec les
+    technologies d'assistance ?
+    """
+
     criterion_id = "7.1"
     required_capabilities = frozenset({Capability.DOM})
 
     def _components(self, context: AuditContext) -> tuple[BeautifulSoup, list[Tag]]:
+        """Recense les composants pilotés par script retenus pour ce contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+
+        Returns:
+            Tuple des valeurs produites par le traitement.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
         return context.dom, script_components(context.dom)
@@ -91,6 +103,15 @@ class Test711(ComponentTest):
     test_id = "7.1.1"
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 7.1.1. Nom, rôle et états exposés à l'API d'accessibilité.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup, components = self._components(context)
         if not components:
             return not_applicable(self, EMPTY_SUMMARY)
@@ -134,6 +155,16 @@ class Test712(ComponentTest):
     test_id = "7.1.2"
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 7.1.2. Restitution correcte par les technologies d'assistance (vérification
+        humaine).
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         _soup, components = self._components(context)
         if not components:
             return not_applicable(self, EMPTY_SUMMARY)
@@ -163,6 +194,15 @@ class Test713(ComponentTest):
     test_id = "7.1.3"
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 7.1.3. Nom et rôle pertinents, nom contenant l'intitulé visible.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup, components = self._components(context)
         if not components:
             return not_applicable(self, EMPTY_SUMMARY)

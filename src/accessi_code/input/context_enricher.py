@@ -98,6 +98,11 @@ class ContextEnricher:
         self,
         contrast_sample_builder: ContrastSampleBuilder | None = None,
     ) -> None:
+        """Initialise les données et dépendances de ContextEnricher.
+
+        Args:
+            contrast_sample_builder: Donnée « contrast sample builder » utilisée par ce traitement.
+        """
         self.contrast_sample_builder = (
             contrast_sample_builder if contrast_sample_builder is not None else ContrastSampleBuilder()
         )

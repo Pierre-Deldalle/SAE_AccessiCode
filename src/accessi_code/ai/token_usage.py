@@ -31,13 +31,25 @@ class TokenUsage:
     calls: int = 0
 
     def __post_init__(self) -> None:
+        """Implémente l’opération Python __post_init__ pour cette instance."""
         self._lock = Lock()
 
     @property
     def total(self) -> int:
+        """Additionne les tokens de requête et de réponse.
+
+        Returns:
+            Valeur entière calculée.
+        """
         return self.prompt_tokens + self.completion_tokens
 
     def add(self, prompt_tokens: int, completion_tokens: int) -> None:
+        """Ajoute les volumes de la requête et de la réponse aux compteurs courants.
+
+        Args:
+            prompt_tokens: Nombre de tokens consommés par la requête.
+            completion_tokens: Nombre de tokens générés dans la réponse.
+        """
         with self._lock:
             self.prompt_tokens += prompt_tokens
             self.completion_tokens += completion_tokens
@@ -48,6 +60,14 @@ _CURRENT: ContextVar[TokenUsage | None] = ContextVar("accessicode_token_usage", 
 
 
 def _count(value: Any) -> int:
+    """Normalise un compteur de tokens issu d’un retour du modèle.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Valeur entière calculée.
+    """
     return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else 0
 
 

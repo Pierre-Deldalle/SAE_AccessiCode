@@ -490,6 +490,17 @@ class Test1081(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.8.1. Test 10.8.1 : Pour chaque page web, chaque contenu caché vérifie l'une des
+        conditions : - vocation à être ignoré par les technologies d'assistance, OU - restituable par les
+        technologies d'assistance via action utilisateur ou repositionnement de focus.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
         html_source = getattr(context, "html_source", None)
 

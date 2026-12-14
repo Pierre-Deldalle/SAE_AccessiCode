@@ -16,6 +16,16 @@ _VIDEO_EXTENSIONS = {".avi", ".flv", ".m4v", ".mkv", ".mov", ".mp4", ".mpeg", ".
 
 @dataclass(frozen=True)
 class TemporalMedia:
+    """Représente un média temporel, sa source et les informations utiles aux contrôles.
+
+    Attributes:
+        tag: Balise HTML à examiner.
+        kind: Mode d’analyse qui détermine les règles à appliquer.
+        index: Position de l’élément dans la collection.
+        has_track_description: Booléen associé à « has track description ».
+        aria_describedby_text: Donnée « ARIA describedby text » utilisée par ce traitement.
+    """
+
     tag: Tag
     kind: MediaKind
     index: int
@@ -25,6 +35,13 @@ class TemporalMedia:
 
 @dataclass(frozen=True)
 class AdjacentMediaAlternatives:
+    """Regroupe les pistes d’alternative relevées à proximité d’un média.
+
+    Attributes:
+        links_or_buttons: Donnée « links or buttons » utilisée par ce traitement.
+        text_candidates: Donnée « text candidates » utilisée par ce traitement.
+    """
+
     links_or_buttons: tuple[Tag, ...]
     text_candidates: tuple[str, ...]
 
@@ -98,6 +115,14 @@ def find_adjacent_media_alternatives(tag: Tag) -> AdjacentMediaAlternatives:
 
 
 def _get_media_kind(tag: Tag) -> MediaKind | None:
+    """Détermine la catégorie du média à partir de sa balise.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Valeur recherchée, ou None si elle n’est pas disponible.
+    """
     if tag.name == "audio":
         return "audio"
     if tag.name == "video":
@@ -119,6 +144,14 @@ def _get_media_kind(tag: Tag) -> MediaKind | None:
 
 
 def _is_link_or_button(tag: Tag) -> bool:
+    """Vérifie si l’élément peut mener à une alternative par un lien ou une commande.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     role = tag.get("role", [])
     roles = {str(value).lower() for value in role} if isinstance(role, list) else {str(role).lower()}
 

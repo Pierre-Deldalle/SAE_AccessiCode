@@ -12,18 +12,37 @@ from accessi_code.ui.pages.resultats_page import reset_updates
 
 @pytest.fixture
 def store(tmp_path, monkeypatch):
+    """Provide the store fixture or helper used by this scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        monkeypatch: Fixture that replaces dependencies for the duration of the test.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     store = SavedAuditStore(tmp_path)
     monkeypatch.setattr(saved_audits_view, "_store", store)
     return store
 
 
 def _summaries():
+    """Provide the summaries fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     criteria = [CriterionResult("1.1", TestStatus.PASS, "Conforme", [])]
     result = AuditResult(audit_id="a", status=TestStatus.PASS, criteria=criteria)
     return summarize_themes(result, selected={1}, implemented={1})
 
 
 def test_save_audit_writes_file_and_confirms(store):
+    """Verify that save audit writes file and confirms.
+
+    Args:
+        store: Storage instance prepared for this scenario.
+    """
     dialog, error, status = saved_audits_view.save_audit("Mon audit", _summaries(), (["Note"], "1 min"))
 
     assert dialog["visible"] is False
@@ -36,6 +55,11 @@ def test_save_audit_writes_file_and_confirms(store):
 
 
 def test_save_audit_without_name_or_results(store):
+    """Verify the save audit without name or results scenario.
+
+    Args:
+        store: Storage instance prepared for this scenario.
+    """
     _, error, _ = saved_audits_view.save_audit("  ", _summaries(), None)
     assert error["visible"] is True
     _, error, _ = saved_audits_view.save_audit("Nom", (), None)
@@ -44,6 +68,11 @@ def test_save_audit_without_name_or_results(store):
 
 
 def test_duplicate_name_only_warns(store):
+    """Verify the duplicate name only warns scenario.
+
+    Args:
+        store: Storage instance prepared for this scenario.
+    """
     store.save("Doublon", _summaries(), [])
 
     assert saved_audits_view.duplicate_name_warning("doublon")["visible"] is True
@@ -54,6 +83,11 @@ def test_duplicate_name_only_warns(store):
 
 
 def test_menu_lists_and_selects(store):
+    """Verify that menu lists and selects.
+
+    Args:
+        store: Storage instance prepared for this scenario.
+    """
     entry = store.save("Audit A", _summaries(), [])
 
     _, _, audits_list, empty, actions, _, rename_input, _ = saved_audits_view.open_menu()
@@ -70,12 +104,22 @@ def test_menu_lists_and_selects(store):
 
 
 def test_empty_menu(store):
+    """Verify the empty menu scenario.
+
+    Args:
+        store: Storage instance prepared for this scenario.
+    """
     _, _, audits_list, empty, *_ = saved_audits_view.open_menu()
     assert audits_list["visible"] is False
     assert empty["visible"] is True
 
 
 def test_rename_warns_on_duplicate(store):
+    """Verify the rename warns on duplicate scenario.
+
+    Args:
+        store: Storage instance prepared for this scenario.
+    """
     first = store.save("Un", _summaries(), [])
     second = store.save("Deux", _summaries(), [])
 
@@ -88,6 +132,11 @@ def test_rename_warns_on_duplicate(store):
 
 
 def test_delete_removes_audit(store):
+    """Verify that delete removes audit.
+
+    Args:
+        store: Storage instance prepared for this scenario.
+    """
     entry = store.save("A supprimer", _summaries(), [])
 
     message, audits_list, empty, actions, *_ = saved_audits_view.delete_audit(entry.audit_id)
@@ -99,6 +148,11 @@ def test_delete_removes_audit(store):
 
 
 def test_open_saved_audit_shows_results(store):
+    """Verify the open saved audit shows results scenario.
+
+    Args:
+        store: Storage instance prepared for this scenario.
+    """
     entry = store.save("A ouvrir", _summaries(), ["Note"], "1 min")
 
     updates = app.open_saved_audit(entry.audit_id)
@@ -113,6 +167,11 @@ def test_open_saved_audit_shows_results(store):
 
 
 def test_open_without_selection_shows_message(store):
+    """Verify the open without selection shows message scenario.
+
+    Args:
+        store: Storage instance prepared for this scenario.
+    """
     updates = app.open_saved_audit(None)
 
     assert updates[3]["visible"] is True
@@ -120,6 +179,11 @@ def test_open_without_selection_shows_message(store):
 
 
 def test_save_dialog_starts_with_empty_title_and_fixed_date(store):
+    """Verify the save dialog starts with empty title and fixed date scenario.
+
+    Args:
+        store: Storage instance prepared for this scenario.
+    """
     now = datetime(2026, 12, 10, 14, 32)
 
     dialog, name, date, warning, error = saved_audits_view.open_save_dialog(now)

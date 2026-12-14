@@ -11,6 +11,15 @@ from pathlib import Path
 
 
 async def launch_local_browser(playwright):
+    """Essaie Chromium, Edge et les exécutables locaux compatibles jusqu’au lancement d’un navigateur sans
+    interface.
+
+    Args:
+        playwright: Donnée « playwright » utilisée par ce traitement.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     errors = []
     candidates = [{}]
     candidates.append({"channel": "msedge"})  # Edge présent sur de nombreux Windows

@@ -15,6 +15,16 @@ def create_case(
     expected: bool | None,
     category: str,
 ) -> EvalCase:
+    """Prepare the case used by the scenario.
+
+    Args:
+        case_id: Scenario value for case ID.
+        expected: Expected output or verdict for this scenario.
+        category: Scenario value for category.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return EvalCase(
         id=case_id,
         input_data={
@@ -43,6 +53,22 @@ def create_result(
     integrity_issues: tuple[str, ...] = (),
     explanation: str = "Explication.",
 ) -> EvalResult:
+    """Prepare the result used by the scenario.
+
+    Args:
+        case_id: Scenario value for case ID.
+        status: Status supplied to or expected from the check.
+        expected: Expected output or verdict for this scenario.
+        actual: Observed value passed to the comparison.
+        confidence: Confidence supplied by the simulated model.
+        score: Scenario value for score.
+        decision_issues: Scenario value for decision issues.
+        integrity_issues: Scenario value for integrity issues.
+        explanation: Scenario value for explanation.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return EvalResult(
         task_name="title",
         case_id=case_id,
@@ -68,6 +94,7 @@ def create_result(
 
 
 def test_context_contains_problematic_cases_and_protected_examples():
+    """Verify the context contains problematic cases and protected examples scenario."""
     cases = [
         create_case(
             "bad_case",
@@ -145,6 +172,7 @@ def test_context_contains_problematic_cases_and_protected_examples():
 
 
 def test_context_prioritizes_critical_errors():
+    """Verify the context prioritizes critical errors scenario."""
     cases = [
         create_case(
             "normal_error",
@@ -204,6 +232,7 @@ def test_context_prioritizes_critical_errors():
 
 
 def test_context_does_not_include_model_explanation():
+    """Verify that context does not include model explanation."""
     case = create_case(
         "bad_case",
         expected=False,
@@ -243,6 +272,7 @@ def test_context_does_not_include_model_explanation():
 
 
 def test_context_contains_baseline_metrics():
+    """Verify the context contains baseline metrics scenario."""
     case = create_case(
         "case",
         expected=True,

@@ -47,14 +47,37 @@ class ReferenceImageAnalyzer(OllamaImageAnalyzer):
     """Fournit une observation annotée pour isoler le prompt textuel du VLM."""
 
     def __init__(self, analyzer: OllamaImageAnalyzer, reference: dict[str, Any]):
+        """Initialise les données et dépendances de ReferenceImageAnalyzer.
+
+        Args:
+            analyzer: Donnée « analyzer » utilisée par ce traitement.
+            reference: Référence à partir de laquelle la ressource ou la valeur est retrouvée.
+        """
         super().__init__(vlm=analyzer.vlm, llm=analyzer.llm)
         self.reference = VisualObservation(**reference)
 
     async def observe(self, image: ImageInfo, *, prompt_template: str | None = None) -> VisualObservation:
+        """Fournit l’observation visuelle de référence utilisée pour ce cas.
+
+        Args:
+            image: Informations de l’image, avec sa source et son contexte.
+            prompt_template: Gabarit de remplacement pour cet appel, ou None pour le prompt de production.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         return self.reference
 
 
 def _image(case: EvalCase) -> ImageInfo:
+    """Construit les données d’image à partir des champs du cas d’évaluation.
+
+    Args:
+        case: Cas contenant les entrées et le résultat attendu.
+
+    Returns:
+        Informations d’image disponible pour la suite du traitement.
+    """
     data = case.input_data
     return ImageInfo(
         src=case.id,
@@ -65,6 +88,14 @@ def _image(case: EvalCase) -> ImageInfo:
 
 
 def _normalized(text: str) -> str:
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        text: Texte sur lequel porte la vérification.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     folded = unicodedata.normalize("NFKD", text.casefold())
     return " ".join(re.findall(r"\w+", "".join(ch for ch in folded if not unicodedata.combining(ch))))
 
@@ -74,6 +105,15 @@ class VisualObservationTask(AnalyzerTask):
 
     def grade_response(self, expected: dict, actual: dict) -> EvalGrade:
         # Les incertitudes n'établissent pas qu'un fait a été observé.
+        """Compare les faits visuels annotés aux observations et relève les contradictions.
+
+        Args:
+            expected: Référence annotée ou résultat que le scénario doit obtenir.
+            actual: Réponse effectivement obtenue après l’appel à l’analyseur.
+
+        Returns:
+            Note et diagnostics établis à partir du résultat du modèle.
+        """
         statement = f" {_normalized(' '.join([actual['summary'], *actual['important_information']]))} "
         missing = [
             alternatives[0]
@@ -99,11 +139,28 @@ class VisualObservationTask(AnalyzerTask):
 
 
 def build_image_tasks(services: AuditServices) -> list[EvalTask]:
+    """Associe les gabarits d’image aux analyseurs disponibles dans les services d’audit.
+
+    Args:
+        services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+    Returns:
+        Liste des éléments qui correspondent aux données soumises.
+    """
     analyzer = services.image_analyzer
     if analyzer is None:
         return []
 
     async def observation(case: EvalCase, prompt: str | None) -> dict:
+        """Fait décrire le fichier image annoté par le modèle de vision.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         asset = (VISUAL_ASSETS / case.input_data["image"]).resolve()
         if not asset.is_relative_to(VISUAL_ASSETS.resolve()) or not asset.is_file():
             raise ValueError(f"{case.id} : image d'évaluation introuvable.")
@@ -112,10 +169,28 @@ def build_image_tasks(services: AuditServices) -> list[EvalTask]:
         return asdict(await analyzer.observe(image, prompt_template=prompt))
 
     async def image_role(case: EvalCase, prompt: str | None) -> dict:
+        """Évalue le rôle informatif de l’image à partir de l’observation visuelle de référence.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         image_analyzer = ReferenceImageAnalyzer(analyzer, case.input_data["visual"])
         return asdict(await image_analyzer.analyze_information_role(_image(case), prompt_template=prompt))
 
     async def element_role(case: EvalCase, prompt: str | None) -> dict:
+        """Évalue le rôle informatif de l’élément HTML sans fournir une image rendue.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         image = _image(case)
         return asdict(
             await analyzer.analyze_element_information_role(
@@ -124,6 +199,15 @@ def build_image_tasks(services: AuditServices) -> list[EvalTask]:
         )
 
     async def area_role(case: EvalCase, prompt: str | None) -> dict:
+        """Évalue le rôle de la zone interactive et fournit une observation de référence si disponible.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         data = case.input_data
         image_analyzer = ReferenceImageAnalyzer(analyzer, data["visual"]) if "visual" in data else analyzer
         area = ImageMapAreaInfo(
@@ -141,11 +225,29 @@ def build_image_tasks(services: AuditServices) -> list[EvalTask]:
         return asdict(await image_analyzer.analyze_area_information_role(area, prompt_template=prompt))
 
     async def description(case: EvalCase, prompt: str | None) -> dict:
+        """Évalue la fidélité de la description détaillée aux informations visuelles annotées.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         image_analyzer = ReferenceImageAnalyzer(analyzer, case.input_data["visual"])
         text = DetailedDescription(source="longdesc", content=case.input_data["description"])
         return asdict(await image_analyzer.analyze(_image(case), text, prompt_template=prompt))
 
     async def profile(case: EvalCase, prompt: str | None) -> dict:
+        """Évalue le profil RGAA de l’image ou de l’élément HTML selon les données disponibles.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         image = _image(case)
         if "visual" in case.input_data:
             image_analyzer = ReferenceImageAnalyzer(analyzer, case.input_data["visual"])
@@ -153,6 +255,15 @@ def build_image_tasks(services: AuditServices) -> list[EvalTask]:
         return asdict(await analyzer.profile_element(image.element_html, image.context_text, prompt_template=prompt))
 
     async def alternative(case: EvalCase, prompt: str | None) -> dict:
+        """Évalue la pertinence et la concision de l’alternative dans le mode indiqué.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         data = case.input_data
         image = _image(case)
         image_analyzer = ReferenceImageAnalyzer(analyzer, data["visual"]) if "visual" in data else analyzer
@@ -168,6 +279,15 @@ def build_image_tasks(services: AuditServices) -> list[EvalTask]:
         )
 
     async def sensory(case: EvalCase, prompt: str | None) -> dict:
+        """Évalue l’information sensorielle en réutilisant l’observation visuelle annotée.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         image_analyzer = ReferenceImageAnalyzer(analyzer, case.input_data["visual"])
         sensory_analyzer = OllamaSensoryAnalyzer(services.sensory_analyzer.llm, image_analyzer)
         return asdict(

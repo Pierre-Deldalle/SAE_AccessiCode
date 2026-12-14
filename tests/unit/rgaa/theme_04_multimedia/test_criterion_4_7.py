@@ -10,6 +10,12 @@ def test_criterion_471_without_temporal_media_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 without temporal media is not applicable for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <p>Un contenu classique.</p>
@@ -38,6 +44,13 @@ def test_criterion_471_media_without_adjacent_text_is_non_compliant(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 media without adjacent text is non compliant for criterion 4.7.
+
+    Args:
+        media: Scenario value for media.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = f"""
         <div>
             {media}
@@ -72,6 +85,13 @@ def test_criterion_471_text_before_media_is_detected(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 text before media is detected for criterion 4.7.
+
+    Args:
+        media: Scenario value for media.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = f"""
         <div>
             <h2>Présentation du projet</h2>
@@ -109,6 +129,13 @@ def test_criterion_471_text_after_media_is_detected(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 text after media is detected for criterion 4.7.
+
+    Args:
+        media: Scenario value for media.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = f"""
         <div>
             {media}
@@ -138,6 +165,12 @@ def test_criterion_471_ignores_whitespace_before_media(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 ignores whitespace before media for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <h2>Titre du média</h2>
@@ -167,6 +200,12 @@ def test_criterion_471_ignores_whitespace_after_media(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 ignores whitespace after media for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <video
@@ -198,6 +237,12 @@ def test_criterion_471_title_before_video_is_detected(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 title before video is detected for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <section>
             <h1>Interview de présentation</h1>
@@ -224,6 +269,12 @@ def test_criterion_471_paragraph_before_audio_is_detected(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 paragraph before audio is detected for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <p>Écoutez le témoignage du directeur.</p>
@@ -250,6 +301,12 @@ def test_criterion_471_only_immediate_text_is_used(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 only immediate text is used for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <h2>Présentation de la vidéo</h2>
@@ -281,6 +338,12 @@ def test_criterion_471_text_inside_media_container_is_not_used(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 text inside media container is not used for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <div>
@@ -312,6 +375,12 @@ def test_criterion_471_decorative_video_is_ignored(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 decorative video is ignored for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <video
@@ -335,6 +404,12 @@ def test_criterion_471_presentation_audio_is_ignored(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 presentation audio is ignored for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <audio
@@ -358,6 +433,12 @@ def test_criterion_471_multiple_media_all_identified(
     context_factory,
     run_rgaa,
 ):
+    """Verify the criterion 471 multiple media all identified scenario for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <h2>Vidéo de présentation</h2>
@@ -396,6 +477,12 @@ def test_criterion_471_mixed_media_returns_non_compliant(
     context_factory,
     run_rgaa,
 ):
+    """Verify that criterion 471 mixed media returns non compliant for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <div>
             <h2>Vidéo identifiée</h2>
@@ -426,6 +513,12 @@ def test_criterion_471_mixed_media_returns_non_compliant(
 
 
 def test_failure_indicates_media_line_and_snippet(context_factory, run_rgaa):
+    """Verify the failure indicates media line and snippet scenario for criterion 4.7.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<p>Bienvenue</p>\n<div><video src='v.mp4'></video></div>"
 
     result = run_rgaa(Test471(), context_factory(html))

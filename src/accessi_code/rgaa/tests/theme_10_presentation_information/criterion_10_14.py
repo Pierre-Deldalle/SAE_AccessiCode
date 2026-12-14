@@ -60,6 +60,17 @@ class Test10141(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.14.1. Test 10.14.1 : Dans chaque page web, les contenus additionnels apparaissant
+        au survol d'un composant d'interface via les styles CSS respectent-ils si nécessaire une de ces
+        conditions ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
 
         if not isinstance(soup, BeautifulSoup):
@@ -320,6 +331,17 @@ class Test10142(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 10.14.2. Test 10.14.2 : Dans chaque page web, les contenus additionnels apparaissant
+        au focus d'un composant d'interface via les styles CSS respectent-ils si nécessaire une de ces
+        conditions ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = getattr(context, "dom", None)
 
         if not isinstance(soup, BeautifulSoup):

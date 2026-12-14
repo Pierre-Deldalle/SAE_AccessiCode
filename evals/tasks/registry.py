@@ -14,6 +14,11 @@ class EvalTaskRegistry:
         self,
         tasks: Iterable[EvalTask] | None = None,
     ):
+        """Initialise les données et dépendances de EvalTaskRegistry.
+
+        Args:
+            tasks: Donnée « tasks » utilisée par ce traitement.
+        """
         self._tasks: dict[str, EvalTask] = {}
 
         if tasks is not None:
@@ -24,6 +29,15 @@ class EvalTaskRegistry:
         self,
         task: EvalTask,
     ) -> None:
+        """Ajoute une tâche au registre sous son nom.
+
+        Args:
+            task: Tâche d’évaluation qui définit l’exécution et la notation des cas.
+
+        Raises:
+            TypeError: Seules des instances de EvalTask peuvent être enregistrées.
+            ValueError: Une EvalTask doit posséder un nom.
+        """
         if not isinstance(task, EvalTask):
             raise TypeError("Seules des instances de EvalTask peuvent être enregistrées.")
 
@@ -39,6 +53,14 @@ class EvalTaskRegistry:
         self,
         name: str,
     ) -> EvalTask:
+        """Retrouve une tâche à partir de son nom.
+
+        Args:
+            name: Texte associé à « name ».
+
+        Returns:
+            Valeur trouvée à partir des paramètres fournis.
+        """
         try:
             return self._tasks[name]
 
@@ -50,4 +72,9 @@ class EvalTaskRegistry:
             ) from error
 
     def names(self) -> list[str]:
+        """Retourne les noms des tâches enregistrées.
+
+        Returns:
+            Liste des chaînes qui correspondent aux données soumises.
+        """
         return list(self._tasks.keys())

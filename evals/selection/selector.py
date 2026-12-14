@@ -11,10 +11,20 @@ from evals.selection.models import (
 
 
 class PromptSelector:
+    """Classe les candidats sur VALIDATION et contrôle les régressions qui empêchent une recommandation."""
+
     def select(
         self,
         result: PromptOptimizationResult,
     ) -> PromptSelectionResult:
+        """Classe les variantes et recommande la première admissible.
+
+        Args:
+            result: Résultat de l’exécution à présenter ou à exploiter.
+
+        Returns:
+            Classement et recommandation calculés pour le jeu VALIDATION.
+        """
         baseline_validation = result.baseline_validation_report
 
         ranked_data: list[
@@ -132,6 +142,15 @@ class PromptSelector:
         bool,
         tuple[str, ...],
     ]:
+        """Vérifie l’absence d’erreur technique, de régression bloquante et la présence d’un gain sur VALIDATION.
+
+        Args:
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+            result: Résultat de l’exécution à présenter ou à exploiter.
+
+        Returns:
+            Indicateur d’admissibilité et motifs de refus éventuels.
+        """
         reasons: list[str] = []
 
         baseline_validation = result.baseline_validation_report

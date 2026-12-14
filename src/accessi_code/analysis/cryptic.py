@@ -80,10 +80,26 @@ class CrypticContent:
 
 
 def _skipped(node: NavigableString) -> bool:
+    """Écarte le texte des zones qui ne servent pas à l’analyse des contenus cryptiques.
+
+    Args:
+        node: Nœud de l’arbre HTML à traiter.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return any(isinstance(parent, Tag) and parent.name in _SKIPPED for parent in node.parents)
 
 
 def _is_ascii_art(text: str) -> bool:
+    """Repère les motifs de caractères susceptibles de former un dessin.
+
+    Args:
+        text: Texte sur lequel porte la vérification.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     lines = [line for line in text.splitlines() if line.strip()]
     if len(lines) < 3:
         return False
@@ -109,6 +125,12 @@ def _alternative(element: Tag) -> tuple[str, str, Tag | None]:
 
 
 def _context(element: Tag, limit: int = 300) -> str:
+    """Extrait un contexte textuel borné autour du contenu cryptique.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        limit: Nombre maximal d’éléments ou de caractères à conserver.
+    """
     block = element if element.name in _BLOCKS else element.find_parent(_BLOCKS)
     target = block if isinstance(block, Tag) else element
     return normalize(target.get_text(" ", strip=True))[:limit]

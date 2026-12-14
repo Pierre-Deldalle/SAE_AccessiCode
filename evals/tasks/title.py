@@ -97,9 +97,22 @@ class TitleEvalTask(TernaryEvalTask):
         self,
         page_analyzer: OllamaPageAnalyzer,
     ):
+        """Initialise les données et dépendances de TitleEvalTask.
+
+        Args:
+            page_analyzer: Analyseur qui juge le titre et la langue de la page.
+        """
         self.page_analyzer = page_analyzer
 
     def format_case_for_optimization(self, case: EvalCase) -> dict[str, Any]:
+        """Extrait les données du cas qui peuvent servir à expliquer le problème au générateur.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         return {name: case.input_data[name] for name in self.optimization_spec.required_variables}
 
     async def execute(
@@ -108,6 +121,15 @@ class TitleEvalTask(TernaryEvalTask):
         *,
         prompt_template: str | None = None,
     ) -> dict[str, Any]:
+        """Interroge l’analyseur sur le titre, le titre principal et le contenu du cas.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt_template: Gabarit de remplacement pour cet appel, ou None pour le prompt de production.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         title = self._get_string(
             case,
             "title",

@@ -43,6 +43,13 @@ class AuditService:
         services: AuditServices | None = None,
         context_enricher: ContextEnricher | None = None,
     ) -> None:
+        """Initialise les données et dépendances de AuditService.
+
+        Args:
+            registry: Registre des contrôles disponibles pour l’exécution.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+            context_enricher: Donnée « context enricher » utilisée par ce traitement.
+        """
         self.registry = registry
 
         self.services = services if services is not None else AuditServices()

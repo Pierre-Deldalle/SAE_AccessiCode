@@ -4,6 +4,7 @@ from evals.graders.response_integrity import (
 
 
 def test_clean_response_has_perfect_integrity():
+    """Verify that clean response has perfect integrity."""
     result = ResponseIntegrityGrader().grade(
         {
             "explanation": ("Le titre correspond clairement au contenu de la page."),
@@ -17,6 +18,7 @@ def test_clean_response_has_perfect_integrity():
 
 
 def test_fallback_explanation_is_detected():
+    """Verify that fallback explanation is detected."""
     result = ResponseIntegrityGrader().grade(
         {
             "explanation": ("La pertinence du titre n'a pas pu être déterminée."),
@@ -29,6 +31,7 @@ def test_fallback_explanation_is_detected():
 
 
 def test_meta_generation_is_detected():
+    """Verify that meta generation is detected."""
     result = ResponseIntegrityGrader().grade(
         {
             "explanation": ("The user's prompt is in French and I should answer..."),
@@ -39,6 +42,7 @@ def test_meta_generation_is_detected():
 
 
 def test_repetition_is_detected():
+    """Verify that repetition is detected."""
     result = ResponseIntegrityGrader().grade(
         {
             "explanation": "Explication.",
@@ -50,6 +54,7 @@ def test_repetition_is_detected():
 
 
 def test_truncated_explanation_is_detected():
+    """Verify that truncated explanation is detected."""
     result = ResponseIntegrityGrader().grade(
         {
             "explanation": ("Le titre semble trop générique ("),

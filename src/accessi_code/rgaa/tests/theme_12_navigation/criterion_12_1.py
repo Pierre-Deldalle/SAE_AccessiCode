@@ -15,6 +15,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test1211(RGAATest):
+    """Contrôle 12.1.1, rattaché à ce critère du RGAA. Chaque ensemble de pages dispose-t-il de deux systèmes de
+    navigation différents, au moins (hors cas particuliers) ?
+    """
+
     test_id = "12.1.1"
     criterion_id = "12.1"
     required_capabilities = frozenset({Capability.DOM})
@@ -22,6 +26,15 @@ class Test1211(RGAATest):
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
 
     async def run(self, context, services=None):
+        """Exécute le contrôle 12.1.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         all_pages = pages(context)
         if len(all_pages) == 1 and context.site_inventory_complete:
             return result(self, 0, empty="Site constitué d'une seule page : non applicable.")

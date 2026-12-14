@@ -12,6 +12,12 @@ def test_621_no_link_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that no link is not applicable for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main><p>Aucun lien.</p></main>")
 
     result = run_rgaa(RGAA621(), context)
@@ -24,6 +30,12 @@ def test_621_text_link_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that text link passes for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<a href="/contact">Contact</a>')
 
     result = run_rgaa(RGAA621(), context)
@@ -37,6 +49,12 @@ def test_621_empty_link_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that empty link fails for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<a href="/contact"></a>')
 
     result = run_rgaa(RGAA621(), context)
@@ -58,6 +76,13 @@ def test_621_link_with_label_passes(
     run_rgaa,
     html,
 ):
+    """Verify that link with label passes for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+        html: HTML input for this scenario.
+    """
     context = context_factory(html)
 
     result = run_rgaa(RGAA621(), context)
@@ -78,6 +103,12 @@ def test_621_valid_aria_labelledby_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that valid ARIA labelledby passes for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<span id="label">Contact</span><a href="/contact" aria-labelledby="label"></a>')
 
     result = run_rgaa(RGAA621(), context)
@@ -89,6 +120,12 @@ def test_621_invalid_aria_labelledby_requires_review(
     context_factory,
     run_rgaa,
 ):
+    """Verify that invalid ARIA labelledby requires review for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<a href="/contact" aria-labelledby="missing"></a>')
 
     result = run_rgaa(RGAA621(), context)
@@ -100,6 +137,12 @@ def test_621_empty_image_alternative_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that empty image alternative fails for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<a href="/contact"><img src="contact.png" alt=""></a>')
 
     result = run_rgaa(RGAA621(), context)
@@ -111,6 +154,12 @@ def test_621_whitespace_only_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that whitespace only fails for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<a href="/contact">   </a>')
 
     result = run_rgaa(RGAA621(), context)
@@ -122,6 +171,12 @@ def test_621_position_anchor_is_ignored(
     context_factory,
     run_rgaa,
 ):
+    """Verify that position anchor is ignored for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<a id="section-contact"></a>')
 
     result = run_rgaa(RGAA621(), context)
@@ -133,6 +188,12 @@ def test_621_role_link_is_checked(
     context_factory,
     run_rgaa,
 ):
+    """Verify that role link is checked for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<span role="link" aria-label="Contact"></span>')
 
     result = run_rgaa(RGAA621(), context)
@@ -145,6 +206,12 @@ def test_621_empty_role_link_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that empty role link fails for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<span role="link"></span>')
 
     result = run_rgaa(RGAA621(), context)
@@ -156,6 +223,12 @@ def test_621_svg_without_title_requires_review(
     context_factory,
     run_rgaa,
 ):
+    """Verify that SVG without title requires review for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<a href="/contact"><svg><path d="M0 0 L10 10"/></svg></a>')
 
     result = run_rgaa(RGAA621(), context)
@@ -167,6 +240,12 @@ def test_621_dynamic_empty_link_requires_review(
     context_factory,
     run_rgaa,
 ):
+    """Verify that dynamic empty link requires review for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<a href="/contact" data-label="contact"></a>')
 
     result = run_rgaa(RGAA621(), context)
@@ -178,6 +257,12 @@ def test_621_failure_has_priority_over_review(
     context_factory,
     run_rgaa,
 ):
+    """Verify that failure has priority over review for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory(
         '<a href="/contact">Contact</a><a href="/empty"></a><a href="/dynamic" data-label="dynamic"></a>'
     )
@@ -194,6 +279,12 @@ def test_621_result_contains_recommendation(
     context_factory,
     run_rgaa,
 ):
+    """Verify the result contains recommendation scenario for criterion 6.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory('<a id="empty-link" href="/contact"></a>')
 
     result = run_rgaa(RGAA621(), context)

@@ -17,10 +17,27 @@ _ACCESSIBLE_MEDIA_ROLES = frozenset({"application", "document", "graphics-docume
 
 
 def _find_media(soup: BeautifulSoup) -> list[Tag]:
+    """Recense les médias non temporels qui relèvent du contrôle.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     return [tag for tag in soup.find_all(list(_MEDIA_TAGS)) if isinstance(tag, Tag) and not is_media_exempt(tag)]
 
 
 def _has_accessible_name(tag: Tag, soup: BeautifulSoup) -> bool:
+    """Vérifie si l’élément possède un nom accessible exploitable.
+
+    Args:
+        tag: Balise HTML à examiner.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     aria_label = tag.get("aria-label")
     if isinstance(aria_label, str) and aria_label.strip():
         return True
@@ -40,6 +57,15 @@ def _has_accessible_name(tag: Tag, soup: BeautifulSoup) -> bool:
 
 
 def _has_accessible_interface(tag: Tag, soup: BeautifulSoup) -> bool:
+    """Vérifie la présence d’indices d’une interface accessible aux technologies d’assistance.
+
+    Args:
+        tag: Balise HTML à examiner.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if tag.name in {"audio", "video"} and tag.has_attr("controls"):
         return True
 
@@ -51,6 +77,15 @@ def _has_accessible_interface(tag: Tag, soup: BeautifulSoup) -> bool:
 
 
 def _referenced_alternative(tag: Tag, soup: BeautifulSoup) -> bool:
+    """Retrouve les données de l’alternative référencée par le média.
+
+    Args:
+        tag: Balise HTML à examiner.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     for attribute in ("aria-describedby", "aria-details"):
         references = tag.get(attribute)
         if not isinstance(references, str):
@@ -63,6 +98,15 @@ def _referenced_alternative(tag: Tag, soup: BeautifulSoup) -> bool:
 
 
 def _alternative_is_adjacent(tag: Tag, soup: BeautifulSoup) -> bool:
+    """Vérifie si l’alternative se trouve à proximité immédiate du média.
+
+    Args:
+        tag: Balise HTML à examiner.
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     adjacent = find_adjacent_media_alternatives(tag)
     if adjacent.links_or_buttons or adjacent.text_candidates:
         return True
@@ -83,6 +127,10 @@ def _alternative_is_adjacent(tag: Tag, soup: BeautifulSoup) -> bool:
 
 
 class Test4131(RGAATest):
+    """Contrôle 4.13.1, rattaché à ce critère du RGAA. Chaque média temporel et non temporel est-il compatible avec
+    les technologies d’assistance (hors cas particuliers) ?
+    """
+
     test_id = "4.13.1"
     criterion_id = "4.13"
     required_capabilities = frozenset({Capability.DOM})
@@ -92,6 +140,15 @@ class Test4131(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 4.13.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 
@@ -172,6 +229,10 @@ class Test4131(RGAATest):
 
 
 class Test4132(RGAATest):
+    """Contrôle 4.13.2, rattaché à ce critère du RGAA. Chaque média temporel et non temporel est-il compatible avec
+    les technologies d’assistance (hors cas particuliers) ?
+    """
+
     test_id = "4.13.2"
     criterion_id = "4.13"
     required_capabilities = frozenset({Capability.DOM})
@@ -181,6 +242,15 @@ class Test4132(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 4.13.2 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 

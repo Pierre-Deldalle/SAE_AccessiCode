@@ -49,6 +49,14 @@ class ResponseIntegrityGrader:
         self,
         actual: dict[str, Any],
     ) -> IntegrityGrade:
+        """Note les anomalies de forme et de génération détectables dans la réponse.
+
+        Args:
+            actual: Réponse effectivement obtenue après l’appel à l’analyseur.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         issues: list[str] = []
 
         explanation = actual.get("explanation")
@@ -114,6 +122,14 @@ class ResponseIntegrityGrader:
     def _collect_texts(
         actual: dict[str, Any],
     ) -> list[str]:
+        """Rassemble les champs textuels utilisés pour les vérifications d’intégrité.
+
+        Args:
+            actual: Réponse effectivement obtenue après l’appel à l’analyseur.
+
+        Returns:
+            Liste des chaînes qui correspondent aux données soumises.
+        """
         texts: list[str] = []
 
         for key in (
@@ -135,6 +151,14 @@ class ResponseIntegrityGrader:
     def _is_fallback_explanation(
         explanation: str,
     ) -> bool:
+        """Reconnaît l’explication de repli d’une réponse indéterminée.
+
+        Args:
+            explanation: Texte d’explication du verdict.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         lowered = explanation.casefold()
 
         return "n'a pas pu être détermin" in lowered
@@ -143,6 +167,14 @@ class ResponseIntegrityGrader:
         self,
         text: str,
     ) -> bool:
+        """Détecte les marques de génération ou d’instructions dans le texte.
+
+        Args:
+            text: Texte sur lequel porte la vérification.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         lowered = text.casefold()
 
         return any(marker.casefold() in lowered for marker in self.META_MARKERS)
@@ -151,6 +183,14 @@ class ResponseIntegrityGrader:
     def _looks_truncated(
         explanation: str,
     ) -> bool:
+        """Recherche des indices de fin incomplète dans l’explication.
+
+        Args:
+            explanation: Texte d’explication du verdict.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         text = explanation.strip()
 
         if not text:
@@ -184,6 +224,14 @@ class ResponseIntegrityGrader:
     def _is_overlong(
         texts: list[str],
     ) -> bool:
+        """Vérifie les limites de longueur par texte et pour l’ensemble de la réponse.
+
+        Args:
+            texts: Donnée « texts » utilisée par ce traitement.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         if any(len(text) > 1000 for text in texts):
             return True
 

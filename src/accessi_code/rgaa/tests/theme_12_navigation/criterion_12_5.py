@@ -15,11 +15,22 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class _SearchAccess(RGAATest):
+    """Fournit les vérifications communes d’accès au moteur de recherche."""
+
     required_capabilities = frozenset({Capability.DOM})
     # Preuves collectées dans le navigateur (ContextEnricher).
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
 
     async def run(self, context, services=None):
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         all_pages = pages(context)
         if len(all_pages) < 2:
             return result(self, 0, empty="Comparaison entre pages non applicable : page unique.")
@@ -93,15 +104,27 @@ class _SearchAccess(RGAATest):
 
 
 class Test1251(_SearchAccess):
+    """Contrôle 12.5.1, rattaché à ce critère du RGAA. Dans chaque ensemble de pages, le moteur de recherche est-il
+    atteignable de manière identique ?
+    """
+
     test_id = "12.5.1"
     criterion_id = "12.5"
 
 
 class Test1252(_SearchAccess):
+    """Contrôle 12.5.2, rattaché à ce critère du RGAA. Dans chaque ensemble de pages, le moteur de recherche est-il
+    atteignable de manière identique ?
+    """
+
     test_id = "12.5.2"
     criterion_id = "12.5"
 
 
 class Test1253(_SearchAccess):
+    """Contrôle 12.5.3, rattaché à ce critère du RGAA. Dans chaque ensemble de pages, le moteur de recherche est-il
+    atteignable de manière identique ?
+    """
+
     test_id = "12.5.3"
     criterion_id = "12.5"

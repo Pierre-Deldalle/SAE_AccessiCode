@@ -21,6 +21,11 @@ EVALS_ROOT = Path(__file__).resolve().parent
 
 
 def parse_args() -> argparse.Namespace:
+    """Déclare les options de la commande et lit les arguments fournis.
+
+    Returns:
+        Arguments lus pour la commande.
+    """
     parser = argparse.ArgumentParser(
         description="Exécute les évaluations IA d'AccessiCode.",
     )
@@ -66,6 +71,15 @@ def load_prompt_template(
     task,
     prompt_file: Path | None,
 ) -> str | None:
+    """Charge et valide le gabarit candidat, ou laisse l’analyse utiliser le prompt de production.
+
+    Args:
+        task: Tâche d’évaluation qui définit l’exécution et la notation des cas.
+        prompt_file: Chemin du fichier candidat, ou None pour conserver le prompt de production.
+
+    Returns:
+        Texte, ou None si elle n’est pas disponible.
+    """
     if prompt_file is None:
         return None
 
@@ -85,12 +99,26 @@ def get_dataset_path(
     task_name: str,
     dataset_name: str,
 ) -> Path:
+    """Construit le chemin local du jeu d’évaluation demandé.
+
+    Args:
+        task_name: Nom de la tâche dans le registre d’évaluation.
+        dataset_name: Nom du jeu utilisé pour la campagne.
+
+    Returns:
+        Chemin local disponible pour la suite du traitement.
+    """
     return EVALS_ROOT / "datasets" / task_name / f"{dataset_name}.json"
 
 
 def print_result(
     result: EvalResult,
 ) -> None:
+    """Affiche le verdict, la note et les diagnostics d’un cas.
+
+    Args:
+        result: Résultat de l’exécution à présenter ou à exploiter.
+    """
     print("-" * 60)
 
     print(f"Case             : {result.case_id}")
@@ -147,6 +175,11 @@ def print_result(
 def print_summary(
     report: EvalReport,
 ) -> None:
+    """Affiche les métriques agrégées du jeu d’évaluation.
+
+    Args:
+        report: Rapport contenant la synthèse des résultats.
+    """
     print()
     print("=" * 60)
     print("ACCESSICODE AI EVALUATION")
@@ -225,6 +258,11 @@ def print_summary(
 
 
 async def main() -> None:
+    """Exécute le jeu demandé pour la tâche et affiche son rapport.
+
+    Raises:
+        SystemExit: --concurrency doit être supérieur ou égal à 1.
+    """
     args = parse_args()
 
     evaluation_model = args.llm_model if args.llm_model is not None else settings.LLM_MODEL

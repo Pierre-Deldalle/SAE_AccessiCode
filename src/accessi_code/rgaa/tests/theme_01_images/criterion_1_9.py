@@ -44,11 +44,27 @@ _CAPTION_MAX_LENGTH = 250
 
 
 def _normalize(text: str) -> str:
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        text: Texte sur lequel porte la vérification.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join(text.split()).casefold()
 
 
 def _caption_anchor(element: ImageElement) -> Tag:
     # Image seule dans son paragraphe : la légende est à côté du paragraphe.
+    """Repère la balise servant de point d’ancrage à la légende.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Balise HTML disponible pour la suite du traitement.
+    """
     parent = element.tag.parent
     if isinstance(parent, Tag) and parent.name in {"p", "div", "a"} and not parent.get_text(strip=True):
         return parent
@@ -79,14 +95,39 @@ class _CaptionTest(ImageTest):
     empty_summary = "Aucune image légendée."
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.9.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return element.has_caption or caption_candidate(element) is not None
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.9 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         if element.has_caption:
             return self._check_figure(element)
         return await self._check_candidate(element, evaluation)
 
     def _check_figure(self, element: ImageElement) -> Outcome:
+        """Vérifie l’association de la légende à l’image dans la figure.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         figure, caption = element.figure, element.figcaption
         assert figure is not None and caption is not None
 
@@ -116,6 +157,18 @@ class _CaptionTest(ImageTest):
         )
 
     async def _check_candidate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue si un texte voisin est une légende qui doit être reliée à l’image.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+
+        Raises:
+            TypeError: StructureCandidateAnalysis attendu.
+        """
         candidate = caption_candidate(element)
         assert candidate is not None
         text = candidate.get_text(" ", strip=True)
@@ -183,6 +236,17 @@ class _CaptionTest(ImageTest):
 
     @staticmethod
     def _unlinked(element: ImageElement, candidate: Tag, text: str, **evidence) -> Outcome:
+        """Signale une légende repérée dont l’association à l’image est absente.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            candidate: Balise html associé à « candidate ».
+            text: Texte sur lequel porte la vérification.
+            **evidence: Éléments complémentaires permettant de justifier le résultat.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         anchor = _caption_anchor(element)
         caption_first = candidate is anchor.find_previous_sibling()
         before = f"{candidate} {anchor}" if caption_first else f"{anchor} {candidate}"

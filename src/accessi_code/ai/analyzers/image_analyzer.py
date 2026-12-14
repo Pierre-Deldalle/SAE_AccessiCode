@@ -40,11 +40,19 @@ from accessi_code.analysis.images import (
 
 
 class OllamaImageAnalyzer:
+    """Combine les observations du modèle visuel et les jugements textuels utilisés pour les contrôles d’images."""
+
     def __init__(
         self,
         vlm: OllamaVLM,
         llm: OllamaLLM,
     ):
+        """Initialise les données et dépendances de OllamaImageAnalyzer.
+
+        Args:
+            vlm: Client du modèle capable d’observer des images.
+            llm: Client du modèle de langage.
+        """
         self.vlm = vlm
         self.llm = llm
 
@@ -59,6 +67,15 @@ class OllamaImageAnalyzer:
         *,
         prompt_template: str | None = None,
     ) -> ImageRoleAnalysis:
+        """Détermine si l’image est porteuse d’information à partir de son contexte et de son observation.
+
+        Args:
+            image: Informations de l’image, avec sa source et son contexte.
+            prompt_template: Gabarit de remplacement pour cet appel, ou None pour le prompt de production.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         visual = await self.observe(image)
 
         template = IMAGE_INFORMATION_ROLE_PROMPT if prompt_template is None else prompt_template
@@ -102,6 +119,15 @@ class OllamaImageAnalyzer:
         *,
         prompt_template: str | None = None,
     ) -> ImageRoleAnalysis:
+        """Juge le rôle informatif d’une zone réactive en tenant compte de sa fonction et de l’image disponible.
+
+        Args:
+            area: Zone réactive avec ses attributs et, lorsqu’elle existe, son image.
+            prompt_template: Gabarit de remplacement pour cet appel, ou None pour le prompt de production.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         visual_payload: dict[str, Any] = {
             "available": False,
         }
@@ -145,6 +171,19 @@ class OllamaImageAnalyzer:
         *,
         prompt_template: str | None = None,
     ) -> DescriptionAnalysis:
+        """Évalue si une description détaillée restitue fidèlement les observations de l’image.
+
+        Args:
+            image: Informations de l’image, avec sa source et son contexte.
+            description: Description à interpréter ou à associer au résultat.
+            prompt_template: Gabarit de remplacement pour cet appel, ou None pour le prompt de production.
+
+        Returns:
+            Résultat produit pour les données fournies.
+
+        Raises:
+            ValueError: is_detailed_description doit être true, false ou null.
+        """
         visual = await self.observe(image)
 
         template = DETAILED_DESCRIPTION_PROMPT if prompt_template is None else prompt_template
@@ -369,6 +408,17 @@ class OllamaImageAnalyzer:
         *,
         prompt_template: str | None = None,
     ) -> ImageProfile:
+        """Établit le profil RGAA à partir du HTML, du contexte et des observations disponibles.
+
+        Args:
+            element_html: Fragment HTML de l’élément soumis à l’analyse.
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            visual_observations: Description produite par l’observation visuelle de l’image.
+            prompt_template: Gabarit de remplacement pour cet appel, ou None pour le prompt de production.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         template = IMAGE_PROFILE_PROMPT if prompt_template is None else prompt_template
         prompt = template.format(
             element_html=element_html,
@@ -408,6 +458,14 @@ class OllamaImageAnalyzer:
         self,
         image: ImageInfo,
     ) -> str | bytes:
+        """Résout la donnée d’image que le modèle de vision doit recevoir.
+
+        Args:
+            image: Informations de l’image, avec sa source et son contexte.
+
+        Returns:
+            Valeur trouvée à partir des paramètres fournis.
+        """
         if image.image_data:
             return image.image_data
 
@@ -441,6 +499,16 @@ class OllamaImageAnalyzer:
         *,
         prompt_template: str | None = None,
     ) -> VisualObservation:
+        """Obtient une description visuelle ou réutilise celle mise en cache pour ce gabarit.
+
+        Args:
+            image: Informations de l’image, avec sa source et son contexte.
+            image_input: Chemin ou octets de l’image remis au modèle de vision.
+            prompt_template: Gabarit de remplacement pour cet appel, ou None pour le prompt de production.
+
+        Returns:
+            Valeur trouvée à partir des paramètres fournis.
+        """
         cache_key = make_key("visual", prompt_template, image.image_path or image.src or str(id(image_input)))
 
         cached = self._visual_cache.get(cache_key)
@@ -467,6 +535,15 @@ class OllamaImageAnalyzer:
         *,
         prompt: str,
     ) -> dict[str, Any]:
+        """Demande au modèle visuel une observation et interprète sa réponse JSON.
+
+        Args:
+            image_input: Chemin ou octets de l’image remis au modèle de vision.
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         strict_prompt = f"{prompt}\n\nIMPORTANT : retourne uniquement un objet JSON valide."
 
         last_error: Exception | None = None
@@ -492,6 +569,14 @@ class OllamaImageAnalyzer:
         self,
         prompt: str,
     ) -> dict[str, Any]:
+        """Demande au modèle textuel un jugement et interprète sa réponse JSON.
+
+        Args:
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         strict_prompt = f"{prompt}\n\nIMPORTANT : retourne uniquement un objet JSON valide."
 
         last_error: Exception | None = None
@@ -515,6 +600,15 @@ class OllamaImageAnalyzer:
         prompt: str,
         image_input: str | bytes,
     ) -> str:
+        """Soumet l’image et le prompt au modèle visuel avec reprise sur les erreurs prévues.
+
+        Args:
+            prompt: Texte de la consigne adressée au modèle.
+            image_input: Chemin ou octets de l’image remis au modèle de vision.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         last_error: Exception | None = None
 
         for attempt in range(2):
@@ -545,6 +639,14 @@ class OllamaImageAnalyzer:
         self,
         prompt: str,
     ) -> str:
+        """Soumet le prompt au modèle textuel avec reprise sur les erreurs prévues.
+
+        Args:
+            prompt: Texte de la consigne adressée au modèle.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         last_error: Exception | None = None
 
         for attempt in range(2):
@@ -574,6 +676,17 @@ class OllamaImageAnalyzer:
     def _build_role_analysis(
         data: dict[str, Any],
     ) -> ImageRoleAnalysis:
+        """Convertit les champs JSON en résultat d’analyse du rôle informatif.
+
+        Args:
+            data: Données structurées lues ou produites par l’opération.
+
+        Returns:
+            Résultat produit pour les données fournies.
+
+        Raises:
+            ValueError: information_bearing doit être true, false ou null.
+        """
         information_bearing = data.get("information_bearing")
 
         if information_bearing not in {
@@ -595,6 +708,14 @@ class OllamaImageAnalyzer:
     def _get_strings(
         value: Any,
     ) -> list[str]:
+        """Extrait les chaînes exploitables d’une valeur produite par le modèle.
+
+        Args:
+            value: Valeur à normaliser, valider ou convertir.
+
+        Returns:
+            Liste des chaînes qui correspondent aux données soumises.
+        """
         if not isinstance(
             value,
             list,
@@ -607,6 +728,14 @@ class OllamaImageAnalyzer:
     def _get_confidence(
         value: Any,
     ) -> str:
+        """Normalise le niveau de confiance retourné par le modèle.
+
+        Args:
+            value: Valeur à normaliser, valider ou convertir.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         if value in {
             "low",
             "medium",

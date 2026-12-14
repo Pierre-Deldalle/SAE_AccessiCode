@@ -16,6 +16,17 @@ def create_case(
     expected: bool | None,
     confidence: str = "high",
 ) -> EvalCase:
+    """Prepare the case used by the scenario.
+
+    Args:
+        case_id: Scenario value for case ID.
+        actual: Observed value passed to the comparison.
+        expected: Expected output or verdict for this scenario.
+        confidence: Confidence supplied by the simulated model.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return EvalCase(
         id=case_id,
         input_data={
@@ -29,6 +40,8 @@ def create_case(
 
 
 class RelevantTask(TernaryEvalTask):
+    """Model the relevant task dependency used by these scenarios."""
+
     name = "relevant"
 
     async def execute(
@@ -37,6 +50,15 @@ class RelevantTask(TernaryEvalTask):
         *,
         prompt_template: str | None = None,
     ) -> dict[str, Any]:
+        """Simulate task execution for the scenario.
+
+        Args:
+            case: Input and expected data for this evaluation case.
+            prompt_template: Replacement prompt used by the scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return {
             "relevant": case.input_data["actual"],
             "confidence": case.input_data["confidence"],
@@ -45,6 +67,8 @@ class RelevantTask(TernaryEvalTask):
 
 
 class CrashingTask(TernaryEvalTask):
+    """Model the crashing task dependency used by these scenarios."""
+
     name = "crashing"
 
     async def execute(
@@ -53,10 +77,21 @@ class CrashingTask(TernaryEvalTask):
         *,
         prompt_template: str | None = None,
     ) -> dict[str, Any]:
+        """Simulate task execution for the scenario.
+
+        Args:
+            case: Input and expected data for this evaluation case.
+            prompt_template: Replacement prompt used by the scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         raise RuntimeError("Erreur volontaire")
 
 
 class MixedTask(TernaryEvalTask):
+    """Model the mixed task dependency used by these scenarios."""
+
     name = "mixed"
 
     async def execute(
@@ -65,6 +100,15 @@ class MixedTask(TernaryEvalTask):
         *,
         prompt_template: str | None = None,
     ) -> dict[str, Any]:
+        """Simulate task execution for the scenario.
+
+        Args:
+            case: Input and expected data for this evaluation case.
+            prompt_template: Replacement prompt used by the scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         if case.id == "crash":
             raise RuntimeError("Erreur volontaire")
 
@@ -76,6 +120,8 @@ class MixedTask(TernaryEvalTask):
 
 
 class InvalidConfidenceTask(TernaryEvalTask):
+    """Model the invalid confidence task dependency used by these scenarios."""
+
     name = "invalid_confidence"
 
     async def execute(
@@ -84,6 +130,15 @@ class InvalidConfidenceTask(TernaryEvalTask):
         *,
         prompt_template: str | None = None,
     ) -> dict[str, Any]:
+        """Simulate task execution for the scenario.
+
+        Args:
+            case: Input and expected data for this evaluation case.
+            prompt_template: Replacement prompt used by the scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return {
             "relevant": True,
             "confidence": "certain",
@@ -92,6 +147,8 @@ class InvalidConfidenceTask(TernaryEvalTask):
 
 
 class CancelledTask(TernaryEvalTask):
+    """Model the cancelled task dependency used by these scenarios."""
+
     name = "cancelled"
 
     async def execute(
@@ -100,13 +157,25 @@ class CancelledTask(TernaryEvalTask):
         *,
         prompt_template: str | None = None,
     ) -> dict[str, Any]:
+        """Simulate task execution for the scenario.
+
+        Args:
+            case: Input and expected data for this evaluation case.
+            prompt_template: Replacement prompt used by the scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         raise asyncio.CancelledError
 
 
 class PromptAwareTask(TernaryEvalTask):
+    """Model the prompt aware task dependency used by these scenarios."""
+
     name = "prompt_aware"
 
     def __init__(self):
+        """Initialize the prompt aware task test double with the supplied state."""
         self.received_prompt: str | None = None
 
     async def execute(
@@ -115,6 +184,15 @@ class PromptAwareTask(TernaryEvalTask):
         *,
         prompt_template: str | None = None,
     ) -> dict[str, Any]:
+        """Simulate task execution for the scenario.
+
+        Args:
+            case: Input and expected data for this evaluation case.
+            prompt_template: Replacement prompt used by the scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         self.received_prompt = prompt_template
 
         return {
@@ -125,9 +203,12 @@ class PromptAwareTask(TernaryEvalTask):
 
 
 class ConcurrencyTask(TernaryEvalTask):
+    """Model the concurrency task dependency used by these scenarios."""
+
     name = "concurrency"
 
     def __init__(self):
+        """Initialize the concurrency task test double with the supplied state."""
         self.active = 0
         self.max_active = 0
 
@@ -137,6 +218,15 @@ class ConcurrencyTask(TernaryEvalTask):
         *,
         prompt_template: str | None = None,
     ) -> dict[str, Any]:
+        """Simulate task execution for the scenario.
+
+        Args:
+            case: Input and expected data for this evaluation case.
+            prompt_template: Replacement prompt used by the scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         self.active += 1
 
         self.max_active = max(
@@ -156,6 +246,7 @@ class ConcurrencyTask(TernaryEvalTask):
 
 
 def test_runner_marks_correct_answer_as_correct():
+    """Verify that runner marks correct answer as correct."""
     runner = EvalRunner()
 
     case = create_case(
@@ -186,6 +277,7 @@ def test_runner_marks_correct_answer_as_correct():
 
 
 def test_runner_marks_wrong_answer_as_incorrect():
+    """Verify that runner marks wrong answer as incorrect."""
     runner = EvalRunner()
 
     case = create_case(
@@ -212,6 +304,7 @@ def test_runner_marks_wrong_answer_as_incorrect():
 
 
 def test_runner_uses_confidence_in_score():
+    """Verify that runner uses confidence in score."""
     runner = EvalRunner()
 
     case = create_case(
@@ -236,6 +329,7 @@ def test_runner_uses_confidence_in_score():
 
 
 def test_runner_converts_exception_to_error():
+    """Verify that runner converts exception to error."""
     runner = EvalRunner()
 
     case = create_case(
@@ -263,6 +357,7 @@ def test_runner_converts_exception_to_error():
 
 
 def test_runner_continues_after_case_error():
+    """Verify the runner continues after case error scenario."""
     runner = EvalRunner()
 
     cases = [
@@ -295,6 +390,7 @@ def test_runner_continues_after_case_error():
 
 
 def test_runner_converts_invalid_confidence_to_error():
+    """Verify that runner converts invalid confidence to error."""
     runner = EvalRunner()
 
     case = create_case(
@@ -316,6 +412,7 @@ def test_runner_converts_invalid_confidence_to_error():
 
 
 def test_runner_preserves_cancelled_error():
+    """Verify that runner preserves cancelled error."""
     runner = EvalRunner()
 
     case = create_case(
@@ -334,6 +431,7 @@ def test_runner_preserves_cancelled_error():
 
 
 def test_runner_forwards_prompt_template_to_task():
+    """Verify that runner forwards prompt template to task."""
     runner = EvalRunner()
 
     task = PromptAwareTask()
@@ -360,6 +458,7 @@ def test_runner_forwards_prompt_template_to_task():
 
 
 def test_runner_uses_no_alternative_prompt_by_default():
+    """Verify that runner uses no alternative prompt by default."""
     runner = EvalRunner()
 
     task = PromptAwareTask()
@@ -381,6 +480,7 @@ def test_runner_uses_no_alternative_prompt_by_default():
 
 
 def test_runner_limits_parallel_execution():
+    """Verify the runner limits parallel execution scenario."""
     runner = EvalRunner(max_concurrency=3)
 
     task = ConcurrencyTask()
@@ -409,6 +509,7 @@ def test_runner_limits_parallel_execution():
 
 
 def test_runner_rejects_invalid_concurrency():
+    """Verify that runner rejects invalid concurrency."""
     with pytest.raises(
         ValueError,
         match="max_concurrency",

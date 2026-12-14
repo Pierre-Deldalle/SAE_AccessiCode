@@ -127,6 +127,15 @@ def split_recommendation(recommendation: str | None) -> RecommendationParts:
 
 
 def _same_code(first: str | None, second: str | None) -> bool:
+    """Compare deux extraits de code en normalisant les espaces.
+
+    Args:
+        first: Première valeur de la comparaison.
+        second: Seconde valeur de la comparaison.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return bool(first and second) and " ".join(str(first).split()) == " ".join(str(second).split())
 
 
@@ -181,6 +190,15 @@ def location_text(finding: Finding) -> str:
 
 
 def _finding_html(finding: Finding, shared_text: str = "") -> str:
+    """Construit le rendu d’une observation avec son emplacement et sa correction.
+
+    Args:
+        finding: Observation décrivant un élément et le problème repéré.
+        shared_text: Recommandation commune déjà affichée à l’échelle du test.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     html = [
         '<li class="ac-finding">',
         '<p class="ac-location">'
@@ -199,6 +217,14 @@ def _finding_html(finding: Finding, shared_text: str = "") -> str:
 
 
 def _test_html(test: TestResult) -> str:
+    """Construit le rendu d’un test avec son statut et ses observations.
+
+    Args:
+        test: Contrôle qui produit le résultat ou instance utilisée dans le scénario.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     status = STATUS_LABELS.get(test.status, test.status.value)
     html = [
         f'<div class="ac-test ac-status-{_STATUS_CLASS.get(test.status, "na")}">',
@@ -231,6 +257,14 @@ def _test_html(test: TestResult) -> str:
 
 
 def _criterion_html(criterion: CriterionResult) -> str:
+    """Construit le rendu dépliable d’un critère et de ses tests.
+
+    Args:
+        criterion: Donnée « criterion » utilisée par ce traitement.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     info = criterion_info(criterion.criterion_id)
     status = STATUS_LABELS.get(criterion.status, criterion.status.value)
     css = _STATUS_CLASS.get(criterion.status, "na")
@@ -255,6 +289,14 @@ def _criterion_html(criterion: CriterionResult) -> str:
 
 
 def _overview_html(summary: ThemeSummary) -> str:
+    """Construit le résumé des critères et des statuts pour la thématique.
+
+    Args:
+        summary: Résumé destiné à la synthèse ou au détail de l’audit.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     counts = summary.criteria_counts
     parts = []
     if summary.score is not None:

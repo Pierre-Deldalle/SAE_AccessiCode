@@ -8,15 +8,26 @@ from accessi_code.rgaa.tests.theme_01_images._common import outcome
 
 
 class _FakeTest:
+    """Simulate check X.Y.Z in tests of the audit machinery."""
+
     test_id = "X.Y.Z"
     criterion_id = "X.Y"
 
 
 def _soup(html: str) -> BeautifulSoup:
+    """Provide the soup fixture or helper used by this scenario.
+
+    Args:
+        html: HTML input for this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return BeautifulSoup(html, "html.parser")
 
 
 def test_finding_location_fields_are_optional():
+    """Verify that finding location fields are optional."""
     finding = Finding(element="a[index=0]", message="msg")
 
     assert finding.line is None
@@ -24,6 +35,7 @@ def test_finding_location_fields_are_optional():
 
 
 def test_make_outcome_with_node_fills_line_and_snippet():
+    """Verify the make outcome with node fills line and snippet scenario."""
     node = _soup('<main>\n\n<a href="#">Lire</a></main>').find("a")
 
     result = make_outcome(Status.FAIL, "a[index=0]", "Intitulé absent.", "Ajouter un intitulé.", node=node, kind="x")
@@ -36,6 +48,7 @@ def test_make_outcome_with_node_fills_line_and_snippet():
 
 
 def test_make_outcome_without_node_leaves_location_empty():
+    """Verify the make outcome without node leaves location empty scenario."""
     result = make_outcome(Status.NEEDS_REVIEW, "a[index=0]", "À vérifier.")
 
     assert result.finding is not None
@@ -44,12 +57,14 @@ def test_make_outcome_without_node_leaves_location_empty():
 
 
 def test_make_outcome_pass_without_message_has_no_finding_even_with_node():
+    """Verify that make outcome pass without message has no finding even with node."""
     node = _soup("<a href='/'>Accueil</a>").find("a")
 
     assert make_outcome(Status.PASS, "a[index=0]", node=node).finding is None
 
 
 def test_build_result_keeps_finding_location():
+    """Verify that build result keeps finding location."""
     node = _soup("<p>x</p>\n<table></table>").find("table")
 
     result = build_result(
@@ -63,6 +78,7 @@ def test_build_result_keeps_finding_location():
 
 
 def test_theme_01_outcome_uses_image_tag_by_default():
+    """Verify that theme 01 outcome uses image tag by default."""
     soup = _soup('<p>texte</p>\n<img src="logo.png">')
     element = find_image_elements(soup)[0]
 
@@ -74,6 +90,7 @@ def test_theme_01_outcome_uses_image_tag_by_default():
 
 
 def test_theme_01_outcome_accepts_explicit_node():
+    """Verify that theme 01 outcome accepts explicit node."""
     soup = _soup('<a href="/">\n<img src="logo.png"></a>')
     element = find_image_elements(soup)[0]
 

@@ -22,6 +22,8 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class _Criterion41Test(RGAATest):
+    """Mutualise les vérifications d’existence d’alternatives aux médias temporels."""
+
     required_capabilities = frozenset({Capability.DOM})
     media_kind: str
     media_description: str
@@ -31,6 +33,15 @@ class _Criterion41Test(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 
@@ -119,6 +130,10 @@ class _Criterion41Test(RGAATest):
 
 
 class Test411(_Criterion41Test):
+    """Contrôle 4.1.1, rattaché à ce critère du RGAA. Chaque média temporel pré-enregistré a-t-il, si nécessaire,
+    une transcription textuelle ou une audiodescription (hors cas particuliers) ?
+    """
+
     test_id = "4.1.1"
     criterion_id = "4.1"
     media_kind = "audio"
@@ -126,6 +141,10 @@ class Test411(_Criterion41Test):
 
 
 class Test412(_Criterion41Test):
+    """Contrôle 4.1.2, rattaché à ce critère du RGAA. Chaque média temporel pré-enregistré a-t-il, si nécessaire,
+    une transcription textuelle ou une audiodescription (hors cas particuliers) ?
+    """
+
     test_id = "4.1.2"
     criterion_id = "4.1"
     media_kind = "video"
@@ -133,6 +152,10 @@ class Test412(_Criterion41Test):
 
 
 class Test413(_Criterion41Test):
+    """Contrôle 4.1.3, rattaché à ce critère du RGAA. Chaque média temporel pré-enregistré a-t-il, si nécessaire,
+    une transcription textuelle ou une audiodescription (hors cas particuliers) ?
+    """
+
     test_id = "4.1.3"
     criterion_id = "4.1"
     media_kind = "video"
@@ -140,6 +163,14 @@ class Test413(_Criterion41Test):
 
 
 def _aggregate_statuses(statuses: list[TestStatus]) -> TestStatus:
+    """Combine les statuts des éléments pour déterminer le verdict global du contrôle.
+
+    Args:
+        statuses: Statuts individuels à agréger.
+
+    Returns:
+        Statut du contrôle disponible pour la suite du traitement.
+    """
     if TestStatus.FAIL in statuses:
         return TestStatus.FAIL
     if TestStatus.NEEDS_REVIEW in statuses:

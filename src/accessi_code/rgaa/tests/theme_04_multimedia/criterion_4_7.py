@@ -17,6 +17,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test471(RGAATest):
+    """Contrôle 4.7.1, rattaché à ce critère du RGAA. Chaque média temporel est-il clairement identifiable (hors
+    cas particuliers) ?
+    """
+
     test_id = "4.7.1"
     criterion_id = "4.7"
     required_capabilities = frozenset({Capability.DOM})
@@ -26,6 +30,15 @@ class Test471(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 4.7.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 

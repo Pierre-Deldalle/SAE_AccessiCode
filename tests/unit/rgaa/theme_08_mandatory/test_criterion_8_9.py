@@ -8,6 +8,12 @@ from tests.ai_fakes import structure, text_services
 
 
 def test_clean_page_passes(context_factory, run_rgaa):
+    """Verify that clean page passes for criterion 8.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<h1>Titre</h1><p>Texte<br>suite</p><p><img src='a.png' alt='Plan'></p>"
     ai = text_services()
     result = run_rgaa(Test891(), context_factory(html), ai)
@@ -30,6 +36,16 @@ def test_clean_page_passes(context_factory, run_rgaa):
     ],
 )
 def test_spacing_usages_fail_without_ai(html, usage, snippet, after, context_factory, run_rgaa):
+    """Verify the spacing usages fail without AI scenario for criterion 8.9.
+
+    Args:
+        html: HTML input for this scenario.
+        usage: Scenario value for usage.
+        snippet: Scenario value for snippet.
+        after: Expected code after the correction.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     result = run_rgaa(Test891(), context_factory(html), ai)
     assert result.status == Status.FAIL
@@ -42,10 +58,22 @@ def test_spacing_usages_fail_without_ai(html, usage, snippet, after, context_fac
 
 
 def test_hidden_empty_paragraph_is_ignored(context_factory, run_rgaa):
+    """Verify that hidden empty paragraph is ignored for criterion 8.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     assert run_rgaa(Test891(), context_factory("<div hidden><p></p></div>")).status == Status.PASS
 
 
 def test_real_quote_passes(context_factory, run_rgaa):
+    """Verify that real quote passes for criterion 8.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(structure_answer=structure(True, suggestion="Utiliser un div."))
     html = "<blockquote>« Le mieux est l'ennemi du bien. » — Voltaire</blockquote>"
     result = run_rgaa(Test891(), context_factory(html), ai)
@@ -56,6 +84,12 @@ def test_real_quote_passes(context_factory, run_rgaa):
 
 
 def test_blockquote_used_for_indentation_fails(context_factory, run_rgaa):
+    """Verify that blockquote used for indentation fails for criterion 8.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     suggestion = "Remplacer les balises blockquote par des balises div."
     ai = text_services(structure_answer=structure(False, suggestion=suggestion))
     quote = "<blockquote><p>Horaires : 9 h - 18 h</p></blockquote>"
@@ -68,10 +102,22 @@ def test_blockquote_used_for_indentation_fails(context_factory, run_rgaa):
 
 
 def test_blockquote_without_ai_needs_review(context_factory, run_rgaa):
+    """Verify the blockquote without AI needs review scenario for criterion 8.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     assert run_rgaa(Test891(), context_factory("<blockquote>Texte</blockquote>")).status == Status.NEEDS_REVIEW
 
 
 def test_ai_exception_gives_error(context_factory, run_rgaa):
+    """Verify that an exception from the AI service yields an execution error for criterion 8.9.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(structure_answer=RuntimeError("panne"))
     quote = "<blockquote>Texte</blockquote>"
     result = run_rgaa(Test891(), context_factory(f"<main>\n{quote}\n</main>"), ai)

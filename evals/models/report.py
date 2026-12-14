@@ -58,6 +58,16 @@ class EvalReport:
         dataset_name: str,
         results: list[EvalResult],
     ) -> EvalReport:
+        """Calcule les métriques de décision, d’intégrité et de suggestion à partir des cas exécutés.
+
+        Args:
+            task_name: Nom de la tâche dans le registre d’évaluation.
+            dataset_name: Nom du jeu utilisé pour la campagne.
+            results: Résultats individuels de la campagne.
+
+        Returns:
+            Statistiques agrégées pour la tâche et le jeu indiqués.
+        """
         total = len(results)
 
         correct = sum(result.status == EvalStatus.CORRECT for result in results)
@@ -154,6 +164,14 @@ class EvalReport:
     def _count_correct(
         results: list[EvalResult],
     ) -> int:
+        """Compte les résultats dont le verdict évalué est correct.
+
+        Args:
+            results: Résultats individuels de la campagne.
+
+        Returns:
+            Valeur entière calculée.
+        """
         return sum(result.status == EvalStatus.CORRECT for result in results)
 
     @staticmethod
@@ -161,6 +179,15 @@ class EvalReport:
         results: list[EvalResult],
         issue: str,
     ) -> int:
+        """Compte les cas qui présentent l’anomalie demandée.
+
+        Args:
+            results: Résultats individuels de la campagne.
+            issue: Texte associé à « issue ».
+
+        Returns:
+            Valeur entière calculée.
+        """
         return sum(issue in result.decision_issues for result in results)
 
     @staticmethod
@@ -168,6 +195,15 @@ class EvalReport:
         correct: int,
         total: int,
     ) -> float:
+        """Convertit une fraction en pourcentage, avec zéro si le total est nul.
+
+        Args:
+            correct: Entier associé à « correct ».
+            total: Nombre total d’éléments pris en compte.
+
+        Returns:
+            Valeur numérique calculée.
+        """
         if total == 0:
             return 0.0
 

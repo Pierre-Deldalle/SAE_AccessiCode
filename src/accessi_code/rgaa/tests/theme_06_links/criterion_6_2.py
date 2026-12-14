@@ -37,6 +37,15 @@ class Test621(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 6.2.1. Vérifie la présence d'un intitulé pour les liens.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._get_dom(context)
 
         links = [element for element in soup.find_all(True) if self._is_link(element)]
@@ -136,6 +145,17 @@ class Test621(RGAATest):
 
     @staticmethod
     def _get_dom(context: AuditContext) -> BeautifulSoup:
+        """Récupère le document HTML nécessaire au contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+
+        Returns:
+            Document HTML mis à disposition du contrôle.
+
+        Raises:
+            ValueError: Le test 6.2.1 nécessite un DOM HTML.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError("Le test 6.2.1 nécessite un DOM HTML.")
         return context.dom
@@ -293,6 +313,14 @@ class Test621(RGAATest):
 
     @staticmethod
     def _is_aria_hidden(element: Tag) -> bool:
+        """Indique si l’élément est masqué aux technologies d’assistance.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return str(element.get("aria-hidden", "")).strip().lower() == "true"
 
     @staticmethod
@@ -335,6 +363,15 @@ class Test621(RGAATest):
 
     @staticmethod
     def _identifier(element: Tag, index: int) -> str:
+        """Construit un identifiant lisible permettant de retrouver l’élément concerné.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            index: Position de l’élément dans la collection.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         element_id = element.get("id")
 
         if isinstance(element_id, str) and element_id.strip():

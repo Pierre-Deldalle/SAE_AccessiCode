@@ -27,8 +27,31 @@ CONTEXTS: list = []
 
 
 def make_test(test_id: str, criterion_id: str, status=TestStatus.PASS, error: Exception | None = None):
+    """Prepare the test used by the scenario.
+
+    Args:
+        test_id: Identifier of the check exercised by the scenario.
+        criterion_id: Scenario value for criterion ID.
+        status: Status supplied to or expected from the check.
+        error: Exception used to exercise the failure path.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
+
     class FakeTest(RGAATest):
+        """Model the test dependency used by these scenarios."""
+
         async def run(self, context, services=None):
+            """Simulate check execution for the scenario.
+
+            Args:
+                context: Audit context prepared for this scenario.
+                services: Audit services or test doubles available to the check.
+
+            Returns:
+                The result or test double prepared for the scenario.
+            """
             CONTEXTS.append(context)
             if error is not None:
                 raise error
@@ -40,6 +63,11 @@ def make_test(test_id: str, criterion_id: str, status=TestStatus.PASS, error: Ex
 
 
 def registry_factory():
+    """Provide the registry factory fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return Registry(
         [
             make_test("1.1.1", "1.1"),
@@ -51,6 +79,14 @@ def registry_factory():
 
 @pytest.fixture
 def html_file(tmp_path: Path) -> Path:
+    """Provide the HTML file fixture or helper used by this scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     path = tmp_path / "page.html"
     path.write_text("<!DOCTYPE html><html lang='fr'><body><p>Bonjour</p></body></html>", encoding="utf-8")
     return path
@@ -60,15 +96,30 @@ class FakeCapturer:
     """Capture factice : un petit site de deux pages, sans navigateur ni réseau."""
 
     def __init__(self) -> None:
+        """Initialize the fake capturer test double with the supplied state."""
         self.site_calls: list[str] = []
         self.screenshot_calls: list[str] = []
         self.error: Exception | None = None
 
     @property
     def last_context(self):
+        """Provide the last context fixture or helper used by this scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return CONTEXTS[-1]
 
     async def site(self, url: str, destination: Path) -> SiteCapture:
+        """Provide the site fixture or helper used by this scenario.
+
+        Args:
+            url: Scenario value for URL.
+            destination: Scenario value for destination.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         self.site_calls.append(url)
         if self.error is not None:
             raise self.error
@@ -95,6 +146,15 @@ class FakeCapturer:
         )
 
     async def screenshots(self, url: str, destination: Path) -> list[Path]:
+        """Provide the screenshots fixture or helper used by this scenario.
+
+        Args:
+            url: Scenario value for URL.
+            destination: Scenario value for destination.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         self.screenshot_calls.append(url)
         if self.error is not None:
             raise self.error
@@ -106,12 +166,26 @@ class FakeCapturer:
 
 @pytest.fixture
 def capturer() -> FakeCapturer:
+    """Provide the capturer fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     CONTEXTS.clear()
     return FakeCapturer()
 
 
 @pytest.fixture
 def orchestrator(tmp_path: Path, capturer: FakeCapturer) -> AuditOrchestrator:
+    """Provide the orchestrator fixture or helper used by this scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        capturer: Scenario value for capturer.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return AuditOrchestrator(
         workspace_root=tmp_path / "workspace",
         registry_factory=registry_factory,
@@ -124,6 +198,7 @@ def orchestrator(tmp_path: Path, capturer: FakeCapturer) -> AuditOrchestrator:
 
 
 def test_theme_number_from_criterion():
+    """Verify the theme number from criterion scenario."""
     assert theme_number("6.1") == 6
     assert theme_number("11.1") == 11
     assert theme_number("14.1") is None
@@ -131,12 +206,14 @@ def test_theme_number_from_criterion():
 
 
 def test_parse_theme_label():
+    """Verify the parse theme label scenario."""
     assert parse_theme_label("6. Liens") == 6
     assert parse_theme_label("13. Consultation") == 13
     assert parse_theme_label("Liens") is None
 
 
 def test_filter_registry_keeps_only_selected_themes_in_order():
+    """Verify that filter registry keeps only selected themes in order."""
     registry = registry_factory()
     filtered = filter_registry_by_themes(registry, {6})
     assert [t.test_id for t in filtered] == ["6.1.1", "6.2.1"]
@@ -144,6 +221,7 @@ def test_filter_registry_keeps_only_selected_themes_in_order():
 
 
 def test_implemented_themes():
+    """Verify the implemented themes scenario."""
     assert implemented_themes(registry_factory()) == {1, 6}
 
 
@@ -152,6 +230,12 @@ def test_implemented_themes():
 
 @pytest.mark.asyncio
 async def test_runs_only_selected_themes(orchestrator, html_file):
+    """Verify that runs only selected themes.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     outcome = await orchestrator.run(AuditRequest(files=(html_file,), themes=frozenset({6})))
 
     test_ids = [t.test_id for c in outcome.result.criteria for t in c.tests]
@@ -163,6 +247,12 @@ async def test_runs_only_selected_themes(orchestrator, html_file):
 
 @pytest.mark.asyncio
 async def test_themes_without_tests_are_reported_not_audited(orchestrator, html_file):
+    """Verify that themes without tests are reported not audited.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     outcome = await orchestrator.run(AuditRequest(files=(html_file,), themes=frozenset({1, 2})))
 
     assert outcome.executed_themes == {1}
@@ -171,24 +261,48 @@ async def test_themes_without_tests_are_reported_not_audited(orchestrator, html_
 
 @pytest.mark.asyncio
 async def test_no_implemented_theme_raises(orchestrator, html_file):
+    """Verify that no implemented theme raises.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     with pytest.raises(AuditRequestError, match="Aucun test automatisé"):
         await orchestrator.run(AuditRequest(files=(html_file,), themes=frozenset({2, 3})))
 
 
 @pytest.mark.asyncio
 async def test_empty_selection_raises(orchestrator, html_file):
+    """Verify that empty selection raises.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     with pytest.raises(AuditRequestError, match="au moins une thématique"):
         await orchestrator.run(AuditRequest(files=(html_file,), themes=frozenset()))
 
 
 @pytest.mark.asyncio
 async def test_unknown_theme_raises(orchestrator, html_file):
+    """Verify that unknown theme raises.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     with pytest.raises(AuditRequestError, match="inconnues"):
         await orchestrator.run(AuditRequest(files=(html_file,), themes=frozenset({42})))
 
 
 @pytest.mark.asyncio
 async def test_missing_html_raises(orchestrator, tmp_path):
+    """Verify that missing HTML raises.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     css = tmp_path / "style.css"
     css.write_text("body{}", encoding="utf-8")
     with pytest.raises(AuditRequestError, match="fichier HTML"):
@@ -197,12 +311,24 @@ async def test_missing_html_raises(orchestrator, tmp_path):
 
 @pytest.mark.asyncio
 async def test_missing_file_raises(orchestrator, tmp_path):
+    """Verify that missing file raises.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     with pytest.raises(AuditRequestError, match="introuvables"):
         await orchestrator.run(AuditRequest(files=(tmp_path / "absent.html",), themes=frozenset({1})))
 
 
 @pytest.mark.asyncio
 async def test_url_only_is_captured_then_audited(orchestrator, capturer):
+    """Verify that URL only is captured then audited.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        capturer: Scenario value for capturer.
+    """
     outcome = await orchestrator.run(AuditRequest(url="exemple.fr/a-propos.html", themes=frozenset({1})))
 
     assert capturer.site_calls == ["exemple.fr/a-propos.html"]
@@ -223,11 +349,29 @@ async def test_url_only_is_captured_then_audited(orchestrator, capturer):
 
 @pytest.mark.asyncio
 async def test_url_audit_findings_show_page_address(tmp_path, capturer):
+    """Verify the URL audit findings show page address scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        capturer: Scenario value for capturer.
+    """
+
     class FindingTest(RGAATest):
+        """Simulate check 1.1.1 in tests of the audit machinery."""
+
         test_id = "1.1.1"
         criterion_id = "1.1"
 
         async def run(self, context, services=None):
+            """Simulate check execution for the scenario.
+
+            Args:
+                context: Audit context prepared for this scenario.
+                services: Audit services or test doubles available to the check.
+
+            Returns:
+                The result or test double prepared for the scenario.
+            """
             findings = [
                 Finding(element="img", message="a", file="index.html", line=3),
                 Finding(element="img", message="b", file="fichiers-importes/notes.txt"),
@@ -251,6 +395,12 @@ async def test_url_audit_findings_show_page_address(tmp_path, capturer):
 
 @pytest.mark.asyncio
 async def test_url_capture_error_is_shown_to_user(orchestrator, capturer):
+    """Verify that URL capture error is shown to user.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        capturer: Scenario value for capturer.
+    """
     capturer.error = SiteCaptureError("Adresse introuvable : vérifiez le lien saisi.")
     with pytest.raises(AuditRequestError, match="Adresse introuvable"):
         await orchestrator.run(AuditRequest(url="https://inconnu.invalid", themes=frozenset({1})))
@@ -258,6 +408,12 @@ async def test_url_capture_error_is_shown_to_user(orchestrator, capturer):
 
 @pytest.mark.asyncio
 async def test_invalid_url_is_refused_before_capture(orchestrator, capturer):
+    """Verify that invalid URL is refused before capture.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        capturer: Scenario value for capturer.
+    """
     with pytest.raises(AuditRequestError, match="http"):
         await orchestrator.run(AuditRequest(url="ftp://exemple.fr", themes=frozenset({1})))
     assert capturer.site_calls == []
@@ -265,12 +421,22 @@ async def test_invalid_url_is_refused_before_capture(orchestrator, capturer):
 
 @pytest.mark.asyncio
 async def test_nothing_to_audit_raises(orchestrator):
+    """Verify that nothing to audit raises.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+    """
     with pytest.raises(AuditRequestError, match="lien"):
         await orchestrator.run(AuditRequest(themes=frozenset({1})))
 
 
 @pytest.mark.asyncio
 async def test_url_without_capturer_is_refused(tmp_path):
+    """Verify that URL without capturer is refused.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     orchestrator = AuditOrchestrator(
         workspace_root=tmp_path / "workspace",
         registry_factory=registry_factory,
@@ -283,6 +449,13 @@ async def test_url_without_capturer_is_refused(tmp_path):
 
 @pytest.mark.asyncio
 async def test_files_are_audited_first_and_url_gives_screenshots(orchestrator, capturer, html_file):
+    """Verify that files are audited first and URL gives screenshots.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        capturer: Scenario value for capturer.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     outcome = await orchestrator.run(AuditRequest(files=(html_file,), url="https://exemple.fr", themes=frozenset({1})))
 
     assert capturer.site_calls == []
@@ -295,6 +468,13 @@ async def test_files_are_audited_first_and_url_gives_screenshots(orchestrator, c
 
 @pytest.mark.asyncio
 async def test_screenshot_failure_does_not_stop_file_audit(orchestrator, capturer, html_file):
+    """Verify that screenshot failure does not stop file audit.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        capturer: Scenario value for capturer.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     capturer.error = SiteCaptureError("Le site ne répond pas.")
     outcome = await orchestrator.run(AuditRequest(files=(html_file,), url="https://exemple.fr", themes=frozenset({1})))
 
@@ -304,6 +484,13 @@ async def test_screenshot_failure_does_not_stop_file_audit(orchestrator, capture
 
 @pytest.mark.asyncio
 async def test_several_html_files_notice(orchestrator, html_file, tmp_path):
+    """Verify the several HTML files notice scenario.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        html_file: HTML file supplied by the scenario fixture.
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     second = tmp_path / "autre.html"
     second.write_text("<html></html>", encoding="utf-8")
     outcome = await orchestrator.run(AuditRequest(files=(html_file, second), themes=frozenset({1})))
@@ -312,7 +499,19 @@ async def test_several_html_files_notice(orchestrator, html_file, tmp_path):
 
 @pytest.mark.asyncio
 async def test_failing_test_becomes_error_without_stopping_audit(tmp_path, html_file):
+    """Verify the failing test becomes error without stopping audit scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        html_file: HTML file supplied by the scenario fixture.
+    """
+
     def factory():
+        """Provide the factory fixture or helper used by this scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return Registry([make_test("1.1.1", "1.1", error=RuntimeError("boom")), make_test("1.7.1", "1.7")])
 
     orchestrator = AuditOrchestrator(workspace_root=tmp_path / "ws", registry_factory=factory, services_factory=None)
@@ -324,7 +523,15 @@ async def test_failing_test_becomes_error_without_stopping_audit(tmp_path, html_
 
 @pytest.mark.asyncio
 async def test_unavailable_ai_services_fall_back_with_notice(tmp_path, html_file):
+    """Verify the unavailable AI services fall back with notice scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        html_file: HTML file supplied by the scenario fixture.
+    """
+
     def broken_services():
+        """Provide the broken services fixture or helper used by this scenario."""
         raise RuntimeError("OLLAMA_HOST manquant")
 
     orchestrator = AuditOrchestrator(
@@ -345,16 +552,32 @@ class FakeEnricher:
     """Remplace le ContextEnricher : aucun navigateur n'est lancé."""
 
     def __init__(self, error: str | None = None, raises: Exception | None = None):
+        """Initialize the fake enricher test double with the supplied state.
+
+        Args:
+            error: Exception used to exercise the failure path.
+            raises: Scenario value for raises.
+        """
         self.calls = 0
         self.error = error
         self.raises = raises
 
     async def enrich(self, context):
+        """Simulate context enrichment for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         self.calls += 1
         if self.raises is not None:
             raise self.raises
 
         class Report:
+            """Model the report dependency used by these scenarios."""
+
             error = self.error
             non_text_error = None
 
@@ -371,10 +594,24 @@ def make_rendering_test(test_id: str, criterion_id: str):
 
 
 def rendering_registry():
+    """Provide the rendering registry fixture or helper used by this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return Registry([make_test("1.1.1", "1.1"), make_rendering_test("3.2.1", "3.2")])
 
 
 def make_orchestrator(tmp_path: Path, enricher: FakeEnricher | None) -> AuditOrchestrator:
+    """Prepare the orchestrator used by the scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        enricher: Scenario value for enricher.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return AuditOrchestrator(
         workspace_root=tmp_path / "workspace",
         registry_factory=rendering_registry,
@@ -385,6 +622,12 @@ def make_orchestrator(tmp_path: Path, enricher: FakeEnricher | None) -> AuditOrc
 
 @pytest.mark.asyncio
 async def test_rendering_runs_only_for_themes_that_need_it(tmp_path, html_file):
+    """Verify that rendering runs only for themes that need it.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     enricher = FakeEnricher()
     orchestrator = make_orchestrator(tmp_path, enricher)
 
@@ -401,6 +644,13 @@ async def test_rendering_runs_only_for_themes_that_need_it(tmp_path, html_file):
     [FakeEnricher(error="Chromium introuvable"), FakeEnricher(raises=RuntimeError("navigateur absent"))],
 )
 async def test_rendering_failure_is_reported_without_stopping_audit(tmp_path, html_file, enricher):
+    """Verify that rendering failure is reported without stopping audit.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        html_file: HTML file supplied by the scenario fixture.
+        enricher: Scenario value for enricher.
+    """
     orchestrator = make_orchestrator(tmp_path, enricher)
 
     outcome = await orchestrator.run(AuditRequest(files=(html_file,), themes=frozenset({3})))
@@ -411,6 +661,12 @@ async def test_rendering_failure_is_reported_without_stopping_audit(tmp_path, ht
 
 @pytest.mark.asyncio
 async def test_durations_are_saved_and_used_by_the_next_estimate(tmp_path, html_file):
+    """Verify that durations are saved and used by the next estimate.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     orchestrator = make_orchestrator(tmp_path, FakeEnricher())
     assert orchestrator.estimate(frozenset({1, 3})).measured_tests == 0
 
@@ -424,6 +680,11 @@ async def test_durations_are_saved_and_used_by_the_next_estimate(tmp_path, html_
 
 
 def test_estimate_without_tests_is_none(tmp_path):
+    """Verify that estimate without tests is None.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     orchestrator = make_orchestrator(tmp_path, None)
 
     assert orchestrator.estimate(frozenset({13})) is None
@@ -432,6 +693,12 @@ def test_estimate_without_tests_is_none(tmp_path):
 
 @pytest.mark.asyncio
 async def test_homepage_is_the_main_page(tmp_path, orchestrator):
+    """Verify that homepage is the main page.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        orchestrator: Audit orchestrator supplied by the fixture.
+    """
     other = tmp_path / "a-propos.html"
     other.write_text("<html lang='fr'><body>A</body></html>", encoding="utf-8")
     home = tmp_path / "index.html"
@@ -446,11 +713,32 @@ async def test_homepage_is_the_main_page(tmp_path, orchestrator):
 
 
 def make_ai_orchestrator(tmp_path: Path, *, ai_ok: bool, calls: list[str]) -> AuditOrchestrator:
+    """Prepare the AI orchestrator used by the scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        ai_ok: Scenario value for AI ok.
+        calls: Scenario value for calls.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
+
     async def ai_check():
+        """Provide the AI check fixture or helper used by this scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         calls.append("check")
         return ai_ok
 
     def services_factory():
+        """Provide the services factory fixture or helper used by this scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         calls.append("services")
         return AuditServices()
 
@@ -465,6 +753,12 @@ def make_ai_orchestrator(tmp_path: Path, *, ai_ok: bool, calls: list[str]) -> Au
 
 @pytest.mark.asyncio
 async def test_unavailable_ai_is_reported_and_ai_services_are_skipped(tmp_path, html_file):
+    """Verify that unavailable AI is reported and AI services are skipped.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     calls: list[str] = []
     events = []
     orchestrator = make_ai_orchestrator(tmp_path, ai_ok=False, calls=calls)
@@ -480,6 +774,12 @@ async def test_unavailable_ai_is_reported_and_ai_services_are_skipped(tmp_path, 
 
 @pytest.mark.asyncio
 async def test_available_ai_uses_ai_services(tmp_path, html_file):
+    """Verify that available AI uses AI services.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     calls: list[str] = []
     orchestrator = make_ai_orchestrator(tmp_path, ai_ok=True, calls=calls)
 
@@ -491,7 +791,15 @@ async def test_available_ai_uses_ai_services(tmp_path, html_file):
 
 @pytest.mark.asyncio
 async def test_failing_ai_check_counts_as_unavailable(tmp_path, html_file):
+    """Verify that failing AI check counts as unavailable.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        html_file: HTML file supplied by the scenario fixture.
+    """
+
     async def broken_check():
+        """Provide the broken check fixture or helper used by this scenario."""
         raise OSError("réseau coupé")
 
     orchestrator = AuditOrchestrator(
@@ -508,6 +816,7 @@ async def test_failing_ai_check_counts_as_unavailable(tmp_path, html_file):
 
 
 def test_browser_evidence_tests_trigger_rendering():
+    """Verify the browser evidence tests trigger rendering scenario."""
     from accessi_code.models.capabilities import Capability
     from accessi_code.service.audit_orchestrator import needs_rendering
 
@@ -520,11 +829,30 @@ def test_browser_evidence_tests_trigger_rendering():
 
 @pytest.mark.asyncio
 async def test_browser_evidence_failure_is_reported(tmp_path, html_file):
+    """Verify that browser evidence failure is reported.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        html_file: HTML file supplied by the scenario fixture.
+    """
+
     class BrowserFailingEnricher(FakeEnricher):
+        """Model the browser failing enricher dependency used by these scenarios."""
+
         async def enrich(self, context):
+            """Simulate context enrichment for the scenario.
+
+            Args:
+                context: Audit context prepared for this scenario.
+
+            Returns:
+                The result or test double prepared for the scenario.
+            """
             self.calls += 1
 
             class Report:
+                """Model the report dependency used by these scenarios."""
+
                 error = None
                 non_text_error = None
                 browser_evidence_error = "Navigation Chromium : aucun navigateur"
@@ -540,6 +868,12 @@ async def test_browser_evidence_failure_is_reported(tmp_path, html_file):
 
 @pytest.mark.asyncio
 async def test_progress_announces_site_capture_only_for_url_audit(orchestrator, html_file):
+    """Verify the progress announces site capture only for URL audit scenario.
+
+    Args:
+        orchestrator: Audit orchestrator supplied by the fixture.
+        html_file: HTML file supplied by the scenario fixture.
+    """
     by_url: list = []
     await orchestrator.run(AuditRequest(url="exemple.fr", themes=frozenset({1})), on_progress=by_url.append)
     assert by_url and all(progress.site_url == "https://exemple.fr/" for progress in by_url)

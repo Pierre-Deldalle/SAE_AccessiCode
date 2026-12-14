@@ -52,11 +52,24 @@ def cryptic_example(content: CrypticContent, alternative: str | None = None) -> 
 
 
 class Test1351(RGAATest):
+    """Contrôle 13.5.1, rattaché à ce critère du RGAA. Dans chaque page web, chaque contenu cryptique (art ASCII,
+    émoticône, syntaxe cryptique) a-t-il une alternative ?
+    """
+
     test_id = "13.5.1"
     criterion_id = "13.5"
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.5.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")

@@ -33,10 +33,26 @@ SVG_LINK = "svg"
 
 
 def normalize(value: str) -> str:
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join(value.split())
 
 
 def _is_aria_hidden(element: Tag) -> bool:
+    """Indique si l’élément est masqué aux technologies d’assistance.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return str(element.get("aria-hidden", "")).strip().lower() == "true"
 
 
@@ -63,6 +79,14 @@ def is_html_link(element: Tag) -> bool:
 
 
 def is_image_element(element: Tag) -> bool:
+    """Vérifie si la balise représente un contenu graphique pris en compte dans le nom du lien.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return element.name in IMAGE_TAGS or str(element.get("role", "")).strip().lower() == "img"
 
 
@@ -196,6 +220,11 @@ def link_content(link: Tag, soup: BeautifulSoup) -> str:
     parts: list[str] = []
 
     def visit(node: Tag) -> None:
+        """Parcourt le sous-arbre d’un lien et recueille les textes qui contribuent à son intitulé.
+
+        Args:
+            node: Nœud de l’arbre HTML à traiter.
+        """
         for child in node.children:
             if isinstance(child, NavigableString):
                 parts.append(str(child))
@@ -212,6 +241,14 @@ def link_content(link: Tag, soup: BeautifulSoup) -> str:
 
 
 def _svg_link_name(link: Tag) -> tuple[str, str]:
+    """Extrait le texte qui peut nommer le lien à partir du graphique SVG.
+
+    Args:
+        link: Balise du lien à examiner dans son contexte.
+
+    Returns:
+        Tuple des valeurs produites par le traitement.
+    """
     text = svg_text(link)
     if text:
         return text, "svg_text"

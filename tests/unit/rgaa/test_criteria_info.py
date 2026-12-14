@@ -9,30 +9,44 @@ REGISTRY_CRITERIA = sorted({test.criterion_id for test in build_default_registry
 
 
 def test_registry_covers_the_13_themes():
+    """Verify the registry covers the 13 themes scenario."""
     assert {criterion.split(".")[0] for criterion in REGISTRY_CRITERIA} == {str(theme) for theme in range(1, 14)}
 
 
 def test_every_entry_is_a_registry_criterion():
+    """Verify that every entry is a registry criterion."""
     assert set(CRITERIA) <= set(REGISTRY_CRITERIA)
 
 
 @pytest.mark.parametrize("criterion_id", REGISTRY_CRITERIA)
 def test_each_registry_criterion_has_an_entry(criterion_id):
+    """Verify that each registry criterion has an entry.
+
+    Args:
+        criterion_id: Scenario value for criterion ID.
+    """
     assert criterion_info(criterion_id) is not None
 
 
 @pytest.mark.parametrize("info", CRITERIA.values(), ids=list(CRITERIA))
 def test_each_entry_is_complete(info):
+    """Verify that each entry is complete.
+
+    Args:
+        info: Scenario value for info.
+    """
     assert info.title.strip().endswith("?")
     assert len(info.impact.strip()) > 40
     assert info.url == f"{RGAA_METHOD_URL}#{info.criterion_id}"
 
 
 def test_unknown_criterion_gives_none():
+    """Verify the unknown criterion gives None scenario."""
     assert criterion_info("99.9") is None
 
 
 def test_criterion_info_content():
+    """Verify the criterion info content scenario."""
     info = criterion_info("2.1")
     assert info is not None
     assert info.title == "Chaque cadre a-t-il un titre de cadre ?"
@@ -41,6 +55,7 @@ def test_criterion_info_content():
 
 def test_titles_are_the_official_wording():
     # Intitulés recopiés depuis le référentiel officiel (DISIC/RGAA, v4.1/JSON/criteres.json).
+    """Verify that titles are the official wording."""
     assert criterion_info("7.3").title == (
         "Chaque script est-il contrôlable par le clavier et par tout dispositif de pointage (hors cas particuliers) ?"
     )
@@ -51,6 +66,7 @@ def test_titles_are_the_official_wording():
 
 
 def test_theme_9_criterion_info_content():
+    """Verify the theme 9 criterion info content scenario."""
     info = criterion_info("9.3")
     assert info is not None
     assert info.title == "Dans chaque page web, chaque liste est-elle correctement structurée ?"
@@ -59,6 +75,7 @@ def test_theme_9_criterion_info_content():
 
 
 def test_theme_12_criterion_info_content():
+    """Verify the theme 12 criterion info content scenario."""
     info = criterion_info("12.7")
     assert info is not None
     assert info.title == (
@@ -70,6 +87,7 @@ def test_theme_12_criterion_info_content():
 
 
 def test_theme_13_criterion_info_content():
+    """Verify the theme 13 criterion info content scenario."""
     info = criterion_info("13.7")
     assert info is not None
     assert info.title == (

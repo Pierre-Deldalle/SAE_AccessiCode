@@ -33,6 +33,15 @@ _BUTTON_TYPES = {"submit", "button", "image", "reset"}
 
 
 def _dom(context: AuditContext, test_id: str) -> BeautifulSoup:
+    """Récupère le document HTML du contexte utilisé par le contrôle.
+
+    Args:
+        context: Contexte d’audit contenant la page et les ressources disponibles.
+        test_id: Identifiant complet du contrôle RGAA.
+
+    Returns:
+        Document HTML mis à disposition du contrôle.
+    """
     if not isinstance(context.dom, BeautifulSoup):
         raise ValueError(f"Le test {test_id} nécessite un DOM.")
     return context.dom
@@ -47,11 +56,27 @@ def labels_for(field: Tag, soup: BeautifulSoup) -> list[Tag]:
 
 
 def label_hidden(label: Tag) -> bool:
+    """Détermine si le libellé est masqué visuellement.
+
+    Args:
+        label: Libellé associé à l’élément.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     classes = {str(value).lower() for value in label.get("class") or []}
     return is_hidden(label) or bool(classes & _HIDDEN_CLASSES)
 
 
 def adjacent_button(field: Tag) -> Tag | None:
+    """Recherche la commande attenante au champ qui peut rendre son rôle compréhensible.
+
+    Args:
+        field: Champ de formulaire concerné par le contrôle.
+
+    Returns:
+        Balise html, ou None si elle n’est pas disponible.
+    """
     for sibling in (field.find_next_sibling(), field.find_previous_sibling()):
         if isinstance(sibling, Tag) and (
             sibling.name == "button"
@@ -99,6 +124,15 @@ class Test1111(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.1.1. Chaque champ de formulaire a-t-il une étiquette ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = _dom(context, self.test_id)
         fields = find_form_fields(soup)
         if not fields:
@@ -133,6 +167,16 @@ class Test1112(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.1.2. Chaque label[for] est-il associé à un champ dont l'id est unique et égal à
+        for ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = _dom(context, self.test_id)
         labels = [label for label in soup.find_all("label") if label.has_attr("for")]
         if not labels:
@@ -180,6 +224,16 @@ class Test1113(RGAATest):
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.1.3. Chaque champ dont l'étiquette n'est pas visible ou pas accolée possède-t-il
+        un title ou un passage de texte visible accolé ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = _dom(context, self.test_id)
         outcomes = []
         for index, field in enumerate(find_form_fields(soup)):
@@ -218,6 +272,15 @@ class Test1113(RGAATest):
 
     @staticmethod
     def _invisible_label_reason(field: Tag, soup: BeautifulSoup) -> str | None:
+        """Indique si le scénario peut justifier l’absence de libellé visible.
+
+        Args:
+            field: Champ de formulaire concerné par le contrôle.
+            soup: Document HTML analysé avec Beautiful Soup.
+
+        Returns:
+            Texte, ou None si elle n’est pas disponible.
+        """
         labels = labels_for(field, soup)
         wrapping = field.find_parent("label")
         visible_labels = [label for label in [*labels, wrapping] if isinstance(label, Tag) and not label_hidden(label)]

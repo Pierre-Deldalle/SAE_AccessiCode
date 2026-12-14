@@ -19,6 +19,14 @@ from accessi_code.rgaa.base import RGAATest
 
 
 def skip_links(soup):
+    """Retrouve les liens qui permettent d’accéder directement à une zone de page.
+
+    Args:
+        soup: Document HTML analysé avec Beautiful Soup.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     mains = soup.find_all("main") + soup.find_all(attrs={"role": "main"})
     valid = []
     for link in soup.find_all("a", href=True):
@@ -32,6 +40,10 @@ def skip_links(soup):
 
 
 class Test1271(RGAATest):
+    """Contrôle 12.7.1, rattaché à ce critère du RGAA. Dans chaque page web, un lien d’évitement ou d’accès rapide
+    à la zone de contenu principal est-il présent (hors cas particuliers) ?
+    """
+
     test_id = "12.7.1"
     criterion_id = "12.7"
     required_capabilities = frozenset({Capability.DOM})
@@ -39,6 +51,15 @@ class Test1271(RGAATest):
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
 
     async def run(self, context, services=None):
+        """Exécute le contrôle 12.7.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         soup = context.dom
         mains, links = skip_links(soup)
         if not mains:
@@ -106,6 +127,10 @@ class Test1271(RGAATest):
 
 
 class Test1272(RGAATest):
+    """Contrôle 12.7.2, rattaché à ce critère du RGAA. Dans chaque page web, un lien d’évitement ou d’accès rapide
+    à la zone de contenu principal est-il présent (hors cas particuliers) ?
+    """
+
     test_id = "12.7.2"
     criterion_id = "12.7"
     required_capabilities = frozenset({Capability.DOM})
@@ -113,6 +138,15 @@ class Test1272(RGAATest):
     optional_capabilities = frozenset({Capability.BROWSER_INTERACTION})
 
     async def run(self, context, services=None):
+        """Exécute le contrôle 12.7.2 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         all_pages = pages(context)
         if len(all_pages) == 1 and evidence(context, self.test_id).get("single_page_no_need") is True:
             return result(self, 0, empty="Exception page unique documentée.")

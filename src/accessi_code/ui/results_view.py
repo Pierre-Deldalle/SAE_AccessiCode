@@ -98,6 +98,11 @@ def card_classes(summary: ThemeSummary) -> list[str]:
 
 
 def initial_card_classes() -> list[str]:
+    """Fournit les classes CSS des cartes avant l’affichage d’un audit.
+
+    Returns:
+        Liste des chaînes qui correspondent aux données soumises.
+    """
     return ["resultats-theme-card", "theme-score-word", "theme-status-neutral"]
 
 
@@ -138,6 +143,15 @@ def build_notices(notices: list[str], stats: str = "") -> str:
 
 
 def show_detail(summaries: tuple[ThemeSummary, ...], index: int) -> str:
+    """Construit le détail de la carte correspondant à la thématique sélectionnée.
+
+    Args:
+        summaries: Synthèses des thématiques à afficher.
+        index: Position de l’élément dans la collection.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     if not summaries or index >= len(summaries):
         return DEFAULT_THEME_DETAIL
     return build_theme_detail(summaries[index])

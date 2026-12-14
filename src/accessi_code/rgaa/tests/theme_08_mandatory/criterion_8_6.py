@@ -21,6 +21,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test861(RGAATest):
+    """Contrôle 8.6.1, rattaché à ce critère du RGAA. Pour chaque page web ayant un titre de page, ce titre est-il
+    pertinent ?
+    """
+
     test_id = "8.6.1"
     criterion_id = "8.6"
 
@@ -35,6 +39,19 @@ class Test861(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 8.6.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 8.6.1 nécessite un DOM.
+            TypeError: TitleAnalysis attendu.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,

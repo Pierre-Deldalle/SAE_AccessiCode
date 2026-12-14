@@ -80,15 +80,35 @@ def duration_example(selector: str, duration_s: float, flashes_per_cycle: float)
 
 
 def _area_ok(element: Tag) -> bool:
+    """Vérifie les conditions de surface utilisées pour examiner les clignotements.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     area = element_area(element)
     return area is not None and area <= FLASH_AREA_LIMIT
 
 
 class FlashTest(RGAATest):
+    """Contrôle 13.7, rattaché à ce critère du RGAA. Dans chaque page web, les changements brusques de luminosité
+    ou les effets de flash sont-ils correctement utilisés ?
+    """
+
     criterion_id = "13.7"
     required_capabilities = frozenset({Capability.DOM})
 
     def _soup(self, context: AuditContext) -> BeautifulSoup:
+        """Récupère le document HTML du contexte utilisé par le contrôle.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+
+        Returns:
+            Document HTML mis à disposition du contrôle.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
         return context.dom
@@ -101,6 +121,15 @@ class Test1371(FlashTest):
     empty = "Aucune vidéo, image animée ou animation SVG dans la page."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.7.1. Images et éléments multimédias.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = self._soup(context)
         candidates: list[tuple[Tag, str]] = []
         for video in soup.find_all("video"):
@@ -141,6 +170,15 @@ class Test1372(FlashTest):
     empty = "Aucun script ne modifie de façon répétée la luminosité d'un élément."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.7.2. Scripts qui changent brusquement la luminosité.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         self._soup(context)
         outcomes: list[Outcome] = []
         for call in timer_calls(page_scripts(context)):
@@ -174,6 +212,15 @@ class Test1373(FlashTest):
     empty = "Aucune animation CSS répétée de la luminosité."
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.7.3. Mises en forme CSS qui changent brusquement la luminosité.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         self._soup(context)
         outcomes: list[Outcome] = []
         for animation in css_animations(context):

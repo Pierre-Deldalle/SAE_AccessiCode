@@ -19,6 +19,10 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test441(RGAATest):
+    """Contrôle 4.4.1, rattaché à ce critère du RGAA. Pour chaque média temporel synchronisé pré-enregistré ayant
+    des sous-titres synchronisés, ces sous-titres sont-ils pertinents ?
+    """
+
     test_id = "4.4.1"
     criterion_id = "4.4"
     required_capabilities = frozenset({Capability.DOM})
@@ -28,6 +32,15 @@ class Test441(RGAATest):
         context: AuditContext,
         services: Any | None = None,
     ) -> TestResult:
+        """Exécute le contrôle 4.4.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         if not isinstance(context.dom, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
 
@@ -92,6 +105,14 @@ class Test441(RGAATest):
 
 
 def _caption_tracks(tag: Tag) -> list[Tag]:
+    """Retrouve les pistes de sous-titres utilisables pour la vérification.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Liste des balises HTML qui correspondent aux données soumises.
+    """
     return [
         track
         for track in tag.find_all("track", recursive=False)

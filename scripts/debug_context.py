@@ -68,6 +68,7 @@ def print_debug_context(
 
 
 def main() -> None:
+    """Construit le contexte d’un site d’exemple et affiche les fichiers préparés."""
     context = build_debug_context()
 
     print_debug_context(context)

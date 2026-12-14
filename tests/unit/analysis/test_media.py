@@ -7,6 +7,7 @@ from accessi_code.analysis.media import (
 
 
 def test_finds_native_audio_video_and_identifiable_objects():
+    """Verify that finds native audio video and identifiable objects."""
     soup = BeautifulSoup(
         '<audio></audio><video></video><object type="audio/mpeg"></object>'
         '<object data="/movie.mp4?download=1"></object><object data="image.svg"></object>',
@@ -24,6 +25,7 @@ def test_finds_native_audio_video_and_identifiable_objects():
 
 
 def test_detects_immediate_link_button_and_text_candidates():
+    """Verify that detects immediate link button and text candidates."""
     soup = BeautifulSoup(
         "<p>Transcription proposée.</p><audio></audio>"
         "<button>Lire la transcription</button><span>Informations complémentaires</span>",
@@ -39,6 +41,7 @@ def test_detects_immediate_link_button_and_text_candidates():
 
 
 def test_ignores_non_adjacent_link_and_whitespace_siblings():
+    """Verify that ignores non adjacent link and whitespace siblings."""
     soup = BeautifulSoup(
         '<a href="transcript.html">Transcription</a><div><audio></audio></div>',
         "html.parser",

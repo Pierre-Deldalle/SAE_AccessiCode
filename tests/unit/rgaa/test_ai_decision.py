@@ -30,10 +30,18 @@ from accessi_code.service.audit_services import AuditServices
     ],
 )
 def test_status_from_verdict(verdict, confidence, expected) -> None:
+    """Verify the status from verdict scenario.
+
+    Args:
+        verdict: Scenario value for verdict.
+        confidence: Confidence supplied by the simulated model.
+        expected: Expected output or verdict for this scenario.
+    """
     assert status_from_verdict(verdict, confidence) is expected
 
 
 def test_status_from_verdict_can_be_inverted() -> None:
+    """Verify the status from verdict can be inverted scenario."""
     kwargs = {"when_true": TestStatus.FAIL, "when_false": TestStatus.PASS}
     assert status_from_verdict(True, "high", **kwargs) is TestStatus.FAIL
     assert status_from_verdict(False, "high", **kwargs) is TestStatus.PASS
@@ -41,6 +49,7 @@ def test_status_from_verdict_can_be_inverted() -> None:
 
 
 def test_worst_status_follows_conventions_priority() -> None:
+    """Verify the worst status follows conventions priority scenario."""
     assert worst_status([TestStatus.PASS, TestStatus.NEEDS_REVIEW, TestStatus.FAIL]) is TestStatus.FAIL
     assert worst_status([TestStatus.NEEDS_REVIEW, TestStatus.ERROR]) is TestStatus.ERROR
     assert worst_status([TestStatus.PASS, TestStatus.NEEDS_REVIEW]) is TestStatus.NEEDS_REVIEW
@@ -49,6 +58,7 @@ def test_worst_status_follows_conventions_priority() -> None:
 
 
 def test_count_statuses() -> None:
+    """Verify the count statuses scenario."""
     counts = count_statuses([TestStatus.PASS, TestStatus.PASS, TestStatus.FAIL])
     assert counts["pass"] == 2
     assert counts["fail"] == 1
@@ -56,6 +66,7 @@ def test_count_statuses() -> None:
 
 
 def test_get_analyzer() -> None:
+    """Verify the get analyzer scenario."""
     analyzer = object()
     services = AuditServices(text_relevance_analyzer=analyzer)
     assert get_analyzer(services, "text_relevance_analyzer") is analyzer
@@ -64,6 +75,11 @@ def test_get_analyzer() -> None:
 
 
 def test_ai_item_limit(monkeypatch) -> None:
+    """Verify the AI item limit scenario.
+
+    Args:
+        monkeypatch: Fixture that replaces dependencies for the duration of the test.
+    """
     monkeypatch.delenv(AI_MAX_ITEMS_ENV, raising=False)
     assert ai_item_limit() == DEFAULT_AI_MAX_ITEMS
     monkeypatch.setenv(AI_MAX_ITEMS_ENV, "12")
@@ -75,8 +91,17 @@ def test_ai_item_limit(monkeypatch) -> None:
 
 
 def test_analysis_evidence() -> None:
+    """Verify the analysis evidence scenario."""
+
     @dataclass
     class Analysis:
+        """Model the analysis dependency used by these scenarios.
+
+        Attributes:
+            relevant: Scenario value for relevant.
+            confidence: Confidence supplied by the simulated model.
+        """
+
         relevant: bool
         confidence: str
 
@@ -98,6 +123,16 @@ def test_analysis_evidence() -> None:
     ],
 )
 def test_sensory_status(conveys, relies_only, alternative, confidence, expected, expected_alternative):
+    """Verify the sensory status scenario.
+
+    Args:
+        conveys: Scenario value for conveys.
+        relies_only: Scenario value for relies only.
+        alternative: Scenario value for alternative.
+        confidence: Confidence supplied by the simulated model.
+        expected: Expected output or verdict for this scenario.
+        expected_alternative: Scenario value for expected alternative.
+    """
     analysis = SensoryAnalysis(conveys, relies_only, alternative, "", confidence=confidence)
     assert sensory_status(analysis) is expected
     assert sensory_status(analysis, judge_alternative=True) is expected_alternative
@@ -114,11 +149,19 @@ def test_sensory_status(conveys, relies_only, alternative, confidence, expected,
     ],
 )
 def test_verdict_adds_suggestion_only_to_a_fail(status, suggestion, expected) -> None:
+    """Verify the verdict adds suggestion only to a fail scenario.
+
+    Args:
+        status: Status supplied to or expected from the check.
+        suggestion: Correction supplied by the simulated model.
+        expected: Expected output or verdict for this scenario.
+    """
     analysis = RelevanceAnalysis(False, "x", confidence="high", suggestion=suggestion)
     assert Verdict(status, analysis=analysis).recommendation("Corriger.") == expected
 
 
 def test_verdict_without_analysis_has_no_suggestion() -> None:
+    """Verify that verdict without analysis has no suggestion."""
     verdict = Verdict(TestStatus.FAIL, reason="error")
     assert verdict.suggestion is None
     assert verdict.recommendation("Corriger.") == "Corriger."

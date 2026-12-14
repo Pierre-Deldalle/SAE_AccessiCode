@@ -38,6 +38,14 @@ RECOMMENDATION = 'Regrouper les champs de même nature dans un fieldset avec leg
 
 
 def _grouped(field: Tag) -> bool:
+    """Vérifie si les champs sont placés dans un regroupement approprié.
+
+    Args:
+        field: Champ de formulaire concerné par le contrôle.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return (
         field.find_parent(lambda node: node.name == "fieldset" or node.get("role") in {"group", "radiogroup"})
         is not None
@@ -52,6 +60,18 @@ class Test1151(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.5.1. Les champs de même nature sont-ils regroupés, si nécessaire ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 11.5.1 nécessite un DOM.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le test 11.5.1 nécessite un DOM.")

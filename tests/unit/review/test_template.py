@@ -2,6 +2,7 @@ from accessi_code.review.template import review_template
 
 
 def test_template_only_review():
+    """Verify the template only review scenario."""
     report = {
         "criteria": [
             {

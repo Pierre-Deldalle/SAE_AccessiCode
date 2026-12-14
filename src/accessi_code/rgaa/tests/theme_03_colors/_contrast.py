@@ -14,16 +14,40 @@ _STEPS = 40
 
 
 def _ratio(first: RGB, second: RGB) -> float:
+    """Calcule la proportion, avec une valeur indéfinie lorsque le dénominateur est nul.
+
+    Args:
+        first: Première valeur de la comparaison.
+        second: Seconde valeur de la comparaison.
+
+    Returns:
+        Quotient, ou None si le total est nul.
+    """
     light, dark = sorted((relative_luminance(first), relative_luminance(second)), reverse=True)
     return (light + 0.05) / (dark + 0.05)
 
 
 def _rgb(hue: float, lightness: float, saturation: float) -> RGB:
+    """Extrait les composantes d’une couleur utilisables par le calcul de contraste.
+
+    Args:
+        hue: Nombre associé à « hue ».
+        lightness: Nombre associé à « lightness ».
+        saturation: Nombre associé à « saturation ».
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     red, green, blue = colorsys.hls_to_rgb(hue, lightness, saturation)
     return round(red * 255), round(green * 255), round(blue * 255)
 
 
 def hex_color(color: RGB) -> str:
+    """Formate la couleur en notation hexadécimale pour le diagnostic.
+
+    Args:
+        color: Donnée « color » utilisée par ce traitement.
+    """
     return "#{:02x}{:02x}{:02x}".format(*color)
 
 

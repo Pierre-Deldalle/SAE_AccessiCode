@@ -24,6 +24,14 @@ SECTIONS_DIRECTORY = "parties"
 
 
 def _height(path: Path) -> int:
+    """Lit la hauteur en pixels de l’image de capture et renvoie −1 quand elle est illisible.
+
+    Args:
+        path: Chemin du fichier ou dossier concerné.
+
+    Returns:
+        Hauteur en pixels, ou −1 si l’image ne peut pas être lue.
+    """
     try:
         with Image.open(path) as image:
             return image.height

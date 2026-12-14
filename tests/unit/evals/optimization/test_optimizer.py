@@ -25,6 +25,8 @@ from evals.tasks.spec import PromptOptimizationSpec
 
 
 class FakeOptimizationTask(TernaryEvalTask):
+    """Model the optimization task dependency used by these scenarios."""
+
     name = "fake_optimization"
 
     production_prompt_template = "PROMPT PRODUCTION"
@@ -36,6 +38,15 @@ class FakeOptimizationTask(TernaryEvalTask):
         *,
         prompt_template: str | None = None,
     ) -> dict[str, Any]:
+        """Simulate task execution for the scenario.
+
+        Args:
+            case: Input and expected data for this evaluation case.
+            prompt_template: Replacement prompt used by the scenario.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         if prompt_template is None:
             decision = case.input_data["production_actual"]
 
@@ -56,10 +67,17 @@ class FakeOptimizationTask(TernaryEvalTask):
 
 
 class FakeGenerator:
+    """Model the generator dependency used by these scenarios."""
+
     def __init__(
         self,
         candidates: list[GeneratedPromptCandidate],
     ):
+        """Initialize the fake generator test double with the supplied state.
+
+        Args:
+            candidates: Scenario value for candidates.
+        """
         self.candidates = candidates
         self.received_context = None
         self.received_spec = None
@@ -71,6 +89,16 @@ class FakeGenerator:
         optimization_context,
         candidate_count: int,
     ):
+        """Simulate model generation for the scenario.
+
+        Args:
+            spec: Scenario value for spec.
+            optimization_context: Scenario value for optimization context.
+            candidate_count: Scenario value for candidate count.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         self.received_context = optimization_context
         self.received_spec = spec
 
@@ -79,17 +107,43 @@ class FakeGenerator:
 
 @pytest.mark.asyncio
 async def test_optimizer_accepts_structured_grading_and_only_exposes_train_inputs(tmp_path):
+    """Verify that optimizer accepts structured grading and only exposes train inputs.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
+
     class StructuredTask(EvalTask):
+        """Model the structured task dependency used by these scenarios."""
+
         name = "fake_structured"
         production_prompt_template = "Classer {items}"
         optimization_spec = PromptOptimizationSpec("Classer des éléments", ("items",), "Liste JSON", "Garder l'ordre.")
 
         async def execute(self, case, *, prompt_template=None):
+            """Simulate task execution for the scenario.
+
+            Args:
+                case: Input and expected data for this evaluation case.
+                prompt_template: Replacement prompt used by the scenario.
+
+            Returns:
+                The result or test double prepared for the scenario.
+            """
             if prompt_template is None:
                 return {"labels": ["unknown"]}
             return case.expected
 
         def grade_response(self, expected, actual):
+            """Provide the grade response fixture or helper used by this scenario.
+
+            Args:
+                expected: Expected output or verdict for this scenario.
+                actual: Observed value passed to the comparison.
+
+            Returns:
+                The result or test double prepared for the scenario.
+            """
             correct = expected == actual
             return EvalGrade(
                 correct=correct,
@@ -100,6 +154,14 @@ async def test_optimizer_accepts_structured_grading_and_only_exposes_train_input
             )
 
         def format_case_for_optimization(self, case):
+            """Extrait les données du cas qui peuvent servir à expliquer le problème au générateur.
+
+            Args:
+                case: Input and expected data for this evaluation case.
+
+            Returns:
+                The result or test double prepared for the scenario.
+            """
             return {"items": case.input_data["items"]}
 
     task = StructuredTask()
@@ -137,6 +199,19 @@ def create_case(
     production_confidence: str,
     candidate_confidence: str,
 ) -> EvalCase:
+    """Prepare the case used by the scenario.
+
+    Args:
+        case_id: Scenario value for case ID.
+        expected: Expected output or verdict for this scenario.
+        production_actual: Scenario value for production actual.
+        candidate_actual: Scenario value for candidate actual.
+        production_confidence: Scenario value for production confidence.
+        candidate_confidence: Scenario value for candidate confidence.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return EvalCase(
         id=case_id,
         input_data={
@@ -155,6 +230,11 @@ def create_case(
 async def test_optimizer_generates_saves_and_evaluates_candidate(
     tmp_path,
 ):
+    """Verify the optimizer generates saves and evaluates candidate scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     train_cases = [
         create_case(
             "train_bad",
@@ -227,6 +307,11 @@ async def test_optimizer_generates_saves_and_evaluates_candidate(
 async def test_optimizer_never_exposes_validation_to_generator(
     tmp_path,
 ):
+    """Verify the optimizer never exposes validation to generator scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     train_cases = [
         create_case(
             "train_case",
@@ -297,6 +382,11 @@ async def test_optimizer_never_exposes_validation_to_generator(
 async def test_optimizer_never_changes_production_prompt(
     tmp_path,
 ):
+    """Verify the optimizer never changes production prompt scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     original_prompt = FakeOptimizationTask.production_prompt_template
 
     generator = FakeGenerator(
@@ -340,6 +430,11 @@ async def test_optimizer_never_changes_production_prompt(
 async def test_optimizer_rejects_candidate_containing_train_case_id(
     tmp_path,
 ):
+    """Verify that optimizer rejects candidate containing train case ID.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     train_cases = [
         create_case(
             "train_case_123",

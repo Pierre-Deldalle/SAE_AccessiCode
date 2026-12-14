@@ -64,6 +64,18 @@ def handler_example(element: Tag, event: str, code: str) -> str:
 
 
 def _outcome(info: TriggerInfo, element: str, code: str, location: dict[str, Any], example: str) -> Outcome:
+    """Qualifie l’ouverture de fenêtre et prépare le constat correspondant.
+
+    Args:
+        info: Donnée « info » utilisée par ce traitement.
+        element: Élément du document concerné par l’opération.
+        code: Fragment du code à examiner.
+        location: Donnée « location » utilisée par ce traitement.
+        example: Texte associé à « example ».
+
+    Returns:
+        Statut de l’élément et preuves associées.
+    """
     evidence = {"trigger": info.trigger.value, "detail": info.detail, "code": code}
     if info.trigger is Trigger.USER:
         return make_outcome(TestStatus.PASS)
@@ -92,11 +104,24 @@ def _outcome(info: TriggerInfo, element: str, code: str, location: dict[str, Any
 
 
 class Test1321(RGAATest):
+    """Contrôle 13.2.1, rattaché à ce critère du RGAA. Dans chaque page web, l’ouverture d’une nouvelle fenêtre ne
+    doit pas être déclenchée sans action de l’utilisateur. Cette règle est-elle respectée ?
+    """
+
     test_id = "13.2.1"
     criterion_id = "13.2"
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.2.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")

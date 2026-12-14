@@ -129,6 +129,11 @@ class Verdict:
 
     @property
     def evidence(self) -> dict[str, Any]:
+        """Construit les preuves sérialisables associées au verdict d’analyse.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         data: dict[str, Any] = {"reason": self.reason}
         if self.analysis is not None:
             data["analysis"] = analysis_evidence(self.analysis)
@@ -204,6 +209,14 @@ async def judge_batch(
         return [Verdict(TestStatus.ERROR, reason="error", error=failure) for _ in items]
 
     def status_of(analysis: Any) -> TestStatus:
+        """Traduit l’analyse en statut de contrôle en tenant compte de sa confiance.
+
+        Args:
+            analysis: Donnée « analysis » utilisée par ce traitement.
+
+        Returns:
+            Statut du contrôle disponible pour la suite du traitement.
+        """
         if decide is not None:
             return decide(analysis)
         return status_from_verdict(

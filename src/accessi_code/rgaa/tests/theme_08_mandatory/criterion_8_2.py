@@ -31,6 +31,18 @@ class Test821(RGAATest):
     required_capabilities = frozenset({Capability.HTML_SOURCE})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 8.2.1. Code source valide selon le type de document.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 8.2.1 nécessite la source HTML.
+        """
         source = context.html_source
         if source is None:
             raise ValueError("Le test 8.2.1 nécessite la source HTML.")

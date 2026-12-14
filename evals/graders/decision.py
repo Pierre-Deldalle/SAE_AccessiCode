@@ -77,6 +77,16 @@ class DecisionGrader:
         actual: DecisionValue,
         confidence: AIConfidence,
     ) -> DecisionGrade:
+        """Compare le verdict obtenu à l’attendu et pondère la note selon la confiance annoncée.
+
+        Args:
+            expected: Référence annotée ou résultat que le scénario doit obtenir.
+            actual: Réponse effectivement obtenue après l’appel à l’analyseur.
+            confidence: Niveau de confiance du modèle parmi low, medium et high.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         self._validate_decision(
             expected,
             field_name="expected",
@@ -158,6 +168,12 @@ class DecisionGrader:
         *,
         field_name: str,
     ) -> None:
+        """Vérifie que la décision vaut vrai, faux ou indéterminé.
+
+        Args:
+            value: Valeur à normaliser, valider ou convertir.
+            field_name: Nom du champ utilisé pour identifier la valeur dans les diagnostics.
+        """
         if value is not True and value is not False and value is not None:
             raise ValueError(f"{field_name} doit être true, false ou null.")
 
@@ -165,6 +181,14 @@ class DecisionGrader:
     def _validate_confidence(
         confidence: str,
     ) -> None:
+        """Vérifie que la confiance appartient aux niveaux pris en charge.
+
+        Args:
+            confidence: Niveau de confiance du modèle parmi low, medium et high.
+
+        Raises:
+            ValueError: confidence doit être 'low', 'medium' ou 'high'.
+        """
         if confidence not in {
             "low",
             "medium",

@@ -106,6 +106,14 @@ _DEFAULT_BUTTON_LABELS = {"submit": "Envoyer", "reset": "Réinitialiser"}
 
 
 def normalize(value: str) -> str:
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join(value.split())
 
 
@@ -155,6 +163,14 @@ def component_role(element: Tag) -> tuple[str, str]:
 
 
 def has_event_handler(element: Tag) -> bool:
+    """Indique si l’élément porte un gestionnaire d’événement HTML.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return any(_EVENT_ATTRIBUTE.match(str(name).lower()) for name in element.attrs)
 
 
@@ -176,6 +192,14 @@ def script_components(soup: BeautifulSoup) -> list[Tag]:
 
 
 def _is_text_field(element: Tag) -> bool:
+    """Indique si l’élément est un champ prévu pour saisir du texte.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if element.name in {"select", "textarea"}:
         return True
     return element.name == "input" and str(element.get("type") or "").strip().lower() not in {
@@ -188,6 +212,12 @@ def _is_text_field(element: Tag) -> bool:
 
 
 def _label_text(element: Tag, soup: BeautifulSoup) -> str:
+    """Extrait le libellé associé au composant dans le document.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        soup: Document HTML analysé avec Beautiful Soup.
+    """
     for label in (get_matching_label(element, soup), get_wrapping_label(element)):
         if isinstance(label, Tag):
             text = normalize(label.get_text(" ", strip=True))
@@ -260,6 +290,15 @@ def missing_states(element: Tag, role: str, source: str) -> list[str]:
 
 
 def component_identifier(element: Tag, index: int) -> str:
+    """Construit un identifiant lisible pour localiser un composant interactif.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        index: Position de l’élément dans la collection.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     element_id = element.get("id")
     if isinstance(element_id, str) and element_id.strip():
         return f"{element.name}#{element_id.strip()}"

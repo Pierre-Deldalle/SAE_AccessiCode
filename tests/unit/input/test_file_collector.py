@@ -31,6 +31,11 @@ def create_collector(tmp_path: Path) -> FileCollector:
 
 
 def test_workspace_is_created(tmp_path: Path):
+    """Verify that workspace is created.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     html = create_text_file(
         tmp_path / "inputs",
         "index.html",
@@ -51,6 +56,11 @@ def test_workspace_is_created(tmp_path: Path):
 
 
 def test_audit_id_is_generated(tmp_path: Path):
+    """Verify that audit ID is generated.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     html = create_text_file(
         tmp_path / "inputs",
         "index.html",
@@ -67,6 +77,11 @@ def test_audit_id_is_generated(tmp_path: Path):
 
 
 def test_each_audit_has_a_different_id(tmp_path: Path):
+    """Verify that each audit has a different ID.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     html = create_text_file(
         tmp_path / "inputs",
         "index.html",
@@ -83,6 +98,11 @@ def test_each_audit_has_a_different_id(tmp_path: Path):
 
 
 def test_source_file_is_copied_into_workspace(tmp_path: Path):
+    """Verify that source file is copied into workspace.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     source = """
     <!DOCTYPE html>
     <html>
@@ -111,6 +131,11 @@ def test_source_file_is_copied_into_workspace(tmp_path: Path):
 
 
 def test_original_file_is_not_removed_or_modified(tmp_path: Path):
+    """Verify that original file is not removed or modified.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     source = "<!DOCTYPE html><html><body>Original</body></html>"
 
     html = create_text_file(
@@ -128,6 +153,11 @@ def test_original_file_is_not_removed_or_modified(tmp_path: Path):
 
 
 def test_audit_file_metadata_is_created(tmp_path: Path):
+    """Verify that audit file metadata is created.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     html = create_text_file(
         tmp_path / "inputs",
         "index.html",
@@ -149,6 +179,11 @@ def test_audit_file_metadata_is_created(tmp_path: Path):
 
 
 def test_missing_input_file_raises_error(tmp_path: Path):
+    """Verify that missing input file raises error.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     missing_file = tmp_path / "inputs" / "does_not_exist.html"
 
     collector = create_collector(tmp_path)
@@ -158,6 +193,11 @@ def test_missing_input_file_raises_error(tmp_path: Path):
 
 
 def test_files_with_same_name_are_not_overwritten(tmp_path: Path):
+    """Verify that files with same name are not overwritten.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     first_directory = tmp_path / "first"
     second_directory = tmp_path / "second"
 

@@ -38,6 +38,11 @@ from accessi_code.rgaa.tests.theme_11_forms.criterion_11_1 import adjacent_butto
 
 
 def _text(value: Any) -> str:
+    """Extrait le texte de la balise en uniformisant ses espaces.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+    """
     return " ".join(str(value or "").split())
 
 
@@ -57,12 +62,32 @@ def _labels(field: Tag, soup: BeautifulSoup) -> list[Tag]:
 
 def _normalized(text: str) -> str:
     # RGAA 11.2.5 : majuscules et ponctuation peuvent être ignorées.
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        text: Texte sur lequel porte la vérification.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join(
         "".join(" " if unicodedata.category(char).startswith("P") else char for char in text.casefold()).split()
     )
 
 
 def _finding(field: Tag, index: int, message: str, recommendation: str, **evidence: Any) -> Finding:
+    """Localise l’étiquette et associe la correction de pertinence disponible.
+
+    Args:
+        field: Champ de formulaire concerné par le contrôle.
+        index: Position de l’élément dans la collection.
+        message: Message explicatif à associer à l’observation ou à l’état affiché.
+        recommendation: Recommandation destinée à la personne qui corrige le problème.
+        **evidence: Éléments complémentaires permettant de justifier le résultat.
+
+    Returns:
+        Observation prête à être affichée dans le résultat détaillé.
+    """
     return Finding(
         element=get_element_identifier(field, index),
         message=message,
@@ -111,6 +136,15 @@ class _LabelRelevanceTest(RGAATest):
         return example(opening_tag(field), opening_tag(field, **{self.mechanism: suggestion}))
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.2. Pertinence des étiquettes fournies par un mécanisme donné (11.2.1 à 11.2.4).
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")
@@ -202,6 +236,18 @@ class Test1125(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.2.5. Vérifie l'inclusion de l'intitulé visible dans les étiquettes présentes.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le critère 11.2 nécessite un DOM BeautifulSoup.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le critère 11.2 nécessite un DOM BeautifulSoup.")
@@ -320,6 +366,19 @@ class Test1126(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 11.2.6. Le texte du bouton adjacent qui sert d'étiquette visible au champ est-il
+        pertinent ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le critère 11.2 nécessite un DOM BeautifulSoup.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError("Le critère 11.2 nécessite un DOM BeautifulSoup.")

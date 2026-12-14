@@ -25,6 +25,20 @@ def profile(
     confidence: str = "high",
     text_content: str = "",
 ) -> ImageProfile:
+    """Provide the profile fixture or helper used by this scenario.
+
+    Args:
+        informative: Scenario value for informative.
+        captcha: Scenario value for captcha.
+        text: Scenario value for text.
+        replaceable: Scenario value for replaceable.
+        needs_description: Scenario value for needs description.
+        confidence: Confidence supplied by the simulated model.
+        text_content: Scenario value for text content.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return ImageProfile(
         information_bearing=informative,
         is_captcha=captcha,
@@ -44,6 +58,17 @@ def alternative(
     *,
     suggestion: str | None = None,
 ):
+    """Provide the alternative fixture or helper used by this scenario.
+
+    Args:
+        relevant: Scenario value for relevant.
+        concise: Scenario value for concise.
+        confidence: Confidence supplied by the simulated model.
+        suggestion: Correction supplied by the simulated model.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return AlternativeAnalysis(
         relevant=relevant, concise=concise, explanation="Analyse simulée.", confidence=confidence, suggestion=suggestion
     )
@@ -56,6 +81,17 @@ def description(
     confidence: str = "high",
     suggestion: str | None = None,
 ):
+    """Provide the description fixture or helper used by this scenario.
+
+    Args:
+        relevant: Scenario value for relevant.
+        detailed: Scenario value for detailed.
+        confidence: Confidence supplied by the simulated model.
+        suggestion: Correction supplied by the simulated model.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return DescriptionAnalysis(
         relevant=relevant,
         explanation="Analyse simulée.",
@@ -99,6 +135,12 @@ def services(
 
 
 def _configure(mock: AsyncMock, value: Any) -> None:
+    """Provide the configure fixture or helper used by this scenario.
+
+    Args:
+        mock: Scenario value for mock.
+        value: Input value selected for this scenario.
+    """
     if isinstance(value, Exception):
         mock.side_effect = value
     else:

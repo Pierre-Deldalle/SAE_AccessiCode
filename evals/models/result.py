@@ -66,6 +66,11 @@ class EvalResult:
 
     @property
     def is_critical(self) -> bool:
+        """Indique si le cas présente une erreur critique pour la tâche.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return self.critical_error or (
             self.uses_ternary_decision and "critical_confidence_error" in self.decision_issues
         )

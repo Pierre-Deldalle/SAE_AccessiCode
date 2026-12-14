@@ -16,6 +16,8 @@ from accessi_code.rgaa.base import RGAATest
 
 
 class Test851(RGAATest):
+    """Contrôle 8.5.1, rattaché à ce critère du RGAA. Chaque page web a-t-elle un titre de page ?"""
+
     test_id = "8.5.1"
     criterion_id = "8.5"
 
@@ -30,6 +32,18 @@ class Test851(RGAATest):
         context: AuditContext,
         services=None,
     ) -> TestResult:
+        """Exécute le contrôle 8.5.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+
+        Raises:
+            ValueError: Le test 8.5.1 nécessite un DOM.
+        """
         if not isinstance(
             context.dom,
             BeautifulSoup,

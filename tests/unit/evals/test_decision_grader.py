@@ -31,6 +31,14 @@ def test_decision_score_matrix(
     confidence,
     score,
 ):
+    """Verify the decision score matrix scenario.
+
+    Args:
+        expected: Expected output or verdict for this scenario.
+        actual: Observed value passed to the comparison.
+        confidence: Confidence supplied by the simulated model.
+        score: Scenario value for score.
+    """
     grader = DecisionGrader()
 
     result = grader.grade(
@@ -43,6 +51,7 @@ def test_decision_score_matrix(
 
 
 def test_low_confidence_correct_answer_is_flagged():
+    """Verify that low confidence correct answer is flagged."""
     result = DecisionGrader().grade(
         expected=True,
         actual=True,
@@ -55,6 +64,7 @@ def test_low_confidence_correct_answer_is_flagged():
 
 
 def test_high_confidence_wrong_answer_is_critical():
+    """Verify that high confidence wrong answer is critical."""
     result = DecisionGrader().grade(
         expected=False,
         actual=True,
@@ -67,6 +77,7 @@ def test_high_confidence_wrong_answer_is_critical():
 
 
 def test_forced_verdict_is_detected():
+    """Verify that forced verdict is detected."""
     result = DecisionGrader().grade(
         expected=None,
         actual=True,
@@ -77,6 +88,7 @@ def test_forced_verdict_is_detected():
 
 
 def test_unnecessary_abstention_is_detected():
+    """Verify that unnecessary abstention is detected."""
     result = DecisionGrader().grade(
         expected=True,
         actual=None,

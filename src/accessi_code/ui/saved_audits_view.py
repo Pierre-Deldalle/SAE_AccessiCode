@@ -46,10 +46,23 @@ def date_line(moment: datetime) -> str:
 
 
 def _hidden_message():
+    """Prépare la mise à jour qui masque et efface le message.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return gr.update(value="", visible=False)
 
 
 def _message(text: str):
+    """Prépare la mise à jour qui affiche le message dans l’interface.
+
+    Args:
+        text: Texte sur lequel porte la vérification.
+
+    Returns:
+        Résultat produit pour les données fournies.
+    """
     return gr.update(value=text, visible=True)
 
 

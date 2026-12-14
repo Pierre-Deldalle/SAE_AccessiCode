@@ -13,6 +13,7 @@ from evals.tasks.language import LanguageEvalTask
 
 @pytest.mark.asyncio
 async def test_language_task_uses_the_production_prompt_and_grades_the_verdict():
+    """Verify that language task uses the production prompt and grades the verdict."""
     case = EvalCase(
         id="example",
         input_data={"lang": "fr-CA", "content": "Le guichet ouvre à neuf heures."},
@@ -42,6 +43,7 @@ async def test_language_task_uses_the_production_prompt_and_grades_the_verdict()
 
 @pytest.mark.asyncio
 async def test_language_task_forwards_a_candidate_without_modifying_the_production_prompt():
+    """Verify that language task forwards a candidate without modifying the production prompt."""
     case = EvalCase("ambiguous", {"lang": "en", "content": "4:30 · 24 €", "extra": "exclu"}, {"relevant": None})
     candidate = 'Langue {lang}\nContenu {content}\n{{"relevant": null}}'
     llm = AsyncMock()
@@ -60,6 +62,11 @@ async def test_language_task_forwards_a_candidate_without_modifying_the_producti
 @pytest.mark.asyncio
 @pytest.mark.parametrize("inputs", [{"content": "Menu"}, {"lang": "fr", "content": 123}])
 async def test_language_task_rejects_invalid_inputs_before_calling_the_model(inputs):
+    """Verify that language task rejects invalid inputs before calling the model.
+
+    Args:
+        inputs: Scenario value for inputs.
+    """
     llm = AsyncMock()
     task = LanguageEvalTask(OllamaPageAnalyzer(llm))
     case = EvalCase("invalid", inputs, {"relevant": None})

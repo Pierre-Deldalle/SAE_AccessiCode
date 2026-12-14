@@ -58,6 +58,8 @@ Aucun Markdown, commentaire ou champ supplémentaire.
 
 
 class PromptGenerationError(ValueError):
+    """Signale un échec de génération et conserve la réponse du modèle et les motifs de rejet disponibles."""
+
     def __init__(
         self,
         message: str,
@@ -66,6 +68,14 @@ class PromptGenerationError(ValueError):
         parsed_data: dict[str, Any] | None = None,
         rejection_reasons: list[str] | None = None,
     ):
+        """Initialise les données et dépendances de PromptGenerationError.
+
+        Args:
+            message: Message explicatif à associer à l’observation ou à l’état affiché.
+            raw_response: Réponse textuelle du modèle avant parsing.
+            parsed_data: Données déjà extraites de la réponse au moment de l’échec.
+            rejection_reasons: Motifs de rejet relevés pendant la génération ou la validation.
+        """
         super().__init__(message)
 
         self.raw_response = raw_response
@@ -76,10 +86,17 @@ class PromptGenerationError(ValueError):
 
 
 class PromptCandidateGenerator:
+    """Produit des variantes de prompt respectant les paramètres et le contrat de sortie de la tâche."""
+
     def __init__(
         self,
         llm: OllamaLLM,
     ):
+        """Initialise les données et dépendances de PromptCandidateGenerator.
+
+        Args:
+            llm: Client du modèle de langage.
+        """
         self.llm = llm
 
     async def generate(
@@ -89,6 +106,19 @@ class PromptCandidateGenerator:
         optimization_context: dict[str, Any],
         candidate_count: int = 3,
     ) -> list[GeneratedPromptCandidate]:
+        """Demande au modèle les candidats et vérifie leur structure avant de les transmettre à l’optimiseur.
+
+        Args:
+            spec: Description de la tâche, des variables et du format attendu du modèle.
+            optimization_context: Métriques et exemples tirés du jeu TRAIN.
+            candidate_count: Nombre de variantes à demander au générateur.
+
+        Returns:
+            Liste des candidats générés et validés, chacun avec son gabarit et sa stratégie.
+
+        Raises:
+            ValueError: candidate_count doit être supérieur ou égal à 1.
+        """
         if candidate_count < 1:
             raise ValueError("candidate_count doit être supérieur ou égal à 1.")
 
@@ -249,6 +279,15 @@ class PromptCandidateGenerator:
         dict[str, Any],
         str,
     ]:
+        """Interroge le modèle avec un budget de sortie défini pour obtenir le JSON du candidat.
+
+        Args:
+            prompt: Texte de la consigne adressée au modèle.
+            max_tokens: Budget maximal de tokens pour la réponse.
+
+        Returns:
+            Objet JSON décodé et texte brut de la réponse.
+        """
         last_error: Exception | None = None
 
         for attempt in range(2):

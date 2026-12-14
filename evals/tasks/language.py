@@ -51,12 +51,34 @@ class LanguageEvalTask(TernaryEvalTask):
     optimization_spec = LANGUAGE_OPTIMIZATION_SPEC
 
     def __init__(self, page_analyzer: OllamaPageAnalyzer):
+        """Initialise les données et dépendances de LanguageEvalTask.
+
+        Args:
+            page_analyzer: Analyseur qui juge le titre et la langue de la page.
+        """
         self.page_analyzer = page_analyzer
 
     def format_case_for_optimization(self, case: EvalCase) -> dict[str, Any]:
+        """Extrait les données du cas qui peuvent servir à expliquer le problème au générateur.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         return {name: self._get_string(case, name) for name in self.optimization_spec.required_variables}
 
     async def execute(self, case: EvalCase, *, prompt_template: str | None = None) -> dict[str, Any]:
+        """Interroge l’analyseur sur la langue déclarée et le contenu du cas.
+
+        Args:
+            case: Cas contenant les entrées et le résultat attendu.
+            prompt_template: Gabarit de remplacement pour cet appel, ou None pour le prompt de production.
+
+        Returns:
+            Dictionnaire contenant les données préparées.
+        """
         analysis = await self.page_analyzer.analyze_language(
             lang=self._get_string(case, "lang"),
             content=self._get_string(case, "content"),

@@ -153,6 +153,14 @@ class Candidate:
 
 
 def normalize(value: str) -> str:
+    """Uniformise le texte pour permettre la comparaison des valeurs.
+
+    Args:
+        value: Valeur à normaliser, valider ou convertir.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return " ".join(value.split())
 
 
@@ -183,6 +191,14 @@ def element_context(tag: Tag, limit: int = CONTEXT_LIMIT) -> str:
 
 
 def _visible_in_body(tag: Tag) -> bool:
+    """Indique si la balise se trouve dans une partie visible du corps de page.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return tag.find_parent(list(SKIPPED_TAGS)) is None and tag.name not in SKIPPED_TAGS and not is_hidden(tag)
 
 
@@ -238,6 +254,13 @@ def text_candidates(soup: BeautifulSoup, pattern: re.Pattern[str]) -> list[Candi
 
 @dataclass
 class _CompiledRule:
+    """Représente une règle CSS préparée pour les contrôles d’information sensorielle.
+
+    Attributes:
+        rule: Donnée « rule » utilisée par ce traitement.
+        matcher: Donnée « matcher » utilisée par ce traitement.
+    """
+
     rule: CSSRule
     matcher: Any
 
@@ -268,6 +291,15 @@ def _compile_rules(rules: list[CSSRule], properties: tuple[str, ...]) -> list[_C
 
 
 def _color_values(properties: dict[str, str], wanted: tuple[str, ...]) -> list[str]:
+    """Extrait les valeurs de couleur des propriétés recherchées.
+
+    Args:
+        properties: Ensemble des propriétés CSS à examiner.
+        wanted: Donnée « wanted » utilisée par ce traitement.
+
+    Returns:
+        Liste des chaînes qui correspondent aux données soumises.
+    """
     return [
         f"{name}: {value}"
         for name, value in properties.items()
@@ -325,6 +357,14 @@ def _underline_removed(tag: Tag, rules: list[CSSRule]) -> str | None:
     """Règle qui retire le soulignement d'un lien, ou None."""
 
     def removes(properties: dict[str, str]) -> bool:
+        """Vérifie si les propriétés neutralisent l’indice visuel recherché.
+
+        Args:
+            properties: Ensemble des propriétés CSS à examiner.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return any(
             properties.get(name, "").strip().lower().startswith("none")
             for name in ("text-decoration", "text-decoration-line")

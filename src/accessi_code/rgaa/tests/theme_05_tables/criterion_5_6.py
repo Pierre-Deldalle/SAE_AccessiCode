@@ -36,6 +36,15 @@ from accessi_code.rgaa.base import RGAATest
 
 
 def _collect_slots(context: AuditContext, test_id: str) -> tuple[list[Tag], list[TableSlot]] | None:
+    """Associe les cellules aux positions qu’elles occupent dans la grille du tableau.
+
+    Args:
+        context: Contexte d’audit contenant la page et les ressources disponibles.
+        test_id: Identifiant complet du contrôle RGAA.
+
+    Returns:
+        Valeur recherchée, ou None si elle n’est pas disponible.
+    """
     if not isinstance(context.dom, BeautifulSoup):
         raise ValueError(f"Le test {test_id} nécessite un DOM.")
 
@@ -62,6 +71,21 @@ def _build_result(
     empty_summary: str,
     summary_label: str,
 ) -> TestResult:
+    """Regroupe les constats et les preuves dans le résultat détaillé du contrôle.
+
+    Args:
+        test: Contrôle qui produit le résultat ou instance utilisée dans le scénario.
+        tables: Donnée « tables » utilisée par ce traitement.
+        tested: Donnée « tested » utilisée par ce traitement.
+        failing: Donnée « failing » utilisée par ce traitement.
+        message: Message explicatif à associer à l’observation ou à l’état affiché.
+        recommendation: Recommandation destinée à la personne qui corrige le problème.
+        empty_summary: Texte associé à « empty summary ».
+        summary_label: Texte associé à « summary label ».
+
+    Returns:
+        Statut du contrôle, résumé et observations utiles pour le rapport.
+    """
     if not tested:
         return TestResult(
             test.test_id,
@@ -107,6 +131,16 @@ class Test561(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services=None) -> TestResult:
+        """Exécute le contrôle 5.6.1. Test 5.6.1 : chaque en-tête de colonne s'appliquant à la totalité de la
+        colonne est-il structuré avec <th> ou role="columnheader" ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         collected = _collect_slots(context, self.test_id)
         if collected is None:
             return TestResult(self.test_id, self.criterion_id, TestStatus.NOT_APPLICABLE, "Aucun tableau détecté.")
@@ -141,6 +175,16 @@ class Test562(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services=None) -> TestResult:
+        """Exécute le contrôle 5.6.2. Test 5.6.2 : chaque en-tête de ligne s'appliquant à la totalité de la ligne
+        est-il structuré avec <th> ou role="rowheader" ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         collected = _collect_slots(context, self.test_id)
         if collected is None:
             return TestResult(self.test_id, self.criterion_id, TestStatus.NOT_APPLICABLE, "Aucun tableau détecté.")
@@ -178,6 +222,16 @@ class Test563(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services=None) -> TestResult:
+        """Exécute le contrôle 5.6.3. Test 5.6.3 : chaque en-tête ne s'appliquant pas à la totalité de la ligne ou
+        de la colonne est-il structuré avec <th> ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         collected = _collect_slots(context, self.test_id)
         if collected is None:
             return TestResult(self.test_id, self.criterion_id, TestStatus.NOT_APPLICABLE, "Aucun tableau détecté.")
@@ -220,6 +274,16 @@ class Test564(RGAATest):
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services=None) -> TestResult:
+        """Exécute le contrôle 5.6.4. Test 5.6.4 : chaque cellule associée à plusieurs en-têtes est-elle structurée
+        avec <td> ou <th> ?.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         collected = _collect_slots(context, self.test_id)
         if collected is None:
             return TestResult(self.test_id, self.criterion_id, TestStatus.NOT_APPLICABLE, "Aucun tableau détecté.")
@@ -241,6 +305,14 @@ class Test564(RGAATest):
 
 
 def _is_multi_header_cell(item: Tag) -> bool:
+    """Détermine si cette cellule est associée à plusieurs en-têtes.
+
+    Args:
+        item: Élément individuel à traiter.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if is_header_like(item):
         return False
 

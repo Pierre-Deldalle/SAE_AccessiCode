@@ -40,6 +40,14 @@ _NAVIGATION_URL = re.compile(
 
 
 def is_disabled(element: Tag) -> bool:
+    """Indique si la commande est désactivée.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     return element.has_attr("disabled") or str(element.get("aria-disabled") or "").lower() == "true"
 
 
@@ -58,6 +66,14 @@ def is_native_control(element: Tag) -> bool:
 
 
 def tabindex(element: Tag) -> int | None:
+    """Interprète la valeur tabindex de l’élément pour les contrôles clavier.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Entier, ou None si elle n’est pas disponible.
+    """
     try:
         return int(str(element.get("tabindex")).strip())
     except ValueError:
@@ -82,6 +98,14 @@ def is_explicit_button_or_link(element: Tag) -> bool:
 
 
 def is_text_field(element: Tag) -> bool:
+    """Indique si l’élément permet une saisie textuelle.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     if element.name in {"select", "textarea"}:
         return True
     return element.name == "input" and str(element.get("type") or "").strip().lower() in _TEXT_INPUTS
@@ -96,9 +120,22 @@ class ElementHandlers:
 
     @property
     def events(self) -> set[str]:
+        """Réunit les noms d’événements associés aux gestionnaires de l’élément.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         return {listener.event for listener in self.listeners}
 
     def code(self, events: frozenset[str] | set[str]) -> str:
+        """Regroupe le code des gestionnaires qui correspondent aux événements recherchés.
+
+        Args:
+            events: Donnée « events » utilisée par ce traitement.
+
+        Returns:
+            Texte prêt à être utilisé par l’appelant.
+        """
         return " ; ".join(listener.code.strip() for listener in self.listeners if listener.event in events)
 
 

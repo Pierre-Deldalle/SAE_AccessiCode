@@ -32,6 +32,15 @@ def create_context(
     *,
     with_dom: bool = False,
 ) -> AuditContext:
+    """Prepare the context used by the scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+        with_dom: Scenario value for with DOM.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     dom = None
 
     if with_dom:
@@ -48,6 +57,8 @@ def create_context(
 
 
 class PassingTest(RGAATest):
+    """Simulate check fake.pass in tests of the audit machinery."""
+
     test_id = "fake.pass"
     criterion_id = "fake"
 
@@ -56,6 +67,15 @@ class PassingTest(RGAATest):
         context,
         services=None,
     ):
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return Result(
             test_id=self.test_id,
             criterion_id=self.criterion_id,
@@ -65,6 +85,8 @@ class PassingTest(RGAATest):
 
 
 class SecondPassingTest(RGAATest):
+    """Simulate check fake.pass.2 in tests of the audit machinery."""
+
     test_id = "fake.pass.2"
     criterion_id = "fake"
 
@@ -73,6 +95,15 @@ class SecondPassingTest(RGAATest):
         context,
         services=None,
     ):
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return Result(
             test_id=self.test_id,
             criterion_id=self.criterion_id,
@@ -82,6 +113,8 @@ class SecondPassingTest(RGAATest):
 
 
 class CrashingTest(RGAATest):
+    """Simulate check fake.crash in tests of the audit machinery."""
+
     test_id = "fake.crash"
     criterion_id = "fake"
 
@@ -90,10 +123,18 @@ class CrashingTest(RGAATest):
         context,
         services=None,
     ):
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+        """
         raise RuntimeError("Erreur volontaire")
 
 
 class RequiresDomTest(RGAATest):
+    """Simulate check fake.dom in tests of the audit machinery."""
+
     test_id = "fake.dom"
     criterion_id = "fake"
 
@@ -104,6 +145,7 @@ class RequiresDomTest(RGAATest):
     )
 
     def __init__(self):
+        """Initialize the requires DOM test test double with the supplied state."""
         self.executed = False
 
     async def run(
@@ -111,6 +153,15 @@ class RequiresDomTest(RGAATest):
         context,
         services=None,
     ):
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         self.executed = True
 
         return Result(
@@ -122,6 +173,8 @@ class RequiresDomTest(RGAATest):
 
 
 class InvalidReturnTest(RGAATest):
+    """Simulate check fake.invalid in tests of the audit machinery."""
+
     test_id = "fake.invalid"
     criterion_id = "fake"
 
@@ -130,10 +183,21 @@ class InvalidReturnTest(RGAATest):
         context,
         services=None,
     ):
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return "pas un Result"
 
 
 class WrongIdTest(RGAATest):
+    """Simulate check fake.expected in tests of the audit machinery."""
+
     test_id = "fake.expected"
     criterion_id = "fake"
 
@@ -142,6 +206,15 @@ class WrongIdTest(RGAATest):
         context,
         services=None,
     ):
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return Result(
             test_id="fake.wrong",
             criterion_id=self.criterion_id,
@@ -151,10 +224,13 @@ class WrongIdTest(RGAATest):
 
 
 class ServiceAwareTest(RGAATest):
+    """Simulate check fake.services in tests of the audit machinery."""
+
     test_id = "fake.services"
     criterion_id = "fake"
 
     def __init__(self):
+        """Initialize the service aware test test double with the supplied state."""
         self.received_services = None
 
     async def run(
@@ -162,6 +238,15 @@ class ServiceAwareTest(RGAATest):
         context,
         services=None,
     ):
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         self.received_services = services
 
         return Result(
@@ -176,6 +261,11 @@ class ServiceAwareTest(RGAATest):
 async def test_runner_executes_all_tests_in_order(
     tmp_path,
 ):
+    """Verify the runner executes all tests in order scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     registry = Registry(
         [
             PassingTest(),
@@ -197,6 +287,11 @@ async def test_runner_executes_all_tests_in_order(
 async def test_missing_capability_returns_not_tested(
     tmp_path,
 ):
+    """Verify that missing capability returns not tested.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     test = RequiresDomTest()
 
     registry = Registry(
@@ -229,6 +324,11 @@ async def test_missing_capability_returns_not_tested(
 async def test_available_capability_executes_test(
     tmp_path,
 ):
+    """Verify the available capability executes test scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     test = RequiresDomTest()
 
     registry = Registry(
@@ -255,6 +355,11 @@ async def test_available_capability_executes_test(
 async def test_exception_becomes_error_and_audit_continues(
     tmp_path,
 ):
+    """Verify the exception becomes error and audit continues scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     registry = Registry(
         [
             CrashingTest(),
@@ -279,6 +384,11 @@ async def test_exception_becomes_error_and_audit_continues(
 async def test_invalid_return_type_becomes_error(
     tmp_path,
 ):
+    """Verify the invalid return type becomes error scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     registry = Registry(
         [
             InvalidReturnTest(),
@@ -298,6 +408,11 @@ async def test_invalid_return_type_becomes_error(
 async def test_wrong_test_id_becomes_error(
     tmp_path,
 ):
+    """Verify the wrong test ID becomes error scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     registry = Registry(
         [
             WrongIdTest(),
@@ -315,6 +430,11 @@ async def test_wrong_test_id_becomes_error(
 async def test_services_are_forwarded_to_tests(
     tmp_path,
 ):
+    """Verify that services are forwarded to tests.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     expected_services = object()
 
     test = ServiceAwareTest()
@@ -336,10 +456,21 @@ async def test_services_are_forwarded_to_tests(
 
 
 class LocatedFindingsTest(RGAATest):
+    """Simulate check fake.located in tests of the audit machinery."""
+
     test_id = "fake.located"
     criterion_id = "fake"
 
     async def run(self, context, services=None):
+        """Simulate check execution for the scenario.
+
+        Args:
+            context: Audit context prepared for this scenario.
+            services: Audit services or test doubles available to the check.
+
+        Returns:
+            The result or test double prepared for the scenario.
+        """
         return Result(
             test_id=self.test_id,
             criterion_id=self.criterion_id,
@@ -355,6 +486,11 @@ class LocatedFindingsTest(RGAATest):
 
 @pytest.mark.asyncio
 async def test_runner_adds_audited_page_to_located_findings(tmp_path: Path) -> None:
+    """Verify the runner adds audited page to located findings scenario.
+
+    Args:
+        tmp_path: Per-test temporary directory for input and output files.
+    """
     page = tmp_path / "source" / "pages" / "contact.html"
     context = create_context(tmp_path)
     context.html_path = page

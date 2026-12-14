@@ -32,6 +32,22 @@ def text_sample(
     exempt: bool = False,
     is_contrast_mechanism: bool = False,
 ) -> TextContrastSample:
+    """Provide the text sample fixture or helper used by this scenario.
+
+    Args:
+        element: Scenario value for element.
+        text: Scenario value for text.
+        color: Scenario value for color.
+        background_color: Scenario value for background color.
+        font_size_px: Scenario value for font size px.
+        font_weight: Scenario value for font weight.
+        is_image_text: Scenario value for is image text.
+        exempt: Scenario value for exempt.
+        is_contrast_mechanism: Scenario value for is contrast mechanism.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return TextContrastSample(
         element=element,
         text=text,
@@ -56,6 +72,12 @@ def test_321_small_normal_text_with_sufficient_contrast_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that small normal text with sufficient contrast passes for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<p>Texte</p>")
     context.text_contrast_samples = [
         text_sample(
@@ -75,6 +97,12 @@ def test_321_small_normal_text_with_insufficient_contrast_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that small normal text with insufficient contrast fails for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<p>Texte</p>")
     context.text_contrast_samples = [
         text_sample(
@@ -95,6 +123,12 @@ def test_321_large_text_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that large text is not applicable for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<p>Grand texte</p>")
     context.text_contrast_samples = [
         text_sample(
@@ -111,6 +145,12 @@ def test_321_unparseable_color_requires_review(
     context_factory,
     run_rgaa,
 ):
+    """Verify that unparseable color requires review for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<p>Texte</p>")
     context.text_contrast_samples = [
         text_sample(
@@ -130,6 +170,12 @@ def test_321_exempt_text_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that exempt text is not applicable for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<p>Texte</p>")
     context.text_contrast_samples = [
         text_sample(
@@ -146,6 +192,12 @@ def test_321_failure_has_priority_over_unknown_contrast(
     context_factory,
     run_rgaa,
 ):
+    """Verify that failure has priority over unknown contrast for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main></main>")
     context.text_contrast_samples = [
         text_sample(
@@ -180,6 +232,12 @@ def test_322_small_bold_text_with_sufficient_contrast_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that small bold text with sufficient contrast passes for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<strong>Texte</strong>")
     context.text_contrast_samples = [
         text_sample(
@@ -199,6 +257,12 @@ def test_322_small_bold_text_with_insufficient_contrast_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that small bold text with insufficient contrast fails for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<strong>Texte</strong>")
     context.text_contrast_samples = [
         text_sample(
@@ -218,6 +282,12 @@ def test_322_bold_text_at_large_threshold_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that bold text at large threshold is not applicable for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<strong>Grand texte</strong>")
     context.text_contrast_samples = [
         text_sample(
@@ -233,6 +303,12 @@ def test_322_normal_weight_text_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that normal weight text is not applicable for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<p>Texte</p>")
     context.text_contrast_samples = [
         text_sample(
@@ -255,6 +331,12 @@ def test_323_large_normal_text_with_ratio_above_three_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that large normal text with ratio above three passes for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<p>Grand texte</p>")
     context.text_contrast_samples = [
         text_sample(
@@ -273,6 +355,12 @@ def test_323_large_normal_text_with_insufficient_contrast_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that large normal text with insufficient contrast fails for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<p>Grand texte</p>")
     context.text_contrast_samples = [
         text_sample(
@@ -290,6 +378,12 @@ def test_323_small_normal_text_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that small normal text is not applicable for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<p>Texte</p>")
     context.text_contrast_samples = [
         text_sample(
@@ -312,6 +406,12 @@ def test_324_large_bold_text_with_sufficient_contrast_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that large bold text with sufficient contrast passes for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<strong>Grand texte</strong>")
     context.text_contrast_samples = [
         text_sample(
@@ -330,6 +430,12 @@ def test_324_large_bold_text_with_insufficient_contrast_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that large bold text with insufficient contrast fails for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<strong>Grand texte</strong>")
     context.text_contrast_samples = [
         text_sample(
@@ -347,6 +453,12 @@ def test_324_small_bold_text_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that small bold text is not applicable for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<strong>Texte</strong>")
     context.text_contrast_samples = [
         text_sample(
@@ -369,6 +481,12 @@ def test_325_contrast_mechanism_with_sufficient_contrast_passes(
     context_factory,
     run_rgaa,
 ):
+    """Verify that contrast mechanism with sufficient contrast passes for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main></main>")
     context.text_contrast_samples = [
         text_sample(
@@ -390,6 +508,12 @@ def test_325_contrast_mechanism_with_insufficient_contrast_fails(
     context_factory,
     run_rgaa,
 ):
+    """Verify that contrast mechanism with insufficient contrast fails for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main></main>")
     context.text_contrast_samples = [
         text_sample(
@@ -411,6 +535,12 @@ def test_325_large_text_mechanism_uses_three_to_one_threshold(
     context_factory,
     run_rgaa,
 ):
+    """Verify that large text mechanism uses three to one threshold for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main></main>")
     context.text_contrast_samples = [
         text_sample(
@@ -430,6 +560,12 @@ def test_325_unparseable_mechanism_color_requires_review(
     context_factory,
     run_rgaa,
 ):
+    """Verify that unparseable mechanism color requires review for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main></main>")
     context.text_contrast_samples = [
         text_sample(
@@ -450,6 +586,12 @@ def test_325_without_contrast_mechanism_is_not_applicable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that without contrast mechanism is not applicable for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<p>Texte</p>")
     context.text_contrast_samples = [
         text_sample(
@@ -465,6 +607,12 @@ def test_325_failure_has_priority_over_unknown_contrast(
     context_factory,
     run_rgaa,
 ):
+    """Verify that failure has priority over unknown contrast for criterion 3.2.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<main></main>")
     context.text_contrast_samples = [
         text_sample(
@@ -874,6 +1022,15 @@ def test_unresolved_text_is_not_attributed_to_contrast_mechanism(
     ids=["3.2.1", "3.2.3", "3.2.5"],
 )
 def test_fail_shows_the_nearest_sufficient_color(test, sample, example, context_factory, run_rgaa):
+    """Verify the fail shows the nearest sufficient color scenario for criterion 3.2.
+
+    Args:
+        test: Check instance exercised by the scenario.
+        sample: Scenario value for sample.
+        example: Scenario value for example.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     context = context_factory("<p>Texte</p>")
     context.text_contrast_samples = [sample]
     result = run_rgaa(test, context)

@@ -23,6 +23,14 @@ class _SourceOrderFormatter(HTMLFormatter):
     """Formateur HTML qui garde les attributs dans l'ordre du code source (BeautifulSoup les trie)."""
 
     def attributes(self, tag: Tag):  # type: ignore[override]
+        """Produit les informations de localisation associées à la balise.
+
+        Args:
+            tag: Balise HTML à examiner.
+
+        Returns:
+            Résultat produit pour les données fournies.
+        """
         return list(tag.attrs.items()) if tag.attrs else []
 
 
@@ -31,6 +39,14 @@ _FORMATTER = _SourceOrderFormatter(entity_substitution=EntitySubstitution.substi
 
 
 def _html(tag: Tag) -> str:
+    """Sérialise la balise utilisée comme extrait dans une observation.
+
+    Args:
+        tag: Balise HTML à examiner.
+
+    Returns:
+        Texte prêt à être utilisé par l’appelant.
+    """
     return tag.decode(formatter=_FORMATTER)
 
 

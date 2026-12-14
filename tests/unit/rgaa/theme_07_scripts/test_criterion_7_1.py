@@ -10,6 +10,14 @@ MENU_BUTTON = '<button id="menu" onclick="toggle()" aria-expanded="false">Menu</
 
 
 def submitted(ai):
+    """Capture the count or data submitted to the simulated service.
+
+    Args:
+        ai: Scenario value for AI.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     kind, items = ai.text_relevance_analyzer.analyze_relevance.call_args.args
     assert kind == "component_name"
     return items
@@ -17,11 +25,24 @@ def submitted(ai):
 
 @pytest.mark.parametrize("test_class", [Test711, Test712, Test713])
 def test_no_component_is_not_applicable(test_class, context_factory, run_rgaa):
+    """Verify that no component is not applicable for criterion 7.1.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<form onsubmit="send()"><p>Texte</p><div role="region">Zone</div></form>'
     assert run_rgaa(test_class(), context_factory(html), text_services()).status == Status.NOT_APPLICABLE
 
 
 def test_hidden_components_are_ignored(context_factory, run_rgaa):
+    """Verify that hidden components are ignored for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<div hidden><button onclick="x()">Ok</button></div>'
     assert run_rgaa(Test711(), context_factory(html)).status == Status.NOT_APPLICABLE
 
@@ -42,11 +63,24 @@ def test_hidden_components_are_ignored(context_factory, run_rgaa):
     ],
 )
 def test_711_name_and_role_pass(html, context_factory, run_rgaa):
+    """Verify the name and role pass scenario for criterion 7.1.
+
+    Args:
+        html: HTML input for this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test711(), context_factory(html))
     assert result.status == Status.PASS, result.findings
 
 
 def test_711_div_without_role_fails(context_factory, run_rgaa):
+    """Verify that div without role fails for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test711(), context_factory('<div id="ouvrir" onclick="open()">Ouvrir</div>'))
     assert result.status == Status.FAIL
     assert result.findings[0].element == "div#ouvrir"
@@ -54,12 +88,24 @@ def test_711_div_without_role_fails(context_factory, run_rgaa):
 
 
 def test_711_component_without_name_fails(context_factory, run_rgaa):
+    """Verify that component without name fails for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test711(), context_factory('<button onclick="x()"><svg></svg></button>'))
     assert result.status == Status.FAIL
     assert "aucun nom accessible" in result.findings[0].message
 
 
 def test_711_missing_required_state_fails(context_factory, run_rgaa):
+    """Verify that missing required state fails for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<div role="switch" tabindex="0" onclick="x()">Mode sombre</div>'
     result = run_rgaa(Test711(), context_factory(html))
     assert result.status == Status.FAIL
@@ -72,6 +118,12 @@ def test_711_missing_required_state_fails(context_factory, run_rgaa):
 
 
 def test_712_always_needs_review(context_factory, run_rgaa):
+    """Verify the always needs review scenario for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test712(), context_factory(MENU_BUTTON))
     assert result.status == Status.NEEDS_REVIEW
     assert "technologie d'assistance" in result.findings[0].message
@@ -83,6 +135,12 @@ def test_712_always_needs_review(context_factory, run_rgaa):
 
 
 def test_713_name_role_and_label_are_submitted(context_factory, run_rgaa):
+    """Verify that name role and label are submitted for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     result = run_rgaa(Test713(), context_factory(MENU_BUTTON), ai)
     assert result.status == Status.PASS
@@ -92,6 +150,12 @@ def test_713_name_role_and_label_are_submitted(context_factory, run_rgaa):
 
 
 def test_713_label_for_gives_the_name(context_factory, run_rgaa):
+    """Verify the label for gives the name scenario for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     run_rgaa(Test713(), context_factory('<label for="q">Recherche</label><input id="q" oninput="s()">'), ai)
     assert submitted(ai)[0].text == "Recherche"
@@ -99,6 +163,12 @@ def test_713_label_for_gives_the_name(context_factory, run_rgaa):
 
 
 def test_713_irrelevant_name_fails(context_factory, run_rgaa):
+    """Verify that irrelevant name fails for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False))
     result = run_rgaa(Test713(), context_factory(MENU_BUTTON), ai)
     assert result.status == Status.FAIL
@@ -114,6 +184,14 @@ def test_713_irrelevant_name_fails(context_factory, run_rgaa):
     ],
 )
 def test_713_deterministic_failures_skip_ai(html, fragment, context_factory, run_rgaa):
+    """Verify the deterministic failures skip AI scenario for criterion 7.1.
+
+    Args:
+        html: HTML input for this scenario.
+        fragment: Scenario value for fragment.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     result = run_rgaa(Test713(), context_factory(html), ai)
     assert result.status == Status.FAIL
@@ -122,11 +200,23 @@ def test_713_deterministic_failures_skip_ai(html, fragment, context_factory, run
 
 
 def test_713_punctuation_is_ignored_in_label(context_factory, run_rgaa):
+    """Verify that punctuation is ignored in label for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<label for="q">Recherche :</label><input id="q" aria-label="Champ de recherche" oninput="s()">'
     assert run_rgaa(Test713(), context_factory(html), text_services()).status == Status.PASS
 
 
 def test_unnamed_menu_container_is_not_required_to_have_a_name(context_factory, run_rgaa):
+    """Verify that unnamed menu container is not required to have a name for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<div role="menu"><div role="menuitem" tabindex="-1">Option 1</div></div>'
     assert run_rgaa(Test711(), context_factory(html)).status == Status.PASS
     result = run_rgaa(Test713(), context_factory(html), text_services())
@@ -135,27 +225,57 @@ def test_unnamed_menu_container_is_not_required_to_have_a_name(context_factory, 
 
 
 def test_unnamed_progressbar_fails(context_factory, run_rgaa):
+    """Verify that unnamed progressbar fails for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<div role="progressbar" aria-valuenow="60">60%</div>'
     assert run_rgaa(Test711(), context_factory(html)).status == Status.FAIL
 
 
 def test_713_symbol_label_is_not_required_in_name(context_factory, run_rgaa):
+    """Verify that symbol label is not required in name for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     html = '<button onclick="x()" aria-label="Fermer">×</button>'
     assert run_rgaa(Test713(), context_factory(html), ai).status == Status.PASS
 
 
 def test_713_without_ai_needs_review(context_factory, run_rgaa):
+    """Verify that the absence of an AI service requires manual review for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test713(), context_factory(MENU_BUTTON))
     assert result.status == Status.NEEDS_REVIEW
 
 
 def test_713_ai_exception_gives_error(context_factory, run_rgaa):
+    """Verify that an exception from the AI service yields an execution error for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=RuntimeError("panne"))
     assert run_rgaa(Test713(), context_factory(MENU_BUTTON), ai).status == Status.ERROR
 
 
 def test_713_low_confidence_needs_review(context_factory, run_rgaa):
+    """Verify that a low-confidence model response requires manual review for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False, confidence="low"))
     assert run_rgaa(Test713(), context_factory(MENU_BUTTON), ai).status == Status.NEEDS_REVIEW
 
@@ -177,12 +297,27 @@ def test_713_low_confidence_needs_review(context_factory, run_rgaa):
     ],
 )
 def test_findings_give_line_and_snippet(test_class, html, snippet, context_factory, run_rgaa):
+    """Verify the findings give line and snippet scenario for criterion 7.1.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        html: HTML input for this scenario.
+        snippet: Scenario value for snippet.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(test_class(), context_factory(f"<p>Introduction</p>\n\n{html}"), text_services())
     assert result.status in {Status.FAIL, Status.NEEDS_REVIEW}
     assert (result.findings[0].line, result.findings[0].snippet) == (3, snippet)
 
 
 def test_713_ai_failure_gives_line_and_snippet(context_factory, run_rgaa):
+    """Verify the AI failure gives line and snippet scenario for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False))
     result = run_rgaa(Test713(), context_factory(f"<p>Introduction</p>\n{MENU_BUTTON}"), ai)
     assert result.status == Status.FAIL
@@ -207,17 +342,37 @@ def test_713_ai_failure_gives_line_and_snippet(context_factory, run_rgaa):
     ],
 )
 def test_711_recommendation_shows_the_fix(html, after, context_factory, run_rgaa):
+    """Verify the recommendation shows the fix scenario for criterion 7.1.
+
+    Args:
+        html: HTML input for this scenario.
+        after: Expected code after the correction.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test711(), context_factory(html))
     assert result.status == Status.FAIL
     assert result.findings[0].recommendation.endswith(f"→ {after}")
 
 
 def test_711_missing_name_alone_has_no_example(context_factory, run_rgaa):
+    """Verify that missing name alone has no example for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(Test711(), context_factory('<button onclick="x()"><svg></svg></button>'))
     assert "Exemple" not in result.findings[0].recommendation
 
 
 def test_713_label_missing_from_name_shows_removal_of_aria_label(context_factory, run_rgaa):
+    """Verify the label missing from name shows removal of ARIA label scenario for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<button onclick="x()" aria-label="Fermer la fenêtre">Annuler</button>'
     result = run_rgaa(Test713(), context_factory(html), text_services())
     assert result.findings[0].recommendation.endswith(
@@ -226,6 +381,12 @@ def test_713_label_missing_from_name_shows_removal_of_aria_label(context_factory
 
 
 def test_713_ai_proposal_is_shown_on_fail(context_factory, run_rgaa):
+    """Verify that AI proposal is shown on fail for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False, suggestion="Ouvrir le menu principal"))
     result = run_rgaa(Test713(), context_factory(MENU_BUTTON), ai)
     assert result.status == Status.FAIL
@@ -237,6 +398,12 @@ def test_713_ai_proposal_is_shown_on_fail(context_factory, run_rgaa):
 
 
 def test_713_ai_proposal_is_ignored_when_unsure(context_factory, run_rgaa):
+    """Verify that AI proposal is ignored when unsure for criterion 7.1.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False, confidence="low", suggestion="Ouvrir le menu"))
     result = run_rgaa(Test713(), context_factory(MENU_BUTTON), ai)
     assert result.status == Status.NEEDS_REVIEW

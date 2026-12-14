@@ -15,10 +15,19 @@ ASCII_ART = "<pre>\n  /\\_/\\   ##\n ( o.o )  ==\n  > ^ <  ~~**\n /|   |\\ //\\\
 
 
 def _kinds(html: str) -> list[tuple[str, str]]:
+    """Provide the kinds fixture or helper used by this scenario.
+
+    Args:
+        html: HTML input for this scenario.
+
+    Returns:
+        The result or test double prepared for the scenario.
+    """
     return [(item.kind, item.text) for item in find_cryptic_contents(BeautifulSoup(html, "html.parser"))]
 
 
 def test_detection_of_cryptic_contents():
+    """Verify the detection of cryptic contents scenario for criterion 13.5."""
     assert _kinds("<p>Merci :-) et à bientôt ;)</p>") == [(EMOTICON_KIND, ":-)"), (EMOTICON_KIND, ";)")]
     assert _kinds("<p>Bonne soirée @+</p>") == [(SYNTAX_KIND, "@+")]
     assert _kinds(ASCII_ART)[0][0] == ASCII_ART_KIND
@@ -35,6 +44,11 @@ def test_detection_of_cryptic_contents():
     ],
 )
 def test_ordinary_text_is_not_cryptic(html):
+    """Verify that ordinary text is not cryptic for criterion 13.5.
+
+    Args:
+        html: HTML input for this scenario.
+    """
     assert _kinds(html) == []
 
 
@@ -42,11 +56,23 @@ def test_ordinary_text_is_not_cryptic(html):
 
 
 def test_1351_no_cryptic_content_is_not_applicable(context_factory, run_rgaa):
+    """Verify that no cryptic content is not applicable for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<p>La SNCF publie son rapport (PDF).</p>"
     assert run_rgaa(Test1351(), context_factory(html), text_services()).status == Status.NOT_APPLICABLE
 
 
 def test_1351_title_passes_without_ai(context_factory, run_rgaa):
+    """Verify that title passes without AI for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     result = run_rgaa(Test1351(), context_factory('<p>Merci <span title="sourire">:-)</span></p>'), ai)
     assert result.status == Status.PASS
@@ -54,6 +80,12 @@ def test_1351_title_passes_without_ai(context_factory, run_rgaa):
 
 
 def test_1351_context_is_judged_by_ai(context_factory, run_rgaa):
+    """Verify that context is judged by AI for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     result = run_rgaa(Test1351(), context_factory("<p>Résultat du test : :(</p>"), ai)
     assert result.status == Status.PASS
@@ -65,6 +97,12 @@ def test_1351_context_is_judged_by_ai(context_factory, run_rgaa):
 
 
 def test_1351_ai_says_no_definition_fails(context_factory, run_rgaa):
+    """Verify that AI says no definition fails for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False))
     result = run_rgaa(Test1351(), context_factory("<p>@+</p>"), ai)
     assert result.status == Status.FAIL
@@ -72,6 +110,12 @@ def test_1351_ai_says_no_definition_fails(context_factory, run_rgaa):
 
 
 def test_1351_uncertain_or_missing_ai_needs_review(context_factory, run_rgaa):
+    """Verify the uncertain or missing AI needs review scenario for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<p>Bravo ^^</p>"
     low = text_services(relevance_answer=relevance(False, confidence="low"))
     assert run_rgaa(Test1351(), context_factory(html), low).status == Status.NEEDS_REVIEW
@@ -79,6 +123,12 @@ def test_1351_uncertain_or_missing_ai_needs_review(context_factory, run_rgaa):
 
 
 def test_1351_ai_error_gives_error(context_factory, run_rgaa):
+    """Verify the AI error gives error scenario for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=RuntimeError("panne"))
     assert run_rgaa(Test1351(), context_factory("<p>Bravo ^^</p>"), ai).status == Status.ERROR
 
@@ -87,12 +137,24 @@ def test_1351_ai_error_gives_error(context_factory, run_rgaa):
 
 
 def test_1361_only_contents_with_title_are_concerned(context_factory, run_rgaa):
+    """Verify that only contents with title are concerned for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     assert run_rgaa(Test1361(), context_factory("<p>Bravo ^^</p>"), ai).status == Status.NOT_APPLICABLE
     ai.text_relevance_analyzer.analyze_relevance.assert_not_called()
 
 
 def test_1361_title_is_judged_by_ai(context_factory, run_rgaa):
+    """Verify that title is judged by AI for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services()
     html = '<p>À demain <abbr title="à plus tard">@+</abbr></p>'
     assert run_rgaa(Test1361(), context_factory(html), ai).status == Status.PASS
@@ -103,6 +165,12 @@ def test_1361_title_is_judged_by_ai(context_factory, run_rgaa):
 
 
 def test_1361_aria_label_on_ascii_art_is_an_alternative(context_factory, run_rgaa):
+    """Verify that ARIA label on ascii art is an alternative for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = ASCII_ART.replace("<pre>", '<pre role="img" aria-label="Un chat">')
     ai = text_services(relevance_answer=relevance(False))
     result = run_rgaa(Test1361(), context_factory(html), ai)
@@ -112,11 +180,23 @@ def test_1361_aria_label_on_ascii_art_is_an_alternative(context_factory, run_rga
 
 
 def test_1361_without_ai_needs_review(context_factory, run_rgaa):
+    """Verify that the absence of an AI service requires manual review for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<span title="banane">:-)</span>'
     assert run_rgaa(Test1361(), context_factory(html)).status == Status.NEEDS_REVIEW
 
 
 def test_1351_failure_is_located_on_the_cryptic_content(context_factory, run_rgaa):
+    """Verify that failure is located on the cryptic content for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False))
     result = run_rgaa(Test1351(), context_factory("<h1>Messages</h1>\n\n<p>@+</p>"), ai)
     assert result.status == Status.FAIL
@@ -124,6 +204,12 @@ def test_1351_failure_is_located_on_the_cryptic_content(context_factory, run_rga
 
 
 def test_1361_failure_is_located_on_the_cryptic_content(context_factory, run_rgaa):
+    """Verify that failure is located on the cryptic content for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False))
     html = '<p>Messages</p>\n<span title="banane">:-)</span>'
     result = run_rgaa(Test1361(), context_factory(html), ai)
@@ -135,6 +221,12 @@ def test_1361_failure_is_located_on_the_cryptic_content(context_factory, run_rga
 
 
 def test_1351_fail_shows_the_ai_proposal_in_the_example(context_factory, run_rgaa):
+    """Verify the fail shows the AI proposal in the example scenario for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False, suggestion="à plus tard"))
     result = run_rgaa(Test1351(), context_factory("<p>Bonne soirée @+</p>"), ai)
     assert result.status == Status.FAIL
@@ -144,6 +236,12 @@ def test_1351_fail_shows_the_ai_proposal_in_the_example(context_factory, run_rga
 
 
 def test_1351_fail_without_proposal_uses_a_placeholder(context_factory, run_rgaa):
+    """Verify that fail without proposal uses a placeholder for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False))
     result = run_rgaa(Test1351(), context_factory("<p>Bonne soirée @+</p>"), ai)
     assert "Proposition" not in result.findings[0].recommendation
@@ -151,6 +249,12 @@ def test_1351_fail_without_proposal_uses_a_placeholder(context_factory, run_rgaa
 
 
 def test_1351_ascii_art_example_becomes_an_image(context_factory, run_rgaa):
+    """Verify the ascii art example becomes an image scenario for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False, suggestion="Un chat"))
     result = run_rgaa(Test1351(), context_factory(ASCII_ART.replace("<pre>", '<pre class="art">')), ai)
     assert result.findings[0].recommendation.endswith(
@@ -160,6 +264,13 @@ def test_1351_ascii_art_example_becomes_an_image(context_factory, run_rgaa):
 
 @pytest.mark.parametrize("test", [Test1351(), Test1361()])
 def test_proposal_is_ignored_on_pass_and_low_confidence(test, context_factory, run_rgaa):
+    """Verify that proposal is ignored on pass and low confidence for criterion 13.5.
+
+    Args:
+        test: Check instance exercised by the scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = '<p>À demain <span title="bof">@+</span></p>' if isinstance(test, Test1361) else "<p>Bravo ^^</p>"
     on_pass = run_rgaa(test, context_factory(html), text_services(relevance_answer=relevance(True, suggestion="x")))
     assert on_pass.status == Status.PASS
@@ -172,6 +283,12 @@ def test_proposal_is_ignored_on_pass_and_low_confidence(test, context_factory, r
 
 
 def test_1361_fail_corrects_the_attribute_that_carries_the_alternative(context_factory, run_rgaa):
+    """Verify the fail corrects the attribute that carries the alternative scenario for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False, suggestion="à plus tard"))
     html = '<p>À demain <abbr class="c" title="bof"><b>@+</b></abbr></p>'
     result = run_rgaa(Test1361(), context_factory(html), ai)
@@ -182,6 +299,12 @@ def test_1361_fail_corrects_the_attribute_that_carries_the_alternative(context_f
 
 
 def test_1361_aria_label_alternative_is_corrected_in_place(context_factory, run_rgaa):
+    """Verify that ARIA label alternative is corrected in place for criterion 13.5.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     ai = text_services(relevance_answer=relevance(False))
     html = ASCII_ART.replace("<pre>", '<pre role="img" aria-label="Dessin">')
     result = run_rgaa(Test1361(), context_factory(html), ai)
@@ -192,6 +315,12 @@ def test_1361_aria_label_alternative_is_corrected_in_place(context_factory, run_
 
 @pytest.mark.parametrize("test", [Test1351(), Test1361()])
 def test_13_5_missing_dom_raises_error(test, context_factory):
+    """Verify that 5 missing DOM raises error for criterion 13.5.
+
+    Args:
+        test: Check instance exercised by the scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+    """
     context = context_factory("<p>x</p>")
     context.dom = None
     with pytest.raises(ValueError, match="nécessite un DOM"):

@@ -41,9 +41,26 @@ class _DescriptionRelevanceTest(ImageTest):
     empty_summary = "Aucune image avec description détaillée."
 
     def in_scope(self, element: ImageElement) -> bool:
+        """Détermine si l’élément est concerné par le contrôle 1.7.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+
+        Returns:
+            Vrai si la condition décrite est satisfaite, faux sinon.
+        """
         return not element.marked_decorative and bool(present_mechanisms(element))
 
     async def evaluate(self, element: ImageElement, evaluation: Evaluation) -> Outcome:
+        """Évalue l’élément au regard du contrôle 1.7 et produit son constat.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+        """
         verified = evaluation.evidence(element, "description_relevant")
         if verified is True:
             return outcome(TestStatus.PASS)
@@ -94,6 +111,19 @@ class _DescriptionRelevanceTest(ImageTest):
         return relevant_outcomes[0]
 
     async def _judge(self, element: ImageElement, description: DetailedDescription, evaluation: Evaluation) -> Outcome:
+        """Détermine la pertinence de la description et produit un verdict exploitable par le contrôle.
+
+        Args:
+            element: Élément du document concerné par l’opération.
+            description: Description à interpréter ou à associer au résultat.
+            evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+
+        Returns:
+            Statut de l’élément et preuves associées.
+
+        Raises:
+            TypeError: DescriptionAnalysis attendu.
+        """
         if not evaluation.budget.take():
             return _description_outcome(
                 TestStatus.NEEDS_REVIEW,
@@ -153,6 +183,20 @@ def _description_outcome(
     recommendation: str,
     **evidence,
 ) -> Outcome:
+    """Établit le résultat pour une description détaillée et y associe son emplacement.
+
+    Args:
+        status: Statut du résultat concerné.
+        element: Élément du document concerné par l’opération.
+        evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+        source_description: Donnée « source description » utilisée par ce traitement.
+        message: Message explicatif à associer à l’observation ou à l’état affiché.
+        recommendation: Recommandation destinée à la personne qui corrige le problème.
+        **evidence: Éléments complémentaires permettant de justifier le résultat.
+
+    Returns:
+        Statut de l’élément et preuves associées.
+    """
     node, file, line = _description_location(element, evaluation, source_description)
     return outcome(status, element, message, recommendation, node=node, file=file, line=line, **evidence)
 
@@ -160,6 +204,16 @@ def _description_outcome(
 def _description_location(
     element: ImageElement, evaluation: Evaluation, description: DetailedDescription | None
 ) -> tuple[Tag | None, str | None, int | None]:
+    """Retrouve l’emplacement réel du texte utilisé comme description détaillée.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+        description: Description à interpréter ou à associer au résultat.
+
+    Returns:
+        Tuple des valeurs produites par le traitement.
+    """
     if description is None:
         return element.tag, None, None
     reference = description.reference or ""
@@ -179,6 +233,16 @@ def _description_location(
 def _linked_location(
     element: ImageElement, evaluation: Evaluation, reference: str
 ) -> tuple[Tag | None, str | None, int | None]:
+    """Recherche où commence la description dans le document lié.
+
+    Args:
+        element: Élément du document concerné par l’opération.
+        evaluation: Analyseurs et réglages partagés pour évaluer cet élément.
+        reference: Référence à partir de laquelle la ressource ou la valeur est retrouvée.
+
+    Returns:
+        Tuple des valeurs produites par le traitement.
+    """
     context = evaluation.context
     parsed = urlparse(reference)
     if parsed.scheme or parsed.netloc:
@@ -206,11 +270,28 @@ def _linked_location(
 
 
 def _document_target(document: Tag, fragment: str) -> Tag | None:
+    """Résout la cible de la description dans le document analysé.
+
+    Args:
+        document: Document ou représentation HTML utilisée par le contrôle.
+        fragment: Texte associé à « fragment ».
+
+    Returns:
+        Vrai si la condition décrite est satisfaite, faux sinon.
+    """
     target = document.find(id=fragment) if fragment else None
     return target or document.find("body") or document.find(True)
 
 
 def _first_text_line(path: Path) -> int | None:
+    """Repère la ligne du premier texte descriptif disponible.
+
+    Args:
+        path: Chemin du fichier ou dossier concerné.
+
+    Returns:
+        Entier, ou None si elle n’est pas disponible.
+    """
     try:
         with path.open(encoding="utf-8") as source:
             return next((line for line, text in enumerate(source, start=1) if text.strip()), None)
@@ -219,6 +300,14 @@ def _first_text_line(path: Path) -> int | None:
 
 
 def _summary(description: DetailedDescription) -> dict[str, str | None]:
+    """Produit le résumé des constats relatifs aux descriptions détaillées.
+
+    Args:
+        description: Description à interpréter ou à associer au résultat.
+
+    Returns:
+        Dictionnaire contenant les données préparées.
+    """
     return {"source": description.source, "reference": description.reference, "content": description.content[:300]}
 
 

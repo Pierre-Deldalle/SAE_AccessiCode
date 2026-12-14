@@ -26,11 +26,24 @@ EMPTY_SUMMARY = "Aucun document bureautique accompagné d'une version accessible
 
 
 class Test1341(RGAATest):
+    """Contrôle 13.4.1, rattaché à ce critère du RGAA. Pour chaque document bureautique ayant une version
+    accessible, cette version offre-t-elle la même information ?
+    """
+
     test_id = "13.4.1"
     criterion_id = "13.4"
     required_capabilities = frozenset({Capability.DOM})
 
     async def run(self, context: AuditContext, services: Any | None = None) -> TestResult:
+        """Exécute le contrôle 13.4.1 sur la page auditée et rassemble ses observations.
+
+        Args:
+            context: Contexte d’audit contenant la page et les ressources disponibles.
+            services: Services d’audit facultatifs, notamment les analyseurs utilisés par ce contrôle.
+
+        Returns:
+            Statut du contrôle, résumé et observations utiles pour le rapport.
+        """
         soup = context.dom
         if not isinstance(soup, BeautifulSoup):
             raise ValueError(f"Le test {self.test_id} nécessite un DOM.")

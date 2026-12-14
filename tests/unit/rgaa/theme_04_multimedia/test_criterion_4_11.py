@@ -11,6 +11,13 @@ from accessi_code.rgaa.tests.theme_04_multimedia.criterion_4_11 import (
 
 @pytest.mark.parametrize("test_class", [Test4111, Test4112, Test4113])
 def test_no_temporal_media_is_not_applicable(test_class, context_factory, run_rgaa):
+    """Verify that no temporal media is not applicable for criterion 4.11.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(test_class(), context_factory("<main><p>Texte.</p></main>"))
 
     assert result.status == Status.NOT_APPLICABLE
@@ -18,6 +25,12 @@ def test_no_temporal_media_is_not_applicable(test_class, context_factory, run_rg
 
 
 def test_criterion_4111_native_audio_controls_pass(context_factory, run_rgaa):
+    """Verify the criterion 4111 native audio controls pass scenario for criterion 4.11.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(
         Test4111(),
         context_factory('<audio id="episode" controls src="episode.mp3"></audio>'),
@@ -29,6 +42,12 @@ def test_criterion_4111_native_audio_controls_pass(context_factory, run_rgaa):
 
 
 def test_criterion_4111_detects_missing_playback_controls(context_factory, run_rgaa):
+    """Verify that criterion 4111 detects missing playback controls for criterion 4.11.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(
         Test4111(),
         context_factory('<audio id="episode" src="episode.mp3"></audio>'),
@@ -39,6 +58,12 @@ def test_criterion_4111_detects_missing_playback_controls(context_factory, run_r
 
 
 def test_criterion_4111_reviews_custom_controls(context_factory, run_rgaa):
+    """Verify the criterion 4111 reviews custom controls scenario for criterion 4.11.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <video id="movie" src="movie.mp4"></video>
         <button aria-controls="movie">Lecture</button>
@@ -56,6 +81,13 @@ def test_native_controls_are_accessible_and_activatable(
     context_factory,
     run_rgaa,
 ):
+    """Verify that native controls are accessible and activatable for criterion 4.11.
+
+    Args:
+        test_class: RGAA check class exercised by this scenario.
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     result = run_rgaa(
         test_class(),
         context_factory('<video id="movie" controls src="movie.mp4"></video>'),
@@ -66,6 +98,12 @@ def test_native_controls_are_accessible_and_activatable(
 
 
 def test_criterion_4112_custom_non_focusable_control_fails(context_factory, run_rgaa):
+    """Verify that criterion 4112 custom non focusable control fails for criterion 4.11.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <video id="movie" src="movie.mp4"></video>
         <div aria-controls="movie" role="button" tabindex="-1">Lecture</div>
@@ -78,6 +116,12 @@ def test_criterion_4112_custom_non_focusable_control_fails(context_factory, run_
 
 
 def test_criterion_4113_custom_button_needs_runtime_review(context_factory, run_rgaa):
+    """Verify the criterion 4113 custom button needs runtime review scenario for criterion 4.11.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <video id="movie" src="movie.mp4"></video>
         <button aria-controls="movie">Lecture</button>
@@ -90,6 +134,12 @@ def test_criterion_4113_custom_button_needs_runtime_review(context_factory, run_
 
 
 def test_criterion_411_mixed_results_prioritize_failure(context_factory, run_rgaa):
+    """Verify the criterion 411 mixed results prioritize failure scenario for criterion 4.11.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = """
         <audio id="episode" src="episode.mp3"></audio>
         <video id="movie" src="movie.mp4"></video>
@@ -103,12 +153,19 @@ def test_criterion_411_mixed_results_prioritize_failure(context_factory, run_rga
 
 
 def test_criterion_411_tests_are_registered_in_official_order():
+    """Verify that criterion 411 tests are registered in official order for criterion 4.11."""
     test_ids = [test.test_id for test in build_default_registry().get_all() if test.criterion_id == "4.11"]
 
     assert test_ids == ["4.11.1", "4.11.2", "4.11.3"]
 
 
 def test_failure_indicates_media_line_and_snippet(context_factory, run_rgaa):
+    """Verify the failure indicates media line and snippet scenario for criterion 4.11.
+
+    Args:
+        context_factory: Fixture that builds an audit context from the scenario HTML.
+        run_rgaa: Fixture that runs the RGAA check with the supplied context and services.
+    """
     html = "<p>Film</p>\n<video src='v.mp4'></video>"
 
     result = run_rgaa(Test4111(), context_factory(html))
