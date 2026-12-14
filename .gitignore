@@ -30,6 +30,12 @@ dist/
 .DS_Store
 Thumbs.db
 
+# Extension navigateur
+extension/node_modules/
+extension/.wxt/
+extension/.output/
+workspace/extension.sqlite3*
+
 # Workspace d'audits
 workspace/audits/*
 
@@ -40,9 +46,3 @@ workspace/telechargements/
 workspace/audit_timings.json
 
 evals/prompts/*/generated/*
-
-# Extension navigateur
-extension/node_modules/
-extension/.wxt/
-extension/.output/
-workspace/extension.sqlite3*
